@@ -1,0 +1,32 @@
+# @package _global_
+# DFT labels for the N + C60 configuration set: one pw.x run per frame (CPU job array).
+# Prepare (login node):
+#   python scripts/nc60_dataset.py configs   --out "$ALPHAQCHIP_DATA/atomistics/nc60"
+#   python scripts/nc60_dataset.py qe-inputs --data "$ALPHAQCHIP_DATA/atomistics/nc60"
+# (prints the slurm-generate command with the array range), submit, then
+#   python scripts/nc60_dataset.py collect   --data "$ALPHAQCHIP_DATA/atomistics/nc60"
+experiment:
+  name: dft_label_nc60
+  description: Quantum ESPRESSO labels (spin-polarised PBE-D3(BJ), Gamma, vacuum box) for N + C60
+  status: requires_data
+  notes:
+    - "needs Quantum ESPRESSO (pw.x) and SSSP pseudopotentials: export ESPRESSO_PSEUDO=<SSSP dir>"
+    - "pseudopotential file names and cutoffs live in QESettings (alphaqchip.atomistics.dft_labels); verify against the installed SSSP version"
+    - "measure the walltime of the first tasks before submitting the whole array"
+slurm:
+  job_name: aqc-dft-nc60
+  nodes: 1
+  ntasks_per_node: 32
+  cpus_per_task: 1
+  mem: 64G
+  time: "04:00:00"
+  array: "0-263%20"
+  env_vars:
+    QE_FRAMES: $ALPHAQCHIP_DATA/atomistics/nc60/qe_frames
+  require_env: [ALPHAQCHIP_DATA, ALPHAQCHIP_SCRATCH, ALPHAQCHIP_RESULTS, ESPRESSO_PSEUDO]
+  launcher: none                       # only pw.x runs under srun (below)
+  command:
+    - 'FRAME="$QE_FRAMES/frame_$(printf %04d "$SLURM_ARRAY_TASK_ID")"'
+    - 'WORK="$ALPHAQCHIP_SCRATCH/dft-$SLURM_ARRAY_JOB_ID-$SLURM_ARRAY_TASK_ID" && mkdir -p "$WORK" && cd "$WORK"'
+    - 'srun pw.x -in "$FRAME.pwi" > "$FRAME.pwo"'
+    - 'grep -q "convergence has been achieved" "$FRAME.pwo" && rm -rf "$WORK"'

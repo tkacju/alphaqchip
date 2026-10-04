@@ -80,3 +80,24 @@ def blended_pair_energy(
 ) -> FloatArray:
     s = smooth_switch(r_angstrom, r_inner, r_outer)
     return s * zbl_energy(r_angstrom, z1, z2) + (1.0 - s) * np.asarray(ml_energy, dtype=float)
+
+
+def zbl_comparison(
+    distances_angstrom: list[float], dft_interaction_eV: list[float], z1: int, z2: int
+) -> list[dict[str, float]]:
+    """Rows of (r, DFT interaction, ZBL, ratio) for a DFT dimer curve."""
+    rows = []
+    for r, e in zip(distances_angstrom, dft_interaction_eV, strict=True):
+        zbl = float(zbl_energy(r, z1, z2))
+        rows.append({"r_angstrom": r, "dft_eV": e, "zbl_eV": zbl, "ratio": e / zbl})
+    return rows
+
+
+def zbl_valid_radius(rows: list[dict[str, float]], tolerance: float = 0.05) -> float | None:
+    """Largest r such that DFT and ZBL agree within ``tolerance`` at every r' <= r."""
+    valid = None
+    for row in sorted(rows, key=lambda x: x["r_angstrom"]):
+        if abs(row["ratio"] - 1.0) > tolerance:
+            break
+        valid = row["r_angstrom"]
+    return valid
