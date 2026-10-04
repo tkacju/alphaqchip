@@ -163,3 +163,40 @@ def test_pseudopotential_verification(tmp_path: Path) -> None:
     }
     problems = verify_pseudopotentials(tmp_path, expected)
     assert problems == ["N: N.UPF MD5 differs from SSSP", f"O: {tmp_path / 'O.UPF'} missing"]
+
+
+def test_qe_dimer_comparison_uses_relative_curves(tmp_path: Path) -> None:
+    pytest.importorskip("ase")
+    import importlib.util
+
+    from ase.calculators.singlepoint import SinglePointCalculator
+
+    spec = importlib.util.spec_from_file_location(
+        "qe_dimer_validation", Path(__file__).parents[2] / "scripts" / "qe_dimer_validation.py"
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    paths = module.write_inputs(tmp_path / "qe")
+    assert len(paths) == len(module.DISTANCES)
+    assert "vdw_corr" not in paths[0].read_text()  # plain PBE, as the all-electron curve
+    ae = {0.6: 68.0, 0.8: 9.8, 1.2: -8.5, 1.4: -6.6}
+    (tmp_path / "ae.json").write_text(
+        json.dumps({"N-C": {"rows": [{"r_angstrom": r, "dft_eV": e} for r, e in ae.items()]}})
+    )
+
+    def reader(path: Path):  # type: ignore[no-untyped-def]
+        i = int(path.stem.split("_")[1])
+        r = module.DISTANCES[i]
+        from ase import Atoms
+
+        dimer = Atoms("NC", positions=[[0, 0, 0], [0, 0, r]])
+        energy = -500.0 + ae.get(r, 0.0) + (0.3 if r == 0.6 else 0.0)  # offset cancels
+        dimer.calc = SinglePointCalculator(dimer, energy=energy)
+        return dimer, "ok", "7.3.1"
+
+    rows = module.compare(tmp_path / "qe", tmp_path / "ae.json", reader=reader)
+    by_r = {row["r_angstrom"]: row for row in rows}
+    assert set(by_r) == {0.6, 0.8, 1.2, 1.4}
+    assert by_r[0.8]["difference_eV"] == pytest.approx(0.0, abs=1e-9)
+    assert by_r[0.6]["difference_eV"] == pytest.approx(0.3)

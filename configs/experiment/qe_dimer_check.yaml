@@ -1,0 +1,25 @@
+# @package _global_
+# Validate plane-wave (SSSP) labels at short N-C distances: N-C dimer in Quantum ESPRESSO,
+# compared with the all-electron PySCF curve (scripts/qe_dimer_validation.py compare).
+# Prepare: python scripts/qe_dimer_validation.py write --out "$ALPHAQCHIP_DATA/atomistics/nc60/qe_dimers"
+experiment:
+  name: qe_dimer_check
+  description: N-C dimer with the labelling settings (plain PBE) at 0.6-1.4 A, eight pw.x runs
+  status: requires_data
+  notes:
+    - "run before the dft_label_nc60 array: the training frames start at 0.8 A N-C"
+slurm:
+  job_name: aqc-qe-dimer
+  nodes: 1
+  ntasks_per_node: 16
+  cpus_per_task: 1
+  mem: 16G
+  time: "01:00:00"
+  env_vars:
+    QE_DIMERS: $ALPHAQCHIP_DATA/atomistics/nc60/qe_dimers
+  require_env: [ALPHAQCHIP_DATA, ALPHAQCHIP_SCRATCH, ALPHAQCHIP_RESULTS, ESPRESSO_PSEUDO]
+  launcher: none
+  command:
+    - 'python scripts/nc60_dataset.py verify-pseudo'
+    - 'WORK="$ALPHAQCHIP_SCRATCH/qe-dimer-$SLURM_JOB_ID" && mkdir -p "$WORK" && cd "$WORK"'
+    - 'for f in "$QE_DIMERS"/frame_*.pwi; do srun pw.x -in "$f" > "$QE_DIMERS/$(basename "$f" .pwi).pwo"; done'
