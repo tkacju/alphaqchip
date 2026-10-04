@@ -14,17 +14,18 @@ import time
 from collections.abc import Sequence
 from typing import Protocol
 
-import numpy as np
-
 from alphaqchip.core.constraints import (
+    FEASIBILITY_PROBABILITY_KEY,
     Constraint,
+    chance_outcome,
     evaluate_constraints,
     is_feasible,
+    joint_satisfaction,
     total_violation,
 )
 from alphaqchip.core.enums import ConstraintSeverity, FidelityLevel
 from alphaqchip.core.models import Candidate
-from alphaqchip.evaluation.context import EvaluationContext, rng_for
+from alphaqchip.evaluation.context import EvaluationContext, ProducerInfo, rng_for
 from alphaqchip.evaluation.interfaces import (
     CandidateEvaluation,
     EvaluationResult,
@@ -95,7 +96,13 @@ class Pipeline:
         constraints: Sequence[Constraint] = (),
         unknown_gsd: float | None = None,
         keep_samples: bool = False,
+        feasibility_probability: float | None = None,
     ) -> CandidateEvaluation:
+        """Run all stages and summarise.
+
+        ``feasibility_probability`` adds the joint chance constraint
+        P(all hard constraints hold) >= value (see :mod:`alphaqchip.core.constraints`).
+        """
         start = time.perf_counter()
         ctx = EvaluationContext(
             candidate, n_samples, rng_for(candidate.physics_hash(), seed), unknown_gsd
@@ -114,8 +121,21 @@ class Pipeline:
                     ctx.flag(f"early stop after {stage.name}: hard constraint violated")
                     stopped = True
                     break
+        draws = {c.quantity: ctx.get(c.quantity, c.unit) for c in hard if c.quantity in ctx.outputs}
+        p_feasible = float(joint_satisfaction(hard, draws, n_samples).mean()) if hard else 1.0
+        if hard:
+            ctx.put(
+                FEASIBILITY_PROBABILITY_KEY,
+                p_feasible,
+                "",
+                sources=sorted(draws),
+                producer=ProducerInfo("pipeline.chance_constraint", "0.1", self.fidelity, False),
+                notes="fraction of joint Monte Carlo draws in which all hard constraints hold",
+            )
         outputs = ctx.estimates()
         outcomes = evaluate_constraints(constraints, outputs)
+        if feasibility_probability is not None and hard:
+            outcomes.append(chance_outcome(p_feasible, feasibility_probability))
         objective_estimates = {
             o.name: outputs[o.quantity] for o in objectives if o.quantity in outputs
         }
@@ -134,6 +154,7 @@ class Pipeline:
             constraints=outcomes,
             feasible=is_feasible(outcomes),
             total_violation=total_violation(outcomes),
+            feasibility_probability=p_feasible if hard else None,
             contains_toy=any(e.contains_toy for e in outputs.values()) or candidate.contains_toy,
             min_fidelity=min((e.fidelity for e in informative), default=self.fidelity),
             flags=list(ctx.flags),
@@ -154,7 +175,3 @@ class Pipeline:
 def nominal(evaluation: CandidateEvaluation, key: str, unit: str | None = None) -> float:
     est = evaluation.outputs.get(key)
     return float("nan") if est is None else est.statistic("median", unit)
-
-
-def finite_or_nan(values: Sequence[float]) -> np.ndarray:
-    return np.array([v if np.isfinite(v) else np.nan for v in values], dtype=float)

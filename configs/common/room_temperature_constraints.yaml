@@ -1,5 +1,10 @@
 # Constraints of the primary (300 K) search. Hard constraints decide
 # feasibility; soft ones are reported only.
+#
+# Decision 2026-10-04: feasibility is a joint chance constraint. A candidate is
+# feasible only if ALL hard constraints hold together in >= 84 % of the joint
+# Monte Carlo draws (per-constraint lines in reports show medians).
+feasibility_probability: 0.84
 constraints:
   - name: no_cryogenics
     quantity: thermal.coldest_stage_temperature

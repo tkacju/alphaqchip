@@ -65,6 +65,7 @@ class CandidateEvaluation(BaseModel):
     constraints: list[ConstraintOutcome]
     feasible: bool
     total_violation: float
+    feasibility_probability: float | None = None
     contains_toy: bool
     min_fidelity: FidelityLevel
     flags: list[str]

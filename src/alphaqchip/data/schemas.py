@@ -82,6 +82,7 @@ def evaluation_row(
         "n_samples": evaluation.n_samples,
         "feasible": evaluation.feasible,
         "total_violation": evaluation.total_violation,
+        "feasibility_probability": evaluation.feasibility_probability,
         "contains_toy": evaluation.contains_toy,
         "min_fidelity": int(evaluation.min_fidelity),
         "stopped_early": evaluation.stopped_early,

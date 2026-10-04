@@ -104,3 +104,26 @@ def test_soft_constraints_do_not_decide_feasibility() -> None:
     outcomes = [evaluate_constraint(c, _outputs(a=0.5)) for c in (hard, soft)]
     assert is_feasible(outcomes)
     assert total_violation(outcomes) == 0.0
+
+
+def test_satisfied_mask_and_joint_chance_constraint() -> None:
+    import numpy as np
+
+    from alphaqchip.core.constraints import chance_outcome, joint_satisfaction, satisfied_mask
+
+    c_low = Constraint(name="a", quantity="x", operator="<=", threshold=0.0)
+    c_high = Constraint(name="b", quantity="y", operator=">=", threshold=0.0)
+    assert satisfied_mask(c_low, np.array([-1.0, 1.0, np.nan])).tolist() == [True, False, False]
+    # anti-correlated draws: each constraint holds in 60 % of draws (medians pass), jointly in 20 %
+    x = np.array([-1.0, -1.0, -1.0, 1.0, 1.0] * 20)
+    y = np.array([-1.0, -1.0, 1.0, 1.0, 1.0] * 20)
+    joint = joint_satisfaction([c_low, c_high], {"x": x, "y": y}, 100)
+    assert satisfied_mask(c_low, x).mean() == 0.6 and satisfied_mask(c_high, y).mean() == 0.6
+    assert joint.mean() == 0.2
+    out = chance_outcome(float(joint.mean()), 0.84)
+    assert not out.satisfied and out.violation == pytest.approx(0.64)
+    soft = Constraint(
+        name="s", quantity="z", operator="<=", threshold=0.0, severity=ConstraintSeverity.SOFT
+    )
+    assert joint_satisfaction([soft], {}, 10).all()  # soft constraints never enter
+    assert not joint_satisfaction([c_low], {}, 10).any()  # missing quantity fails every draw

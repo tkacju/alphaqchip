@@ -188,7 +188,7 @@ def comparison_report(
     title: str,
 ) -> str:
     contains_toy = any(e.contains_toy for e in evaluations)
-    headers = ["candidate", "d", "feasible", "rank", "P(nd)", "front(all)"]
+    headers = ["candidate", "d", "feasible", "P(feas)", "rank", "P(nd)", "front(all)"]
     headers += [o.name for o in objectives]
     rows = []
     order = sorted(range(len(evaluations)), key=lambda i: (ranks[i], evaluations[i].candidate_name))
@@ -199,6 +199,7 @@ def comparison_report(
             ev.candidate_name[:48],
             fmt(d.value) if d is not None else "-",
             "yes" if ev.feasible else "no",
+            "-" if ev.feasibility_probability is None else f"{ev.feasibility_probability:.2f}",
             str(ranks[i]) + ("*" if pareto_feasible[i] else ""),
             "-" if p_nondominated is None else f"{p_nondominated[i]:.2f}",
             "yes" if pareto_unconstrained[i] else "",
@@ -218,6 +219,8 @@ def comparison_report(
         "",
         "rank: constrained non-domination rank; rank 0 among feasible candidates is the "
         "Pareto front (*).",
+        "P(feas): probability that all hard constraints hold jointly "
+        "(must reach the configured level).",
         "P(nd): probability of being non-dominated among feasible candidates over joint MC draws.",
         "front(all): non-dominated when constraints are ignored (what the constraints remove).",
         f"Feasible Pareto front size: {n_front}."

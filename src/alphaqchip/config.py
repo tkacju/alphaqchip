@@ -91,6 +91,12 @@ class SearchConfig(_Cfg):
     keep_samples: bool = True
     objectives: list[Objective]
     constraints: list[Constraint] = Field(default_factory=list)
+    feasibility_probability: float | None = Field(
+        default=None,
+        gt=0.0,
+        le=1.0,
+        description="Joint chance constraint: P(all hard constraints hold) must reach this value.",
+    )
 
     @field_validator("distances")
     @classmethod

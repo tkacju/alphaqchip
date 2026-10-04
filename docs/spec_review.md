@@ -1,8 +1,8 @@
 # Review of the initial specification
 
 Problems found in the project specification and how the implementation
-addresses them. Items marked **[decision needed]** are policy choices for the
-team.
+addresses them. Policy decisions taken by the team are marked **Decided** with
+their date.
 
 1. **A flat candidate record cannot represent hybrids.** One `T2`/`spin_S`
    per candidate fails for "fullerene nuclear memory + SiC interface".
@@ -12,15 +12,14 @@ team.
 2. **"300 K" must apply per subsystem.** Photonic schemes often need SNSPDs at
    ~2–4 K; superconducting electronics are cryogenic. → Components may sit on
    their own `thermal_stage`; the constraint checks the coldest stage.
-   **[decision needed]** threshold: default ≥ 250 K (thermoelectric cooling
-   allowed); 295 K for strictly ambient.
+   **Decided 2026-10-04:** every stage ≥ 250 K (thermoelectric cooling allowed).
 
 3. **The objective is under-specified.** "One fault-tolerant logical qubit"
    needs (a) a target logical error *per round or per time* (per round favours
    slow platforms; both are reported), (b) memory vs. universal operation
    (magic states, logical two-qubit gates are out of scope here), and (c) fixed
    vs. marginal cost (infrastructure dominates the first logical qubit; both
-   are reported). **[decision needed]** default target 10⁻⁶ per round.
+   are reported). **Decided 2026-10-04:** target 10⁻⁶ logical error per round.
 
 4. **Ensemble vs. single-system data.** Most room-temperature spin data
    (especially endohedral fullerenes) are ensemble ESR; QEC needs single-shot,
@@ -80,4 +79,13 @@ team.
     `configs/common/room_temperature_constraints.yaml`) makes feasibility
     robust. Every point on the current toy front has a p84 logical error of
     2×10⁻⁴–3×10⁻³, so all of them would become infeasible (checked on the run's
-    `pareto.parquet`). **[decision needed]**
+    `pareto.parquet`).
+    **Decided 2026-10-04:** feasibility is a *joint chance constraint*,
+    P(all hard constraints hold together) ≥ 0.84 over the joint Monte Carlo
+    draws (`feasibility_probability` in
+    `configs/common/room_temperature_constraints.yaml`). This is stricter than
+    per-constraint p84 because it accounts for correlations between
+    constraints, and its shortfall gives constrained search a gradient. With
+    toy inputs the best 300 K designs reach P ≈ 0.58: the limit comes from the
+    uncertainty of inputs the search cannot change, which is what measurements
+    or higher-fidelity calculations must reduce.

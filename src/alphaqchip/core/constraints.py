@@ -9,6 +9,15 @@ constrained domination (Deb's rules): linear constraints use the relative
 excess, log-scale constraints the excess in decades. A missing quantity counts
 as a violation of :data:`MISSING_VIOLATION` (the evaluation could not show
 the constraint is met).
+
+Joint chance constraint
+-----------------------
+Statistics of single outputs ignore correlations between constraints and say
+nothing about confidence. :func:`joint_satisfaction` evaluates every hard
+constraint on every Monte Carlo sample; the fraction of samples in which *all*
+hold is P(feasible). With a ``feasibility_probability`` policy (default 0.84 in
+the shipped searches) a candidate is feasible only if P(feasible) reaches it,
+and the shortfall is added to the violation (a gradient for constrained search).
 """
 
 from __future__ import annotations
@@ -17,6 +26,8 @@ import math
 from collections.abc import Mapping, Sequence
 from typing import Literal
 
+import numpy as np
+import numpy.typing as npt
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from alphaqchip.core.enums import ConstraintSeverity
@@ -24,6 +35,8 @@ from alphaqchip.core.estimate import Estimate, Statistic
 from alphaqchip.core.units import validate_unit
 
 MISSING_VIOLATION = 1.0
+CHANCE_CONSTRAINT_NAME = "joint_chance_constraint"
+FEASIBILITY_PROBABILITY_KEY = "feasibility.probability"
 
 
 class Constraint(BaseModel):
@@ -120,3 +133,54 @@ def total_violation(outcomes: Sequence[ConstraintOutcome]) -> float:
 
 def is_feasible(outcomes: Sequence[ConstraintOutcome]) -> bool:
     return all(o.satisfied for o in outcomes if o.severity is ConstraintSeverity.HARD)
+
+
+def satisfied_mask(
+    constraint: Constraint, samples: npt.NDArray[np.float64]
+) -> npt.NDArray[np.bool_]:
+    """Per-sample satisfaction of one constraint (non-finite samples count as violations)."""
+    values = np.asarray(samples, dtype=float)
+    with np.errstate(invalid="ignore"):
+        ok = (
+            values <= constraint.threshold
+            if constraint.operator == "<="
+            else values >= constraint.threshold
+        )
+    return np.asarray(ok & np.isfinite(values), dtype=bool)
+
+
+def joint_satisfaction(
+    constraints: Sequence[Constraint],
+    samples: Mapping[str, npt.NDArray[np.float64]],
+    n_samples: int,
+) -> npt.NDArray[np.bool_]:
+    """Samples in which every *hard* constraint holds. ``samples`` maps a constraint
+    quantity to its draws in the constraint's unit; a missing quantity fails all draws."""
+    joint = np.ones(n_samples, dtype=bool)
+    for constraint in constraints:
+        if constraint.severity is not ConstraintSeverity.HARD:
+            continue
+        draws = samples.get(constraint.quantity)
+        if draws is None:
+            return np.zeros(n_samples, dtype=bool)
+        joint &= satisfied_mask(constraint, draws)
+    return joint
+
+
+def chance_outcome(probability: float, min_probability: float) -> ConstraintOutcome:
+    """Hard outcome of the joint chance constraint P(all hard constraints) >= min_probability."""
+    ok = probability >= min_probability
+    return ConstraintOutcome(
+        name=CHANCE_CONSTRAINT_NAME,
+        quantity=FEASIBILITY_PROBABILITY_KEY,
+        severity=ConstraintSeverity.HARD,
+        satisfied=ok,
+        value=probability,
+        threshold=min_probability,
+        unit="",
+        violation=0.0 if ok else min_probability - probability,
+        message=(
+            f"P(all hard constraints hold jointly) = {probability:.3f} "
+            f"{'satisfies' if ok else 'violates'} >= {min_probability:g}"
+        ),
+    )

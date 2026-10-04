@@ -166,6 +166,7 @@ class SearchRunner:
                 constraints=self.search.constraints,
                 unknown_gsd=self.cfg.sampling.unknown_uncertainty_gsd,
                 keep_samples=self.search.keep_samples,
+                feasibility_probability=self.search.feasibility_probability,
             )
             F = np.array([float(o.transform(o.value(ev))) for o in self.objectives])
             points.append(

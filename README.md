@@ -40,9 +40,11 @@ cost                 cost, power, area, manufacturing complexity
 ```
 
 The objective is **cost per useful logical qubit at a target logical error
-rate**, subject to hard constraints: every thermal stage at ~300 K (default:
-≥ 250 K, i.e. at most thermoelectric cooling), below-threshold operation,
-single-shot readout, physical consistency (T2 ≤ 2 T1). It is deliberately
+rate** (10⁻⁶ per QEC round), subject to hard constraints: every thermal
+stage at ≥ 250 K (at most thermoelectric cooling), below-threshold operation,
+single-shot readout, physical consistency (T2 ≤ 2 T1). Feasibility is a joint
+chance constraint: all hard constraints must hold together in ≥ 84 % of the
+Monte Carlo draws, so a design is not called feasible on medians alone. It is deliberately
 *not* "maximise T2": a qubit with a huge T2 but no initialisation, readout or
 entangling gate is useless, and the toy demo shows exactly that. For example,
 thermal initialisation of an electron spin at 300 K leaves a ~10⁻³
@@ -142,4 +144,4 @@ CollisionCondition set-up, Stim/PyMatching estimator, numpy spin Hamiltonian
 with QuTiP cross-check, SLURM generation, checkpointing); expensive simulators
 are not integrated yet. See `docs/roadmap.md`.
 
-Licence: not yet chosen (see `LICENSE`).
+Licence: proprietary, all rights reserved (see `LICENSE`).

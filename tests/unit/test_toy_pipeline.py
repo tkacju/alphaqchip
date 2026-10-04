@@ -122,3 +122,24 @@ def test_objective_samples_kept(pipeline: Pipeline, app_config) -> None:
     samples = ev.objective_samples["cost.total_per_logical_qubit"]
     assert samples.shape == (32,)
     assert np.isfinite(samples).all()
+
+
+def test_joint_chance_constraint_in_pipeline(pipeline: Pipeline, app_config) -> None:
+    constraints = app_config.search.constraints
+    sc = pipeline.evaluate(
+        candidate_for("reference/superconducting_transmon", **{"qec.distance": 25}),
+        n_samples=128,
+        seed=1,
+        constraints=constraints,
+        feasibility_probability=0.84,
+    )
+    assert sc.feasibility_probability == 0.0  # 15 mK stage fails no_cryogenics in every draw
+    chance = [c for c in sc.constraints if c.name == "joint_chance_constraint"]
+    assert len(chance) == 1 and not chance[0].satisfied
+    assert sc.outputs["feasibility.probability"].contains_toy
+    # without the policy the probability is still reported but does not decide feasibility
+    plain = pipeline.evaluate(
+        candidate_for("sic/sic_vsi"), n_samples=64, seed=1, constraints=constraints
+    )
+    assert plain.feasibility_probability is not None
+    assert all(c.name != "joint_chance_constraint" for c in plain.constraints)

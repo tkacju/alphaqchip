@@ -35,6 +35,7 @@ def evaluate_architecture(
             objectives=cfg.search.objectives,
             constraints=cfg.search.constraints,
             unknown_gsd=cfg.sampling.unknown_uncertainty_gsd,
+            feasibility_probability=cfg.search.feasibility_probability,
         )
 
     evaluation = run(candidate)

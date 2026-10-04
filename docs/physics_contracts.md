@@ -56,6 +56,18 @@ Physical constants come from `scipy.constants` (CODATA).
 | cooling classes, costs, power, complexity score | `configs/cost/toy.yaml`, `toy.cost` | sourced engineering cost models |
 | electron–nuclear CNOT duration = factor / |A| | `toy.gates` | optimal-control pulses |
 
+## Feasibility policy
+
+* Hard constraints (300 K search): every thermal stage ≥ 250 K, component
+  temperature limits respected, T2 ≤ 2 T1 at nominal values, single-shot
+  readout, effective error below threshold, logical error ≤ 10⁻⁶ per round.
+* Each constraint is reported on its median; **feasibility** additionally
+  requires the joint chance constraint P(all hard constraints hold in the same
+  Monte Carlo draw) ≥ `feasibility_probability` (0.84). The probability is an
+  output (`feasibility.probability`) and a column in every result table.
+* Soft constraints (QND readout, demonstrated capabilities, power budget) are
+  reported only.
+
 ## Diagnostic metrics (not quality scores)
 
 Configured in `physics.metrics`; definitions in `spin.coherence.COHERENCE_METRICS`:

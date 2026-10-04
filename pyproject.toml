@@ -14,6 +14,7 @@ classifiers = [
   "Programming Language :: Python :: 3",
   "Intended Audience :: Science/Research",
   "Topic :: Scientific/Engineering :: Physics",
+  "License :: Other/Proprietary License",
   "Private :: Do Not Upload",
 ]
 # Base install: pure scientific Python. No GPU, no torch, no simulators.

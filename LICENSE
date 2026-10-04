@@ -1,7 +1,16 @@
 Copyright (c) 2026 The AlphaQChip authors. All rights reserved.
 
-This repository is currently private research code. No licence to use, copy,
-modify or distribute is granted until the owners choose one.
+This software, its configuration files and its documentation are proprietary
+and confidential. No licence is granted to use, copy, modify, merge, publish,
+distribute, sublicense or sell copies of the software, in whole or in part,
+except with the prior written permission of the copyright holders.
 
-(Placeholder: choose an explicit licence - e.g. a proprietary licence while in
-stealth, or Apache-2.0/MIT before any public release - and replace this file.)
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+Third-party data retrieved through the database adapters (e.g. Materials
+Project, PubChem, OPTIMADE providers) remain subject to their own licences and
+terms of use, which are recorded with each retrieved record.

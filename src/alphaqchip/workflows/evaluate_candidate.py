@@ -29,6 +29,7 @@ def evaluate_candidate(
     constraints: Sequence[Constraint] = (),
     unknown_gsd: float | None = None,
     keep_samples: bool = False,
+    feasibility_probability: float | None = None,
 ) -> CandidateEvaluation:
     return pipeline.evaluate(
         candidate,
@@ -38,4 +39,5 @@ def evaluate_candidate(
         constraints=constraints,
         unknown_gsd=unknown_gsd,
         keep_samples=keep_samples,
+        feasibility_probability=feasibility_probability,
     )
