@@ -30,10 +30,13 @@ from typing import Any
 import yaml
 
 from alphaqchip import TOY_BANNER, __version__
+from alphaqchip.cli.db import add_db_parser
 from alphaqchip.config import AppConfig, ConfigError, list_options, load_config
 from alphaqchip.core.provenance import capture_environment, config_hash
 from alphaqchip.data.schemas import RunRecord, evaluation_row
 from alphaqchip.data.store import RunStore
+from alphaqchip.databases.http import NetworkError
+from alphaqchip.databases.materials_project import MissingAPIKeyError
 
 log = logging.getLogger("alphaqchip")
 
@@ -301,6 +304,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_audit.add_argument("path")
     p_audit.add_argument("--require-species", nargs="*", default=None)
     p_audit.add_argument("--close-contact", type=float, default=None, help="Angstrom")
+    add_db_parser(sub)
     return parser
 
 
@@ -318,6 +322,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.debug:
             traceback.print_exc()
         return 2
+    except (NetworkError, MissingAPIKeyError) as exc:
+        print(f"database access error: {exc}", file=sys.stderr)
+        if args.debug:
+            traceback.print_exc()
+        return 3
     except Exception as exc:
         print(f"error: {type(exc).__name__}: {exc}", file=sys.stderr)
         if args.debug:

@@ -2,7 +2,7 @@
 PY ?= .venv/bin/python
 CLI ?= .venv/bin/alphaqchip
 
-.PHONY: install install-cpu lint format typecheck test test-all check demo search slurm-examples clean-results
+.PHONY: install install-cpu lint format typecheck test test-all test-network check demo search slurm-examples clean-results
 
 install:            ## base + dev tools
 	uv pip install --python $(PY) -e ".[dev]"
@@ -22,8 +22,11 @@ typecheck:
 test:               ## fast suite (CPU only, no notebooks)
 	$(PY) -m pytest -q
 
-test-all:           ## fast suite + notebook execution
-	$(PY) -m pytest -q -m "slow or not slow"
+test-all:           ## fast suite + notebook execution (no network)
+	$(PY) -m pytest -q -m "not network"
+
+test-network:       ## live checks against external databases
+	$(PY) -m pytest -q -m network
 
 check: lint typecheck test
 

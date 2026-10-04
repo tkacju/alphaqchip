@@ -83,6 +83,12 @@ for candidates already known to be infeasible.
 * `agents`: hierarchical design levels, policy/reward protocols, an episode
   environment and a random baseline policy.
 
+## External databases
+
+`databases/` wraps OPTIMADE, the Materials Project API and PubChem behind one
+cached HTTP layer (offline mode for compute nodes). Retrieved values become
+Estimates whose provenance names the database entry; see `docs/databases.md`.
+
 ## Configuration
 
 Hydra compose API inside an argparse CLI (`config.py`): Hydra-style overrides

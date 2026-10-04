@@ -1,0 +1,16 @@
+{
+ "PropertyTable": {
+  "Properties": [
+   {
+    "CID": 222,
+    "MolecularFormula": "H3N",
+    "MolecularWeight": "17.031",
+    "SMILES": "N",
+    "ConnectivitySMILES": "N",
+    "InChIKey": "QGZKDVFQNNGYKY-UHFFFAOYSA-N",
+    "IUPACName": "azane",
+    "Charge": 0
+   }
+  ]
+ }
+}

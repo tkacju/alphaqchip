@@ -45,6 +45,19 @@ the environment, logs job id / host / GPUs, then runs the payload. Examples
 generated from the configs are committed in `slurm/` and syntax-checked by the
 test suite.
 
+## External databases on clusters
+
+Compute nodes usually have no internet access. Fetch database records on a
+login node (they are cached under `$ALPHAQCHIP_DATA/cache/databases`), then
+run jobs with `ALPHAQCHIP_OFFLINE=1`:
+
+```bash
+alphaqchip db structure mp:mp-667273 --save "$ALPHAQCHIP_DATA/atomistics/c60_fcc.extxyz"   # login node
+export ALPHAQCHIP_OFFLINE=1                                                               # in job scripts
+```
+
+Uncached queries then fail immediately with exit code 3 instead of hanging.
+
 ## Reproducibility
 
 * `run_record.json` per run: resolved config + hash, git commit + dirty flag,

@@ -34,6 +34,10 @@ quantity inherits the lowest fidelity of its inputs.
 | GRAPE / optimal control | gate times and fidelities under realistic Hamiltonians | `control.interfaces.ControlOptimizer` (stub) |
 | Stim | circuit-level QEC sampling | `qec.stim_adapter` |
 | PyMatching | MWPM decoding | `qec.pymatching_adapter`, `calibrate_toy_model` |
+| OPTIMADE (MP, Alexandria, COD, CMR, JARVIS, ...) | structures, densities, stability, experimental geometries | `databases.optimade` (**implemented**) |
+| Materials Project API | band gaps, symmetry, thermodynamics | `databases.materials_project` (needs key) |
+| PubChem | molecule identity, small-molecule 3D conformers | `databases.pubchem` (**implemented**) |
+| MPtrj, OMat24, OMol25, tmQM | MLIP pre-training, molecular candidate pools | `databases.catalog`, `atomistics.datasets` subset tools |
 
 ## Phases
 
@@ -57,6 +61,16 @@ labels from MACE-MP-0 (an ML potential, not DFT), minimum interatomic distance
 1.09 Å; `C60_val.xyz` one frame at +662 eV/atom with a 2801 eV/Å maximum force
 (inconsistent labels/units); `C60_train.xyz` empty.
 
+0. **Reuse before generating.** Start from a foundation model pre-trained on
+   MPtrj/OMat24 (e.g. a MACE-MP family model; check which NequIP foundation
+   models exist for the installed version) and fine-tune, instead of training
+   from scratch. Take C60 starting geometries from Materials Project
+   (`alphaqchip db structure mp:mp-667273 --save ...`; also mp-680372,
+   mp-630227) or experimental COD structures rather than the idealised
+   template. Extract C/N subsets of OMat24/MPtrj with
+   `atomistics.datasets.subset_extxyz` only for pre-training: their labels use
+   other DFT settings and must not be merged into the fine-tuning set
+   (`check_label_consistency` enforces this).
 1. **Decide the physics scope** of the first potential: neutral N + C60
    ground-state surface (spin-polarised), explicitly *not* N⁺ charge dynamics
    (an MLIP cannot represent charge transfer; see `atomistics/interfaces.py`).

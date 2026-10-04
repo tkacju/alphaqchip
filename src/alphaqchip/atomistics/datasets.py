@@ -182,3 +182,68 @@ def split_indices(
         "val": sorted(int(i) for i in order[n_train : n_train + n_val]),
         "test": sorted(int(i) for i in order[n_train + n_val :]),
     }
+
+
+class LabelMismatchError(ValueError):
+    """Training data from different label sources were about to be merged."""
+
+
+def check_label_consistency(manifests: list[DatasetManifest], *, allow_mixed: bool = False) -> None:
+    """Refuse to merge datasets whose labels come from different methods or DFT settings.
+
+    Energies from different functionals, codes, pseudopotentials or Hubbard-U
+    settings are not on a common scale; forces differ systematically too. Reuse
+    external data (MPtrj, OMat24, Alexandria) for pre-training or foundation
+    models, then fine-tune on one consistent label set - or re-label.
+    """
+    if allow_mixed or len(manifests) < 2:
+        return
+    keys = {
+        (
+            m.labels.method,
+            m.labels.code,
+            m.labels.functional,
+            m.labels.basis_or_cutoff,
+            m.labels.spin_polarized,
+        )
+        for m in manifests
+    }
+    if len(keys) > 1:
+        names = ", ".join(m.name for m in manifests)
+        raise LabelMismatchError(
+            f"datasets {names} use different label sources {sorted(map(str, keys))}; "
+            "fine-tune separately, re-label, or pass allow_mixed=True with per-source "
+            "energy references"
+        )
+
+
+def element_subset(
+    frames: list[Any], allowed: set[str], *, max_frames: int | None = None, seed: int = 0
+) -> list[Any]:
+    """Frames (ASE Atoms) whose species are all in ``allowed``; random subsample if requested."""
+    selected = [a for a in frames if set(a.get_chemical_symbols()) <= allowed]
+    if max_frames is not None and len(selected) > max_frames:
+        order = np.random.default_rng(seed).permutation(len(selected))[:max_frames]
+        selected = [selected[i] for i in sorted(order)]
+    return selected
+
+
+def subset_extxyz(
+    src: str | Path,
+    dst: str | Path,
+    allowed: set[str],
+    *,
+    max_frames: int | None = None,
+    seed: int = 0,
+) -> int:
+    """Write the element subset of an (ext)XYZ file, e.g. a converted MPtrj shard (needs ASE)."""
+    try:
+        from ase.io import read, write
+    except ImportError as exc:
+        raise ImportError('dataset subsets need ASE: pip install -e ".[atomistics]"') from exc
+    loaded = read(src, index=":")
+    frames_in = loaded if isinstance(loaded, list) else [loaded]
+    frames = element_subset(frames_in, allowed, max_frames=max_frames, seed=seed)
+    if frames:
+        write(dst, frames, format="extxyz")
+    return len(frames)

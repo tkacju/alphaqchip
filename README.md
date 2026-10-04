@@ -87,6 +87,24 @@ networkx, PyYAML, Hydra/OmegaConf and pyarrow. Optional extras:
 | `qchem` | pyscf | spin-Hamiltonian parameters (future) |
 | `cpu` | analysis+viz+spin+qec+atomistics | everything that runs on a laptop |
 
+## External databases
+
+Public DFT, crystallographic and chemistry databases are reused where they add
+information, with full provenance and an offline cache (see
+`docs/databases.md`):
+
+```bash
+alphaqchip db structure mp:mp-66 --yaml        # Materials Project via OPTIMADE, no key
+alphaqchip db structures cod 'elements HAS "C" AND nelements=1'
+alphaqchip db molecule ammonia --save-3d nh3.xyz   # PubChem
+alphaqchip db datasets --relevance medium          # MLIP / molecular datasets worth reusing
+```
+
+The seed configurations take host atom densities from databases instead of
+hand derivations: diamond from an experimental COD structure (9008564, which
+agrees with Materials Project mp-66 within 0.5 %), 4H-SiC from Materials
+Project mp-11714.
+
 ## What the commands produce
 
 Each command writes a run directory under `$ALPHAQCHIP_RESULTS/runs/` (default
@@ -124,12 +142,13 @@ src/alphaqchip/
   optimization/     objectives, Pareto (incl. probabilistic), search spaces, NSGA-II, pool MOBO, acquisition
   surrogate/        random-Fourier ridge, bootstrap ensembles, calibration metrics
   atomistics/       CollisionCondition, ASE/NequIP/MACE adapters, ZBL short-range, dataset audits
+  databases/        OPTIMADE (Materials Project, COD, Alexandria, ...), MP API, PubChem, dataset catalog
   quantum_chemistry/ ORCA/PySCF spin-parameter interfaces
   graph/            networkx graphs, tiling, GNN features, optional PyG export
   agents/           hierarchical design-agent interfaces (no RL yet)
   workflows/ data/ hpc/ cli/   evaluate, search, active learning; run records; SLURM; CLI
 tests/              unit + integration (CPU only, ~7 s)
-docs/               architecture, physics contracts, candidate schema, HPC, roadmap, spec review
+docs/               architecture, physics contracts, candidate schema, databases, HPC, roadmap, spec review
 slurm/ scripts/ notebooks/ data/examples/
 ```
 

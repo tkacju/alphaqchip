@@ -1,0 +1,105 @@
+{
+ "data": [
+  {
+   "id": "mp-66",
+   "type": "structures",
+   "attributes": {
+    "last_modified": "2023-03-11T13:59:39.603000",
+    "elements": [
+     "C"
+    ],
+    "dimension_types": [
+     1,
+     1,
+     1
+    ],
+    "lattice_vectors": [
+     [
+      2.18050236,
+      0.0,
+      1.25891346
+     ],
+     [
+      0.72683412,
+      2.05579703,
+      1.25891346
+     ],
+     [
+      -0.0,
+      0.0,
+      2.51782692
+     ]
+    ],
+    "cartesian_site_positions": [
+     [
+      2.5439194200000004,
+      1.7988224012499998,
+      4.40619711
+     ],
+     [
+      0.36341706,
+      0.25697462875,
+      0.62945673
+     ]
+    ],
+    "nsites": 2,
+    "species_at_sites": [
+     "C",
+     "C"
+    ],
+    "_mp_chemical_system": "C",
+    "_mp_stability": {
+     "r2scan": {
+      "thermo_id": "mp-66_R2SCAN",
+      "energy_above_hull": 0.11499426249999978,
+      "formation_energy_per_atom": 0.11499426249999978,
+      "last_updated_thermo": "2023-04-27T01:10:15.919000"
+     },
+     "gga_gga+u_r2scan": {
+      "thermo_id": "mp-66_GGA_GGA+U_R2SCAN",
+      "energy_above_hull": 0.13829732750000012,
+      "formation_energy_per_atom": 0.13829732750000012,
+      "last_updated_thermo": "2023-04-27T01:10:17.404000"
+     },
+     "gga_gga+u": {
+      "thermo_id": "mp-66_GGA_GGA+U",
+      "energy_above_hull": 0.13829732750000012,
+      "formation_energy_per_atom": 0.13829732750000012,
+      "last_updated_thermo": "2023-04-27T01:10:23.797000"
+     }
+    },
+    "chemical_formula_reduced": "C"
+   }
+  }
+ ],
+ "meta": {
+  "query": {
+   "representation": "/structures?filter=id%3D%22mp-66%22&response_fields=chemical_formula_reduced,elements,nsites,lattice_vectors,cartesian_site_positions,species_at_sites,dimension_types,last_modified,_mp_stability,_mp_chemical_system&page_limit=1"
+  },
+  "api_version": "1.2.0",
+  "more_data_available": false,
+  "schema": "https://schemas.optimade.org/openapi/v1.2.0/optimade.json",
+  "time_stamp": "2026-10-04T05:22:12.811824",
+  "data_returned": 1,
+  "provider": {
+   "name": "Materials Project - OPTIMADE",
+   "description": "The Materials Project OPTIMADE endpoint",
+   "prefix": "mp",
+   "homepage": "https://materialsproject.org/"
+  },
+  "data_available": 154387,
+  "implementation": {
+   "name": "OPTIMADE Python Tools",
+   "version": "1.5.0",
+   "source_url": "https://github.com/Materials-Consortia/optimade-python-tools",
+   "maintainer": {
+    "email": "dev@optimade.org"
+   },
+   "issue_tracker": "https://github.com/Materials-Consortia/optimade-python-tools/issues"
+  }
+ },
+ "included": [],
+ "links": {
+  "next": null
+ }
+}

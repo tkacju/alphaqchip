@@ -28,6 +28,7 @@ dependencies = [
   "hydra-core>=1.3.2",
   "omegaconf>=2.3",
   "pyarrow>=14",
+  "certifi",  # CA bundle for verified HTTPS to external databases
 ]
 
 [project.optional-dependencies]
@@ -68,10 +69,11 @@ packages = ["src/alphaqchip"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers -m 'not slow'"
+addopts = "-ra --strict-markers -m 'not slow and not network'"
 markers = [
   "slow: long-running tests (deselect with -m 'not slow')",
   "optional: needs an optional dependency; skipped automatically when it is missing",
+  "network: talks to external services (deselected by default; run with -m network)",
 ]
 filterwarnings = [
   "ignore::DeprecationWarning:hydra.*",

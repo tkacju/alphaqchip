@@ -1,0 +1,142 @@
+{
+ "data": [
+  {
+   "id": "mp-11714",
+   "type": "structures",
+   "attributes": {
+    "last_modified": "2023-03-11T04:35:31.203000",
+    "elements": [
+     "C",
+     "Si"
+    ],
+    "dimension_types": [
+     1,
+     1,
+     1
+    ],
+    "lattice_vectors": [
+     [
+      3.07569427,
+      -0.0,
+      0.0
+     ],
+     [
+      -1.53784664,
+      2.66362938,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      10.07064648
+     ]
+    ],
+    "cartesian_site_positions": [
+     [
+      1.53784883784697,
+      0.8878755721235401,
+      9.44467503468323
+     ],
+     [
+      -1.2078469700013604e-06,
+      1.77575380787646,
+      4.409351794683231
+     ],
+     [
+      0.0,
+      0.0,
+      6.927541116558783
+     ],
+     [
+      0.0,
+      0.0,
+      1.8922178765587825
+     ],
+     [
+      1.53784883784697,
+      0.8878755721235401,
+      7.550996813678384
+     ],
+     [
+      -1.2078469700013604e-06,
+      1.77575380787646,
+      2.515673573678383
+     ],
+     [
+      0.0,
+      0.0,
+      5.039956240913125
+     ],
+     [
+      0.0,
+      0.0,
+      0.004633000913124
+     ]
+    ],
+    "nsites": 8,
+    "species_at_sites": [
+     "Si",
+     "Si",
+     "Si",
+     "Si",
+     "C",
+     "C",
+     "C",
+     "C"
+    ],
+    "_mp_chemical_system": "C-Si",
+    "_mp_stability": {
+     "r2scan": {
+      "thermo_id": "mp-11714_R2SCAN",
+      "energy_above_hull": 0.0003009711184223107,
+      "formation_energy_per_atom": -0.3042807925000002,
+      "last_updated_thermo": "2023-04-27T01:18:21.445000"
+     },
+     "gga_gga+u_r2scan": {
+      "thermo_id": "mp-11714_GGA_GGA+U_R2SCAN",
+      "energy_above_hull": 0.0003009711184223107,
+      "formation_energy_per_atom": -0.20358119549999998,
+      "last_updated_thermo": "2023-04-27T01:18:24.096000"
+     },
+     "gga_gga+u": {
+      "thermo_id": "mp-11714_GGA_GGA+U",
+      "energy_above_hull": 0.0002196980000004345,
+      "formation_energy_per_atom": -0.20355650125000047,
+      "last_updated_thermo": "2023-04-27T01:18:31.503000"
+     }
+    },
+    "chemical_formula_reduced": "CSi"
+   }
+  }
+ ],
+ "meta": {
+  "query": {
+   "representation": "/structures?filter=id%3D%22mp-11714%22&response_fields=chemical_formula_reduced,elements,nsites,lattice_vectors,cartesian_site_positions,species_at_sites,dimension_types,last_modified,_mp_stability,_mp_chemical_system&page_limit=1"
+  },
+  "api_version": "1.2.0",
+  "more_data_available": false,
+  "schema": "https://schemas.optimade.org/openapi/v1.2.0/optimade.json",
+  "time_stamp": "2026-10-04T05:22:55.859504",
+  "data_returned": 1,
+  "provider": {
+   "name": "Materials Project - OPTIMADE",
+   "description": "The Materials Project OPTIMADE endpoint",
+   "prefix": "mp",
+   "homepage": "https://materialsproject.org/"
+  },
+  "data_available": 154387,
+  "implementation": {
+   "name": "OPTIMADE Python Tools",
+   "version": "1.5.0",
+   "source_url": "https://github.com/Materials-Consortia/optimade-python-tools",
+   "maintainer": {
+    "email": "dev@optimade.org"
+   },
+   "issue_tracker": "https://github.com/Materials-Consortia/optimade-python-tools/issues"
+  }
+ },
+ "included": [],
+ "links": {
+  "next": null
+ }
+}

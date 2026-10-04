@@ -57,8 +57,13 @@ def test_fullerene_material_representation() -> None:
 
 def test_crystal_spin_bath_density() -> None:
     cand = candidate_for("diamond/nv_like")
-    density = nuclear_spin_density(cand.materials["host"])  # type: ignore[arg-type]
-    assert density * 1e-27 == pytest.approx(176.25 * 0.0107, rel=1e-3)
+    host = cand.materials["host"]
+    density = nuclear_spin_density(host)  # type: ignore[arg-type]
+    atoms = host.atom_number_density  # type: ignore[union-attr]
+    assert atoms.provenance.source_type.value == "experiment"  # COD diffraction structure
+    assert atoms.provenance.fidelity == 6 and not atoms.contains_toy
+    assert atoms.magnitude("1/m**3") * 1e-27 == pytest.approx(176.3, rel=0.005)
+    assert density == pytest.approx(atoms.magnitude("1/m**3") * 0.0107, rel=1e-9)  # 13C fraction
 
 
 def test_overrides_set_estimates_and_mark_design_choice() -> None:
