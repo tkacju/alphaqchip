@@ -77,6 +77,17 @@ def endohedral_atoms(element: str = "N", bond_length_angstrom: float = 1.42) -> 
     return cage + ase.Atoms(element, positions=[[0.0, 0.0, 0.0]])
 
 
+def thermalize(atoms: Any, temperature_K: float, rng: np.random.Generator) -> None:
+    """Maxwell-Boltzmann momenta (``thermalize_momenta`` from ASE 3.27, older name before)."""
+    from ase.md import velocitydistribution as vd
+
+    function = getattr(vd, "thermalize_momenta", None)
+    if function is not None:
+        function(atoms, temperature_K, rng=rng)
+    else:
+        vd.MaxwellBoltzmannDistribution(atoms, temperature_K=temperature_K, rng=rng)
+
+
 def collision_system(condition: CollisionCondition, cage: Any | None = None) -> Any:
     """ASE ``Atoms`` with cage (rotated, optionally thermalised) and projectile set up for MD.
 
@@ -96,14 +107,7 @@ def collision_system(condition: CollisionCondition, cage: Any | None = None) -> 
     )
     cage.positions -= cage.get_center_of_mass()
     if condition.vibrational_state == "thermal" and condition.cage_temperature_K > 0:
-        rng = np.random.default_rng(condition.seed)
-        thermalize = getattr(vd, "thermalize_momenta", None)  # ASE >= 3.27 name
-        if thermalize is not None:
-            thermalize(cage, condition.cage_temperature_K, rng=rng)
-        else:
-            vd.MaxwellBoltzmannDistribution(
-                cage, temperature_K=condition.cage_temperature_K, rng=rng
-            )
+        thermalize(cage, condition.cage_temperature_K, np.random.default_rng(condition.seed))
         vd.Stationary(cage)
         vd.ZeroRotation(cage)
     direction = condition.direction

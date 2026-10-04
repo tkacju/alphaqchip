@@ -23,6 +23,10 @@ alphaqchip --profile hpc info                        # verifies environment + ve
 ```
 
 Install torch per the cluster's CUDA version *before* `.[nequip]`/`.[mace]`.
+Then check the installation with the TOY smoke test (about a minute on a CPU;
+data -> training -> ASE calculator -> MD -> AOTInductor compile):
+`python scripts/nequip_smoke_test.py --out "$ALPHAQCHIP_SCRATCH/nequip_smoke"`.
+The `nequip_fullerene` job runs it (without compiling) before training.
 
 ## Generating jobs
 

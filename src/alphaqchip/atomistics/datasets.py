@@ -23,7 +23,9 @@ LARGE_FORCE_EV_PER_ANGSTROM = 50.0
 
 class LabelSource(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
-    method: Literal["dft", "high_level_qc", "ml_potential", "experiment", "unknown"]
+    method: Literal[
+        "dft", "high_level_qc", "ml_potential", "empirical_potential", "experiment", "unknown"
+    ]
     code: str | None = None  # e.g. "VASP 6.4", "CP2K 2024.1", "MACE-MP-0"
     functional: str | None = None  # e.g. "PBE-D3(BJ)"
     basis_or_cutoff: str | None = None

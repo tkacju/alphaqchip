@@ -38,7 +38,7 @@ spin = ["qutip>=5.0"]
 qec = ["stim>=1.13", "pymatching>=2.2"]
 atomistics = ["ase>=3.23"]
 # ML interatomic potentials. Install on the GPU cluster, not required locally.
-nequip = ["ase>=3.23", "nequip"]
+nequip = ["ase>=3.23", "nequip>=0.19"]  # tested with 0.19.1 (scripts/nequip_smoke_test.py)
 mace = ["ase>=3.23", "mace-torch"]
 gnn = ["torch>=2.2", "torch-geometric>=2.5"]
 qchem = ["pyscf>=2.5"]

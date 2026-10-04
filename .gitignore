@@ -38,3 +38,5 @@ data/examples/*.extxyz
 # Local environment
 .env
 .DS_Store
+lightning_logs/
+outputs/

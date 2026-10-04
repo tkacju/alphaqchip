@@ -67,6 +67,30 @@ labels from MACE-MP-0 (an ML potential, not DFT), minimum interatomic distance
 1.09 Å; `C60_val.xyz` one frame at +662 eV/atom with a 2801 eV/Å maximum force
 (inconsistent labels/units); `C60_train.xyz` empty.
 
+**Pipeline smoke test passed (2026-10-04, TOY).** `scripts/nequip_smoke_test.py`
+runs the whole chain on a laptop CPU in about a minute: TOY N + C60 frames
+labelled with ASE EMT (`atomistics.toy_nc60`; endohedral, exohedral and
+0.8-1.4 Å contacts in a 20 Å periodic box), audit, training config written
+for the installed NequIP (`nequip_adapter.write_training_config`),
+`nequip-train`, the checkpoint as an ASE calculator, NVE MD, `nequip-compile`
+(AOTInductor) and the compiled model. With nequip 0.19.1 / torch 2.14 on an
+Apple M3: 40 epochs in 16 s; test errors 0.006 eV/atom and 0.018 eV/Å against
+trivial baselines of 0.018 eV/atom and 0.25 eV/Å; NVE drift 0.003 eV over
+200 × 0.5 fs. These numbers only show that the machinery works. Lessons
+for the real run:
+
+* A ZBL prior must match the labels. On EMT labels (soft at short range) it
+  made the model *worse* than the baselines; with DFT labels that include
+  close contacts it remains the intended short-range term. Check a dimer scan
+  against DFT before relying on it (step 7).
+* TorchScript compilation is unsupported with torch >= 2.10: compile with
+  `--mode aotinductor` to `.nequip.pt2` (needs a C++ toolchain).
+* Compiled models for ASE output stress; isolated molecules need a periodic
+  vacuum box (as in plane-wave DFT) or the compile check fails on NaN stress.
+* On the M3 CPU the compiled model ran ~6x slower per MD step than the eager
+  checkpoint (proxy-executor fallback for `linalg_det`); benchmark compiled
+  vs eager on the cluster GPU before production MD.
+
 0. **Reuse before generating.** Start from a foundation model pre-trained on
    MPtrj/OMat24 (e.g. a MACE-MP family model; check which NequIP foundation
    models exist for the installed version) and fine-tune, instead of training
@@ -95,9 +119,10 @@ labels from MACE-MP-0 (an ML potential, not DFT), minimum interatomic distance
    (`datasets.split_indices`), then audit:
    `alphaqchip audit-dataset <file> --require-species N C --close-contact 1.0`
    must report no missing species and close contacts present.
-5. **Write the NequIP training config for the installed version** (≥ 0.7
-   uses Hydra-style configs; species `[C, N]`, cutoff ~5 Å, energy+force loss,
-   ZBL pair term enabled with the option name of that version) at
+5. **Write the NequIP training config** with
+   `nequip_adapter.write_training_config(..., species=["C", "N"],
+   cutoff_angstrom=5.0, zbl=True, max_epochs=..., num_layers=..., num_features=...)`
+   (format of nequip 0.19.1; energy + force loss, ZBL pair term) to
    `$ALPHAQCHIP_DATA/atomistics/nc60/nequip_config.yaml`.
 6. **Submit**: `alphaqchip --profile hpc slurm-generate
    experiment=nequip_fullerene && sbatch $ALPHAQCHIP_RESULTS/slurm/nequip_fullerene.sbatch`.

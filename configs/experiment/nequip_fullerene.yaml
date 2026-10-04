@@ -8,8 +8,10 @@ experiment:
   notes:
     - "dataset: DFT-labelled N + C60 frames incl. close contacts, at $ALPHAQCHIP_DATA/atomistics/nc60/ (not yet generated)"
     - "existing simulation/nequip/training_data is C60-only, MACE-labelled - audit before use (alphaqchip audit-dataset)"
-    - "training config: $ALPHAQCHIP_DATA/atomistics/nc60/nequip_config.yaml, written for the installed NequIP version"
-    - "short-range: enable the ZBL pair term of the installed NequIP version (see alphaqchip.atomistics.short_range)"
+    - "training config: $ALPHAQCHIP_DATA/atomistics/nc60/nequip_config.yaml from alphaqchip.atomistics.nequip_adapter.write_training_config (tested: nequip 0.19.1)"
+    - "short-range: ZBL pair term (zbl=True) only with labels that sample close contacts (DFT); it hurts on soft toy labels"
+    - "compile for MD with nequip-compile --mode aotinductor (TorchScript is unsupported with torch >= 2.10)"
+    - "the job first runs scripts/nequip_smoke_test.py (TOY data, ~1 min) as a fail-fast environment check"
 slurm:
   job_name: aqc-nequip-nc60
   nodes: 1
@@ -23,4 +25,5 @@ slurm:
   command:
     - 'python -c "import nequip, torch; print(\"nequip\", nequip.__version__, \"cuda\", torch.cuda.is_available())"'
     - 'alphaqchip info > "$ALPHAQCHIP_RESULTS/nequip_fullerene_env_$SLURM_JOB_ID.json"'
+    - 'python scripts/nequip_smoke_test.py --out "$ALPHAQCHIP_SCRATCH/nequip_smoke_$SLURM_JOB_ID" --skip-compile'
     - 'nequip-train -cp "$(dirname "$NEQUIP_CONFIG")" -cn "$(basename "$NEQUIP_CONFIG" .yaml)"'
