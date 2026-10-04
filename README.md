@@ -1,0 +1,145 @@
+# AlphaQChip
+
+> **AlphaQChip searches for the lowest-cost physical architecture capable of
+> supporting a logical qubit at 300 K.**
+
+This repository is research infrastructure, not an answer. It provides the
+typed data models, multi-fidelity evaluation interfaces, uncertainty and
+provenance tracking, search and active-learning machinery and HPC tooling
+needed to *compare* candidate architectures systematically, and to replace
+today's toy models with real simulators one stage at a time.
+
+**No material platform is assumed to be optimal.** The search space may
+combine molecules (e.g. endohedral fullerenes such as 15N@C60), crystals and
+point defects (diamond, SiC), 2D materials, photonics and electronics, as well
+as heterogeneous hybrids, e.g. a fullerene nuclear memory with a SiC
+electron/optical interface and a photonic interconnect.
+
+> ⚠️ **Every number produced by the shipped configuration is TOY / NOT
+> EXPERIMENTAL DATA.** Seed values are synthetic placeholders, the built-in
+> evaluators are fidelity-F0 toy models, and the code propagates a `toy`
+> flag to every derived number, report and plot. Nothing here is a finding
+> about real hardware.
+
+## The idea
+
+```
+materials            molecules, crystals, defects, photonics, electronics
+   ↓
+physical qubit       spin Hamiltonian, coherence (T1, T2*, T2 Hahn/DD)
+   ↓
+device               couplings, initialisation, readout, thermal stages
+   ↓
+control              pulses, gate times and errors
+   ↓
+QEC                  circuit noise model -> logical error rate
+   ↓
+logical qubit        code distance, physical cells per logical qubit
+   ↓
+cost                 cost, power, area, manufacturing complexity
+```
+
+The objective is **cost per useful logical qubit at a target logical error
+rate**, subject to hard constraints: every thermal stage at ~300 K (default:
+≥ 250 K, i.e. at most thermoelectric cooling), below-threshold operation,
+single-shot readout, physical consistency (T2 ≤ 2 T1). It is deliberately
+*not* "maximise T2": a qubit with a huge T2 but no initialisation, readout or
+entangling gate is useless, and the toy demo shows exactly that. For example,
+thermal initialisation of an electron spin at 300 K leaves a ~10⁻³
+polarisation (real Boltzmann statistics), so the reset error alone puts such
+a design far above threshold.
+
+**AlphaChip-inspired principle.** Search over physical architectures using
+learned and simulated reward signals, decomposed into decision levels
+(material → unit cell → coupling/readout → topology → placement → control →
+QEC → manufacturing/cost). The interfaces for such a hierarchical agent exist
+(`alphaqchip.agents`); the agent itself is future work. *This repository is
+not affiliated with Google DeepMind or the AlphaChip project.*
+
+## Quick start (laptop, CPU only)
+
+```bash
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -e ".[dev,cpu,notebooks]"   # or: make install-cpu
+source .venv/bin/activate
+
+alphaqchip evaluate architecture=fullerene/full_15n_c60 temperature=300
+alphaqchip demo                                   # toy comparison + Pareto front
+alphaqchip search search=toy_room_temperature     # constrained NSGA-II at 300 K
+alphaqchip slurm-generate experiment=nequip_fullerene
+make check                                        # ruff + mypy + pytest
+```
+
+The base install (`pip install -e .`) needs only numpy, scipy, pydantic, pint,
+networkx, PyYAML, Hydra/OmegaConf and pyarrow. Optional extras:
+
+| extra | adds | used for |
+|---|---|---|
+| `analysis` | duckdb, pandas | SQL over all result Parquet files |
+| `viz` | matplotlib | trade-off plots |
+| `spin` | qutip | open-system spin dynamics checks |
+| `qec` | stim, pymatching | circuit-level surface-code Monte Carlo |
+| `atomistics` | ase | structures, collision set-up, dataset audits |
+| `nequip` / `mace` | NequIP / MACE (+torch) | ML interatomic potentials (GPU cluster) |
+| `gnn` | torch, torch-geometric | graph models of architectures |
+| `qchem` | pyscf | spin-Hamiltonian parameters (future) |
+| `cpu` | analysis+viz+spin+qec+atomistics | everything that runs on a laptop |
+
+## What the commands produce
+
+Each command writes a run directory under `$ALPHAQCHIP_RESULTS/runs/` (default
+`./results/runs/`) containing `run_record.json` (resolved config + hash, git
+commit, code fingerprint, package/simulator versions, hardware, SLURM
+variables, walltime, artifact checksums), `config.yaml`, Parquet tables
+(`evaluations.parquet`, `pareto.parquet`), full candidate graphs
+(`candidates.jsonl`), `report.txt`, plots and, for NSGA-II, `checkpoint.json`
+(resume with `run.resume=<run dir>`).
+
+## Configuration
+
+Hydra-style overrides on `configs/<profile>.yaml` (`--profile local|hpc`):
+
+```bash
+alphaqchip evaluate architecture=hybrid/fullerene_sic temperature='77 K' sampling.n_samples=1024
+alphaqchip --profile hpc search search=toy_room_temperature seed=7
+alphaqchip list architectures | searches | experiments | builders
+alphaqchip show-config architecture=sic/sic_vsi
+```
+
+## Repository map
+
+```
+configs/            base/local/hpc profiles; architecture seeds (TOY); physics, cost, search, experiment
+src/alphaqchip/
+  core/             units (pint), uncertainty, provenance, Estimate, candidate graph, constraints
+  candidates/       material specs (molecule, endohedral fullerene, crystal, defect, photonic, electronic), hybrid composition
+  architectures/    family builders (fullerene, diamond, SiC, molecular, photonic, hybrids, cryogenic references)
+  materials/        isotope data (real, referenced), descriptors, materials-simulation interfaces
+  spin/ device/ control/ phonons/   physics building blocks (exact relations, toy inputs)
+  evaluation/       Evaluator protocol, Monte Carlo context with toy-taint propagation, DAG pipeline, toy stages
+  qec/              circuit noise model, toy analytic surface code, Stim + PyMatching adapters
+  cost/             yields, cooling classes (Carnot bound), compute cost
+  optimization/     objectives, Pareto (incl. probabilistic), search spaces, NSGA-II, pool MOBO, acquisition
+  surrogate/        random-Fourier ridge, bootstrap ensembles, calibration metrics
+  atomistics/       CollisionCondition, ASE/NequIP/MACE adapters, ZBL short-range, dataset audits
+  quantum_chemistry/ ORCA/PySCF spin-parameter interfaces
+  graph/            networkx graphs, tiling, GNN features, optional PyG export
+  agents/           hierarchical design-agent interfaces (no RL yet)
+  workflows/ data/ hpc/ cli/   evaluate, search, active learning; run records; SLURM; CLI
+tests/              unit + integration (CPU only, ~7 s)
+docs/               architecture, physics contracts, candidate schema, HPC, roadmap, spec review
+slurm/ scripts/ notebooks/ data/examples/
+```
+
+Start with `docs/architecture.md` and `docs/physics_contracts.md`.
+
+## Status
+
+Phase 1–2 (core schemas, configuration, CLI, candidate graphs, toy physics,
+multi-objective metrics, Pareto analysis, demo) are implemented and tested.
+Phases 3–6 have working interfaces and selected implementations (ZBL,
+CollisionCondition set-up, Stim/PyMatching estimator, numpy spin Hamiltonian
+with QuTiP cross-check, SLURM generation, checkpointing); expensive simulators
+are not integrated yet. See `docs/roadmap.md`.
+
+Licence: not yet chosen (see `LICENSE`).

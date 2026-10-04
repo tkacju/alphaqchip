@@ -1,0 +1,102 @@
+# TOY / NOT EXPERIMENTAL DATA
+# Synthetic seed for exercising the pipeline. Orders of magnitude were chosen
+# loosely by the developer; values are NOT curated from literature, have no
+# scientific standing and must not be cited. Replace with sourced data
+# (source_type: literature + reference) before drawing any conclusion.
+# Real data used automatically: 15N nuclear spin and gyromagnetic ratio
+# (isotope table), physical constants.
+name: "15N@C60 - nuclear memory + electron ancilla (toy)"
+builder: endohedral_fullerene_site
+description: >-
+  15N@C60 molecules in a diamagnetic solid matrix. Data in the 15N nuclear spin,
+  electron spin (S=3/2) as ancilla, neighbouring molecules coupled by magnetic
+  dipolar interaction, thermal initialisation, hypothetical single-shot
+  electrical readout.
+tags: [toy, seed, room_temperature, demo]
+provenance:
+  source_type: toy
+  measurement_basis: unknown
+  notes: "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite"
+params:
+  temperature: "300 K exact"
+  magnetic_field: "0.35 T exact"
+  environment: "solid diamagnetic matrix (hypothetical)"
+  endohedral: {element: N, mass_number: 15}
+  cage: C60
+  cage_carbon13_fraction: null            # natural abundance
+  host_matrix: "diamagnetic organic matrix (placeholder)"
+  data_qubit: nuclear
+  electron:
+    spin: 1.5
+    g_iso: "2.0036 +- 0.0005"
+    max_operating_temperature: "450 K x/ 1.2"
+    coherence:
+      reference_temperature: "300 K exact"
+      T1: "100 us x/ 3"
+      T2_star: "1 us x/ 3"
+      T2_hahn: "20 us x/ 3"
+      T2_DD: "50 us x/ 3"
+      bath:
+        element: C
+        mass_number: 13
+        reference_fraction: 0.0107
+        bath_limited_fraction: "0.3 [0.05, 0.8]"
+  nuclear:
+    coherence:
+      reference_temperature: "300 K exact"
+      T1: "10 ms x/ 5"
+      T2_hahn: "1 ms x/ 5"
+  hyperfine: "22 MHz +- 1"
+  electron_drive:
+    mechanism: microwave
+    rabi_frequency: "10 MHz x/ 1.5"
+    control_error: "1e-3 x/ 3"
+    demonstration: demonstrated_ensemble
+  nuclear_drive:
+    mechanism: rf
+    rabi_frequency: "20 kHz x/ 2"
+    control_error: "1e-3 x/ 3"
+    demonstration: demonstrated_ensemble
+  en_gate:
+    mechanism: hyperfine_selective_pulse
+    control_error: "2e-3 x/ 3"
+    demonstration: demonstrated_ensemble
+  link:
+    mechanism: magnetic_dipolar
+    distance: "1.5 nm +- 0.1"
+    angle_to_field_deg: 90
+    control_error: "3e-3 x/ 3"
+    crosstalk: "1e-3 x/ 3"
+    demonstration: hypothetical
+  initialization:
+    mechanism: thermal
+    duration: "500 us x/ 2"
+    demonstration: demonstrated_ensemble
+  readout:
+    mechanism: electrical_spin_to_charge
+    single_shot: true
+    qnd: false
+    duration: "10 us x/ 3"
+    error: "0.05 x/ 2"
+    demonstration: hypothetical
+  integration:
+    lattice: square
+    cell_pitch: "1.5 nm +- 0.1"
+    connectivity: 4
+    requires_microwave_delivery: true
+    wiring: "microwave/RF lines and electrical readout electrodes (hypothetical)"
+  manufacturing:
+    synthesis_yield: "0.5 [0.2, 0.8]"
+    placement_yield: "0.05 log[0.005, 0.3]"
+    process_complexity: "6 +- 2"
+    deterministic_placement: hypothetical
+  cost_inputs:
+    material_cost_per_cell: "1 USD x/ 10"
+    fabrication_cost_per_cell: "0.01 USD x/ 10"
+    control_cost_per_cell: "0.1 USD x/ 10"
+    fixed_infrastructure_cost: "500000 USD x/ 3"
+    control_power_per_cell: "1e-5 W x/ 10"
+    fixed_power: "2000 W x/ 2"
+  qec:
+    code: rotated_surface
+    distance: 5

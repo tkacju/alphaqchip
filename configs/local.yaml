@@ -1,0 +1,9 @@
+# Laptop / workstation profile: relative fallback paths, modest sample sizes.
+defaults:
+  - base
+  - _self_
+  - experiment: null
+
+profile: local
+sampling:
+  n_samples: 256

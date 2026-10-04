@@ -1,0 +1,13 @@
+# @package _global_
+# Single CPU job running the toy comparison with large Monte Carlo sample counts.
+experiment:
+  name: toy_demo_cpu
+  description: Toy architecture comparison (seed grid) on one CPU node
+  status: ready
+slurm:
+  job_name: aqc-toy-demo
+  cpus_per_task: 4
+  mem: 8G
+  time: "00:30:00"
+  command:
+    - 'alphaqchip --profile hpc demo sampling.n_samples=4096'

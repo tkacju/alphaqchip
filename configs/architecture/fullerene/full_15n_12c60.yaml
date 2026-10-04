@@ -1,0 +1,10 @@
+# TOY / NOT EXPERIMENTAL DATA - 15N@C60 with an isotopically enriched 12C cage.
+# The enrichment is explicit data (cage 13C fraction); the toy spin-bath hook
+# lengthens T2 accordingly and the toy enrichment-cost hook raises material cost.
+defaults:
+  - fullerene/full_15n_c60@_here_
+  - _self_
+name: "15N@12C60 (13C depleted cage) - nuclear memory + electron ancilla (toy)"
+params:
+  cage_carbon13_fraction: 1.0e-4
+  enrichment_cost_exponent: 0.5

@@ -1,0 +1,68 @@
+# TOY / NOT EXPERIMENTAL DATA - generic photonic architecture with room-temperature
+# (thermoelectrically cooled) single-photon avalanche diodes. The surface-code
+# mapping is a placeholder for fusion-based codes (flagged by the pipeline).
+name: "Photonic qubits, fusion entangling, SPAD detectors at 250 K (toy)"
+builder: photonic_fusion_cell
+description: >-
+  Dual-rail photonic qubits on a SiN chip; probabilistic type-II fusion as the
+  entangling primitive; SPAD detectors on a thermoelectric stage.
+tags: [toy, seed, room_temperature]
+provenance:
+  source_type: toy
+  measurement_basis: unknown
+  notes: "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite"
+params:
+  temperature: "300 K exact"
+  magnetic_field: "0 T exact"
+  environment: "integrated photonics, ambient"
+  platform: SiN
+  wavelength: "1550 nm exact"
+  detector:
+    detector_type: spad
+    stage_temperature: "250 K exact"
+    max_operating_temperature: "320 K x/ 1.05"
+    detection_efficiency: "0.25 +- 0.05"
+    dark_count_rate: "1000 Hz x/ 3"
+  source:
+    mechanism: photon_source
+    duration: "10 ns x/ 2"
+    error: "0.3 [0.1, 0.5]"
+    demonstration: demonstrated_single
+  phase_shift:
+    mechanism: thermo_optic
+    duration: "1 us x/ 2"
+    error: "1e-3 x/ 3"
+    demonstration: demonstrated_single
+  fusion:
+    mechanism: optical
+    attempt_rate: "100 MHz x/ 2"
+    success_probability: "0.5 exact"
+    link_fidelity: "0.9 +- 0.05"
+    erasure_fraction: "0.8 +- 0.1"
+    demonstration: demonstrated_single
+  detection:
+    mechanism: photon_detection
+    single_shot: true
+    qnd: false
+    duration: "1 ns x/ 2"
+    error: "0.75 +- 0.05"
+    demonstration: demonstrated_single
+  delay_line_loss_per_round: "0.05 x/ 2"
+  integration:
+    lattice: square
+    footprint_per_cell: "0.01 mm**2 x/ 3"
+    requires_optical_access: true
+  manufacturing:
+    device_yield: "0.9 +- 0.05"
+    process_complexity: "5 +- 2"
+    deterministic_placement: demonstrated_single
+  cost_inputs:
+    material_cost_per_cell: "1 USD x/ 10"
+    fabrication_cost_per_cell: "10 USD x/ 10"
+    control_cost_per_cell: "100 USD x/ 10"
+    fixed_infrastructure_cost: "5e5 USD x/ 3"
+    control_power_per_cell: "0.1 W x/ 10"
+    fixed_power: "2000 W x/ 2"
+  qec:
+    code: rotated_surface
+    distance: 5

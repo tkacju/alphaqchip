@@ -1,0 +1,2191 @@
+{
+  "schema_version": "0.1",
+  "id": "fullerene-8856041096",
+  "name": "15N@C60 - nuclear memory + electron ancilla (toy)",
+  "family": "endohedral_fullerene",
+  "description": "15N@C60 molecules in a diamagnetic solid matrix. Data in the 15N nuclear spin, electron spin (S=3/2) as ancilla, neighbouring molecules coupled by magnetic dipolar interaction, thermal initialisation, hypothetical single-shot electrical readout.",
+  "parent_candidates": [],
+  "builder": "endohedral_fullerene_site",
+  "builder_params": {
+    "endohedral": {
+      "element": "N",
+      "mass_number": 15
+    },
+    "cage": "C60",
+    "cage_carbon13_fraction": null,
+    "charge_state": 0,
+    "host_matrix": "diamagnetic organic matrix (placeholder)",
+    "linker": null,
+    "substrate": null,
+    "functionalization": [],
+    "orientation_euler_zyz_deg": null,
+    "neighbors": [],
+    "enrichment_cost_exponent": null,
+    "electron": {
+      "spin": 1.5,
+      "g_iso": {
+        "value": 2.0036,
+        "unit": "",
+        "uncertainty": {
+          "source": null,
+          "kind": "normal",
+          "std": 0.0005,
+          "lower": null,
+          "upper": null
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "gyromagnetic_ratio": null,
+      "zfs_D": null,
+      "zfs_E": null,
+      "clock_transition_frequency": null,
+      "coherence": {
+        "reference_temperature": {
+          "value": 300.0,
+          "unit": "K",
+          "uncertainty": {
+            "source": null,
+            "kind": "exact"
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "T1": {
+          "value": 100.0,
+          "unit": "us",
+          "uncertainty": {
+            "source": null,
+            "kind": "lognormal",
+            "gsd": 3.0
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "T2_star": {
+          "value": 1.0,
+          "unit": "us",
+          "uncertainty": {
+            "source": null,
+            "kind": "lognormal",
+            "gsd": 3.0
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "T2_hahn": {
+          "value": 20.0,
+          "unit": "us",
+          "uncertainty": {
+            "source": null,
+            "kind": "lognormal",
+            "gsd": 3.0
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "T2_DD": {
+          "value": 50.0,
+          "unit": "us",
+          "uncertainty": {
+            "source": null,
+            "kind": "lognormal",
+            "gsd": 3.0
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "T1rho": null,
+        "bath": {
+          "element": "C",
+          "mass_number": 13,
+          "reference_fraction": 0.0107,
+          "bath_limited_fraction": {
+            "value": 0.3,
+            "unit": "",
+            "uncertainty": {
+              "source": null,
+              "kind": "uniform",
+              "low": 0.05,
+              "high": 0.8,
+              "log": false
+            },
+            "provenance": {
+              "source_type": "toy",
+              "fidelity": 0,
+              "contains_toy": true,
+              "measurement_basis": "unknown",
+              "simulator": null,
+              "simulator_version": null,
+              "config_hash": null,
+              "git_commit": null,
+              "timestamp": null,
+              "reference": null,
+              "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+              "conditions": {},
+              "derived_from": []
+            }
+          },
+          "exponent": 1.0,
+          "material": null
+        },
+        "temperature_scaling": null
+      },
+      "max_operating_temperature": {
+        "value": 450.0,
+        "unit": "K",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 1.2
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      }
+    },
+    "nuclear": {
+      "spin": null,
+      "g_iso": null,
+      "gyromagnetic_ratio": null,
+      "zfs_D": null,
+      "zfs_E": null,
+      "clock_transition_frequency": null,
+      "coherence": {
+        "reference_temperature": {
+          "value": 300.0,
+          "unit": "K",
+          "uncertainty": {
+            "source": null,
+            "kind": "exact"
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "T1": {
+          "value": 10.0,
+          "unit": "ms",
+          "uncertainty": {
+            "source": null,
+            "kind": "lognormal",
+            "gsd": 5.0
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "T2_star": null,
+        "T2_hahn": {
+          "value": 1.0,
+          "unit": "ms",
+          "uncertainty": {
+            "source": null,
+            "kind": "lognormal",
+            "gsd": 5.0
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "T2_DD": null,
+        "T1rho": null,
+        "bath": null,
+        "temperature_scaling": null
+      },
+      "max_operating_temperature": null
+    },
+    "hyperfine": {
+      "value": 22.0,
+      "unit": "MHz",
+      "uncertainty": {
+        "source": null,
+        "kind": "normal",
+        "std": 1.0,
+        "lower": null,
+        "upper": null
+      },
+      "provenance": {
+        "source_type": "toy",
+        "fidelity": 0,
+        "contains_toy": true,
+        "measurement_basis": "unknown",
+        "simulator": null,
+        "simulator_version": null,
+        "config_hash": null,
+        "git_commit": null,
+        "timestamp": null,
+        "reference": null,
+        "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+        "conditions": {},
+        "derived_from": []
+      }
+    },
+    "data_qubit": "nuclear",
+    "electron_drive": {
+      "mechanism": "microwave",
+      "rabi_frequency": {
+        "value": 10.0,
+        "unit": "MHz",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 1.5
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "duration": null,
+      "error": null,
+      "control_error": {
+        "value": 0.001,
+        "unit": "",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 3.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "demonstration": "demonstrated_ensemble"
+    },
+    "nuclear_drive": {
+      "mechanism": "rf",
+      "rabi_frequency": {
+        "value": 20.0,
+        "unit": "kHz",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 2.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "duration": null,
+      "error": null,
+      "control_error": {
+        "value": 0.001,
+        "unit": "",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 3.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "demonstration": "demonstrated_ensemble"
+    },
+    "en_gate": {
+      "mechanism": "hyperfine_selective_pulse",
+      "rabi_frequency": null,
+      "duration": null,
+      "error": null,
+      "control_error": {
+        "value": 0.002,
+        "unit": "",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 3.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "demonstration": "demonstrated_ensemble"
+    },
+    "link": {
+      "mechanism": "magnetic_dipolar",
+      "distance": {
+        "value": 1.5,
+        "unit": "nm",
+        "uncertainty": {
+          "source": null,
+          "kind": "normal",
+          "std": 0.1,
+          "lower": null,
+          "upper": null
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "angle_to_field_deg": 90.0,
+      "strength": null,
+      "attempt_rate": null,
+      "success_probability": null,
+      "link_fidelity": null,
+      "duration": null,
+      "error": null,
+      "control_error": {
+        "value": 0.003,
+        "unit": "",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 3.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "crosstalk": {
+        "value": 0.001,
+        "unit": "",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 3.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "leakage": null,
+      "erasure_fraction": null,
+      "demonstration": "hypothetical"
+    },
+    "initialization": {
+      "mechanism": "thermal",
+      "duration": {
+        "value": 500.0,
+        "unit": "us",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 2.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "error": null,
+      "control_error": null,
+      "demonstration": "demonstrated_ensemble"
+    },
+    "readout": {
+      "mechanism": "electrical_spin_to_charge",
+      "single_shot": true,
+      "qnd": false,
+      "duration": {
+        "value": 10.0,
+        "unit": "us",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 3.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "error": {
+        "value": 0.05,
+        "unit": "",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 2.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "control_error": null,
+      "photon_counting": null,
+      "demonstration": "hypothetical"
+    },
+    "temperature": {
+      "value": 300.0,
+      "unit": "K",
+      "uncertainty": {
+        "source": null,
+        "kind": "exact"
+      },
+      "provenance": {
+        "source_type": "toy",
+        "fidelity": 0,
+        "contains_toy": true,
+        "measurement_basis": "unknown",
+        "simulator": null,
+        "simulator_version": null,
+        "config_hash": null,
+        "git_commit": null,
+        "timestamp": null,
+        "reference": null,
+        "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+        "conditions": {},
+        "derived_from": []
+      }
+    },
+    "magnetic_field": {
+      "value": 0.35,
+      "unit": "T",
+      "uncertainty": {
+        "source": null,
+        "kind": "exact"
+      },
+      "provenance": {
+        "source_type": "toy",
+        "fidelity": 0,
+        "contains_toy": true,
+        "measurement_basis": "unknown",
+        "simulator": null,
+        "simulator_version": null,
+        "config_hash": null,
+        "git_commit": null,
+        "timestamp": null,
+        "reference": null,
+        "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+        "conditions": {},
+        "derived_from": []
+      }
+    },
+    "environment": "solid diamagnetic matrix (hypothetical)",
+    "integration": {
+      "lattice": "square",
+      "cell_pitch": {
+        "value": 1.5,
+        "unit": "nm",
+        "uncertainty": {
+          "source": null,
+          "kind": "normal",
+          "std": 0.1,
+          "lower": null,
+          "upper": null
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "footprint_per_cell": null,
+      "connectivity": 4,
+      "wiring": "microwave/RF lines and electrical readout electrodes (hypothetical)",
+      "requires_optical_access": false,
+      "requires_microwave_delivery": true,
+      "notes": null
+    },
+    "manufacturing": {
+      "synthesis_yield": {
+        "value": 0.5,
+        "unit": "",
+        "uncertainty": {
+          "source": null,
+          "kind": "uniform",
+          "low": 0.2,
+          "high": 0.8,
+          "log": false
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "placement_yield": {
+        "value": 0.05,
+        "unit": "",
+        "uncertainty": {
+          "source": null,
+          "kind": "uniform",
+          "low": 0.005,
+          "high": 0.3,
+          "log": true
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "device_yield": null,
+      "process_steps": null,
+      "process_complexity": {
+        "value": 6.0,
+        "unit": "",
+        "uncertainty": {
+          "source": null,
+          "kind": "normal",
+          "std": 2.0,
+          "lower": null,
+          "upper": null
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "deterministic_placement": "hypothetical",
+      "placement_precision": null,
+      "placement_tolerance_fraction": 0.1,
+      "notes": null
+    },
+    "cost_inputs": {
+      "material_cost_per_cell": {
+        "value": 1.0,
+        "unit": "USD",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 10.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "fabrication_cost_per_cell": {
+        "value": 0.01,
+        "unit": "USD",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 10.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "control_cost_per_cell": {
+        "value": 0.1,
+        "unit": "USD",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 10.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "fixed_infrastructure_cost": {
+        "value": 500000.0,
+        "unit": "USD",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 3.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "control_power_per_cell": {
+        "value": 0.00001,
+        "unit": "W",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 10.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "fixed_power": {
+        "value": 2000.0,
+        "unit": "W",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 2.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "heat_load_per_cell": null,
+      "notes": null
+    },
+    "error_budget": {
+      "correlated_error": null,
+      "crosstalk": null,
+      "idle_error_per_round": null,
+      "notes": null
+    },
+    "qec": {
+      "code": "rotated_surface",
+      "distance": 5
+    }
+  },
+  "conditions": {
+    "temperature": {
+      "value": 300.0,
+      "unit": "K",
+      "uncertainty": {
+        "source": null,
+        "kind": "exact"
+      },
+      "provenance": {
+        "source_type": "toy",
+        "fidelity": 0,
+        "contains_toy": true,
+        "measurement_basis": "unknown",
+        "simulator": null,
+        "simulator_version": null,
+        "config_hash": null,
+        "git_commit": null,
+        "timestamp": null,
+        "reference": null,
+        "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+        "conditions": {},
+        "derived_from": []
+      }
+    },
+    "magnetic_field": {
+      "value": 0.35,
+      "unit": "T",
+      "uncertainty": {
+        "source": null,
+        "kind": "exact"
+      },
+      "provenance": {
+        "source_type": "toy",
+        "fidelity": 0,
+        "contains_toy": true,
+        "measurement_basis": "unknown",
+        "simulator": null,
+        "simulator_version": null,
+        "config_hash": null,
+        "git_commit": null,
+        "timestamp": null,
+        "reference": null,
+        "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+        "conditions": {},
+        "derived_from": []
+      }
+    },
+    "electric_field": null,
+    "pressure": null,
+    "environment": "solid diamagnetic matrix (hypothetical)"
+  },
+  "materials": {
+    "molecule": {
+      "name": "15N@C60",
+      "composition": {
+        "C": 60.0,
+        "N": 1.0
+      },
+      "isotopes": {
+        "N": {
+          "15": 1.0
+        }
+      },
+      "charge_state": 0,
+      "notes": null,
+      "host_matrix": "diamagnetic organic matrix (placeholder)",
+      "linker": null,
+      "substrate": null,
+      "functionalization": [],
+      "orientation_euler_zyz_deg": null,
+      "neighbors": [],
+      "structure_file": null,
+      "kind": "endohedral_fullerene",
+      "endohedral_element": "N",
+      "endohedral_mass_number": 15,
+      "cage": "C60"
+    }
+  },
+  "components": [
+    {
+      "id": "e",
+      "role": "electron_ancilla",
+      "dof": "electron_spin",
+      "label": "15N@C60 electron spin",
+      "material": "molecule",
+      "spin": {
+        "spin": 1.5,
+        "g_iso": {
+          "value": 2.0036,
+          "unit": "",
+          "uncertainty": {
+            "source": null,
+            "kind": "normal",
+            "std": 0.0005,
+            "lower": null,
+            "upper": null
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "g_tensor": null,
+        "gyromagnetic_ratio": null,
+        "zfs_D": null,
+        "zfs_E": null,
+        "clock_transition_frequency": null,
+        "qubit_subspace": null
+      },
+      "coherence": {
+        "reference_temperature": {
+          "value": 300.0,
+          "unit": "K",
+          "uncertainty": {
+            "source": null,
+            "kind": "exact"
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "T1": {
+          "value": 100.0,
+          "unit": "us",
+          "uncertainty": {
+            "source": null,
+            "kind": "lognormal",
+            "gsd": 3.0
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "T2_star": {
+          "value": 1.0,
+          "unit": "us",
+          "uncertainty": {
+            "source": null,
+            "kind": "lognormal",
+            "gsd": 3.0
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "T2_hahn": {
+          "value": 20.0,
+          "unit": "us",
+          "uncertainty": {
+            "source": null,
+            "kind": "lognormal",
+            "gsd": 3.0
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "T2_DD": {
+          "value": 50.0,
+          "unit": "us",
+          "uncertainty": {
+            "source": null,
+            "kind": "lognormal",
+            "gsd": 3.0
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "T1rho": null,
+        "bath": {
+          "element": "C",
+          "mass_number": 13,
+          "reference_fraction": 0.0107,
+          "bath_limited_fraction": {
+            "value": 0.3,
+            "unit": "",
+            "uncertainty": {
+              "source": null,
+              "kind": "uniform",
+              "low": 0.05,
+              "high": 0.8,
+              "log": false
+            },
+            "provenance": {
+              "source_type": "toy",
+              "fidelity": 0,
+              "contains_toy": true,
+              "measurement_basis": "unknown",
+              "simulator": null,
+              "simulator_version": null,
+              "config_hash": null,
+              "git_commit": null,
+              "timestamp": null,
+              "reference": null,
+              "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+              "conditions": {},
+              "derived_from": []
+            }
+          },
+          "exponent": 1.0,
+          "material": null
+        },
+        "temperature_scaling": null
+      },
+      "max_operating_temperature": {
+        "value": 450.0,
+        "unit": "K",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 1.2
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "thermal_stage": null,
+      "tags": []
+    },
+    {
+      "id": "n",
+      "role": "nuclear_memory",
+      "dof": "nuclear_spin",
+      "label": "15N nuclear spin",
+      "material": "molecule",
+      "spin": {
+        "spin": 0.5,
+        "g_iso": null,
+        "g_tensor": null,
+        "gyromagnetic_ratio": {
+          "value": -4317265.697862487,
+          "unit": "Hz/T",
+          "uncertainty": {
+            "source": "tabulated nuclear constant",
+            "kind": "exact"
+          },
+          "provenance": {
+            "source_type": "physical_constant",
+            "fidelity": 6,
+            "contains_toy": false,
+            "measurement_basis": "not_applicable",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": "Harris et al., Pure Appl. Chem. 73, 1795 (2001) [spins, gamma]; Berglund & Wieser, Pure Appl. Chem. 83, 397 (2011) [abundances]",
+            "notes": null,
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "zfs_D": null,
+        "zfs_E": null,
+        "clock_transition_frequency": null,
+        "qubit_subspace": null
+      },
+      "coherence": {
+        "reference_temperature": {
+          "value": 300.0,
+          "unit": "K",
+          "uncertainty": {
+            "source": null,
+            "kind": "exact"
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "T1": {
+          "value": 10.0,
+          "unit": "ms",
+          "uncertainty": {
+            "source": null,
+            "kind": "lognormal",
+            "gsd": 5.0
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "T2_star": null,
+        "T2_hahn": {
+          "value": 1.0,
+          "unit": "ms",
+          "uncertainty": {
+            "source": null,
+            "kind": "lognormal",
+            "gsd": 5.0
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "T2_DD": null,
+        "T1rho": null,
+        "bath": null,
+        "temperature_scaling": null
+      },
+      "max_operating_temperature": null,
+      "thermal_stage": null,
+      "tags": []
+    }
+  ],
+  "couplings": [
+    {
+      "id": "hf",
+      "source": "e",
+      "target": "n",
+      "mechanism": "hyperfine",
+      "intercell": false,
+      "strength": {
+        "value": 22.0,
+        "unit": "MHz",
+        "uncertainty": {
+          "source": null,
+          "kind": "normal",
+          "std": 1.0,
+          "lower": null,
+          "upper": null
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "tensor": null,
+      "distance": null,
+      "angle_to_field_deg": null,
+      "success_probability": null,
+      "attempt_rate": null,
+      "link_fidelity": null,
+      "used_for_gates": true,
+      "notes": null
+    },
+    {
+      "id": "link",
+      "source": "e",
+      "target": "e",
+      "mechanism": "magnetic_dipolar",
+      "intercell": true,
+      "strength": null,
+      "tensor": null,
+      "distance": {
+        "value": 1.5,
+        "unit": "nm",
+        "uncertainty": {
+          "source": null,
+          "kind": "normal",
+          "std": 0.1,
+          "lower": null,
+          "upper": null
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "angle_to_field_deg": 90.0,
+      "success_probability": null,
+      "attempt_rate": null,
+      "link_fidelity": null,
+      "used_for_gates": true,
+      "notes": null
+    }
+  ],
+  "operations": [
+    {
+      "name": "x_e",
+      "kind": "gate_1q",
+      "targets": [
+        "e"
+      ],
+      "intercell": false,
+      "mechanism": "microwave",
+      "coupling": null,
+      "rabi_frequency": {
+        "value": 10.0,
+        "unit": "MHz",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 1.5
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "duration": null,
+      "error": null,
+      "control_error": {
+        "value": 0.001,
+        "unit": "",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 3.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "leakage": null,
+      "crosstalk": null,
+      "erasure_fraction": null,
+      "initialization": null,
+      "readout": null,
+      "single_shot": null,
+      "qnd": null,
+      "photon_counting": null,
+      "source_operations": [],
+      "demonstration": "demonstrated_ensemble",
+      "notes": null
+    },
+    {
+      "name": "cnot_en",
+      "kind": "gate_2q",
+      "targets": [
+        "e",
+        "n"
+      ],
+      "intercell": false,
+      "mechanism": "hyperfine_selective_pulse",
+      "coupling": "hf",
+      "rabi_frequency": null,
+      "duration": null,
+      "error": null,
+      "control_error": {
+        "value": 0.002,
+        "unit": "",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 3.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "leakage": null,
+      "crosstalk": null,
+      "erasure_fraction": null,
+      "initialization": null,
+      "readout": null,
+      "single_shot": null,
+      "qnd": null,
+      "photon_counting": null,
+      "source_operations": [],
+      "demonstration": "demonstrated_ensemble",
+      "notes": null
+    },
+    {
+      "name": "x_n",
+      "kind": "gate_1q",
+      "targets": [
+        "n"
+      ],
+      "intercell": false,
+      "mechanism": "rf",
+      "coupling": null,
+      "rabi_frequency": {
+        "value": 20.0,
+        "unit": "kHz",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 2.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "duration": null,
+      "error": null,
+      "control_error": {
+        "value": 0.001,
+        "unit": "",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 3.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "leakage": null,
+      "crosstalk": null,
+      "erasure_fraction": null,
+      "initialization": null,
+      "readout": null,
+      "single_shot": null,
+      "qnd": null,
+      "photon_counting": null,
+      "source_operations": [],
+      "demonstration": "demonstrated_ensemble",
+      "notes": null
+    },
+    {
+      "name": "init_e",
+      "kind": "initialization",
+      "targets": [
+        "e"
+      ],
+      "intercell": false,
+      "mechanism": "thermal",
+      "coupling": null,
+      "rabi_frequency": null,
+      "duration": {
+        "value": 500.0,
+        "unit": "us",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 2.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "error": null,
+      "control_error": null,
+      "leakage": null,
+      "crosstalk": null,
+      "erasure_fraction": null,
+      "initialization": "thermal",
+      "readout": null,
+      "single_shot": null,
+      "qnd": null,
+      "photon_counting": null,
+      "source_operations": [],
+      "demonstration": "demonstrated_ensemble",
+      "notes": null
+    },
+    {
+      "name": "readout_e",
+      "kind": "readout",
+      "targets": [
+        "e"
+      ],
+      "intercell": false,
+      "mechanism": "electrical_spin_to_charge",
+      "coupling": null,
+      "rabi_frequency": null,
+      "duration": {
+        "value": 10.0,
+        "unit": "us",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 3.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "error": {
+        "value": 0.05,
+        "unit": "",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 2.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "control_error": null,
+      "leakage": null,
+      "crosstalk": null,
+      "erasure_fraction": null,
+      "initialization": null,
+      "readout": "electrical_spin_to_charge",
+      "single_shot": true,
+      "qnd": false,
+      "photon_counting": null,
+      "source_operations": [],
+      "demonstration": "hypothetical",
+      "notes": null
+    },
+    {
+      "name": "cz_ee",
+      "kind": "gate_2q",
+      "targets": [
+        "e",
+        "e"
+      ],
+      "intercell": true,
+      "mechanism": "magnetic_dipolar",
+      "coupling": "link",
+      "rabi_frequency": null,
+      "duration": null,
+      "error": null,
+      "control_error": {
+        "value": 0.003,
+        "unit": "",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 3.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "leakage": null,
+      "crosstalk": {
+        "value": 0.001,
+        "unit": "",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 3.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "erasure_fraction": null,
+      "initialization": null,
+      "readout": null,
+      "single_shot": null,
+      "qnd": null,
+      "photon_counting": null,
+      "source_operations": [],
+      "demonstration": "hypothetical",
+      "notes": null
+    }
+  ],
+  "cell": {
+    "data_component": "n",
+    "ancilla_component": "e",
+    "single_qubit_gate": [
+      "x_n"
+    ],
+    "two_qubit_gate": [
+      "cnot_en",
+      "cz_ee",
+      "cnot_en"
+    ],
+    "measurement": [
+      "cnot_en",
+      "readout_e"
+    ],
+    "reset": [
+      "init_e",
+      "cnot_en",
+      "cnot_en",
+      "cnot_en"
+    ],
+    "notes": null
+  },
+  "integration": {
+    "lattice": "square",
+    "cell_pitch": {
+      "value": 1.5,
+      "unit": "nm",
+      "uncertainty": {
+        "source": null,
+        "kind": "normal",
+        "std": 0.1,
+        "lower": null,
+        "upper": null
+      },
+      "provenance": {
+        "source_type": "toy",
+        "fidelity": 0,
+        "contains_toy": true,
+        "measurement_basis": "unknown",
+        "simulator": null,
+        "simulator_version": null,
+        "config_hash": null,
+        "git_commit": null,
+        "timestamp": null,
+        "reference": null,
+        "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+        "conditions": {},
+        "derived_from": []
+      }
+    },
+    "footprint_per_cell": null,
+    "connectivity": 4,
+    "wiring": "microwave/RF lines and electrical readout electrodes (hypothetical)",
+    "requires_optical_access": false,
+    "requires_microwave_delivery": true,
+    "notes": null
+  },
+  "manufacturing": {
+    "synthesis_yield": {
+      "value": 0.5,
+      "unit": "",
+      "uncertainty": {
+        "source": null,
+        "kind": "uniform",
+        "low": 0.2,
+        "high": 0.8,
+        "log": false
+      },
+      "provenance": {
+        "source_type": "toy",
+        "fidelity": 0,
+        "contains_toy": true,
+        "measurement_basis": "unknown",
+        "simulator": null,
+        "simulator_version": null,
+        "config_hash": null,
+        "git_commit": null,
+        "timestamp": null,
+        "reference": null,
+        "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+        "conditions": {},
+        "derived_from": []
+      }
+    },
+    "placement_yield": {
+      "value": 0.05,
+      "unit": "",
+      "uncertainty": {
+        "source": null,
+        "kind": "uniform",
+        "low": 0.005,
+        "high": 0.3,
+        "log": true
+      },
+      "provenance": {
+        "source_type": "toy",
+        "fidelity": 0,
+        "contains_toy": true,
+        "measurement_basis": "unknown",
+        "simulator": null,
+        "simulator_version": null,
+        "config_hash": null,
+        "git_commit": null,
+        "timestamp": null,
+        "reference": null,
+        "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+        "conditions": {},
+        "derived_from": []
+      }
+    },
+    "device_yield": null,
+    "process_steps": null,
+    "process_complexity": {
+      "value": 6.0,
+      "unit": "",
+      "uncertainty": {
+        "source": null,
+        "kind": "normal",
+        "std": 2.0,
+        "lower": null,
+        "upper": null
+      },
+      "provenance": {
+        "source_type": "toy",
+        "fidelity": 0,
+        "contains_toy": true,
+        "measurement_basis": "unknown",
+        "simulator": null,
+        "simulator_version": null,
+        "config_hash": null,
+        "git_commit": null,
+        "timestamp": null,
+        "reference": null,
+        "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+        "conditions": {},
+        "derived_from": []
+      }
+    },
+    "deterministic_placement": "hypothetical",
+    "placement_precision": null,
+    "placement_tolerance_fraction": 0.1,
+    "notes": null
+  },
+  "cost_inputs": {
+    "material_cost_per_cell": {
+      "value": 1.0,
+      "unit": "USD",
+      "uncertainty": {
+        "source": null,
+        "kind": "lognormal",
+        "gsd": 10.0
+      },
+      "provenance": {
+        "source_type": "toy",
+        "fidelity": 0,
+        "contains_toy": true,
+        "measurement_basis": "unknown",
+        "simulator": null,
+        "simulator_version": null,
+        "config_hash": null,
+        "git_commit": null,
+        "timestamp": null,
+        "reference": null,
+        "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+        "conditions": {},
+        "derived_from": []
+      }
+    },
+    "fabrication_cost_per_cell": {
+      "value": 0.01,
+      "unit": "USD",
+      "uncertainty": {
+        "source": null,
+        "kind": "lognormal",
+        "gsd": 10.0
+      },
+      "provenance": {
+        "source_type": "toy",
+        "fidelity": 0,
+        "contains_toy": true,
+        "measurement_basis": "unknown",
+        "simulator": null,
+        "simulator_version": null,
+        "config_hash": null,
+        "git_commit": null,
+        "timestamp": null,
+        "reference": null,
+        "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+        "conditions": {},
+        "derived_from": []
+      }
+    },
+    "control_cost_per_cell": {
+      "value": 0.1,
+      "unit": "USD",
+      "uncertainty": {
+        "source": null,
+        "kind": "lognormal",
+        "gsd": 10.0
+      },
+      "provenance": {
+        "source_type": "toy",
+        "fidelity": 0,
+        "contains_toy": true,
+        "measurement_basis": "unknown",
+        "simulator": null,
+        "simulator_version": null,
+        "config_hash": null,
+        "git_commit": null,
+        "timestamp": null,
+        "reference": null,
+        "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+        "conditions": {},
+        "derived_from": []
+      }
+    },
+    "fixed_infrastructure_cost": {
+      "value": 500000.0,
+      "unit": "USD",
+      "uncertainty": {
+        "source": null,
+        "kind": "lognormal",
+        "gsd": 3.0
+      },
+      "provenance": {
+        "source_type": "toy",
+        "fidelity": 0,
+        "contains_toy": true,
+        "measurement_basis": "unknown",
+        "simulator": null,
+        "simulator_version": null,
+        "config_hash": null,
+        "git_commit": null,
+        "timestamp": null,
+        "reference": null,
+        "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+        "conditions": {},
+        "derived_from": []
+      }
+    },
+    "control_power_per_cell": {
+      "value": 0.00001,
+      "unit": "W",
+      "uncertainty": {
+        "source": null,
+        "kind": "lognormal",
+        "gsd": 10.0
+      },
+      "provenance": {
+        "source_type": "toy",
+        "fidelity": 0,
+        "contains_toy": true,
+        "measurement_basis": "unknown",
+        "simulator": null,
+        "simulator_version": null,
+        "config_hash": null,
+        "git_commit": null,
+        "timestamp": null,
+        "reference": null,
+        "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+        "conditions": {},
+        "derived_from": []
+      }
+    },
+    "fixed_power": {
+      "value": 2000.0,
+      "unit": "W",
+      "uncertainty": {
+        "source": null,
+        "kind": "lognormal",
+        "gsd": 2.0
+      },
+      "provenance": {
+        "source_type": "toy",
+        "fidelity": 0,
+        "contains_toy": true,
+        "measurement_basis": "unknown",
+        "simulator": null,
+        "simulator_version": null,
+        "config_hash": null,
+        "git_commit": null,
+        "timestamp": null,
+        "reference": null,
+        "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+        "conditions": {},
+        "derived_from": []
+      }
+    },
+    "heat_load_per_cell": null,
+    "notes": null
+  },
+  "error_budget": {
+    "correlated_error": null,
+    "crosstalk": null,
+    "idle_error_per_round": null,
+    "notes": null
+  },
+  "qec": {
+    "code": "rotated_surface",
+    "distance": 5
+  },
+  "tags": [
+    "toy",
+    "seed",
+    "room_temperature",
+    "demo"
+  ],
+  "notes": null
+}

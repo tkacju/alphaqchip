@@ -1,0 +1,33 @@
+# Built-in fidelity-F0 (TOY) evaluation pipeline. See docs/physics_contracts.md.
+stages:
+  - toy.prefilter
+  - toy.spin_physics
+  - toy.couplings
+  - toy.gates
+  - toy.cell_noise
+  - toy.surface_code
+  - toy.cost
+coherence_policy: hahn          # which T2 limits gates and idling: star | hahn | dd
+temperature_tolerance: 0.01     # relative mismatch before coherence data are extrapolated
+temperature_extrapolation_gsd: 3.0
+hyperfine_selective_pulse_factor: 1.0   # e-n CNOT duration = factor / |A|
+zfs_warning_ratio: 0.1
+metrics: [Q_2q, J_over_Gamma2, T2_over_t1q, T2_over_t2q, T2_memory_over_round]
+early_stop: false               # true on HPC once expensive stages exist
+qec:
+  # Heuristic p_L = prefactor * (p_eff/threshold)^((d+1)/2) per round (TOY).
+  threshold: 0.01
+  prefactor: 0.1
+  max_logical_error: 0.5
+  d_max: 51
+  target_logical_error_per_round: 1.0e-6
+  target_statistic: p84         # required distance is chosen for this quantile of p_eff
+  weights:                      # TOY collapse of the circuit noise model into p_eff
+    w_1q: 0.1
+    w_2q: 0.5
+    w_meas: 0.15
+    w_reset: 0.1
+    w_idle: 0.15
+    w_leak: 1.0
+    w_correlated: 1.0
+    erasure_weight: 0.25

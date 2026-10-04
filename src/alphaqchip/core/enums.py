@@ -1,0 +1,199 @@
+"""Enumerations shared across AlphaQChip.
+
+String enums serialise as plain strings, which keeps JSON/YAML/Parquet records
+readable and stable across versions.
+"""
+
+from __future__ import annotations
+
+from enum import IntEnum, StrEnum
+
+
+class FidelityLevel(IntEnum):
+    """Method class that produced an estimate.
+
+    This is *not* a measure of accuracy (accuracy lives in the uncertainty).
+    Derived quantities inherit the lowest fidelity among their inputs.
+    """
+
+    F0_EMPIRICAL = 0  # literature / empirical / heuristic / toy surrogate
+    F1_ML_SURROGATE = 1
+    F2_ML_POTENTIAL = 2  # NequIP, MACE
+    F3_DFT = 3
+    F4_HIGH_LEVEL_QC = 4  # CASSCF, NEVPT2, CC
+    F5_OPEN_SYSTEM = 5  # explicit spin bath / open-system / device simulation
+    F6_EXPERIMENT = 6
+
+
+class SourceType(StrEnum):
+    TOY = "toy"  # synthetic placeholder, no scientific meaning
+    HEURISTIC = "heuristic"  # simple analytic rule of thumb
+    LITERATURE = "literature"  # curated from a reference (reference required)
+    EXPERT_ESTIMATE = "expert_estimate"
+    SURROGATE = "surrogate"  # ML surrogate prediction
+    SIMULATION = "simulation"  # physics simulator output
+    EXPERIMENT = "experiment"  # measured (reference required)
+    DERIVED = "derived"  # computed by the pipeline from other estimates
+    PHYSICAL_CONSTANT = "physical_constant"  # CODATA / nuclear data tables
+    DESIGN_CHOICE = "design_choice"  # a decision (e.g. spacing chosen by the optimizer)
+
+
+#: Source types that describe definitions or decisions rather than knowledge of
+#: the physical system. They never lower the fidelity of a derived quantity.
+NEUTRAL_SOURCES = frozenset({SourceType.PHYSICAL_CONSTANT, SourceType.DESIGN_CHOICE})
+
+
+class MeasurementBasis(StrEnum):
+    """Whether a number comes from a single quantum system or an ensemble average."""
+
+    SINGLE_SYSTEM = "single_system"
+    ENSEMBLE = "ensemble"
+    NOT_APPLICABLE = "not_applicable"
+    UNKNOWN = "unknown"
+
+
+class ArchitectureFamily(StrEnum):
+    ENDOHEDRAL_FULLERENE = "endohedral_fullerene"
+    DIAMOND_COLOR_CENTER = "diamond_color_center"
+    SIC_DEFECT = "sic_defect"
+    MOLECULAR_SPIN = "molecular_spin"
+    PHOTONIC = "photonic"
+    HYBRID_SPIN_PHOTONIC = "hybrid_spin_photonic"
+    HYBRID_NUCLEAR_ELECTRON = "hybrid_nuclear_memory_electron_ancilla"
+    SUPERCONDUCTING = "superconducting"
+    SEMICONDUCTOR_SPIN = "semiconductor_spin"
+    OTHER = "other"
+
+
+class ComponentRole(StrEnum):
+    DATA_QUBIT = "data_qubit"
+    NUCLEAR_MEMORY = "nuclear_memory"
+    ELECTRON_ANCILLA = "electron_ancilla"
+    OPTICAL_EMITTER = "optical_emitter"
+    PHOTONIC_QUBIT = "photonic_qubit"
+    COUPLER = "coupler"
+    RESONATOR = "resonator"
+    READOUT_UNIT = "readout_unit"
+    SENSOR = "sensor"
+    CONTROL = "control"
+
+
+class DegreeOfFreedom(StrEnum):
+    """Physical carrier of the quantum (or classical) degree of freedom."""
+
+    ELECTRON_SPIN = "electron_spin"
+    NUCLEAR_SPIN = "nuclear_spin"
+    PHOTON = "photon"
+    SUPERCONDUCTING_CIRCUIT = "superconducting_circuit"
+    CHARGE = "charge"
+    PHONON = "phonon"
+    CLASSICAL = "classical"  # detectors, electronics, passive optics
+
+
+class CouplingMechanism(StrEnum):
+    MAGNETIC_DIPOLAR = "magnetic_dipolar"
+    EXCHANGE = "exchange"
+    HYPERFINE = "hyperfine"
+    OPTICAL = "optical"  # heralded / photonic link
+    ELECTRICAL = "electrical"
+    MICROWAVE_PHOTON = "microwave_photon"  # resonator bus
+    PHONONIC = "phononic"
+    SHARED_NOISE = "shared_noise"  # correlated environment, not a gate resource
+    PHYSICAL_ADJACENCY = "physical_adjacency"  # geometry only
+
+
+#: Mechanisms that can be used as a coherent gate resource.
+GATE_MECHANISMS = frozenset(
+    {
+        CouplingMechanism.MAGNETIC_DIPOLAR,
+        CouplingMechanism.EXCHANGE,
+        CouplingMechanism.HYPERFINE,
+        CouplingMechanism.OPTICAL,
+        CouplingMechanism.ELECTRICAL,
+        CouplingMechanism.MICROWAVE_PHOTON,
+        CouplingMechanism.PHONONIC,
+    }
+)
+
+
+class OperationKind(StrEnum):
+    GATE_1Q = "gate_1q"
+    GATE_2Q = "gate_2q"
+    HERALDED_ENTANGLEMENT = "heralded_entanglement"
+    INITIALIZATION = "initialization"
+    READOUT = "readout"
+
+
+class InitializationMechanism(StrEnum):
+    THERMAL = "thermal"  # Boltzmann polarisation only
+    OPTICAL_PUMPING = "optical_pumping"
+    SPIN_TRANSFER = "spin_transfer"  # swap from a polarised partner / DNP
+    MEASUREMENT_FEEDBACK = "measurement_feedback"
+    ACTIVE_RESET = "active_reset"  # e.g. superconducting reset protocols
+    PHOTON_SOURCE = "photon_source"  # (heralded) single-photon generation
+    NONE = "none"
+
+
+class ReadoutMechanism(StrEnum):
+    OPTICAL_FLUORESCENCE = "optical_fluorescence"
+    NUCLEAR_ASSISTED_REPETITIVE = "nuclear_assisted_repetitive"
+    SPIN_TO_CHARGE = "spin_to_charge"
+    ELECTRICAL_PHOTOCURRENT = "electrical_photocurrent"  # PDMR
+    ELECTRICAL_SPIN_TO_CHARGE = "electrical_spin_to_charge"
+    DISPERSIVE = "dispersive"  # resonator readout
+    PHOTON_DETECTION = "photon_detection"
+    ENSEMBLE_INDUCTIVE = "ensemble_inductive"  # conventional ESR, not single-shot
+    VIA_ANCILLA = "via_ancilla"  # state mapped to another component, then read
+    NONE = "none"
+
+
+class DemonstrationStatus(StrEnum):
+    """Experimental maturity of a capability. Ordered by ``rank``."""
+
+    HYPOTHETICAL = "hypothetical"
+    PROPOSED = "proposed"
+    DEMONSTRATED_ENSEMBLE = "demonstrated_ensemble"
+    DEMONSTRATED_SINGLE = "demonstrated_single"
+
+    @property
+    def rank(self) -> int:
+        return _DEMONSTRATION_RANK[self]
+
+
+_DEMONSTRATION_RANK = {
+    DemonstrationStatus.HYPOTHETICAL: 0,
+    DemonstrationStatus.PROPOSED: 1,
+    DemonstrationStatus.DEMONSTRATED_ENSEMBLE: 2,
+    DemonstrationStatus.DEMONSTRATED_SINGLE: 3,
+}
+
+
+class QECCodeFamily(StrEnum):
+    ROTATED_SURFACE = "rotated_surface"
+    REPETITION = "repetition"  # future
+    XZZX_SURFACE = "xzzx_surface"  # future: biased noise
+    FUSION_BASED = "fusion_based"  # future: photonic
+    QLDPC = "qldpc"  # future
+
+
+class ObjectiveDirection(StrEnum):
+    MINIMIZE = "minimize"
+    MAXIMIZE = "maximize"
+
+
+class ConstraintSeverity(StrEnum):
+    HARD = "hard"  # decides feasibility
+    SOFT = "soft"  # reported, never decides feasibility
+
+
+class DesignLevel(IntEnum):
+    """Decision levels of the (future) hierarchical design agent."""
+
+    MATERIAL = 1  # generate material / molecule
+    QUBIT_UNIT_CELL = 2  # generate qubit unit cell
+    COUPLING_READOUT = 3  # select coupling / readout
+    TOPOLOGY = 4  # construct graph / topology
+    PLACEMENT = 5  # physical placement / geometry
+    CONTROL = 6  # control parameters
+    QEC = 7  # code family / distance
+    MANUFACTURING_COST = 8  # manufacturing and cost choices

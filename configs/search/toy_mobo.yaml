@@ -1,0 +1,14 @@
+# Pool-based multi-objective Bayesian optimisation (TOY), same space as the NSGA-II search.
+defaults:
+  - toy_room_temperature@_here_
+  - _self_
+
+name: toy_mobo
+description: ParEGO-style pool MOBO with bootstrap-ensemble surrogates (toy physics labels).
+strategy: mobo
+n_initial: 24
+iterations: 8
+batch_size: 8
+pool_size: 512
+ensemble_members: 8
+acquisition: ei

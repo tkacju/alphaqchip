@@ -1,0 +1,35 @@
+# TOY / NOT EXPERIMENTAL DATA - SiC spin modules entangled by heralded photonic links.
+# Inherits the SiC seed and replaces the dipolar link by an optical one.
+defaults:
+  - sic/sic_vsi@_here_
+  - _self_
+name: "V_Si (SiC) modules + 29Si memory, heralded photonic links, SPADs (toy)"
+builder: hybrid_spin_photonic
+description: >-
+  Each cell is a SiC module: V_Si electron (communication qubit) and 29Si
+  nuclear memory (data). Neighbouring modules are entangled by heralded photon
+  interference detected with SPADs on a thermoelectric stage.
+tags: [toy, seed, room_temperature, hybrid, demo]
+params:
+  data_qubit: nuclear
+  link:
+    mechanism: optical
+    distance: null
+    angle_to_field_deg: null
+    attempt_rate: "1 MHz x/ 2"
+    success_probability: "1e-4 x/ 3"
+    link_fidelity: "0.9 +- 0.05"
+    control_error: "2e-3 x/ 3"
+    demonstration: proposed
+  detector:
+    detector_type: spad
+    stage_temperature: "250 K exact"
+    max_operating_temperature: "320 K x/ 1.05"
+    detection_efficiency: "0.25 +- 0.05"
+    dark_count_rate: "1000 Hz x/ 3"
+  integration:
+    lattice: modular
+    footprint_per_cell: "0.01 mm**2 x/ 3"
+  manufacturing:
+    placement_precision: null
+    placement_yield: "0.3 [0.1, 0.6]"

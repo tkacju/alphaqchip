@@ -1,0 +1,19 @@
+# TOY / NOT EXPERIMENTAL DATA - variant of full_15n_c60 with endohedral 31P.
+# Placeholder coherence values are shorter than for N@C60 (toy choice).
+defaults:
+  - fullerene/full_15n_c60@_here_
+  - _self_
+name: "P@C60 (31P) - nuclear memory + electron ancilla (toy)"
+params:
+  endohedral: {element: P, mass_number: 31}
+  hyperfine: "138 MHz +- 3"
+  electron:
+    coherence:
+      T1: "5 us x/ 3"
+      T2_star: "0.3 us x/ 3"
+      T2_hahn: "2 us x/ 3"
+      T2_DD: "4 us x/ 3"
+  nuclear:
+    coherence:
+      T1: "1 ms x/ 5"
+      T2_hahn: "0.2 ms x/ 5"

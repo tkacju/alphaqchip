@@ -1,0 +1,329 @@
+"""``alphaqchip`` command line.
+
+Examples::
+
+    alphaqchip evaluate architecture=fullerene/full_15n_c60 temperature=300
+    alphaqchip search search=toy_room_temperature
+    alphaqchip demo
+    alphaqchip slurm-generate experiment=nequip_fullerene
+    alphaqchip --profile hpc search search=toy_room_temperature seed=7
+    alphaqchip list architectures
+    alphaqchip show-config architecture=sic/sic_vsi
+
+Positional ``key=value`` arguments are Hydra overrides applied to
+``configs/<profile>.yaml``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import sys
+import time
+import traceback
+from collections.abc import Callable, Sequence
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from alphaqchip import TOY_BANNER, __version__
+from alphaqchip.config import AppConfig, ConfigError, list_options, load_config
+from alphaqchip.core.provenance import capture_environment, config_hash
+from alphaqchip.data.schemas import RunRecord, evaluation_row
+from alphaqchip.data.store import RunStore
+
+log = logging.getLogger("alphaqchip")
+
+
+def _slug(text: str) -> str:
+    keep = "".join(ch.lower() if ch.isalnum() else "-" for ch in text)
+    return "-".join(part for part in keep.split("-") if part)[:40]
+
+
+class RunContext:
+    """Creates the run directory and writes the run record (also on failure)."""
+
+    def __init__(
+        self,
+        args: argparse.Namespace,
+        cfg: AppConfig,
+        raw: dict[str, Any],
+        command: str,
+        name: str | None,
+    ) -> None:
+        self.args, self.cfg, self.raw, self.command = args, cfg, raw, command
+        self.start = time.perf_counter()
+        self.started_at = datetime.now(UTC)
+        self.environment = capture_environment()
+        self.store = (
+            RunStore(cfg.paths.results, command, name=_slug(name) if name else None)
+            if cfg.run.write_artifacts and not args.no_write
+            else None
+        )
+        if self.store is not None:
+            self.store.write_yaml("config.yaml", raw)
+
+    def finish(
+        self,
+        *,
+        contains_toy: bool,
+        summary: dict[str, Any],
+        warnings: Sequence[str] = (),
+        error: str | None = None,
+    ) -> None:
+        if self.store is None:
+            return
+        record = RunRecord(
+            run_id=self.store.run_id,
+            command=self.command,
+            argv=sys.argv,
+            status="failed" if error else "completed",
+            started_at=self.started_at,
+            finished_at=datetime.now(UTC),
+            walltime_s=time.perf_counter() - self.start,
+            profile=self.cfg.profile,
+            config=self.raw,
+            config_hash=config_hash(self.raw),
+            environment=self.environment,
+            contains_toy=contains_toy,
+            banner=TOY_BANNER if contains_toy else None,
+            summary=summary,
+            warnings=list(warnings),
+            error=error,
+        )
+        self.store.finalize(record)
+
+
+# ------------------------------------------------------------------ commands
+def cmd_evaluate(args: argparse.Namespace) -> int:
+    from alphaqchip.reporting import evaluation_report, fmt, table
+    from alphaqchip.workflows.evaluate_architecture import evaluate_architecture
+
+    cfg, raw = load_config(args.overrides, args.profile, args.config_dir)
+    run = RunContext(args, cfg, raw, "evaluate", cfg.run.name or cfg.architecture.name)
+    scan = [int(d) for d in args.scan_distances.split(",")] if args.scan_distances else []
+    try:
+        result = evaluate_architecture(cfg, scan_distances=scan)
+    except Exception as exc:
+        run.finish(contains_toy=True, summary={}, error=f"{type(exc).__name__}: {exc}")
+        raise
+    ev = result.evaluation
+    report = evaluation_report(ev)
+    if scan:
+        rows = [
+            [
+                str(d),
+                fmt(s.outputs["qec.logical_error_per_round"].value),
+                fmt(s.outputs["cost.total_per_logical_qubit"].value, "USD"),
+            ]
+            for d, s in result.distance_scan
+        ]
+        report += "\n\nDistance scan (medians):\n" + table(
+            ["d", "logical error / round", "cost / logical qubit"], rows
+        )
+    print(report)
+    if run.store is not None:
+        store = run.store
+        store.write_json("candidate.json", result.candidate)
+        store.write_json("evaluation.json", ev)
+        evals = [ev] + [s for _, s in result.distance_scan]
+        store.write_table(
+            "evaluations.parquet", [evaluation_row(e, cfg.search.objectives) for e in evals]
+        )
+        store.write_text("report.txt", report + "\n")
+        run.finish(
+            contains_toy=ev.contains_toy,
+            summary={
+                "candidate_id": ev.candidate_id,
+                "feasible": ev.feasible,
+                "objectives": {k: v.value for k, v in ev.objectives.items()},
+            },
+            warnings=ev.flags,
+        )
+        print(f"\nrun directory: {store.path}")
+    return 0
+
+
+def cmd_search(args: argparse.Namespace) -> int:
+    from alphaqchip.workflows.search import SearchRunner
+
+    cfg, raw = load_config(args.overrides, args.profile, args.config_dir)
+    run = RunContext(args, cfg, raw, "search", cfg.run.name or cfg.search.name)
+    try:
+        runner = SearchRunner(
+            cfg, profile=args.profile, config_dir=args.config_dir, store=run.store
+        )
+        outcome = runner.run()
+        outcome = runner.write(outcome, plot=cfg.run.plot)
+    except Exception as exc:
+        run.finish(contains_toy=True, summary={}, error=f"{type(exc).__name__}: {exc}")
+        raise
+    print(outcome.report)
+    run.finish(
+        contains_toy=outcome.contains_toy,
+        summary={
+            "strategy": cfg.search.strategy,
+            "evaluated": len(outcome.points),
+            "final_set": len(outcome.final),
+            "feasible_in_final_set": int(sum(p.feasible for p in outcome.final)),
+            "pareto_front_feasible": int(outcome.pareto_feasible.sum()),
+            "artifacts": outcome.artifacts,
+        },
+    )
+    if run.store is not None:
+        print(f"\nrun directory: {run.store.path}")
+    return 0
+
+
+def cmd_demo(args: argparse.Namespace) -> int:
+    if not any(o.startswith("search=") for o in args.overrides):
+        args.overrides = ["search=toy_comparison", *args.overrides]
+    return cmd_search(args)
+
+
+def cmd_slurm_generate(args: argparse.Namespace) -> int:
+    from alphaqchip.hpc.slurm import render_sbatch
+
+    cfg, _ = load_config(args.overrides, args.profile, args.config_dir)
+    if cfg.experiment is None:
+        options = ", ".join(list_options("experiment", args.config_dir))
+        raise ConfigError(
+            f"choose an experiment, e.g. experiment=nequip_fullerene (available: {options})"
+        )
+    source = "alphaqchip " + " ".join(sys.argv[1:])
+    script = render_sbatch(cfg.slurm, source=source)
+    name = cfg.experiment.output_name or cfg.experiment.name
+    out = Path(args.output) if args.output else Path(cfg.paths.results) / "slurm" / f"{name}.sbatch"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(script)
+    out.chmod(0o755)
+    print(script)
+    print(f"# written to {out}")
+    if cfg.experiment.status != "ready":
+        print(f"# NOTE: experiment status is '{cfg.experiment.status}':", file=sys.stderr)
+        for note in cfg.experiment.notes:
+            print(f"#   - {note}", file=sys.stderr)
+    return 0
+
+
+def cmd_list(args: argparse.Namespace) -> int:
+    from alphaqchip.architectures import BUILDERS
+
+    what = args.what
+    if what == "builders":
+        for name in BUILDERS.names():
+            b = BUILDERS.get(name)
+            print(f"{name:32s} {b.family.value:40s} {b.description}")
+        return 0
+    group = {
+        "architectures": "architecture",
+        "searches": "search",
+        "experiments": "experiment",
+        "physics": "physics",
+        "cost": "cost",
+    }[what]
+    for option in list_options(group, args.config_dir):
+        print(option)
+    return 0
+
+
+def cmd_show_config(args: argparse.Namespace) -> int:
+    cfg, raw = load_config(args.overrides, args.profile, args.config_dir)
+    print(yaml.safe_dump(raw, sort_keys=False))
+    print(f"# config hash: {config_hash(raw)}  profile: {cfg.profile}")
+    return 0
+
+
+def cmd_info(args: argparse.Namespace) -> int:
+    env = capture_environment()
+    print(json.dumps(env.model_dump(mode="json"), indent=2))
+    return 0
+
+
+def cmd_audit_dataset(args: argparse.Namespace) -> int:
+    from alphaqchip.atomistics.datasets import audit_extxyz
+
+    audit = audit_extxyz(
+        args.path,
+        required_species=tuple(args.require_species or ()),
+        close_contact_angstrom=args.close_contact,
+    )
+    print(json.dumps(audit.model_dump(mode="json"), indent=2))
+    return 0
+
+
+# -------------------------------------------------------------------- parser
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="alphaqchip", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument("--version", action="version", version=f"alphaqchip {__version__}")
+    parser.add_argument("--profile", default="local", help="configs/<profile>.yaml (local | hpc)")
+    parser.add_argument(
+        "--config-dir", default=None, help="configuration directory (default: auto)"
+    )
+    parser.add_argument("--no-write", action="store_true", help="do not create a run directory")
+    parser.add_argument("-v", "--verbose", action="store_true")
+    parser.add_argument("--debug", action="store_true", help="show tracebacks")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    def add(
+        name: str, func: Callable[[argparse.Namespace], int], help_text: str, overrides: bool = True
+    ) -> argparse.ArgumentParser:
+        p = sub.add_parser(name, help=help_text)
+        if overrides:
+            p.add_argument("overrides", nargs="*", help="Hydra overrides key=value")
+        p.set_defaults(func=func)
+        return p
+
+    p_eval = add("evaluate", cmd_evaluate, "evaluate one architecture")
+    p_eval.add_argument(
+        "--scan-distances", default=None, help="comma-separated code distances, e.g. 3,5,7"
+    )
+    add("search", cmd_search, "run a search / comparison")
+    add("demo", cmd_demo, "toy comparison of seed architectures with Pareto front")
+    p_slurm = add("slurm-generate", cmd_slurm_generate, "render an sbatch script for an experiment")
+    p_slurm.add_argument(
+        "--output", default=None, help="output path (default: $ALPHAQCHIP_RESULTS/slurm/)"
+    )
+    p_list = add("list", cmd_list, "list available configs or builders", overrides=False)
+    p_list.add_argument(
+        "what", choices=["architectures", "searches", "experiments", "physics", "cost", "builders"]
+    )
+    add("show-config", cmd_show_config, "print the composed configuration")
+    add("info", cmd_info, "print environment / provenance snapshot", overrides=False)
+    p_audit = add(
+        "audit-dataset", cmd_audit_dataset, "audit an (ext)XYZ dataset (needs ASE)", overrides=False
+    )
+    p_audit.add_argument("path")
+    p_audit.add_argument("--require-species", nargs="*", default=None)
+    p_audit.add_argument("--close-contact", type=float, default=None, help="Angstrom")
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    logging.basicConfig(
+        level=logging.INFO if args.verbose else logging.WARNING,
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    )
+    try:
+        return int(args.func(args))
+    except ConfigError as exc:
+        print(f"configuration error: {exc}", file=sys.stderr)
+        if args.debug:
+            traceback.print_exc()
+        return 2
+    except Exception as exc:
+        print(f"error: {type(exc).__name__}: {exc}", file=sys.stderr)
+        if args.debug:
+            traceback.print_exc()
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

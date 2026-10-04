@@ -1,0 +1,95 @@
+# Roadmap
+
+## Fidelity ladder
+
+Fidelity is attached to each *estimate*, not to the project: different rungs
+compute different quantities. Accuracy is carried by the uncertainty; a derived
+quantity inherits the lowest fidelity of its inputs.
+
+| level | method class | typical quantities | integrations (planned unless marked) |
+|---|---|---|---|
+| F0 | empirical / literature / heuristic / toy | anything, as placeholder | built-in toy pipeline (**implemented**) |
+| F1 | ML surrogate | any scalar target | bootstrap ensembles (**implemented**), GNN on architecture graphs (PyG) |
+| F2 | ML interatomic potential | structures, MD, phonons, implantation trajectories | **NequIP**, **MACE** (adapters implemented), ASE (**implemented**) |
+| F3 | DFT | defect energetics, hyperfine/g tensors (DFT level), force labels | **CP2K**, **Quantum ESPRESSO**, **ORCA** (input generation implemented), **PySCF** |
+| F4 | high-level electronic structure | ZFS, multiplet structure, accurate hyperfine | ORCA CASSCF/NEVPT2, PySCF CASSCF |
+| F5 | open-system / spin-bath / device simulation | T2 from spin baths, gate fidelities, logical error rates | **PyCCE**, **QuTiP** (cross-check implemented), **Spinach**, **EasySpin**, **GRAPE**, **Stim + PyMatching** (estimator implemented) |
+| F6 | experiment | anything measured | `QueueLabeler` for lab work orders (**interface implemented**) |
+
+## Integrations and where they plug in
+
+| tool | role | entry point |
+|---|---|---|
+| NequIP | equivariant MLIP for C60/N@C60 MD and N+ + C60 implantation | `atomistics.nequip_adapter`, `experiment=nequip_fullerene` |
+| MACE | MLIP / foundation model (MACE-MP) for pre-screening and MD | `atomistics.mace_adapter` |
+| ORCA | g, A, D tensors (DFT and CASSCF/NEVPT2) | `quantum_chemistry.orca_adapter` (parser TODO) |
+| PySCF | open-source spin-property calculations | `quantum_chemistry.pyscf_adapter` |
+| CP2K | periodic DFT (hybrid functionals, AIMD) for defects and labels | `materials.interfaces.MaterialsSimulator` (TODO) |
+| Quantum ESPRESSO | periodic DFT, phonons (DFPT) | `materials.interfaces`, `phonons.interfaces` (TODO) |
+| phonopy | harmonic phonons from DFT/MLIP force constants | `phonons.interfaces.PhononProvider` (TODO) |
+| EasySpin | spectral simulation to fit spin Hamiltonians to measured EPR | F6 → F0 data curation (MATLAB; TODO) |
+| Spinach | large-scale spin dynamics, relaxation theory | F5 coherence stage (TODO) |
+| PyCCE | cluster-correlation expansion for T2 from nuclear spin baths | replaces the toy `SpinBathSensitivity` hook |
+| QuTiP | small open-system dynamics, Lindblad cross-checks | `spin.hamiltonian.to_qutip`, `lindblad_ramsey_qutip` |
+| GRAPE / optimal control | gate times and fidelities under realistic Hamiltonians | `control.interfaces.ControlOptimizer` (stub) |
+| Stim | circuit-level QEC sampling | `qec.stim_adapter` |
+| PyMatching | MWPM decoding | `qec.pymatching_adapter`, `calibrate_toy_model` |
+
+## Phases
+
+1. ✅ Package, typed schemas, configuration, CLI, tests.
+2. ✅ Candidate graphs, toy physics, Pareto (incl. probabilistic), demo, search.
+3. 🟡 Atomistics: CollisionCondition, ASE set-up, ZBL, dataset audits ✅;
+   NequIP/MACE adapters (import-guarded) ✅; implantation simulator ⛔ (stub).
+4. 🟡 Spin: numpy Hamiltonian, transitions, conditional phase ✅; QuTiP
+   cross-check ✅; spin-bath / CCE coherence ⛔.
+5. 🟡 QEC: Stim + PyMatching estimator and calibration ✅ (optional); wiring a
+   Stim stage into the pipeline (median noise model, F5 QEC step) ⛔;
+   code families beyond the rotated surface code ⛔.
+6. ✅ SLURM generation, HPC profile, run records, checkpoint/resume.
+
+## Exact next step: NequIP for N + C60
+
+The existing data in `simulation/nequip/training_data` (parent project) must
+not be used as is. `alphaqchip audit-dataset ... --require-species N
+--close-contact 1.0` reports: `C60_mace_train.xyz` 135 frames, carbon only,
+labels from MACE-MP-0 (an ML potential, not DFT), minimum interatomic distance
+1.09 Å; `C60_val.xyz` one frame at +662 eV/atom with a 2801 eV/Å maximum force
+(inconsistent labels/units); `C60_train.xyz` empty.
+
+1. **Decide the physics scope** of the first potential: neutral N + C60
+   ground-state surface (spin-polarised), explicitly *not* N⁺ charge dynamics
+   (an MLIP cannot represent charge transfer; see `atomistics/interfaces.py`).
+2. **Generate configurations** with `atomistics.interfaces.collision_grid` and
+   `ase_adapter.collision_system`: (a) N@C60 thermal snapshots 300–1500 K;
+   (b) exohedral approaches over hexagon/pentagon/bond/atom sites, 1–6 Å;
+   (c) close contacts down to ~0.6–0.8 Å N–C for the ZBL switching region;
+   (d) frames from short high-energy trajectories run with a cheap potential and
+   then relabelled (active learning via `QueueLabeler`, uncertainty from a
+   NequIP/MACE committee).
+3. **Label with DFT** on CPU nodes (CP2K or Quantum ESPRESSO, spin-polarised
+   PBE-D3 as baseline; spot-check with a hybrid functional); record a
+   `DatasetManifest` (`LabelSource`: code, version, functional, cutoff, spin,
+   charge).
+4. **Write splits** to `$ALPHAQCHIP_DATA/atomistics/nc60/{train,val,test}.extxyz`
+   (`datasets.split_indices`), then audit:
+   `alphaqchip audit-dataset <file> --require-species N C --close-contact 1.0`
+   must report no missing species and close contacts present.
+5. **Write the NequIP training config for the installed version** (≥ 0.7
+   uses Hydra-style configs; species `[C, N]`, cutoff ~5 Å, energy+force loss,
+   ZBL pair term enabled with the option name of that version) at
+   `$ALPHAQCHIP_DATA/atomistics/nc60/nequip_config.yaml`.
+6. **Submit**: `alphaqchip --profile hpc slurm-generate
+   experiment=nequip_fullerene && sbatch $ALPHAQCHIP_RESULTS/slurm/nequip_fullerene.sbatch`.
+7. **Validate before use**: N–C dimer scan vs DFT and vs
+   `short_range.zbl_energy`; energy conservation in NVE MD at the target
+   impact energies; then implement `ImplantationSimulator` (ASE MD with the
+   blended calculator) and label `CollisionResult` outcomes.
+
+## Hierarchical design agent (future)
+
+Interfaces exist (`agents/`): design levels 1–8, `LevelPolicy`,
+`RewardFunction`, `HierarchicalDesignEnvironment`, random baseline. Training an
+RL/tree-search policy is deliberately deferred until the reward signal (the
+evaluation pipeline) is at least partly non-toy; until then NSGA-II and pool
+MOBO are the search baselines.

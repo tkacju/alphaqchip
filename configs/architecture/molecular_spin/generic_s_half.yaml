@@ -1,0 +1,73 @@
+# TOY / NOT EXPERIMENTAL DATA - generic S = 1/2 molecular spin qubit placeholder.
+name: "Generic S=1/2 molecular spin qubit, exchange-coupled (toy)"
+builder: molecular_spin_site
+description: >-
+  Placeholder transition-metal complex diluted in a diamagnetic host; electron
+  spin data qubit, exchange coupling through a linker, thermal initialisation,
+  hypothetical electrical single-shot readout.
+tags: [toy, seed, room_temperature]
+provenance:
+  source_type: toy
+  measurement_basis: unknown
+  notes: "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite"
+params:
+  temperature: "300 K exact"
+  magnetic_field: "0.35 T exact"
+  environment: "diamagnetic isostructural host crystal"
+  molecule:
+    name: "generic S=1/2 complex"
+    formula: "M(L)n (placeholder)"
+    composition: {C: 32, H: 16, N: 8}
+    host_matrix: "diamagnetic isostructural host"
+    linker: "conjugated bridge (placeholder)"
+  data_qubit: electron
+  electron:
+    spin: 0.5
+    g_iso: "1.98 +- 0.01"
+    max_operating_temperature: "400 K x/ 1.2"
+    coherence:
+      reference_temperature: "300 K exact"
+      T1: "10 us x/ 3"
+      T2_star: "0.1 us x/ 3"
+      T2_hahn: "1 us x/ 3"
+  electron_drive:
+    mechanism: microwave
+    rabi_frequency: "20 MHz x/ 1.5"
+    control_error: "1e-3 x/ 3"
+    demonstration: demonstrated_ensemble
+  link:
+    mechanism: exchange
+    strength: "5 MHz x/ 3"
+    distance: "2 nm +- 0.3"
+    control_error: "3e-3 x/ 3"
+    demonstration: proposed
+  initialization:
+    mechanism: thermal
+    duration: "50 us x/ 2"
+    demonstration: demonstrated_ensemble
+  readout:
+    mechanism: electrical_spin_to_charge
+    single_shot: true
+    qnd: false
+    duration: "10 us x/ 3"
+    error: "0.1 x/ 2"
+    demonstration: hypothetical
+  integration:
+    lattice: square
+    connectivity: 4
+    requires_microwave_delivery: true
+  manufacturing:
+    synthesis_yield: "0.7 +- 0.1"
+    placement_precision: "0.3 nm x/ 2"
+    process_complexity: "5 +- 2"
+    deterministic_placement: hypothetical
+  cost_inputs:
+    material_cost_per_cell: "0.1 USD x/ 10"
+    fabrication_cost_per_cell: "0.01 USD x/ 10"
+    control_cost_per_cell: "0.1 USD x/ 10"
+    fixed_infrastructure_cost: "5e5 USD x/ 3"
+    control_power_per_cell: "1e-5 W x/ 10"
+    fixed_power: "2000 W x/ 2"
+  qec:
+    code: rotated_surface
+    distance: 5

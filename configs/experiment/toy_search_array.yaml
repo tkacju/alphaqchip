@@ -1,0 +1,14 @@
+# @package _global_
+# CPU job array: the toy room-temperature search with 10 different seeds.
+experiment:
+  name: toy_search_array
+  description: Toy NSGA-II search replicated over seeds (CPU array job)
+  status: ready
+slurm:
+  job_name: aqc-toy-search
+  cpus_per_task: 2
+  mem: 4G
+  time: "01:00:00"
+  array: "0-9%5"
+  command:
+    - 'alphaqchip --profile hpc search search=toy_room_temperature seed=$((20261003 + SLURM_ARRAY_TASK_ID)) run.name=seed$SLURM_ARRAY_TASK_ID'

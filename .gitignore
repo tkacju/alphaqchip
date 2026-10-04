@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.python-version
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Run outputs (results live in $ALPHAQCHIP_RESULTS; never commit them)
+results/
+scratch/
+outputs/
+multirun/
+*.sbatch
+*.parquet
+*.duckdb
+
+# Large or licensed data (keep data/examples/ small and committed)
+data/*
+!data/examples/
+data/examples/*.extxyz
+*.pth
+*.pt
+*.ckpt
+*.sif
+
+# Local environment
+.env
+.DS_Store

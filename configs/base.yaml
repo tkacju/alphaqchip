@@ -1,0 +1,51 @@
+# AlphaQChip base configuration. Composed through configs/local.yaml or
+# configs/hpc.yaml (select with `alphaqchip --profile hpc ...`).
+# Override anything from the command line, e.g.
+#   alphaqchip evaluate architecture=fullerene/full_15n_c60 temperature=300
+defaults:
+  - architecture: fullerene/full_15n_c60
+  - physics: toy
+  - cost: toy
+  - search: toy_room_temperature
+  - _self_
+
+profile: base
+seed: 20261003
+
+# Operating (scenario) temperature in kelvin, or a string such as '77 K'.
+# null = use the search's scenario temperature, else each architecture's own.
+temperature: null
+
+sampling:
+  n_samples: 256                  # Monte Carlo samples per candidate evaluation
+  unknown_uncertainty_gsd: null   # null: values with unknown uncertainty are used as-is and flagged
+
+paths:
+  data: ${oc.env:ALPHAQCHIP_DATA,data}
+  scratch: ${oc.env:ALPHAQCHIP_SCRATCH,scratch}
+  results: ${oc.env:ALPHAQCHIP_RESULTS,results}
+
+run:
+  name: null
+  write_artifacts: true
+  plot: true
+  resume: null                    # path of a search run directory to resume from its checkpoint
+
+slurm:
+  job_name: alphaqchip
+  partition: ${oc.env:ALPHAQCHIP_SLURM_PARTITION,null}
+  account: ${oc.env:ALPHAQCHIP_SLURM_ACCOUNT,null}
+  qos: null
+  nodes: 1
+  ntasks_per_node: 1
+  cpus_per_task: 4
+  mem: 16G
+  time: "02:00:00"
+  gpus_per_node: 0
+  gpu_type: null                  # leave null unless the cluster requires a GPU model
+  environment:
+    modules: []
+    activate: 'source "$ALPHAQCHIP_VENV/bin/activate"'   # shell variables: no braces (OmegaConf syntax)
+    pre_commands: []
+  container: null                 # e.g. {runtime: apptainer, image: $ALPHAQCHIP_DATA/containers/aqc.sif, binds: [...]}
+  command: []

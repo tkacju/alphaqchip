@@ -1,0 +1,58 @@
+# TOY / NOT EXPERIMENTAL DATA - cryogenic reference: electron spins in Si quantum dots.
+name: "Silicon quantum-dot spin reference at 100 mK (toy)"
+builder: silicon_spin_reference
+description: Electron spins in 28Si/SiGe quantum dots with exchange gates (toy numbers).
+tags: [toy, seed, cryogenic, reference]
+provenance:
+  source_type: toy
+  measurement_basis: unknown
+  notes: "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite"
+params:
+  temperature: "300 K exact"
+  magnetic_field: "0.5 T exact"
+  environment: "dilution refrigerator"
+  stage_temperature: "0.1 K exact"
+  max_operating_temperature: "1.5 K x/ 1.5"
+  device: "Si/SiGe quantum dot"
+  g_iso: "2.0 +- 0.01"
+  silicon29_fraction: 0.0008
+  coherence:
+    reference_temperature: "0.1 K exact"
+    T1: "1 s x/ 3"
+    T2_star: "20 us x/ 2"
+    T2_hahn: "100 us x/ 2"
+  single_qubit: {mechanism: edsr, duration: "100 ns x/ 1.5", error: "1e-3 x/ 2", demonstration: demonstrated_single}
+  link:
+    mechanism: exchange
+    strength: "10 MHz x/ 2"
+    duration: "100 ns x/ 1.5"
+    error: "5e-3 x/ 2"
+    demonstration: demonstrated_single
+  initialization: {mechanism: measurement_feedback, duration: "10 us x/ 2", error: "1e-2 x/ 2", demonstration: demonstrated_single}
+  readout:
+    mechanism: electrical_spin_to_charge
+    single_shot: true
+    qnd: false
+    duration: "10 us x/ 2"
+    error: "1e-2 x/ 2"
+    demonstration: demonstrated_single
+  integration:
+    lattice: square
+    cell_pitch: "100 nm +- 10"
+    connectivity: 4
+    requires_microwave_delivery: true
+  manufacturing:
+    device_yield: "0.8 +- 0.1"
+    process_complexity: "7 +- 2"
+    deterministic_placement: demonstrated_single
+  cost_inputs:
+    material_cost_per_cell: "1 USD x/ 3"
+    fabrication_cost_per_cell: "100 USD x/ 3"
+    control_cost_per_cell: "5000 USD x/ 3"
+    fixed_infrastructure_cost: "2e6 USD x/ 2"
+    control_power_per_cell: "20 W x/ 3"
+    fixed_power: "5000 W x/ 2"
+    heat_load_per_cell: "1e-7 W x/ 10"
+  qec:
+    code: rotated_surface
+    distance: 5

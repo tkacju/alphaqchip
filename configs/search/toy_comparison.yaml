@@ -1,0 +1,25 @@
+# TOY demonstration: compare seed architectures across code distances.
+# Every number comes from toy seed files -> TOY / NOT EXPERIMENTAL DATA.
+defaults:
+  - /common/objectives@_here_
+  - /common/room_temperature_constraints@_here_
+  - _self_
+
+name: toy_comparison
+description: >-
+  Seed architectures (15N@C60, P@C60, SiC V_Si, NV-like, hybrids, superconducting
+  reference) evaluated at several surface-code distances. The cryogenic
+  reference is included as a pipeline sanity check and violates the 300 K
+  constraint by design.
+strategy: seed_grid
+scenario_temperature: null        # each architecture at its own operating temperature
+seeds:
+  - fullerene/full_15n_c60
+  - fullerene/full_p_c60
+  - sic/sic_vsi
+  - diamond/nv_like
+  - hybrid/fullerene_sic
+  - hybrid/spin_photonic_sic
+  - reference/superconducting_transmon
+distances: [3, 5, 7, 11, 15, 21, 25]
+keep_samples: true

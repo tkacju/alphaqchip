@@ -1,0 +1,81 @@
+# Physics contracts
+
+What each number means, which relations are real, which are toy, and the
+conventions every new evaluator must follow.
+
+## Conventions
+
+* **Frequencies are cycles per second (Hz).** Never store angular frequency;
+  the unit layer rejects `rad`, `cycle`, `turn` and `deg` tokens because pint
+  would silently convert `rad/s` to `Hz` with the wrong 2π. Hamiltonians are
+  H/h in Hz; a coupling J in Hz gives a CZ in t = 1/(2|J|).
+* **Gate errors are average gate infidelities.** Readout errors are assignment
+  errors; initialisation errors are preparation errors; idle errors are total
+  Pauli error probabilities per QEC round.
+* **Nominal values:** mean (normal), median (lognormal, empirical), nominal
+  point (uniform), value (exact). Use lognormal for quantities spanning orders
+  of magnitude (T2, costs, error rates).
+* **Explicit beats derived:** if an operation states `error`/`duration`, the
+  evaluator uses it (except thermal initialisation, which always follows
+  Boltzmann statistics).
+* **Temperature:** `conditions.temperature` is the operating (scenario)
+  temperature; components on their own stage (`thermal_stage`, e.g. SNSPDs,
+  transmons) keep it. Hard constraint `no_cryogenics`: every stage ≥ 250 K
+  (thermoelectric cooling allowed). Use 295 K for strictly ambient operation.
+
+## Real relations used by the toy pipeline (verified in tests)
+
+| relation | module |
+|---|---|
+| thermal polarisation P = tanh(hf / 2kT); preparation error (1−P)/2 | `device.initialization` |
+| point-dipole e–e coupling (μ0/4π) g1 g2 μB² (1−3cos²θ)/(h r³) ≈ 52 MHz at 1 nm | `spin.tensors` |
+| Pauli-twirled amplitude + phase damping; T2 ≤ 2 T1 | `spin.noise`, `spin.coherence` |
+| coherence-limited average infidelity (independent qubits, r = d/(d+1)·p) | `control.gates` |
+| depolarising parameter for Stim (3r/2, 5r/4) | `control.gates` |
+| Poisson threshold readout, repetitive (summed-count) readout | `device.readout` |
+| Gaussian placement yield erf(tol·pitch / (√2 σ)) | `cost.manufacturing` |
+| Carnot minimum work Q (T_hot − T_cold)/T_cold | `cost.device_cost` |
+| rotated surface code: 2d² − 1 qubits per logical memory | `qec.logical_qubit` |
+| spin operators, Zeeman/hyperfine/ZFS/dipolar Hamiltonians (exact linear algebra) | `spin.hamiltonian` |
+| ZBL universal screened-Coulomb potential | `atomistics.short_range` |
+| nuclear spins, γ, natural abundances (IUPAC tables) | `materials.isotopes` |
+
+Physical constants come from `scipy.constants` (CODATA).
+
+## Toy rules (placeholders - replace before drawing conclusions)
+
+| rule | where | replacement |
+|---|---|---|
+| errors along a cell sequence compose as 1 − Π(1 − e) and durations add | `toy.cell_noise` | compiled syndrome circuits per architecture; control optimisation (GRAPE) |
+| QEC round = reset + 2·t_1q + 4·t_2q + measurement (sequential) | `toy.cell_noise` | architecture-specific schedules with parallelism |
+| effective error p_eff = weighted sum of circuit errors (weights sum to 1) | `qec.noise_model` | Stim + PyMatching on the full circuit noise model |
+| p_L = 0.1 (p_eff / 0.01)^((d+1)/2), capped at 0.5 | `qec.logical_qubit` | calibrated fits (`calibrate_toy_model`) or direct simulation; code-specific models (XZZX, fusion-based, qLDPC) |
+| T1 ∝ T^−n extrapolation; uncertainty inflation without a model | `toy.spin_physics` | phonon/spin-phonon models (F2–F5) |
+| spin-bath scaling Γ2 = Γ2,ref [(1−f) + f (c/c_ref)^α] | `toy.spin_physics` | cluster-correlation expansion (PyCCE) |
+| leakage folded into depolarising noise; erasures down-weighted | `toy.cell_noise` | leakage-aware / erasure-aware decoding |
+| cooling classes, costs, power, complexity score | `configs/cost/toy.yaml`, `toy.cost` | sourced engineering cost models |
+| electron–nuclear CNOT duration = factor / |A| | `toy.gates` | optimal-control pulses |
+
+## Diagnostic metrics (not quality scores)
+
+Configured in `physics.metrics`; definitions in `spin.coherence.COHERENCE_METRICS`:
+
+* `Q_2q = T2_eff(ancilla) / t_2q`
+* `J_over_Gamma2 = |J| · T2` (J in Hz, Γ2 = 1/T2: coupling cycles per T2)
+* `T2_over_t1q`, `T2_over_t2q`, `T2_memory_over_round`
+
+`noise.contribution.*` decompose the toy p_eff; the report names the
+dominant contribution so bottlenecks are visible.
+
+## Data honesty rules
+
+* Seed files declare `provenance: {source_type: toy}`; any value with a real
+  origin must say `source: literature` (reference mandatory) or
+  `source: heuristic` with its derivation in `notes`.
+* Ensemble vs. single-system: provenance carries `measurement_basis`. QEC needs
+  single-shot readout of single systems (`single_shot_readout` constraint).
+* Unknown uncertainty is allowed but flagged; set
+  `sampling.unknown_uncertainty_gsd` to sample it as a wide lognormal.
+* Search variables marked "requirement exploration" set *target* values; their
+  provenance is `design_choice`, and the report lists their ranges on the
+  feasible front so they are never mistaken for achieved properties.

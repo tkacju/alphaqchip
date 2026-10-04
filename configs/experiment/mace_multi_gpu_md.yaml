@@ -1,0 +1,20 @@
+# @package _global_
+# Multi-GPU template: one node, 4 GPUs, one task per GPU (e.g. independent MD
+# replicas of N@C60 with a MACE model). Placeholder until the MD driver exists.
+experiment:
+  name: mace_multi_gpu_md
+  description: Multi-GPU MD replicas with a MACE potential (template)
+  status: placeholder
+  notes:
+    - "the per-replica MD driver is not implemented yet (see docs/roadmap.md, Phonons / MD)"
+slurm:
+  job_name: aqc-mace-md
+  nodes: 1
+  ntasks_per_node: 4
+  cpus_per_task: 8
+  mem: 128G
+  time: "12:00:00"
+  gpus_per_node: 4
+  extra_directives: ["--gpus-per-task=1"]
+  command:
+    - 'python -c "import os; print(\"replica\", os.environ.get(\"SLURM_PROCID\"), \"gpu\", os.environ.get(\"CUDA_VISIBLE_DEVICES\"))"'

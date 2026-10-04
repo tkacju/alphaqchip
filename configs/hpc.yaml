@@ -1,0 +1,26 @@
+# Supercomputer profile. Paths MUST come from the environment (fail fast):
+#   export ALPHAQCHIP_DATA=/project/<allocation>/alphaqchip/data
+#   export ALPHAQCHIP_SCRATCH=/scratch/$USER/alphaqchip
+#   export ALPHAQCHIP_RESULTS=/project/<allocation>/alphaqchip/results
+#   export ALPHAQCHIP_VENV=/project/<allocation>/envs/alphaqchip
+# Optional: ALPHAQCHIP_SLURM_PARTITION, ALPHAQCHIP_SLURM_ACCOUNT.
+defaults:
+  - base
+  - _self_
+  - experiment: null
+
+profile: hpc
+sampling:
+  n_samples: 4096
+paths:
+  data: ${oc.env:ALPHAQCHIP_DATA}
+  scratch: ${oc.env:ALPHAQCHIP_SCRATCH}
+  results: ${oc.env:ALPHAQCHIP_RESULTS}
+run:
+  plot: false
+physics:
+  early_stop: true                # skip later (expensive) stages once a hard constraint fails
+slurm:
+  cpus_per_task: 8
+  mem: 32G
+  time: "08:00:00"

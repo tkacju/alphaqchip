@@ -1,0 +1,38 @@
+# TOY cost model assumptions. No number here is sourced; every one is a
+# placeholder with a wide lognormal spread. Replace before any cost claim
+# (see the project learning 2026-09-28 "TSGP hardware cost boundary").
+provenance:
+  source_type: toy
+  notes: "toy cost assumption - not sourced"
+hot_side_temperature_K: 300.0
+distance_source: fixed          # fixed: the candidate's code distance; required: distance meeting the target
+missing_input_policy: nan       # nan: undefined cost if an input is missing; zero: optimistic
+complexity_per_material_kind: 0.5
+complexity_placement_penalty_per_rank: 1.0
+assume_reconfigurable_yield: true
+cooling_classes:
+  - name: dilution_refrigerator
+    min_stage_temperature_K: 0.0
+    fixed_cost: "1.5e6 USD x/ 2"
+    fixed_power: "25000 W x/ 1.5"
+    carnot_fraction: 0.001
+  - name: pulse_tube_4K
+    min_stage_temperature_K: 2.0
+    fixed_cost: "1.5e5 USD x/ 2"
+    fixed_power: "10000 W x/ 1.5"
+    carnot_fraction: 0.01
+  - name: cryocooler_77K
+    min_stage_temperature_K: 50.0
+    fixed_cost: "3e4 USD x/ 2"
+    fixed_power: "3000 W x/ 2"
+    carnot_fraction: 0.1
+  - name: thermoelectric
+    min_stage_temperature_K: 230.0
+    fixed_cost: "2000 USD x/ 3"
+    fixed_power: "200 W x/ 3"
+    carnot_fraction: 0.05
+  - name: ambient
+    min_stage_temperature_K: 290.0
+    fixed_cost: "0 USD exact"
+    fixed_power: "0 W exact"
+    carnot_fraction: 1.0

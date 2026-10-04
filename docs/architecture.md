@@ -1,0 +1,104 @@
+# Software architecture
+
+## Design principles
+
+1. **Every number is an `Estimate`**: value + unit (pint-validated) +
+   uncertainty (exact, normal, lognormal, uniform, empirical, *explicitly
+   unknown*) + provenance (source type, fidelity, simulator/version, reference,
+   measurement basis, conditions).
+2. **Toy taint cannot be laundered.** Any output computed from a toy input, or
+   by a toy model, is flagged `contains_toy`; reports, Parquet rows and plots
+   carry `TOY / NOT EXPERIMENTAL DATA`.
+3. **Fidelity is the weakest link.** A derived quantity inherits the lowest
+   fidelity of its (non-neutral) inputs. Physical constants and design choices
+   are neutral.
+4. **Candidates are graphs**, not flat records, so hybrids are first class.
+5. **Evaluators are swappable stages** ordered by capability tags; a
+   higher-fidelity stage replaces a toy one without touching the rest.
+6. **Optional dependencies stay optional**: the base install has no torch, no
+   simulators and no GPU requirement.
+
+## Data flow
+
+```
+configs/architecture/*.yaml ──► ArchitectureConfig ──► builder ──► Candidate (graph)
+                                    ▲ overrides (search genome)
+SearchSpace ── Genome ──────────────┘
+
+Candidate ──► Pipeline (DAG of stages, one shared Monte Carlo context)
+   prefilter ─► spin_physics ─► couplings ─► gates ─► cell_noise ─► surface_code ─► cost
+              ▲ inputs sampled once per key (common random numbers per physical design)
+   ──► CandidateEvaluation (outputs: Estimates; objectives; constraint outcomes;
+                            feasible; contains_toy; min_fidelity; flags)
+
+Evaluations ──► objectives (minimisation space) ──► constrained ranks, Pareto,
+                P(non-dominated) from joint MC samples ──► reports, Parquet, plots
+```
+
+## The candidate graph
+
+A `Candidate` describes **one unit cell**:
+
+| element | meaning |
+|---|---|
+| `materials` | what components are made of (`MaterialSpec` union over `kind`) |
+| `components` | nodes: electron/nuclear spins, photons, transmons, detectors, couplers; each with optional spin + coherence data, a `max_operating_temperature` and an optional fixed `thermal_stage` |
+| `couplings` | edges: hyperfine, dipolar, exchange, optical (heralded), microwave bus; `intercell=True` edges connect to the neighbouring cell |
+| `operations` | gates, heralded entanglement, initialisation, readout; explicit numbers win over derived ones |
+| `cell` | `QuantumCell`: which component holds the data and which operation sequences realise the QEC primitives (1q gate, 2q gate, measurement, reset) |
+| integration, manufacturing, cost inputs, error budget, QEC spec | everything else the evaluators need |
+
+`graph.tile(candidate, nx, ny)` resolves intercell edges into a chip-level
+networkx graph (the object a placement/topology agent would act on);
+`graph.features.graph_to_arrays` gives GNN-ready arrays; `graph.pyg.to_pyg`
+converts to PyTorch Geometric when installed.
+
+Hybrids are built from `Subsystem`s (`candidates.hybrid`): each part is
+namespaced (`f.e`, `v.e`), merged with collision checks, then joined with
+interface couplings/operations.
+
+## Evaluators
+
+Protocol (`evaluation.interfaces.Evaluator`): `name`, `version`, `fidelity`,
+`is_toy`, `requires`/`provides` capability tags, `estimated_compute_cost()`,
+`run(ctx)` (inside a pipeline) and `evaluate(candidate, upstream)` (stand-alone,
+returns an `EvaluationResult` with Estimates).
+
+With `physics.early_stop: true` (HPC profile) the pipeline stops after the
+first stage that makes a hard constraint fail, so expensive stages are not run
+for candidates already known to be infeasible.
+
+## Search and learning
+
+* `optimization.search_space`: mixed conditional genomes (family + variables
+  addressing builder parameters by dotted path, tagged with design levels).
+* `optimization.evolutionary.NSGA2`: constrained NSGA-II (Deb's rules),
+  checkpointed every generation, exactly resumable.
+* `optimization.bayesian.PoolMOBO`: ParEGO-style random Chebyshev
+  scalarisation with bootstrap-ensemble surrogates and EI/LCB/uncertainty
+  acquisition over a sampled pool.
+* `workflows.active_learning`: generic loop with synchronous labellers (toy
+  pipeline) and a queue labeller for asynchronous backends (DFT, NequIP data
+  generation, experiments).
+* `agents`: hierarchical design levels, policy/reward protocols, an episode
+  environment and a random baseline policy.
+
+## Configuration
+
+Hydra compose API inside an argparse CLI (`config.py`): Hydra-style overrides
+without Hydra taking over the working directory or argv. Composition order:
+base groups → base → profile (`local`/`hpc`) → experiment → command line.
+The resolved config is validated into pydantic models and hashed into every
+run record.
+
+## Package dependency direction
+
+```
+core ◄─ candidates ◄─ architectures ◄─ config ◄─ workflows ◄─ cli
+  ▲          ▲              ▲
+  │      materials          │
+spin, device, control, qec, cost ◄─ evaluation ◄─ optimization, surrogate, agents
+```
+
+`core` never imports from higher layers; optional third-party imports happen
+inside functions.

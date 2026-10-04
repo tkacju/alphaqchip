@@ -1,0 +1,56 @@
+# Primary search (TOY): constrained NSGA-II over 300 K families.
+# Variables marked "requirement exploration" set *target* values (what an
+# interface would need to achieve); they are design targets, not properties.
+defaults:
+  - /common/objectives@_here_
+  - /common/room_temperature_constraints@_here_
+  - _self_
+
+name: toy_room_temperature
+description: NSGA-II over room-temperature families with toy physics (F0).
+strategy: nsga2
+scenario_temperature: 300
+population_size: 24
+generations: 20
+mutation_rate: 0.3
+crossover_rate: 0.9
+keep_samples: true
+space:
+  family_switch_rate: 0.05
+  families:
+    - architecture: fullerene/full_15n_c60
+      variables:
+        - {kind: float, path: cage_carbon13_fraction, low: 1.0e-4, high: 0.0107, log: true, level: 1}
+        - {kind: float, path: link.distance, low: 0.9, high: 3.0, unit: nm, level: 5}
+        - {kind: int, path: qec.distance, low: 3, high: 25, step: 2, level: 7}
+    - architecture: diamond/nv_like
+      variables:
+        - {kind: categorical, path: data_qubit, choices: [electron, nuclear], level: 2}
+        - {kind: float, path: link.distance, low: 3.0, high: 30.0, unit: nm, log: true, level: 5}
+        - {kind: categorical, path: readout.photon_counting.repetitions, choices: [500, 2000, 5000, 20000], level: 3}
+        - {kind: int, path: qec.distance, low: 3, high: 25, step: 2, level: 7}
+    - architecture: sic/sic_vsi
+      variables:
+        - {kind: categorical, path: data_qubit, choices: [electron, nuclear], level: 2}
+        - {kind: float, path: link.distance, low: 3.0, high: 30.0, unit: nm, log: true, level: 5}
+        - {kind: int, path: qec.distance, low: 3, high: 25, step: 2, level: 7}
+    - architecture: hybrid/fullerene_sic
+      variables:
+        - {kind: float, path: interface.distance, low: 1.5, high: 6.0, unit: nm, level: 5}
+        - {kind: float, path: interface_defect.initialization.error, low: 1.0e-4, high: 0.2, log: true, level: 3,
+           description: "requirement exploration: target interface initialisation error"}
+        - {kind: float, path: interface_defect.readout.error, low: 1.0e-4, high: 0.2, log: true, level: 3,
+           description: "requirement exploration: target interface readout error"}
+        - {kind: float, path: fullerene.nuclear.coherence.T1, low: 10.0, high: 10000.0, unit: ms, log: true, level: 1,
+           description: "requirement exploration: target 15N memory T1 at 300 K"}
+        - {kind: float, path: fullerene.nuclear.coherence.T2_hahn, low: 1.0, high: 10000.0, unit: ms, log: true, level: 1,
+           description: "requirement exploration: target 15N memory T2 at 300 K"}
+        - {kind: float, path: fullerene.en_gate.control_error, low: 1.0e-5, high: 1.0e-2, log: true, level: 6,
+           description: "requirement exploration: target electron-nuclear gate control error"}
+        - {kind: float, path: fullerene.link.control_error, low: 1.0e-5, high: 1.0e-2, log: true, level: 6,
+           description: "requirement exploration: target fullerene-fullerene gate control error"}
+        - {kind: float, path: fullerene.electron.coherence.T2_hahn, low: 1.0, high: 200.0, unit: us, log: true, level: 1,
+           description: "requirement exploration: target fullerene electron T2 (capped at 2 T1)"}
+        - {kind: float, path: interface_defect.electron.coherence.T2_hahn, low: 1.0, high: 200.0, unit: us, log: true,
+           level: 1, description: "requirement exploration: target interface-defect T2 (capped at 2 T1)"}
+        - {kind: int, path: qec.distance, low: 3, high: 25, step: 2, level: 7}

@@ -1,0 +1,17 @@
+# TOY / NOT EXPERIMENTAL DATA - as generic_spad but with superconducting nanowire
+# detectors on a 2.5 K stage: better detection, violates the no-cryogenics constraint.
+defaults:
+  - photonic/generic_spad@_here_
+  - _self_
+name: "Photonic qubits, fusion entangling, SNSPD detectors at 2.5 K (toy)"
+params:
+  detector:
+    detector_type: snspd
+    stage_temperature: "2.5 K exact"
+    max_operating_temperature: "4 K x/ 1.2"
+    detection_efficiency: "0.95 +- 0.02"
+    dark_count_rate: "10 Hz x/ 3"
+  detection:
+    error: "0.05 +- 0.02"
+  cost_inputs:
+    heat_load_per_cell: "1e-6 W x/ 10"

@@ -1,0 +1,9 @@
+# TOY / NOT EXPERIMENTAL DATA - variant of full_15n_c60 with a 14N (I = 1) nucleus.
+# Nuclear spin and gyromagnetic ratio come from the isotope table (real data).
+defaults:
+  - fullerene/full_15n_c60@_here_
+  - _self_
+name: "14N@C60 - nuclear memory + electron ancilla (toy)"
+params:
+  endohedral: {element: N, mass_number: 14}
+  hyperfine: "15.9 MHz +- 1"

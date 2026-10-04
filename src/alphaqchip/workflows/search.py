@@ -1,0 +1,408 @@
+"""Search workflow: ``alphaqchip search search=<name>`` (and ``alphaqchip demo``).
+
+Strategies
+----------
+``seed_grid``  evaluate listed architecture seeds over a list of code distances
+               (the toy comparison / demonstration)
+``nsga2``      constrained multi-objective evolutionary search, checkpointed
+               after every generation and resumable (``run.resume=<run dir>``)
+``mobo``       pool-based multi-objective Bayesian optimisation
+``random``     random search (baseline)
+
+Outputs per run directory: ``evaluations.parquet`` (every evaluated point),
+``pareto.parquet`` (final set with ranks and Pareto probabilities),
+``candidates.jsonl`` (full candidate graphs of the final set), ``report.txt``,
+``tradeoff_*.png`` (if matplotlib is installed), ``checkpoint.json`` (nsga2)
+and ``run_record.json`` (written by the CLI).
+"""
+
+from __future__ import annotations
+
+import logging
+from collections.abc import Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import numpy.typing as npt
+
+from alphaqchip.architectures import ArchitectureConfig, build_candidate
+from alphaqchip.config import AppConfig, ConfigError, load_architecture
+from alphaqchip.core.models import Candidate
+from alphaqchip.data.checkpoint import (
+    CHECKPOINT_NAME,
+    load_checkpoint,
+    rng_from_state,
+    rng_state,
+    save_checkpoint,
+)
+from alphaqchip.data.schemas import evaluation_row
+from alphaqchip.data.store import RunStore
+from alphaqchip.evaluation.interfaces import CandidateEvaluation
+from alphaqchip.optimization.bayesian import PoolMOBO
+from alphaqchip.optimization.evolutionary import NSGA2, EvaluatedPoint
+from alphaqchip.optimization.objectives import Objective, objective_samples, primary
+from alphaqchip.optimization.pareto import (
+    constrained_ranks,
+    pareto_mask,
+    pareto_membership_probability,
+)
+from alphaqchip.optimization.search_space import (
+    CategoricalVariable,
+    FamilySpace,
+    Genome,
+    SearchSpace,
+    Variable,
+)
+from alphaqchip.reporting import comparison_report, plot_tradeoff
+from alphaqchip.workflows.evaluate_candidate import build_pipeline
+
+log = logging.getLogger(__name__)
+
+FloatArray = npt.NDArray[np.float64]
+INVALID_VIOLATION = 1e6
+
+
+@dataclass
+class SearchOutcome:
+    points: list[EvaluatedPoint]
+    final: list[EvaluatedPoint]
+    objectives: list[Objective]
+    ranks: npt.NDArray[np.int64]
+    pareto_feasible: npt.NDArray[np.bool_]
+    pareto_unconstrained: npt.NDArray[np.bool_]
+    p_nondominated: FloatArray | None
+    report: str = ""
+    artifacts: dict[str, str] = field(default_factory=dict)
+
+    @property
+    def evaluations(self) -> list[CandidateEvaluation]:
+        return [p.evaluation for p in self.final if p.evaluation is not None]
+
+    @property
+    def contains_toy(self) -> bool:
+        return any(e.contains_toy for e in self.evaluations)
+
+
+class SearchRunner:
+    def __init__(
+        self,
+        cfg: AppConfig,
+        *,
+        profile: str = "local",
+        config_dir: str | Path | None = None,
+        store: RunStore | None = None,
+    ) -> None:
+        self.cfg = cfg
+        self.search = cfg.search
+        self.profile = profile
+        self.config_dir = config_dir
+        self.store = store
+        self.all_objectives = list(self.search.objectives)
+        self.objectives = primary(self.all_objectives)  # define the Pareto front
+        self.pipeline = build_pipeline(cfg.physics, cfg.cost)
+        self.n_samples = self.search.n_samples or cfg.sampling.n_samples
+        self.temperature = cfg.scenario_temperature()
+        self.space = self._make_space()
+        self._architectures: dict[int, ArchitectureConfig] = {}
+
+    # ---------------------------------------------------------------- setup
+    def _make_space(self) -> SearchSpace:
+        s = self.search
+        if s.strategy == "seed_grid":
+            if not s.seeds:
+                raise ConfigError("seed_grid search needs 'seeds'")
+            variables: list[Variable] = (
+                [CategoricalVariable(path="qec.distance", choices=list(s.distances))]
+                if s.distances
+                else []
+            )
+            return SearchSpace(
+                families=[FamilySpace(architecture=a, variables=variables) for a in s.seeds]
+            )
+        if s.space is None:
+            raise ConfigError(f"strategy {s.strategy!r} needs a 'space'")
+        return s.space
+
+    def architecture(self, family: int) -> ArchitectureConfig:
+        if family not in self._architectures:
+            option = self.space.families[family].architecture
+            self._architectures[family] = load_architecture(option, self.profile, self.config_dir)
+        return self._architectures[family]
+
+    def candidate(self, genome: Genome) -> Candidate:
+        return build_candidate(
+            self.architecture(genome.family),
+            overrides=self.space.overrides(genome),
+            temperature=self.temperature,
+            parents=genome.parents,
+        )
+
+    # ------------------------------------------------------------ evaluation
+    def evaluate_genomes(self, genomes: Sequence[Genome], generation: int) -> list[EvaluatedPoint]:
+        points = []
+        for genome in genomes:
+            try:
+                cand = self.candidate(genome)
+            except ValueError as exc:
+                log.warning("invalid genome %s: %s", genome.values, exc)
+                points.append(
+                    EvaluatedPoint(
+                        genome,
+                        "invalid",
+                        np.full(len(self.objectives), np.inf),
+                        INVALID_VIOLATION,
+                        False,
+                        generation,
+                    )
+                )
+                continue
+            ev = self.pipeline.evaluate(
+                cand,
+                n_samples=self.n_samples,
+                seed=self.cfg.seed,
+                objectives=self.all_objectives,
+                constraints=self.search.constraints,
+                unknown_gsd=self.cfg.sampling.unknown_uncertainty_gsd,
+                keep_samples=self.search.keep_samples,
+            )
+            F = np.array([float(o.transform(o.value(ev))) for o in self.objectives])
+            points.append(
+                EvaluatedPoint(genome, cand.id, F, ev.total_violation, ev.feasible, generation, ev)
+            )
+        return points
+
+    def _ensure_evaluations(self, points: list[EvaluatedPoint]) -> list[EvaluatedPoint]:
+        """Re-evaluate restored points (checkpoints keep summaries only); deterministic."""
+        missing = [p for p in points if p.evaluation is None and p.candidate_id != "invalid"]
+        if missing:
+            fresh = {
+                p.genome.key: p for p in self.evaluate_genomes([p.genome for p in missing], -1)
+            }
+            points = [fresh.get(p.genome.key, p) if p.evaluation is None else p for p in points]
+        return points
+
+    # ------------------------------------------------------------ strategies
+    def run(self) -> SearchOutcome:
+        strategy = self.search.strategy
+        rng = np.random.default_rng(self.cfg.seed)
+        if strategy == "seed_grid":
+            genomes = self._grid_genomes()
+            points = self.evaluate_genomes(genomes, 0)
+            return self.summarize(points, points)
+        if strategy == "random":
+            genomes = [self.space.sample(rng) for _ in range(self.search.budget)]
+            unique = list({g.key: g for g in genomes}.values())
+            points = self.evaluate_genomes(unique, 0)
+            return self.summarize(points, points)
+        if strategy == "mobo":
+            mobo = PoolMOBO(
+                self.space,
+                self.evaluate_genomes,
+                rng=rng,
+                acquisition=self.search.acquisition,
+                pool_size=self.search.pool_size,
+                batch_size=self.search.batch_size,
+                n_initial=self.search.n_initial,
+                n_members=self.search.ensemble_members,
+            )
+            archive = mobo.run(self.search.iterations)
+            return self.summarize(archive, archive)
+        return self._run_nsga2(rng)
+
+    def _grid_genomes(self) -> list[Genome]:
+        genomes = []
+        for index, fam in enumerate(self.space.families):
+            if fam.variables:
+                var = fam.variables[0]
+                assert isinstance(var, CategoricalVariable)
+                genomes += [Genome(family=index, values={var.path: c}) for c in var.choices]
+            else:
+                genomes.append(Genome(family=index, values={}))
+        return genomes
+
+    def _checkpoint_path(self) -> Path | None:
+        return None if self.store is None else self.store.path / CHECKPOINT_NAME
+
+    def _run_nsga2(self, rng: np.random.Generator) -> SearchOutcome:
+        ckpt_path = self._checkpoint_path()
+
+        def on_generation(
+            gen: int,
+            population: list[EvaluatedPoint],
+            archive: list[EvaluatedPoint],
+            state_rng: np.random.Generator,
+        ) -> None:
+            log.info(
+                "generation %d: %d evaluated, %d feasible in population",
+                gen,
+                len(archive),
+                sum(p.feasible for p in population),
+            )
+            if ckpt_path is not None:
+                save_checkpoint(
+                    ckpt_path,
+                    {
+                        "generation": gen,
+                        "rng": rng_state(state_rng),
+                        "population": [p.genome.key for p in population],
+                        "archive": [p.to_record() for p in archive],
+                        "search": self.search.name,
+                    },
+                )
+
+        start, population = 0, None
+        engine = NSGA2(
+            self.space,
+            self.evaluate_genomes,
+            population_size=self.search.population_size,
+            rng=rng,
+            crossover_rate=self.search.crossover_rate,
+            mutation_rate=self.search.mutation_rate,
+            on_generation=on_generation,
+        )
+        if self.cfg.run.resume:
+            state = load_checkpoint(Path(self.cfg.run.resume) / CHECKPOINT_NAME)
+            if state.get("search") != self.search.name:
+                raise ConfigError(f"checkpoint belongs to search {state.get('search')!r}")
+            archive = [EvaluatedPoint.from_record(r) for r in state["archive"]]
+            engine.restore(archive)
+            engine.rng = rng_from_state(state["rng"])
+            by_key = {p.genome.key: p for p in archive}
+            population = [by_key[k] for k in state["population"]]
+            start = int(state["generation"])
+            log.info("resuming from generation %d (%d archived points)", start, len(archive))
+        population = engine.run(
+            self.search.generations, population=population, start_generation=start
+        )
+        return self.summarize(engine.archive, population)
+
+    # --------------------------------------------------------------- summary
+    def summarize(self, points: list[EvaluatedPoint], final: list[EvaluatedPoint]) -> SearchOutcome:
+        final = self._ensure_evaluations(list(final))
+        F = np.array([p.F for p in final]) if final else np.zeros((0, len(self.objectives)))
+        violation = np.array([p.violation for p in final])
+        ranks = constrained_ranks(F, violation) if final else np.zeros(0, dtype=np.int64)
+        feasible = np.array([p.feasible for p in final], dtype=bool)
+        pareto_feasible = (ranks == 0) & feasible
+        pareto_all = pareto_mask(F) if final else np.zeros(0, dtype=bool)
+        evaluations = [p.evaluation for p in final]
+        p_nd = None
+        if all(e is not None for e in evaluations) and final:
+            samples = objective_samples([e for e in evaluations if e is not None], self.objectives)
+            if samples is not None:
+                p_nd = pareto_membership_probability(samples, feasible)
+        return SearchOutcome(
+            points, final, self.objectives, ranks, pareto_feasible, pareto_all, p_nd
+        )
+
+    # ------------------------------------------------------------- artifacts
+    def front_variables_section(self, outcome: SearchOutcome) -> str:
+        """Ranges of search variables on the feasible front (shows requirement targets)."""
+        front = [p for i, p in enumerate(outcome.final) if outcome.pareto_feasible[i]]
+        if not front or self.search.strategy == "seed_grid":
+            return ""
+        lines = [
+            "",
+            "Search variables on the feasible Pareto front (min - max). Variables described as",
+            "'requirement exploration' are TARGET values a design would need, "
+            "not achieved properties:",
+        ]
+        for fam_index in sorted({p.genome.family for p in front}):
+            fam = self.space.families[fam_index]
+            members = [p for p in front if p.genome.family == fam_index]
+            lines.append(f"  family {fam.architecture} ({len(members)} points):")
+            for var in fam.variables:
+                values = [p.genome.values[var.path] for p in members]
+                if all(isinstance(v, int | float) and not isinstance(v, bool) for v in values):
+                    unit = f" {getattr(var, 'unit', None) or ''}".rstrip()
+                    span = f"{min(values):.3g} - {max(values):.3g}{unit}"
+                else:
+                    span = ", ".join(sorted({str(v) for v in values}))
+                note = f"  [{var.description}]" if var.description else ""
+                lines.append(f"    {var.path}: {span}{note}")
+        return "\n".join(lines)
+
+    def write(self, outcome: SearchOutcome, *, plot: bool = True) -> SearchOutcome:
+        evaluations = outcome.evaluations
+        title = (
+            f"Search '{self.search.name}' ({self.search.strategy}), {len(outcome.final)} candidates"
+        )
+        outcome.report = (
+            comparison_report(
+                evaluations,
+                self.objectives,
+                ranks=[int(r) for r in outcome.ranks],
+                pareto_feasible=[bool(x) for x in outcome.pareto_feasible],
+                pareto_unconstrained=[bool(x) for x in outcome.pareto_unconstrained],
+                p_nondominated=None
+                if outcome.p_nondominated is None
+                else [float(x) for x in outcome.p_nondominated],
+                title=title,
+            )
+            if len(evaluations) == len(outcome.final)
+            else title
+        )
+        outcome.report += self.front_variables_section(outcome)
+        if self.store is None:
+            return outcome
+        store = self.store
+        final_keys = {p.genome.key: i for i, p in enumerate(outcome.final)}
+        rows = []
+        for p in outcome.points:
+            if p.evaluation is None:
+                continue
+            extra: dict[str, Any] = {
+                "generation": p.generation,
+                "genome_key": p.genome.key,
+                "architecture_option": self.space.families[p.genome.family].architecture,
+                **{f"var.{k}": v for k, v in p.genome.values.items()},
+            }
+            i = final_keys.get(p.genome.key)
+            extra["in_final_set"] = i is not None
+            rows.append(evaluation_row(p.evaluation, self.all_objectives, extra))
+        outcome.artifacts["evaluations"] = str(store.write_table("evaluations.parquet", rows))
+        pareto_rows = []
+        for i, p in enumerate(outcome.final):
+            if p.evaluation is None:
+                continue
+            pareto_rows.append(
+                evaluation_row(
+                    p.evaluation,
+                    self.all_objectives,
+                    {
+                        "rank": int(outcome.ranks[i]),
+                        "pareto_feasible": bool(outcome.pareto_feasible[i]),
+                        "pareto_unconstrained": bool(outcome.pareto_unconstrained[i]),
+                        "p_nondominated": None
+                        if outcome.p_nondominated is None
+                        else float(outcome.p_nondominated[i]),
+                        "architecture_option": self.space.families[p.genome.family].architecture,
+                        **{f"var.{k}": v for k, v in p.genome.values.items()},
+                    },
+                )
+            )
+        outcome.artifacts["pareto"] = str(store.write_table("pareto.parquet", pareto_rows))
+        candidates = [
+            self.candidate(p.genome) for p in outcome.final if p.candidate_id != "invalid"
+        ]
+        outcome.artifacts["candidates"] = str(store.write_jsonl("candidates.jsonl", candidates))
+        outcome.artifacts["report"] = str(store.write_text("report.txt", outcome.report + "\n"))
+        if plot and len(self.objectives) >= 2 and evaluations:
+            pairs = [(self.objectives[0], self.objectives[1])]
+            if len(self.objectives) >= 3:
+                pairs.append((self.objectives[1], self.objectives[2]))
+            for x, y in pairs:
+                path = plot_tradeoff(
+                    evaluations,
+                    x,
+                    y,
+                    store.path / f"tradeoff_{x.name}_vs_{y.name}.png",
+                    pareto_feasible=[bool(v) for v in outcome.pareto_feasible],
+                    title=f"{self.search.name}: {y.name} vs {x.name}",
+                )
+                if path is not None:
+                    store.register_file(path, "png")
+                    outcome.artifacts[path.stem] = str(path)
+        return outcome
