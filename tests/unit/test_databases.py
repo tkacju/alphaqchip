@@ -367,3 +367,42 @@ def test_health_checks_report_instead_of_raising(monkeypatch: pytest.MonkeyPatch
     assert failed.status == "failed" and failed.detail.startswith("HTTP 502")
     monkeypatch.delenv("MP_API_KEY", raising=False)
     assert check_materials_project_api(http=HttpClient(transport=down)).status == "skipped"
+
+    class Slow:
+        def get(
+            self, url: str, headers: Mapping[str, str], timeout: float
+        ) -> tuple[int, str, bytes]:
+            raise TimeoutError("The read operation timed out")
+
+    slow = check_optimade("oqmd", http=HttpClient(transport=Slow(), retries=0))
+    assert slow.detail == "TimeoutError: The read operation timed out"
+
+
+def test_retired_provider_is_explained() -> None:
+    with pytest.raises(KeyError, match="retired"):
+        OptimadeClient("cmr")
+
+
+def test_duplicate_elements_are_normalised() -> None:
+    """JARVIS lists one element per site; the client keeps sorted unique elements."""
+    entry = {
+        "id": "dft_3d_JVASP-1002",
+        "type": "structures",
+        "attributes": {"elements": ["Si", "Si"], "species_at_sites": ["Si", "Si"], "nsites": 2},
+    }
+    body = json.dumps({"data": [entry], "meta": {}}).encode()
+    transport = FakeTransport([(lambda u: True, (200, "application/json", body))])
+    client = OptimadeClient("jarvis", http=HttpClient(transport=transport))
+    ((st, _),) = client.structures('chemical_formula_reduced="Si"', max_results=1)
+    assert st.elements == ["Si"] and st.composition == {"Si": 2}
+
+
+def test_health_check_counts_an_empty_answer_as_failure() -> None:
+    from alphaqchip.databases.health import check_optimade
+
+    info = (200, "application/json", b'{"meta": {"api_version": "1.1.0"}}')
+    empty = (200, "application/json", b'{"data": [], "meta": {}}')
+    transport = FakeTransport([(lambda u: "/v1/info" in u, info), (lambda u: True, empty)])
+    result = check_optimade("jarvis", http=HttpClient(transport=transport))
+    assert result.status == "failed" and "returned no entries" in result.detail
+    assert "chemical_formula_reduced" in result.detail  # provider-specific check query

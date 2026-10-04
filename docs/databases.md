@@ -11,10 +11,10 @@ truth for URLs and licence notes.
 |---|---|---|---|
 | **Materials Project** (OPTIMADE) | public, no key | DFT-relaxed host structures (diamond mp-66, 4H-SiC mp-11714, Si mp-149, C60 crystals mp-667273/mp-680372/mp-630227), atom densities, `_mp_stability` (energy above hull, formation energy per functional) | **integrated**; the 4H-SiC seeds cite mp-11714 |
 | **Materials Project** (native API) | free key `MP_API_KEY` | band gaps, symmetry, more properties | **working**: all default summary fields confirmed with a key on 2026-10-04 (mp-149) |
-| **Alexandria** (PBE, PBEsol) | OPTIMADE | functional cross-checks, extra configurations | integrated via generic OPTIMADE client |
+| **Alexandria** (PBE, PBEsol) | OPTIMADE | functional cross-checks, extra configurations | integrated; PBEsol answers, PBE structure queries returned HTTP 500 on 2026-10-04 (their side) |
 | **COD** | OPTIMADE, CC0 | *experimental* crystal structures, incl. molecular crystals | integrated (experimental provenance, F6); the diamond seed cites COD 9008564 |
-| **CMR** (C2DB, QPOD) | OPTIMADE / download | 2D hosts and point defects in 2D materials | integrated for structures; defect properties: future adapter |
-| **JARVIS-DFT**, OQMD, AFLOW, NOMAD | OPTIMADE | more hosts; JARVIS meta-GGA gaps | reachable through the generic client (OQMD returned HTTP 502 on 2026-10-04) |
+| **CMR** (C2DB, QPOD) | download only | 2D hosts and point defects in 2D materials | OPTIMADE endpoint **retired**: every request redirects to optimade.org (2026-10-04), although the registry still lists it |
+| **JARVIS-DFT**, OQMD, AFLOW, NOMAD, 2DMatpedia | OPTIMADE | more hosts; JARVIS meta-GGA gaps | reachable (2026-10-04); OQMD slow and intermittent (HTTP 502, timeouts); JARVIS non-standard (rule 8) |
 | **PubChem** | public REST | identity (formula, SMILES, InChIKey), computed 3D conformers of small molecules | **integrated**; no 3D conformer exists for C60 |
 | **MPtrj** | download (MIT) | pre-training data of universal MLIPs (MACE-MP-0) | catalogued; subset tooling ready |
 | **OMat24** | Hugging Face (CC BY 4.0) | non-equilibrium structures (rattled, AIMD) closest to collision regimes | catalogued; subset tooling ready |
@@ -35,9 +35,22 @@ alphaqchip db structure mp:mp-667273 --save c60_fcc.extxyz
 alphaqchip db structures cod 'elements HAS "C" AND nelements=1'   # COD: no HAS ONLY / nsites
 alphaqchip db structure cod:9008564                # experimental diamond
 alphaqchip db molecule <name|CID> --save-3d mol.xyz
-alphaqchip db mp-summary mp-66 mp-11714            # needs MP_API_KEY
+alphaqchip db mp-summary mp-66 mp-11714            # needs MP_API_KEY; values with units
+alphaqchip db mp-summary mp-149 --json             # numbers as {value, unit}
+alphaqchip db check                                # live status of every service
+alphaqchip db check cod jarvis --timeout 60        # selected OPTIMADE providers
 alphaqchip db datasets --relevance medium
 ```
+
+## Live status check
+
+`alphaqchip db check` queries the OPTIMADE registry, every known OPTIMADE
+provider (`/v1/info` plus a one-result silicon query that must return an
+entry), the MP API (only if a key is set) and PubChem, bypassing the cache.
+It exits with code 3 if any service failed. Result on 2026-10-04: registry,
+Materials Project, Alexandria PBEsol, COD, NOMAD, JARVIS, AFLOW, 2DMatpedia,
+MP API and PubChem answered; Alexandria PBE (HTTP 500) and OQMD (timeout
+after 15 s; 11 s on an earlier run) failed on the provider side.
 
 ### Setting `MP_API_KEY` on macOS
 
@@ -108,7 +121,10 @@ The 2 % heuristic uncertainty on DFT densities covers these differences.
    (checked for mp-149: 2 × 28.0855 u / 40.3295 Å³ = 2.3128 g/cm³).
 8. **Provider capabilities differ.** COD caps `page_limit` at 10 (the client
    adapts automatically) and does not support `HAS ONLY` or `nsites` queries;
-   unsupported filters return HTTP 501 with an explanation.
+   unsupported filters return HTTP 501 with an explanation. JARVIS returns
+   nothing for `elements HAS` filters and for unfiltered queries, and lists
+   one element per site; filter on `chemical_formula_reduced` there (the
+   client normalises `elements`). An empty answer is not proof of absence.
 9. **Credentials.** `MP_API_KEY` is read from the environment, stripped of
    surrounding whitespace (a line break pasted with the key is the usual
    mistake), sent only as a request header, and never cached or logged. A key

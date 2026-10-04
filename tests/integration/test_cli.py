@@ -90,3 +90,41 @@ def test_unexpected_errors_and_tracebacks_are_redacted(
     assert main(["--debug", "db", "mp-summary", "mp-149"]) == 1
     err = capsys.readouterr().err
     assert "Traceback" in err and "<MP_API_KEY redacted>" in err and FAKE_KEY not in err
+
+
+def _cache_mp_149(cache_dir: Path) -> None:
+    from datetime import UTC, datetime
+
+    from alphaqchip.databases.http import HttpResponse, ResponseCache, build_url
+    from alphaqchip.databases.materials_project import BASE_URL, DEFAULT_SUMMARY_FIELDS
+
+    url = build_url(
+        f"{BASE_URL}/materials/summary/",
+        {"material_ids": "mp-149", "_fields": ",".join(DEFAULT_SUMMARY_FIELDS)},
+    )
+    body = (Path(__file__).parents[1] / "data/databases/mp_api_summary_mp-149.json").read_bytes()
+    ResponseCache(cache_dir).put(
+        HttpResponse(url, 200, "application/json", body, datetime.now(UTC))
+    )
+
+
+def test_mp_summary_prints_units_and_both_ids(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _cache_mp_149(tmp_path)
+    monkeypatch.setenv("MP_API_KEY", FAKE_KEY)
+    monkeypatch.setenv("ALPHAQCHIP_DB_CACHE", str(tmp_path))
+    monkeypatch.setenv("ALPHAQCHIP_OFFLINE", "1")  # the recorded live response, no network
+    assert main(["db", "mp-summary", "mp-149"]) == 0
+    out = capsys.readouterr().out
+    assert "mp-149  (Materials Project ID mp-aaaaaaft)" in out
+    for text in ("0.6103 eV", "2.313 g/cm³", "40.33 Å³", "0 eV/atom", "Fd-3m (No. 227), cubic"):
+        assert text in out, text
+    assert main(["db", "mp-summary", "mp-149", "--json"]) == 0
+    (view,) = json.loads(capsys.readouterr().out)
+    assert view["band_gap"]["unit"] == "eV" and view["legacy_material_id"] == "mp-149"
+
+
+def test_db_check_rejects_unknown_provider() -> None:
+    with pytest.raises(SystemExit, match="unknown OPTIMADE provider"):
+        main(["db", "check", "no-such-provider"])

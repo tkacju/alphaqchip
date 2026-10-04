@@ -24,3 +24,13 @@ def test_pubchem_live(tmp_path: Path) -> None:
     )
     compound, _ = client.compound("buckminsterfullerene", refresh=True)
     assert compound.cid == 123591 and compound.formula == "C60"
+
+
+def test_optimade_providers_answer_live() -> None:
+    """Providers that answered on 2026-10-04 (alexandria-pbe was failing on their side)."""
+    from alphaqchip.databases.health import check_all
+
+    core = ["mp", "alexandria-pbesol", "cod", "nomad", "jarvis", "aflow", "twodmatpedia"]
+    results = {r.service: r for r in check_all(core, timeout=30)}
+    failed = {k: r.detail for k, r in results.items() if r.status == "failed"}
+    assert not failed, failed

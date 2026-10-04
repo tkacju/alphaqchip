@@ -45,8 +45,11 @@ def _http(timeout: float) -> HttpClient:
 
 def _failure_text(exc: Exception) -> str:
     text = " ".join(str(exc).split())
-    if isinstance(exc, NetworkError) and "HTTP " in text:
-        text = text[text.index("HTTP ") :]  # drop the long request URL
+    if isinstance(exc, NetworkError):  # drop "GET <long URL> failed:/returned"
+        for marker in (" failed: ", " returned "):
+            if marker in text:
+                text = text.split(marker, 1)[1]
+                break
     return text if len(text) <= 100 else f"{text[:97]}..."
 
 
@@ -62,23 +65,29 @@ def _timed(service: str, name: str, probe: Callable[[], str]) -> ServiceCheck:
 
 
 def check_optimade(
-    provider: str, *, http: HttpClient | None = None, element: str = "Si", timeout: float = 15.0
+    provider: str, *, http: HttpClient | None = None, timeout: float = 15.0
 ) -> ServiceCheck:
-    """``/v1/info`` plus a one-result ``elements HAS "<element>"`` structure query."""
+    """``/v1/info`` plus a one-result structure query that must return an entry.
+
+    The query is the provider's ``check_filter`` (silicon compounds, present in
+    every general database); an empty answer counts as a failure.
+    """
     client = OptimadeClient(provider, http=http or _http(timeout))
+    query = client.info_record.check_filter if client.info_record else 'elements HAS "Si"'
 
     def probe() -> str:
         info = client.info()
         version = (info.get("meta") or {}).get("api_version") or "?"
         found = client.structures(
-            f'elements HAS "{element}"',
+            query,
             response_fields=("chemical_formula_reduced",),
             page_limit=1,
             max_results=1,
             refresh=True,
         )
-        example = f"{found[0][0].id} ({found[0][0].formula})" if found else f"no {element} entry"
-        return f"OPTIMADE {version}; query ok, e.g. {example}"
+        if not found:
+            raise LookupError(f"answered, but {query} returned no entries")
+        return f"OPTIMADE {version}; query ok, e.g. {found[0][0].id} ({found[0][0].formula})"
 
     return _timed(f"optimade:{provider}", client.database_name, probe)
 

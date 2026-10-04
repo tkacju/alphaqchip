@@ -72,10 +72,19 @@ def cmd_db(args: argparse.Namespace) -> int:
 
 
 def _providers(args: argparse.Namespace) -> int:
-    from alphaqchip.databases.optimade import KNOWN_PROVIDERS, discover_providers
+    from alphaqchip.databases.optimade import (
+        KNOWN_PROVIDERS,
+        RETIRED_PROVIDERS,
+        discover_providers,
+    )
 
     rows = [[key, p.name, p.kind, p.base_url] for key, p in sorted(KNOWN_PROVIDERS.items())]
     print(table(["id", "database", "data", "base URL"], rows))
+    for key, p in sorted(KNOWN_PROVIDERS.items()):
+        if p.notes:
+            print(f"  note {key}: {p.notes}")
+    for key, why in sorted(RETIRED_PROVIDERS.items()):
+        print(f"  retired {key}: {why}")
     if args.discover:
         print("\nLive OPTIMADE registry (child databases):")
         for key, url in sorted(discover_providers().items()):

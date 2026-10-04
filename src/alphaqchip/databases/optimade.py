@@ -39,9 +39,11 @@ class ProviderInfo:
     licence: str
     extra_fields: tuple[str, ...] = ()
     max_page_limit: int | None = None
+    check_filter: str = 'elements HAS "Si"'  # used by `alphaqchip db check`
+    notes: str = ""
 
 
-#: Child databases from the OPTIMADE registry (verified reachable 2026-10-04 unless noted).
+#: Child databases from the OPTIMADE registry; status from `alphaqchip db check` on 2026-10-04.
 KNOWN_PROVIDERS: dict[str, ProviderInfo] = {
     "mp": ProviderInfo(
         "Materials Project",
@@ -57,6 +59,7 @@ KNOWN_PROVIDERS: dict[str, ProviderInfo] = {
         "computed",
         "DFT, PBE",
         "see alexandria.icams.rub.de (verify)",
+        notes="structure queries returned HTTP 500 on 2026-10-04 while /info answered",
     ),
     "alexandria-pbesol": ProviderInfo(
         "Alexandria (PBEsol)",
@@ -85,7 +88,8 @@ KNOWN_PROVIDERS: dict[str, ProviderInfo] = {
         "https://oqmd.org/optimade",
         "computed",
         "DFT, PBE (OQMD)",
-        "see oqmd.org (verify; endpoint returned HTTP 502 on 2026-10-04)",
+        "see oqmd.org (verify)",
+        notes="slow: about 11 s for a one-result query on 2026-10-04 (HTTP 502 earlier that day)",
     ),
     "jarvis": ProviderInfo(
         "JARVIS-DFT",
@@ -93,6 +97,9 @@ KNOWN_PROVIDERS: dict[str, ProviderInfo] = {
         "computed",
         "DFT, OptB88vdW (JARVIS)",
         "see jarvis.nist.gov (verify)",
+        check_filter='chemical_formula_reduced="Si"',
+        notes="`elements HAS` filters and unfiltered queries return nothing, and `elements` "
+        "lists one entry per site (2026-10-04); filter on chemical_formula_reduced instead",
     ),
     "aflow": ProviderInfo(
         "AFLOW",
@@ -101,13 +108,6 @@ KNOWN_PROVIDERS: dict[str, ProviderInfo] = {
         "DFT, PBE (AFLOW)",
         "see aflow.org (verify)",
     ),
-    "cmr": ProviderInfo(
-        "Computational Materials Repository (DTU)",
-        "https://cmr-optimade.fysik.dtu.dk",
-        "computed",
-        "DFT, various (C2DB, QPOD and other CMR projects)",
-        "see cmr.fysik.dtu.dk (verify)",
-    ),
     "twodmatpedia": ProviderInfo(
         "2DMatpedia",
         "http://optimade.2dmatpedia.org",
@@ -115,6 +115,13 @@ KNOWN_PROVIDERS: dict[str, ProviderInfo] = {
         "DFT, PBE (2DMatpedia)",
         "see 2dmatpedia.org (verify)",
     ),
+}
+
+#: Providers still listed in the registry whose OPTIMADE endpoint no longer works.
+RETIRED_PROVIDERS: dict[str, str] = {
+    "cmr": "CMR's OPTIMADE host redirects every request to optimade.org (observed 2026-10-04) "
+    "although the provider registry still lists it; download C2DB / QPOD from "
+    "https://cmr.fysik.dtu.dk instead",
 }
 
 DEFAULT_FIELDS = (
@@ -229,6 +236,10 @@ class OptimadeClient:
         http: HttpClient | None = None,
     ) -> None:
         info = KNOWN_PROVIDERS.get(provider)
+        if base_url is None and provider in RETIRED_PROVIDERS:
+            raise KeyError(
+                f"OPTIMADE provider {provider!r} is retired: {RETIRED_PROVIDERS[provider]}"
+            )
         if base_url is None:
             if info is None:
                 known = ", ".join(sorted(KNOWN_PROVIDERS))
@@ -268,7 +279,8 @@ class OptimadeClient:
             provider=self.provider,
             id=str(entry["id"]),
             formula=standard.get("chemical_formula_reduced"),
-            elements=standard.get("elements") or [],
+            # sorted unique: some providers (JARVIS) list one element per site
+            elements=sorted(set(standard.get("elements") or [])),
             nsites=standard.get("nsites"),
             lattice_vectors=standard.get("lattice_vectors"),
             cartesian_site_positions=standard.get("cartesian_site_positions"),

@@ -89,7 +89,7 @@ CATALOG: tuple[ExternalDataset, ...] = (
         key="cmr",
         name="Computational Materials Repository (C2DB, QPOD, ...)",
         url="https://cmr.fysik.dtu.dk",
-        access=("optimade", "download"),
+        access=("download",),  # OPTIMADE endpoint retired (redirects to optimade.org, 2026-10-04)
         kind="computed",
         level_of_theory="DFT (project-specific)",
         contents="2D materials (C2DB) and point defects in 2D materials (QPOD), among other "
@@ -99,7 +99,7 @@ CATALOG: tuple[ExternalDataset, ...] = (
         "agent); "
         "check QPOD documentation for the available defect properties",
         licence="see provider page - verify",
-        adapter="alphaqchip.databases.optimade (cmr)",
+        adapter=None,
     ),
     ExternalDataset(
         key="jarvis_dft",
