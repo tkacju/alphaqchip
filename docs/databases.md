@@ -10,7 +10,7 @@ truth for URLs and licence notes.
 | source | access | what it gives AlphaQChip | status |
 |---|---|---|---|
 | **Materials Project** (OPTIMADE) | public, no key | DFT-relaxed host structures (diamond mp-66, 4H-SiC mp-11714, Si mp-149, C60 crystals mp-667273/mp-680372/mp-630227), atom densities, `_mp_stability` (energy above hull, formation energy per functional) | **integrated**; the 4H-SiC seeds cite mp-11714 |
-| **Materials Project** (native API) | free key `MP_API_KEY` | band gaps, symmetry, more properties | adapter ready (endpoint confirmed; field names to confirm with a key) |
+| **Materials Project** (native API) | free key `MP_API_KEY` | band gaps, symmetry, more properties | **working**: all default summary fields confirmed with a key on 2026-10-04 (mp-149) |
 | **Alexandria** (PBE, PBEsol) | OPTIMADE | functional cross-checks, extra configurations | integrated via generic OPTIMADE client |
 | **COD** | OPTIMADE, CC0 | *experimental* crystal structures, incl. molecular crystals | integrated (experimental provenance, F6); the diamond seed cites COD 9008564 |
 | **CMR** (C2DB, QPOD) | OPTIMADE / download | 2D hosts and point defects in 2D materials | integrated for structures; defect properties: future adapter |
@@ -99,6 +99,13 @@ The 2 % heuristic uncertainty on DFT densities covers these differences.
    in COD are cubic 3C-SiC conventional cells (a ≈ 4.35 Å); 4H-SiC (mp-11714)
    is hexagonal with c ≈ 10.07 Å. Check lattice vectors (or space group)
    before citing an entry for a polytype.
+11. **Two ID formats.** The native MP API returns the new alphabetical IDs:
+   `mp-149` came back as `mp-aaaaaaft` (149 in base 26 with a = 0, padded to
+   8 letters), while OPTIMADE returned `mp-66` and `mp-11714` on the same day.
+   Seeds cite the OPTIMADE form. The API JSON carries no units; per the MP
+   documentation `volume` is in Å³ (per cell), `density` in g/cm³, `band_gap`
+   in eV, `formation_energy_per_atom` and `energy_above_hull` in eV/atom
+   (checked for mp-149: 2 × 28.0855 u / 40.3295 Å³ = 2.3128 g/cm³).
 8. **Provider capabilities differ.** COD caps `page_limit` at 10 (the client
    adapts automatically) and does not support `HAS ONLY` or `nsites` queries;
    unsupported filters return HTTP 501 with an explanation.

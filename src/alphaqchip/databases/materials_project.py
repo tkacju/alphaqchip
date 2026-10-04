@@ -2,9 +2,11 @@
 
 Used for properties OPTIMADE does not carry: band gap, formation energy,
 energy above hull, density, symmetry. The endpoint path
-``/materials/summary/`` was confirmed to exist on 2026-10-04 (HTTP 401 without
-a key); field names follow the MP API documentation. Run
-``alphaqchip db mp-summary mp-149`` once with a key to confirm them.
+``/materials/summary/`` and all :data:`DEFAULT_SUMMARY_FIELDS` were confirmed
+with a key on 2026-10-04 (mp-149). The API returns the new alphabetical IDs
+(``mp-149`` comes back as ``mp-aaaaaaft``); OPTIMADE still uses ``mp-149``.
+Values are unitless in the JSON: volume Å³, density g/cm³, band gap eV,
+formation energy and energy above hull eV/atom.
 
 The key travels only in the ``X-API-KEY`` request header: it is never logged,
 never part of a cache key and never written to disk. Surrounding whitespace (a
