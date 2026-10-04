@@ -1,9 +1,11 @@
-# Primary search (TOY): constrained NSGA-II over 300 K families.
-# Variables marked "requirement exploration" set *target* values (what an
-# interface would need to achieve); they are design targets, not properties.
+# Primary search (TOY): constrained NSGA-II over 300 K families, optimising the
+# scalable-architecture target (configs/common/targets.yaml). The scaling stage
+# chooses the code distance at each processor size, so qec.distance is not a
+# variable here. Variables marked "requirement exploration" set *target* values
+# (what a device or interface would need to achieve); they are design targets,
+# not properties. Level 9 = scale-out (tiles, addressing, I/O).
 defaults:
-  - /common/objectives@_here_
-  - /common/room_temperature_constraints@_here_
+  - /common/targets@_here_
   - _self_
 
 name: toy_room_temperature
@@ -22,18 +24,26 @@ space:
       variables:
         - {kind: float, path: cage_carbon13_fraction, low: 1.0e-4, high: 0.0107, log: true, level: 1}
         - {kind: float, path: link.distance, low: 0.9, high: 3.0, unit: nm, level: 5}
-        - {kind: int, path: qec.distance, low: 3, high: 25, step: 2, level: 7}
+        - {kind: float, path: scaling.addressing.spectral_slots, low: 10.0, high: 1.0e5, log: true, level: 9,
+           description: "requirement exploration: resolvable frequencies per spatial channel"}
+        - {kind: categorical, path: scaling.module.cells_per_tile, choices: [16, 64, 256, 1024], level: 9}
+        - {kind: categorical, path: scaling.addressing.io_demultiplexing, choices: [1, 16, 256, 4096], level: 9,
+           description: "requirement exploration: internal lines per external I/O line (on-chip electronics)"}
     - architecture: diamond/nv_like
       variables:
         - {kind: categorical, path: data_qubit, choices: [electron, nuclear], level: 2}
         - {kind: float, path: link.distance, low: 3.0, high: 30.0, unit: nm, log: true, level: 5}
         - {kind: categorical, path: readout.photon_counting.repetitions, choices: [500, 2000, 5000, 20000], level: 3}
-        - {kind: int, path: qec.distance, low: 3, high: 25, step: 2, level: 7}
+        - {kind: float, path: scaling.addressing.spectral_slots, low: 10.0, high: 1.0e5, log: true, level: 9,
+           description: "requirement exploration: resolvable frequencies per spatial channel"}
+        - {kind: categorical, path: scaling.module.cells_per_tile, choices: [16, 64, 256, 1024], level: 9}
     - architecture: sic/sic_vsi
       variables:
         - {kind: categorical, path: data_qubit, choices: [electron, nuclear], level: 2}
         - {kind: float, path: link.distance, low: 3.0, high: 30.0, unit: nm, log: true, level: 5}
-        - {kind: int, path: qec.distance, low: 3, high: 25, step: 2, level: 7}
+        - {kind: float, path: scaling.addressing.spectral_slots, low: 10.0, high: 1.0e5, log: true, level: 9,
+           description: "requirement exploration: resolvable frequencies per spatial channel"}
+        - {kind: categorical, path: scaling.module.cells_per_tile, choices: [16, 64, 256, 1024], level: 9}
     - architecture: hybrid/fullerene_sic
       variables:
         - {kind: float, path: interface.distance, low: 1.5, high: 6.0, unit: nm, level: 5}
@@ -53,4 +63,8 @@ space:
            description: "requirement exploration: target fullerene electron T2 (capped at 2 T1)"}
         - {kind: float, path: interface_defect.electron.coherence.T2_hahn, low: 1.0, high: 200.0, unit: us, log: true,
            level: 1, description: "requirement exploration: target interface-defect T2 (capped at 2 T1)"}
-        - {kind: int, path: qec.distance, low: 3, high: 25, step: 2, level: 7}
+        - {kind: float, path: scaling.addressing.spectral_slots, low: 10.0, high: 1.0e5, log: true, level: 9,
+           description: "requirement exploration: resolvable frequencies per spatial channel"}
+        - {kind: categorical, path: scaling.module.cells_per_tile, choices: [16, 64, 256, 1024], level: 9}
+        - {kind: categorical, path: scaling.addressing.io_demultiplexing, choices: [1, 16, 256, 4096], level: 9,
+           description: "requirement exploration: internal lines per external I/O line (on-chip electronics)"}

@@ -24,6 +24,7 @@ Evaluation *outputs* are not part of the candidate; they are in
 | synthesis/placement/device yield, process complexity | `Candidate.manufacturing` (+ Gaussian placement model) |
 | material/fabrication/control/cooling cost, total | inputs in `Candidate.cost_inputs`; cooling from `configs/cost`; totals are outputs |
 | physical error model, logical error rate, code, distance, qubits per logical | `Candidate.qec` (code, distance) + outputs `noise.*`, `qec.*` |
+| scaling: addressing, crosstalk range, tiles/modules/interconnect, calibration (requirement 2026-10-04) | `Candidate.scaling` (`ScalingSpec`; `docs/scalability.md`) + outputs `scale.*`, `scaling.*` |
 | uncertainty: mean, variance/CI, source | on every `Estimate` (`statistic('mean'|'p16'|...)`, `std()`, `interval()`, `uncertainty.source`) |
 | provenance | on every `Estimate.provenance`; run-level in `run_record.json` |
 
@@ -54,6 +55,8 @@ The file-level `provenance:` block is the default for shorthand values.
 | `noise.` | `p_1q`, `p_2q`, `p_meas`, `p_reset`, `p_idle`, `p_leak`, `p_eff`, `t_round`, `contribution.*` |
 | `metric.` | `Q_2q`, `J_over_Gamma2`, `T2_over_t1q`, `T2_over_t2q`, `T2_memory_over_round` |
 | `qec.` | `code_distance`, `logical_error_per_round`, `logical_error_per_second`, `logical_cycle_time`, `required_distance`, `cells_per_logical_qubit`, `below_threshold_probability` |
-| `cost.` | `total_per_logical_qubit`, `power_per_logical_qubit`, `area_per_logical_qubit`, `manufacturing_complexity`, `cell_yield`, `cells_fabricated` |
+| `cost.` | `total_per_logical_qubit`, `power_per_logical_qubit`, `area_per_logical_qubit`, `manufacturing_complexity`, `cell_yield`, `cells_fabricated`, `hardware_per_cell`, `fixed_power`, `heat_load_per_cell` |
+| `scale.physical.<N>.` / `scale.logical.<L>.` / `scale.ref.` | `control_channels`, `readout_channels`, `crosstalk_error`, `calibration_parameters`, `power`, `area`, `array_yield`, `modules`, `interconnect_links`, `total_cost`, `p_eff`; logical also `code_distance`, `physical_qubits_per_logical`, `cost_per_logical_qubit`, margins |
+| `scale.` / `scaling.` | `credible_path`, `check.<name>`, `max_resource_exponent`; `<sweep>.<quantity>.exponent` |
 
 An example serialized candidate is in `data/examples/candidate_15n_c60_toy.json`.

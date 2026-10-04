@@ -71,3 +71,22 @@ params:
   qec:
     code: rotated_surface
     distance: 5
+  scaling:
+    notes: "TOY: global drive per tile with spectral selection (molecular crystal / film)"
+    addressing:
+      control: global
+      control_lines_per_cell: 1
+      readout: individual
+      min_spatial_pitch: "20 nm x/ 2"
+      spectral_slots: "100 x/ 3"
+    crosstalk:
+      range: power_law
+      exponent: 3
+    module:
+      cells_per_tile: 256
+      module_area: "1 cm**2 x/ 1.5"
+      io_per_module: 2000
+      interconnect: none
+      line_pitch: "40 nm x/ 2"
+      wiring_layers: 4
+      reconfigurable: true

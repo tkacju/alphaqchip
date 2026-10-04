@@ -55,7 +55,7 @@ from alphaqchip.device.initialization import (
 from alphaqchip.device.readout import repetitive_readout_error
 from alphaqchip.evaluation.context import DECLARATIONS_KEY, EvaluationContext, expand_operations
 from alphaqchip.evaluation.interfaces import MonteCarloEvaluator
-from alphaqchip.evaluation.settings import ToyCostSettings, ToyPhysicsSettings
+from alphaqchip.evaluation.settings import ToyCostSettings, ToyPhysicsSettings, ToyScalingSettings
 from alphaqchip.qec.logical_qubit import ToySurfaceCodeModel, rotated_surface_code_cells
 from alphaqchip.qec.noise_model import effective_error_rate
 from alphaqchip.spin.coherence import (
@@ -989,6 +989,10 @@ class ToyCostStage(MonteCarloEvaluator):
         ):
             value, src = self._input(ctx, f"cost_inputs.{attr}", getattr(ci, attr), "USD", attr)
             per_cell, pc_src = per_cell + value, pc_src + src
+            if attr == "fabrication_cost_per_cell":  # hardware only; the scaling stage
+                ctx.put(  # prices control per channel instead of per cell
+                    "cost.hardware_per_cell", per_cell, "USD", sources=pc_src, producer=prod
+                )
         ctx.put("cost.marginal_per_cell", per_cell, "USD", sources=pc_src, producer=prod)
         fixed_infra, fi_src = self._input(
             ctx,
@@ -1039,6 +1043,29 @@ class ToyCostStage(MonteCarloEvaluator):
             ctx, "cost_inputs.fixed_power", ci.fixed_power, "W", "fixed_power"
         )
         power = fixed_power + cool_power + lift + n_cells * ctrl_power
+        # size-independent and per-cell parts, used by the scaling stage
+        ctx.put(
+            "cost.fixed_power",
+            fixed_power + cool_power,
+            "W",
+            sources=[*fp_src, f"{ckey}.fixed_power"],
+            producer=prod,
+        )
+        ctx.put(
+            "cost.cooling_power_per_cell",
+            carnot_input_power(heat, coldest, s.hot_side_temperature_K) / cooling.carnot_fraction,
+            "W",
+            sources=[*heat_src, "thermal.coldest_stage_temperature"],
+            producer=prod,
+        )
+        ctx.put(
+            "cost.heat_load_per_cell",
+            heat,
+            "W",
+            sources=heat_src or [DECLARATIONS_KEY],
+            producer=prod,
+            notes="on-chip dissipation per cell (zero if not given)",
+        )
         ctx.put(
             "cost.power_per_logical_qubit",
             power,
@@ -1095,8 +1122,12 @@ class ToyCostStage(MonteCarloEvaluator):
 
 
 def build_toy_stages(
-    physics: ToyPhysicsSettings, cost: ToyCostSettings
+    physics: ToyPhysicsSettings,
+    cost: ToyCostSettings,
+    scaling: ToyScalingSettings | None = None,
 ) -> list[MonteCarloEvaluator]:
+    from alphaqchip.evaluation.scaling_stage import ToyScalingStage
+
     available: dict[str, MonteCarloEvaluator] = {
         "toy.prefilter": ToyPrefilterStage(),
         "toy.spin_physics": ToySpinPhysicsStage(physics),
@@ -1105,6 +1136,7 @@ def build_toy_stages(
         "toy.cell_noise": ToyCellNoiseStage(physics),
         "toy.surface_code": ToySurfaceCodeStage(physics),
         "toy.cost": ToyCostStage(cost),
+        "toy.scaling": ToyScalingStage(physics, scaling or ToyScalingSettings()),
     }
     unknown = [s for s in physics.stages if s not in available]
     if unknown:

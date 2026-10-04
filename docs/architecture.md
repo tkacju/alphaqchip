@@ -27,12 +27,17 @@ SearchSpace ── Genome ──────────────┘
 
 Candidate ──► Pipeline (DAG of stages, one shared Monte Carlo context)
    prefilter ─► spin_physics ─► couplings ─► gates ─► cell_noise ─► surface_code ─► cost
+              ─► scaling (10/100/1000 cells and logical qubits, laws, credible path)
               ▲ inputs sampled once per key (common random numbers per physical design)
    ──► CandidateEvaluation (outputs: Estimates; objectives; constraint outcomes;
-                            feasible; contains_toy; min_fidelity; flags)
+                            feasible; P(feasible) per target; contains_toy;
+                            min_fidelity; flags; stage diagnostics)
 
 Evaluations ──► objectives (minimisation space) ──► constrained ranks, Pareto,
                 P(non-dominated) from joint MC samples ──► reports, Parquet, plots
+
+configs/common/targets.yaml: isolated_qubit | logical_qubit | scalable_architecture
+  (objectives + constraint groups; a search optimises one, reports show all three)
 ```
 
 ## The candidate graph

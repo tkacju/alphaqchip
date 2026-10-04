@@ -10,6 +10,7 @@ from __future__ import annotations
 import math
 from collections.abc import Sequence
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -319,3 +320,246 @@ def plot_tradeoff(
     fig.savefig(path, dpi=130)
     plt.close(fig)
     return path
+
+
+# ------------------------------------------------------------------ scalability
+#: (label, quantity, unit) rows of the scaling tables; quantities live under
+#: ``scale.physical.<N>.*`` and ``scale.logical.<L>.*``.
+SCALING_ROWS_PHYSICAL: tuple[tuple[str, str, str | None], ...] = (
+    ("physical qubits (spins / modes)", "physical_qubits", None),
+    ("control channels", "control_channels", None),
+    ("readout channels", "readout_channels", None),
+    ("external I/O lines", "external_io", None),
+    ("connectivity (usable degree)", "connectivity", None),
+    ("cells per spatial channel", "spectral_crowding", None),
+    ("selectivity margin (slots/cells)", "selectivity_margin", None),
+    ("crosstalk error / cell / round", "crosstalk_error", None),
+    ("correlated error rate / round", "correlated_error_rate", None),
+    ("calibration parameters", "calibration_parameters", None),
+    ("power", "power", "W"),
+    ("on-chip power density", "power_density", "W/cm**2"),
+    ("area", "area", "mm**2"),
+    ("fabricated cells (incl. spares)", "fabricated_cells", None),
+    ("array yield (all cells good)", "array_yield", None),
+    ("placement-limited yield", "placement_array_yield", None),
+    ("modules", "modules", None),
+    ("inter-module links", "interconnect_links", None),
+    ("wiring dilution (pitch factor)", "wiring_dilution", None),
+    ("total cost", "total_cost", "USD"),
+    ("p_eff at this size", "p_eff", None),
+)
+SCALING_ROWS_LOGICAL: tuple[tuple[str, str, str | None], ...] = (
+    ("code distance", "code_distance", None),
+    ("physical qubits", "physical_qubits", None),
+    ("physical qubits / logical", "physical_qubits_per_logical", None),
+    ("routing overhead / logical", "routing_overhead", None),
+    ("logical error / round", "logical_error_per_round", None),
+    ("target / logical qubit / round", "logical_target", None),
+    ("control channels", "control_channels", None),
+    ("readout channels", "readout_channels", None),
+    ("calibration parameters", "calibration_parameters", None),
+    ("power", "power", "W"),
+    ("area", "area", "mm**2"),
+    ("modules", "modules", None),
+    ("inter-module links", "interconnect_links", None),
+    ("total cost", "total_cost", "USD"),
+    ("cost / logical qubit", "cost_per_logical_qubit", "USD"),
+    ("p_eff at this size", "p_eff", None),
+)
+
+
+def scaling_diagnostics(ev: CandidateEvaluation) -> dict[str, Any] | None:
+    for result in ev.results:
+        diag = result.diagnostics.get("scaling")
+        if isinstance(diag, dict):
+            return diag
+    return None
+
+
+def _sweep_sizes(ev: CandidateEvaluation, sweep: str) -> list[int]:
+    prefix = f"scale.{sweep}."
+    sizes = {
+        int(part)
+        for key in ev.outputs
+        if key.startswith(prefix) and (part := key.split(".")[2]).isdigit()
+    }
+    return sorted(sizes)
+
+
+def _median(ev: CandidateEvaluation, key: str, unit: str | None = None) -> float:
+    est = ev.outputs.get(key)
+    return float("nan") if est is None else est.statistic("median", unit)
+
+
+def _law(laws: object, sweep: str, quantity: str) -> str:
+    if not isinstance(laws, dict):
+        return ""
+    entry = laws.get(sweep, {}).get(quantity)
+    if not isinstance(entry, dict):
+        return ""
+    tail = entry.get("tail_exponent")
+    exponent = f" ({tail:+.2f})" if isinstance(tail, float) and math.isfinite(tail) else ""
+    return f"{entry.get('law', '')}{exponent}"
+
+
+def scaling_report(ev: CandidateEvaluation) -> str:
+    """Physical and logical sweeps with scaling laws, credible-path checks, target feasibility."""
+    diag = scaling_diagnostics(ev)
+    if diag is None:
+        return ""
+    laws = diag.get("laws")
+    parts = [
+        "",
+        f"Scalability (TOY model, docs/scalability.md); reference scale: "
+        f"{diag.get('reference_logical_qubits')} logical qubits",
+    ]
+    credible = ev.outputs.get("scale.credible_path")
+    if credible is not None:
+        failing = diag.get("failing_checks") or []
+        status = "no credible path" if failing else "credible path"
+        parts.append(
+            f"  {status}: P(all checks pass) = {credible.statistic('mean'):.2f}"
+            + (f"; failing: {', '.join(str(f) for f in failing)}" if failing else "")
+        )
+        checks = sorted(k for k in ev.outputs if k.startswith("scale.check."))
+        parts.append(
+            "  checks (pass rate): "
+            + ", ".join(
+                f"{k.removeprefix('scale.check.')} {ev.outputs[k].statistic('mean'):.2f}"
+                for k in checks
+            )
+        )
+    if ev.target_feasibility:
+        parts.append(
+            "  P(feasible) by target: "
+            + ", ".join(f"{t} {p:.2f}" for t, p in ev.target_feasibility.items())
+        )
+    for sweep, rows, size_label in (
+        ("physical", SCALING_ROWS_PHYSICAL, "N"),
+        ("logical", SCALING_ROWS_LOGICAL, "L"),
+    ):
+        sizes = _sweep_sizes(ev, sweep)
+        if not sizes:
+            continue
+        what = "cells (each gives the code one qubit)" if sweep == "physical" else "logical qubits"
+        parts += ["", f"{sweep.capitalize()} sweep: {what}; medians; law (tail exponent)"]
+        headers = ["quantity", *[f"{size_label}={n}" for n in sizes], "law"]
+        table_rows = [
+            [
+                label,
+                *[fmt(_median(ev, f"scale.{sweep}.{n}.{q}", unit), unit or "") for n in sizes],
+                _law(laws, sweep, q),
+            ]
+            for label, q, unit in rows
+            if f"scale.{sweep}.{sizes[0]}.{q}" in ev.outputs
+        ]
+        parts.append(table(headers, table_rows))
+    unreachable = diag.get("unreachable")
+    if isinstance(unreachable, dict) and unreachable:
+        parts.append(
+            "  unreachable sizes: " + "; ".join(f"L={n}: {why}" for n, why in unreachable.items())
+        )
+    return "\n".join(parts)
+
+
+def scaling_comparison_table(evaluations: Sequence[CandidateEvaluation]) -> str:
+    """One row per architecture: its variant closest to a credible path at the reference scale.
+
+    Closest = highest P(credible path), then fewest failing checks; ``variants`` counts the
+    evaluated designs of that architecture (search variables, code distances).
+    """
+    groups: dict[str, list[CandidateEvaluation]] = {}
+    for ev in evaluations:
+        if "scale.credible_path" in ev.outputs:
+            groups.setdefault(ev.candidate_name, []).append(ev)
+
+    def closeness(ev: CandidateEvaluation) -> tuple[float, int]:
+        failing = (scaling_diagnostics(ev) or {}).get("failing_checks") or []
+        return ev.outputs["scale.credible_path"].statistic("mean"), -len(failing)
+
+    rows = []
+    for name, members in groups.items():
+        ev = max(members, key=closeness)
+        diag = scaling_diagnostics(ev) or {}
+        laws = diag.get("laws")
+        rows.append(
+            [
+                name[:44],
+                str(len(members)),
+                f"{ev.outputs['scale.credible_path'].statistic('mean'):.2f}",
+                ", ".join(str(f) for f in diag.get("failing_checks") or []) or "-",
+                fmt(_median(ev, "scale.max_resource_exponent")),
+                fmt(_median(ev, "scale.ref.code_distance")),
+                fmt(_median(ev, "scale.ref.physical_qubits_per_logical")),
+                fmt(_median(ev, "scale.ref.cost_per_logical_qubit", "USD"), "USD"),
+                _law(laws, "physical", "control_channels"),
+                _law(laws, "physical", "calibration_parameters"),
+            ]
+        )
+    headers = [
+        "architecture",
+        "variants",
+        "P(credible)",
+        "failing at reference scale (closest variant)",
+        "max res. exp.",
+        "d",
+        "phys./logical",
+        "cost/logical",
+        "control lines law",
+        "calibration law",
+    ]
+    return table(headers, rows)
+
+
+def target_fronts_section(
+    evaluations: Sequence[CandidateEvaluation],
+    target_objectives: dict[str, Sequence[Objective]],
+    feasibility_probability: float | None,
+    *,
+    max_listed: int = 8,
+) -> str:
+    """Non-dominated designs under each optimisation target (never a single winner).
+
+    Designs differing only in code distance are merged for targets whose objectives
+    do not depend on it. If no design is feasible for a target, the designs with the
+    highest P(feasible) are listed instead of an unconstrained front (whose at-scale
+    objectives would be undefined).
+    """
+    from alphaqchip.optimization.objectives import objective_matrix
+    from alphaqchip.optimization.pareto import pareto_mask
+
+    level = feasibility_probability or 1.0
+    lines = [
+        "",
+        "Designs per optimisation target (best isolated qubit / best logical qubit / best",
+        f"scalable architecture; feasible = P(all hard constraints of the target) >= {level:.2f}):",
+    ]
+    for target, objectives in target_objectives.items():
+        primary_objectives = [o for o in objectives if o.role == "primary"]
+        uses_distance = any(o.quantity.startswith("qec.") for o in primary_objectives)
+
+        def label(ev: CandidateEvaluation, uses_distance: bool = uses_distance) -> str:
+            d = ev.outputs.get("qec.code_distance")
+            suffix = f" (d={int(d.value)})" if uses_distance and d is not None else ""
+            return ev.candidate_name[:56] + suffix
+
+        probability = [ev.target_feasibility.get(target, 0.0) for ev in evaluations]
+        feasible = [i for i, p in enumerate(probability) if p >= level]
+        lines.append(f"  {target}: {len(feasible)}/{len(evaluations)} evaluations feasible")
+        if feasible:
+            F = objective_matrix([evaluations[i] for i in feasible], primary_objectives)
+            members = [i for i, m in zip(feasible, pareto_mask(F), strict=True) if m]
+            names = list(dict.fromkeys(label(evaluations[i]) for i in members))
+            lines += [f"    non-dominated: {n}" for n in names[:max_listed]]
+        else:
+            best: dict[str, float] = {}
+            for i in sorted(range(len(evaluations)), key=lambda i: -probability[i]):
+                best.setdefault(label(evaluations[i]), probability[i])
+            top = list(best.items())[:3]
+            if top and top[0][1] > 0:
+                lines += [f"    closest to feasible: {n} (P = {p:.2f})" for n, p in top]
+            else:
+                lines.append("    every design has P(feasible) = 0 under this target")
+        if feasible and len(names) > max_listed:
+            lines.append(f"    ... {len(names) - max_listed} more")
+    return "\n".join(lines)

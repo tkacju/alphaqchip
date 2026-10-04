@@ -10,6 +10,8 @@ A :class:`Candidate` describes one **unit cell** of an architecture:
 * ``operations`` - physical primitives: gates, initialisation, readout
 * ``cell``       - how the primitives realise the abstract qubit used by QEC
 * integration / manufacturing / cost inputs / QEC settings
+* ``scaling``    - how cells are addressed, tiled, grouped into modules and
+  linked when the architecture grows to many logical qubits (docs/scalability.md)
 
 Everything numerical is an :class:`~alphaqchip.core.estimate.Estimate`.
 Evaluation *outputs* (gate errors, logical error rates, costs) are not stored
@@ -29,13 +31,17 @@ from alphaqchip.candidates import MaterialSpec
 from alphaqchip.core.enums import (
     ArchitectureFamily,
     ComponentRole,
+    ControlScheme,
     CouplingMechanism,
+    CrosstalkRange,
     DegreeOfFreedom,
     DemonstrationStatus,
     InitializationMechanism,
+    InterconnectKind,
     OperationKind,
     QECCodeFamily,
     ReadoutMechanism,
+    ReadoutScheme,
 )
 from alphaqchip.core.estimate import (
     AreaEstimate,
@@ -378,6 +384,106 @@ class QECSpec(_Frozen):
         return self
 
 
+# ------------------------------------------------------------------ scale-out
+class AddressingSpec(_Frozen):
+    """How control and readout reach many cells (line counts: alphaqchip.scaling.structure)."""
+
+    control: ControlScheme = ControlScheme.INDIVIDUAL
+    control_lines_per_cell: float = Field(
+        default=1.0,
+        gt=0,
+        description="individual: lines per cell; crossbar: lines per row and per column; "
+        "frequency_multiplexed: lines per group of cells; global: lines per tile",
+    )
+    control_multiplexing: int = Field(
+        default=1, ge=1, description="frequency_multiplexed: cells sharing one control line"
+    )
+    readout: ReadoutScheme = ReadoutScheme.INDIVIDUAL
+    readout_multiplexing: int = Field(
+        default=1, ge=1, description="frequency/time multiplexed: cells per readout channel"
+    )
+    io_demultiplexing: int = Field(
+        default=1,
+        ge=1,
+        description="internal lines served by one external I/O line (on-chip electronics)",
+    )
+    min_spatial_pitch: LengthEstimate | None = Field(
+        default=None,
+        description="Smallest spacing at which neighbouring cells get separate spatial "
+        "channels (optical diffraction limit, electrode or via pitch). Cells closer than this "
+        "share a channel and must be told apart spectrally. None: any pitch is resolvable.",
+    )
+    spectral_slots: DimensionlessEstimate | None = Field(
+        default=None,
+        description="Distinguishable frequency slots within one spatial channel "
+        "(bandwidth / (linewidth x guard factor)). None: unlimited.",
+    )
+
+
+class CrosstalkSpec(_Frozen):
+    """Range of residual (always-on or drive) crosstalk; the nearest-neighbour size is
+    ``error_budget.crosstalk``."""
+
+    range: CrosstalkRange = CrosstalkRange.NEAREST_NEIGHBOUR
+    exponent: float = Field(
+        default=3.0, gt=1.0, description="power_law: coupling ~ r^-exponent (dipolar: 3)"
+    )
+    significance: float = Field(
+        default=0.01,
+        gt=0,
+        lt=1,
+        description="pairs above this fraction of the nearest-neighbour crosstalk are calibrated",
+    )
+
+
+class ModuleSpec(_Frozen):
+    """Tiles (cells sharing control/readout resources) and modules (dies or packages)."""
+
+    cells_per_tile: int | None = Field(
+        default=64, ge=1, description="None: a single tile spans the whole array (no reuse)"
+    )
+    max_cells_per_module: int | None = Field(default=None, ge=1)
+    module_area: AreaEstimate | None = Field(
+        default=None, description="die / module area available for cells"
+    )
+    io_per_module: int | None = Field(
+        default=None, ge=1, description="external lines a module can take (pads, bumps, fibres)"
+    )
+    interconnect: InterconnectKind = InterconnectKind.NONE
+    link_error: ProbabilityEstimate | None = Field(
+        default=None, description="error of a two-qubit operation across a module boundary"
+    )
+    links_per_boundary_cell: float = Field(default=1.0, gt=0)
+    line_pitch: LengthEstimate | None = Field(
+        default=None,
+        description="on-chip wiring pitch of line-based addressing; None: wiring escape "
+        "is not modelled",
+    )
+    wiring_layers: int = Field(default=2, ge=1)
+    reconfigurable: bool = Field(
+        default=True,
+        description="defective cells can be detected and mapped out (spare-cell overhead "
+        "instead of losing the module)",
+    )
+
+
+class CalibrationSpec(_Frozen):
+    parameters_per_cell: float = Field(default=6.0, ge=0)
+    parameters_per_coupling: float = Field(default=3.0, ge=0)
+    parameters_per_crosstalk_pair: float = Field(default=1.0, ge=0)
+
+
+class ScalingSpec(_Frozen):
+    """Scale-out architecture: physical qubit -> cell -> tile -> module -> logical qubit
+    -> processor. All descriptors are inputs; evaluated by the ``toy.scaling`` stage."""
+
+    addressing: AddressingSpec = AddressingSpec()
+    crosstalk: CrosstalkSpec = CrosstalkSpec()
+    module: ModuleSpec = ModuleSpec()
+    calibration: CalibrationSpec = CalibrationSpec()
+    notes: str | None = None
+
+
 # ------------------------------------------------------------------- candidate
 class Candidate(_Frozen):
     schema_version: Literal["0.1"] = "0.1"
@@ -399,6 +505,7 @@ class Candidate(_Frozen):
     cost_inputs: CostInputs = CostInputs()
     error_budget: ErrorBudgetInputs = ErrorBudgetInputs()
     qec: QECSpec = QECSpec()
+    scaling: ScalingSpec = ScalingSpec()
     tags: tuple[str, ...] = ()
     notes: str | None = None
 
@@ -483,11 +590,21 @@ class Candidate(_Frozen):
         return any(est.contains_toy for _, est in self.iter_estimates())
 
     def physics_hash(self) -> str:
-        """Hash of everything that determines the physical-layer evaluation (excludes QEC
-        settings and labels). Used to seed common random numbers across QEC variants."""
+        """Hash of everything that determines the physical-layer evaluation (excludes QEC and
+        scale-out settings and labels). Used to seed common random numbers across QEC and
+        scaling variants of the same cell."""
         payload = self.model_dump(
             mode="json",
-            exclude={"id", "name", "description", "parent_candidates", "tags", "notes", "qec"},
+            exclude={
+                "id",
+                "name",
+                "description",
+                "parent_candidates",
+                "tags",
+                "notes",
+                "qec",
+                "scaling",
+            },
         )
         payload.pop("builder_params", None)
         return stable_hash(payload)

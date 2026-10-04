@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from alphaqchip.core.enums import FidelityLevel
+from alphaqchip.core.enums import FidelityLevel, OptimizationTarget
 from alphaqchip.evaluation.pipeline import Pipeline, PipelineError, topological_order
 from alphaqchip.evaluation.toy_stages import ToyPrefilterStage
 from tests.conftest import candidate_for
@@ -106,7 +106,7 @@ def test_dag_ordering_and_missing_capability(pipeline: Pipeline) -> None:
     stages = list(reversed(pipeline.stages))
     ordered = topological_order(stages)
     assert ordered[0].name == "toy.prefilter"
-    assert ordered[-1].name in {"toy.cost"}
+    assert ordered[-1].name in {"toy.scaling"}
     with pytest.raises(PipelineError):
         Pipeline([pipeline.stages[-1]])
 
@@ -116,7 +116,7 @@ def test_objective_samples_kept(pipeline: Pipeline, app_config) -> None:
         candidate_for("diamond/nv_like"),
         n_samples=32,
         seed=1,
-        objectives=app_config.search.objectives,
+        objectives=app_config.search.target_objectives(OptimizationTarget.LOGICAL_QUBIT),
         keep_samples=True,
     )
     samples = ev.objective_samples["cost.total_per_logical_qubit"]

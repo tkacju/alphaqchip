@@ -1,6 +1,7 @@
 import pytest
 
 from alphaqchip.config import ConfigError, compose, list_options, load_config
+from alphaqchip.core.enums import OptimizationTarget
 from tests.conftest import CONFIG_DIR
 
 
@@ -9,13 +10,18 @@ def test_default_composition() -> None:
     assert cfg.profile == "local"
     assert cfg.architecture.builder == "endohedral_fullerene_site"
     assert cfg.search.name == "toy_room_temperature"
-    assert {o.name for o in cfg.search.objectives} >= {
-        "logical_error_rate",
-        "cost_per_logical_qubit",
-        "power",
-        "area",
-        "manufacturing_complexity",
+    assert cfg.search.target is OptimizationTarget.SCALABLE_ARCHITECTURE  # the ultimate target
+    assert set(cfg.search.targets) == set(OptimizationTarget)
+    assert {o.name for o in cfg.search.objectives if o.role == "primary"} >= {
+        "physical_qubits_per_logical_at_scale",
+        "cost_per_logical_qubit_at_scale",
+        "resource_scaling_exponent",
     }
+    logical = cfg.search.target_objectives(OptimizationTarget.LOGICAL_QUBIT)
+    assert {o.name for o in logical} >= {"logical_error_rate", "cost_per_logical_qubit", "area"}
+    names = {c.name for c in cfg.search.constraints}
+    assert {"no_cryogenics", "threshold_at_scale", "module_io_at_scale"} <= names
+    assert "logical_error_target" not in names  # fixed-distance check belongs to logical_qubit
     assert raw["physics"]["qec"]["threshold"] == pytest.approx(0.01)
 
 

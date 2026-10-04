@@ -23,7 +23,7 @@ def evaluate_architecture(
     cfg: AppConfig, *, scan_distances: Sequence[int] = ()
 ) -> ArchitectureEvaluation:
     temperature = cfg.scenario_temperature()
-    pipeline = build_pipeline(cfg.physics, cfg.cost)
+    pipeline = build_pipeline(cfg.physics, cfg.cost, cfg.scaling)
     candidate = build_candidate(cfg.architecture, temperature=temperature)
 
     def run(c: Candidate) -> CandidateEvaluation:
@@ -36,6 +36,7 @@ def evaluate_architecture(
             constraints=cfg.search.constraints,
             unknown_gsd=cfg.sampling.unknown_uncertainty_gsd,
             feasibility_probability=cfg.search.feasibility_probability,
+            constraint_sets=cfg.search.constraint_sets(),
         )
 
     evaluation = run(candidate)

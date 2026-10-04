@@ -6,6 +6,7 @@ defaults:
   - architecture: fullerene/full_15n_c60
   - physics: toy
   - cost: toy
+  - scaling: toy
   - search: toy_room_temperature
   - _self_
 

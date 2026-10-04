@@ -58,3 +58,21 @@ params:
   qec:
     code: rotated_surface
     distance: 5
+  scaling:
+    notes: "TOY reference: XY + Z line per qubit, frequency-multiplexed readout, microwave links"
+    addressing:
+      control: individual
+      control_lines_per_cell: 2
+      readout: frequency_multiplexed
+      readout_multiplexing: 8
+    crosstalk:
+      range: nearest_neighbour
+    module:
+      cells_per_tile: 64
+      module_area: "4 cm**2 x/ 1.5"
+      io_per_module: 1000
+      interconnect: microwave
+      link_error: "0.05 x/ 2"
+      line_pitch: "20 um x/ 1.5"
+      wiring_layers: 2
+      reconfigurable: true

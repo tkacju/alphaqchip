@@ -50,6 +50,7 @@ from alphaqchip.core.models import (
     Operation,
     PhotonCountingReadout,
     QECSpec,
+    ScalingSpec,
     SpinProperties,
 )
 from alphaqchip.core.provenance import Provenance
@@ -165,6 +166,7 @@ class CommonParams(_Params):
     cost_inputs: CostInputs = CostInputs()
     error_budget: ErrorBudgetInputs = ErrorBudgetInputs()
     qec: QECSpec = QECSpec()
+    scaling: ScalingSpec = ScalingSpec()
 
     def conditions(self) -> OperatingConditions:
         return OperatingConditions(

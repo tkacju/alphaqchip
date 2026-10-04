@@ -19,14 +19,21 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from alphaqchip.architectures.base import ArchitectureConfig
 from alphaqchip.core.constraints import Constraint
+from alphaqchip.core.enums import OptimizationTarget
 from alphaqchip.core.estimate import Estimate
 from alphaqchip.core.provenance import Provenance, config_hash
 from alphaqchip.core.units import parse_quantity_string, require_dimension
-from alphaqchip.evaluation.settings import ToyCostSettings, ToyPhysicsSettings, load_cost_settings
+from alphaqchip.evaluation.settings import (
+    ToyCostSettings,
+    ToyPhysicsSettings,
+    ToyScalingSettings,
+    load_cost_settings,
+    load_scaling_settings,
+)
 from alphaqchip.hpc.slurm import SlurmJobSpec
 from alphaqchip.optimization.acquisition import AcquisitionName
 from alphaqchip.optimization.objectives import Objective
@@ -64,6 +71,14 @@ class RunConfig(_Cfg):
     )
 
 
+class TargetSpec(_Cfg):
+    """Objectives and constraint groups of one optimisation target (configs/common/targets.yaml)."""
+
+    description: str = ""
+    objectives: list[Objective]
+    constraint_groups: list[str] = Field(default_factory=list)
+
+
 class SearchConfig(_Cfg):
     name: str
     description: str = ""
@@ -89,8 +104,18 @@ class SearchConfig(_Cfg):
     budget: int = Field(default=64, ge=1, description="random strategy: number of evaluations")
     n_samples: int | None = Field(default=None, ge=8)
     keep_samples: bool = True
-    objectives: list[Objective]
-    constraints: list[Constraint] = Field(default_factory=list)
+    target: OptimizationTarget = Field(
+        default=OptimizationTarget.SCALABLE_ARCHITECTURE,
+        description="Which target's objectives and constraints the search uses.",
+    )
+    targets: dict[OptimizationTarget, TargetSpec] = Field(default_factory=dict)
+    constraint_groups: dict[str, list[Constraint]] = Field(default_factory=dict)
+    objectives: list[Objective] = Field(
+        default_factory=list, description="Explicit objectives (default: from `target`)."
+    )
+    constraints: list[Constraint] = Field(
+        default_factory=list, description="Explicit constraints (default: from `target`)."
+    )
     feasibility_probability: float | None = Field(
         default=None,
         gt=0.0,
@@ -105,6 +130,34 @@ class SearchConfig(_Cfg):
         if bad:
             raise ValueError(f"surface-code distances must be odd and >= 3: {bad}")
         return values
+
+    @model_validator(mode="after")
+    def _resolve_target(self) -> SearchConfig:
+        for spec in self.targets.values():
+            unknown = [g for g in spec.constraint_groups if g not in self.constraint_groups]
+            if unknown:
+                raise ValueError(f"unknown constraint groups {unknown}")
+        if self.targets:
+            if self.target not in self.targets:
+                raise ValueError(f"target {self.target.value!r} not defined in `targets`")
+            if not self.objectives:
+                self.objectives = list(self.targets[self.target].objectives)
+            if not self.constraints:
+                self.constraints = self.target_constraints(self.target)
+        if not self.objectives:
+            raise ValueError("no objectives: give `objectives` or `targets` with a `target`")
+        return self
+
+    def target_objectives(self, target: OptimizationTarget) -> list[Objective]:
+        return list(self.targets[target].objectives)
+
+    def target_constraints(self, target: OptimizationTarget) -> list[Constraint]:
+        groups = self.targets[target].constraint_groups
+        return [c for g in groups for c in self.constraint_groups[g]]
+
+    def constraint_sets(self) -> dict[str, list[Constraint]]:
+        """Constraints of every defined target (per-target feasibility in reports)."""
+        return {t.value: self.target_constraints(t) for t in self.targets}
 
 
 class ExperimentConfig(_Cfg):
@@ -125,6 +178,7 @@ class AppConfig(_Cfg):
     architecture: ArchitectureConfig
     physics: ToyPhysicsSettings
     cost: ToyCostSettings
+    scaling: ToyScalingSettings = ToyScalingSettings()
     search: SearchConfig
     slurm: SlurmJobSpec = SlurmJobSpec()
     experiment: ExperimentConfig | None = None
@@ -133,6 +187,11 @@ class AppConfig(_Cfg):
     @classmethod
     def _cost(cls, value: Any) -> Any:
         return load_cost_settings(value) if isinstance(value, dict) else value
+
+    @field_validator("scaling", mode="before")
+    @classmethod
+    def _scaling(cls, value: Any) -> Any:
+        return load_scaling_settings(value) if isinstance(value, dict) else value
 
     def scenario_temperature(self) -> Estimate | None:
         """Global ``temperature`` override, else the search's scenario temperature, else None."""

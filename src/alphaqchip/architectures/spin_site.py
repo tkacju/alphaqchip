@@ -234,6 +234,7 @@ def assemble_candidate(
         cost_inputs=params.cost_inputs,
         error_budget=params.error_budget,
         qec=params.qec,
+        scaling=params.scaling,
         tags=info.tags,
     )
 

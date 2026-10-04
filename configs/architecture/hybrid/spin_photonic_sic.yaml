@@ -33,3 +33,23 @@ params:
   manufacturing:
     placement_precision: null
     placement_yield: "0.3 [0.1, 0.6]"
+  # Scale-out (TOY): 100 um modules, each cell addressed on its own; every
+  # entangling operation is already a heralded photonic link.
+  scaling:
+    notes: "TOY: individually addressed optical modules joined by heralded photonic links"
+    addressing:
+      control: individual
+      control_lines_per_cell: 2
+      readout: individual
+      min_spatial_pitch: null
+      spectral_slots: null
+    crosstalk:
+      range: nearest_neighbour
+    module:
+      cells_per_tile: 16
+      max_cells_per_module: 64
+      module_area: null
+      io_per_module: 512
+      interconnect: photonic
+      link_error: "0.02 x/ 2"
+      reconfigurable: true

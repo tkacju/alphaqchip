@@ -103,7 +103,7 @@ class RunContext:
 
 # ------------------------------------------------------------------ commands
 def cmd_evaluate(args: argparse.Namespace) -> int:
-    from alphaqchip.reporting import evaluation_report, fmt, table
+    from alphaqchip.reporting import evaluation_report, fmt, scaling_report, table
     from alphaqchip.workflows.evaluate_architecture import evaluate_architecture
 
     cfg, raw = load_config(args.overrides, args.profile, args.config_dir)
@@ -116,7 +116,7 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
         run.finish(contains_toy=True, summary={}, error=error)
         raise
     ev = result.evaluation
-    report = evaluation_report(ev)
+    report = evaluation_report(ev) + "\n" + scaling_report(ev)
     if scan:
         rows = [
             [

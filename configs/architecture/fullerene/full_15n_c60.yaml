@@ -100,3 +100,25 @@ params:
   qec:
     code: rotated_surface
     distance: 5
+  # Scale-out (TOY descriptors, docs/scalability.md). Molecules sit far closer
+  # together than any electrode can be patterned, so cells must be told apart
+  # spectrally; tiles share one microwave + one RF drive.
+  scaling:
+    notes: "TOY: global drives per tile, spectral selection, hypothetical per-molecule readout"
+    addressing:
+      control: global
+      control_lines_per_cell: 2          # per tile: microwave + RF drive
+      readout: individual
+      min_spatial_pitch: "20 nm x/ 2"    # electrode pitch; closer molecules share a channel
+      spectral_slots: "100 x/ 3"         # resolvable resonances per channel (field gradient, g spread)
+    crosstalk:
+      range: power_law
+      exponent: 3                        # magnetic dipolar, always on
+    module:
+      cells_per_tile: 256
+      module_area: "1 cm**2 x/ 1.5"
+      io_per_module: 2000
+      interconnect: none
+      line_pitch: "40 nm x/ 2"
+      wiring_layers: 4
+      reconfigurable: true               # empty / defective sites are mapped out

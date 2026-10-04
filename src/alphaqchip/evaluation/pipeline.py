@@ -11,7 +11,7 @@ candidates already known to be infeasible.
 from __future__ import annotations
 
 import time
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import Protocol
 
 from alphaqchip.core.constraints import (
@@ -97,11 +97,14 @@ class Pipeline:
         unknown_gsd: float | None = None,
         keep_samples: bool = False,
         feasibility_probability: float | None = None,
+        constraint_sets: Mapping[str, Sequence[Constraint]] | None = None,
     ) -> CandidateEvaluation:
         """Run all stages and summarise.
 
         ``feasibility_probability`` adds the joint chance constraint
         P(all hard constraints hold) >= value (see :mod:`alphaqchip.core.constraints`).
+        ``constraint_sets`` (e.g. one per optimisation target) get their own
+        P(feasible) from the same draws, reported in ``target_feasibility``.
         """
         start = time.perf_counter()
         ctx = EvaluationContext(
@@ -132,6 +135,10 @@ class Pipeline:
                 producer=ProducerInfo("pipeline.chance_constraint", "0.1", self.fidelity, False),
                 notes="fraction of joint Monte Carlo draws in which all hard constraints hold",
             )
+        target_feasibility = {
+            name: _joint_probability(ctx, list(group), n_samples)
+            for name, group in (constraint_sets or {}).items()
+        }
         outputs = ctx.estimates()
         outcomes = evaluate_constraints(constraints, outputs)
         if feasibility_probability is not None and hard:
@@ -155,6 +162,7 @@ class Pipeline:
             feasible=is_feasible(outcomes),
             total_violation=total_violation(outcomes),
             feasibility_probability=p_feasible if hard else None,
+            target_feasibility=target_feasibility,
             contains_toy=any(e.contains_toy for e in outputs.values()) or candidate.contains_toy,
             min_fidelity=min((e.fidelity for e in informative), default=self.fidelity),
             flags=list(ctx.flags),
@@ -170,6 +178,14 @@ class Pipeline:
                 }
             )
         return evaluation
+
+
+def _joint_probability(ctx: EvaluationContext, constraints: list[Constraint], n: int) -> float:
+    hard = [c for c in constraints if c.severity is ConstraintSeverity.HARD]
+    if not hard:
+        return 1.0
+    draws = {c.quantity: ctx.get(c.quantity, c.unit) for c in hard if c.quantity in ctx.outputs}
+    return float(joint_satisfaction(hard, draws, n).mean())
 
 
 def nominal(evaluation: CandidateEvaluation, key: str, unit: str | None = None) -> float:

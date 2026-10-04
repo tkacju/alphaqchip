@@ -55,12 +55,18 @@ Physical constants come from `scipy.constants` (CODATA).
 | leakage folded into depolarising noise; erasures down-weighted | `toy.cell_noise` | leakage-aware / erasure-aware decoding |
 | cooling classes, costs, power, complexity score | `configs/cost/toy.yaml`, `toy.cost` | sourced engineering cost models |
 | electron–nuclear CNOT duration = factor / |A| | `toy.gates` | optimal-control pulses |
+| scale-out roll-up: crosstalk in quadrature, link-error share, idle ∝ round time, shared-line faults, spares, calibration counts, per-channel costs | `toy.scaling`, `configs/scaling/toy.yaml` | see `docs/scalability.md` |
 
 ## Feasibility policy
 
-* Hard constraints (300 K search): every thermal stage ≥ 250 K, component
-  temperature limits respected, T2 ≤ 2 T1 at nominal values, single-shot
-  readout, effective error below threshold, logical error ≤ 10⁻⁶ per round.
+* Constraint groups (`configs/common/targets.yaml`): *operating* (every
+  thermal stage ≥ 250 K, component temperature limits, T2 ≤ 2 T1 at nominal
+  values, single-shot readout), *logical* (effective error below threshold,
+  logical error ≤ 10⁻⁶ per round at the candidate's distance) and
+  *scalability* (credible path at the reference scale, `docs/scalability.md`).
+  The isolated-qubit target uses operating; the logical-qubit target
+  operating + logical; the scalable-architecture target (default) operating +
+  scalability.
 * Each constraint is reported on its median; **feasibility** additionally
   requires the joint chance constraint P(all hard constraints hold in the same
   Monte Carlo draw) ≥ `feasibility_probability` (0.84). The probability is an

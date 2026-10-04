@@ -6,6 +6,14 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from alphaqchip.core.estimate import (
+    CostEstimate,
+    PowerEstimate,
+    ProbabilityEstimate,
+    TimeEstimate,
+    estimate_context,
+)
+from alphaqchip.core.provenance import Provenance
 from alphaqchip.cost.device_cost import CoolingClass
 from alphaqchip.qec.noise_model import ToyNoiseWeights
 from alphaqchip.spin.coherence import COHERENCE_METRICS, CoherencePolicy
@@ -18,6 +26,7 @@ DEFAULT_STAGES = (
     "toy.cell_noise",
     "toy.surface_code",
     "toy.cost",
+    "toy.scaling",
 )
 
 
@@ -69,8 +78,69 @@ class ToyCostSettings(_Settings):
 
 def load_cost_settings(data: dict[str, Any]) -> ToyCostSettings:
     """Validate cost settings, using their own ``provenance`` block for shorthand estimates."""
-    from alphaqchip.core.estimate import estimate_context
-    from alphaqchip.core.provenance import Provenance
-
     prov = Provenance.model_validate(data.get("provenance", {"source_type": "toy"}))
     return ToyCostSettings.model_validate(data, context=estimate_context(prov))
+
+
+class ScalingRates(_Settings):
+    """TOY per-channel cost and power, calibration time and shared-line fault rate."""
+
+    control_line_cost: CostEstimate
+    control_line_power: PowerEstimate
+    readout_channel_cost: CostEstimate
+    readout_channel_power: PowerEstimate
+    module_cost: CostEstimate
+    link_cost: CostEstimate
+    link_power: PowerEstimate
+    calibration_time_per_parameter: TimeEstimate
+    shared_line_fault_per_round: ProbabilityEstimate
+
+
+_TOY_RATES = {
+    "control_line_cost": "50 USD x/ 3",
+    "control_line_power": "0.5 W x/ 3",
+    "readout_channel_cost": "200 USD x/ 3",
+    "readout_channel_power": "1 W x/ 3",
+    "module_cost": "2000 USD x/ 3",
+    "link_cost": "500 USD x/ 3",
+    "link_power": "0.2 W x/ 3",
+    "calibration_time_per_parameter": "1 s x/ 3",
+    "shared_line_fault_per_round": "1e-9 x/ 10",
+}
+
+
+def _toy_rates() -> ScalingRates:
+    prov = Provenance.toy("toy scaling assumption - not sourced")
+    return ScalingRates.model_validate(_TOY_RATES, context=estimate_context(prov))
+
+
+class ToyScalingSettings(_Settings):
+    """Settings of the ``toy.scaling`` stage (configs/scaling/toy.yaml)."""
+
+    provenance: dict[str, Any] = Field(
+        default_factory=lambda: {"source_type": "toy", "notes": "toy scaling assumption"},
+        description="Default provenance for shorthand estimates in this block.",
+    )
+    physical_sizes: tuple[int, ...] = (10, 100, 1000)
+    logical_sizes: tuple[int, ...] = (10, 100, 1000)
+    physical_fit_range: tuple[int, int] = (10, 1_000_000)
+    logical_fit_range: tuple[int, int] = (1, 10_000)
+    fit_points: int = Field(default=17, ge=6)
+    logical_target_policy: Literal["processor_budget", "per_qubit"] = Field(
+        default="processor_budget",
+        description="processor_budget: per-logical-qubit target = single-qubit target / L",
+    )
+    routing: Literal["litinski_compact", "litinski_intermediate", "none"] = "litinski_intermediate"
+    distance_iterations: int = Field(default=4, ge=1)
+    power_density_limit_W_per_cm2: float = Field(default=10.0, gt=0)
+    min_module_yield: float = Field(default=0.5, gt=0, le=1)
+    rates: ScalingRates = Field(default_factory=_toy_rates)
+
+    @property
+    def reference_logical_size(self) -> int:
+        return max(self.logical_sizes)
+
+
+def load_scaling_settings(data: dict[str, Any]) -> ToyScalingSettings:
+    prov = Provenance.model_validate(data.get("provenance", {"source_type": "toy"}))
+    return ToyScalingSettings.model_validate(data, context=estimate_context(prov))

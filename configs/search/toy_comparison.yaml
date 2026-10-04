@@ -1,8 +1,7 @@
 # TOY demonstration: compare seed architectures across code distances.
 # Every number comes from toy seed files -> TOY / NOT EXPERIMENTAL DATA.
 defaults:
-  - /common/objectives@_here_
-  - /common/room_temperature_constraints@_here_
+  - /common/targets@_here_
   - _self_
 
 name: toy_comparison

@@ -37,10 +37,23 @@ QEC                  circuit noise model -> logical error rate
 logical qubit        code distance, physical cells per logical qubit
    ↓
 cost                 cost, power, area, manufacturing complexity
+   ↓
+scale                tiles -> modules -> 10 / 100 / 1000 logical qubits:
+                     channels, crosstalk, calibration, yield, I/O, links, cost
 ```
 
-The objective is **cost per useful logical qubit at a target logical error
-rate** (10⁻⁶ per QEC round), subject to hard constraints: every thermal
+**Scalability is a first-class constraint.** The optimiser distinguishes
+three targets: the best isolated qubit, the best single logical qubit, and
+the best *scalable* logical-qubit architecture, which is the default and the
+ultimate target. Every candidate is evaluated at 10 / 100 / 1,000 cells and
+10 / 100 / 1,000 logical qubits; control and readout channels, crosstalk,
+correlated errors, calibration, power, area, yield, routing, interconnect and
+cost are tracked, their scaling laws (O(1) ... O(N²), exponential) are
+classified, and designs without a credible path to scale are infeasible. See
+`docs/scalability.md`.
+
+For one logical qubit the objective is **cost per useful logical qubit at a
+target logical error rate** (10⁻⁶ per QEC round), subject to hard constraints: every thermal
 stage at ≥ 250 K (at most thermoelectric cooling), below-threshold operation,
 single-shot readout, physical consistency (T2 ≤ 2 T1). Feasibility is a joint
 chance constraint: all hard constraints must hold together in ≥ 84 % of the
@@ -122,6 +135,7 @@ Hydra-style overrides on `configs/<profile>.yaml` (`--profile local|hpc`):
 ```bash
 alphaqchip evaluate architecture=hybrid/fullerene_sic temperature='77 K' sampling.n_samples=1024
 alphaqchip --profile hpc search search=toy_room_temperature seed=7
+alphaqchip search search.target=logical_qubit          # isolated_qubit | logical_qubit | scalable_architecture
 alphaqchip list architectures | searches | experiments | builders
 alphaqchip show-config architecture=sic/sic_vsi
 ```
@@ -139,6 +153,7 @@ src/alphaqchip/
   evaluation/       Evaluator protocol, Monte Carlo context with toy-taint propagation, DAG pipeline, toy stages
   qec/              circuit noise model, toy analytic surface code, Stim + PyMatching adapters
   cost/             yields, cooling classes (Carnot bound), compute cost
+  scaling/          hierarchy roll-up (cells -> tiles -> modules -> logical qubits), credible-path checks, scaling-law classifier
   optimization/     objectives, Pareto (incl. probabilistic), search spaces, NSGA-II, pool MOBO, acquisition
   surrogate/        random-Fourier ridge, bootstrap ensembles, calibration metrics
   atomistics/       CollisionCondition, ASE/NequIP/MACE adapters, ZBL short-range, dataset audits
@@ -148,7 +163,7 @@ src/alphaqchip/
   agents/           hierarchical design-agent interfaces (no RL yet)
   workflows/ data/ hpc/ cli/   evaluate, search, active learning; run records; SLURM; CLI
 tests/              unit + integration (CPU only, ~7 s)
-docs/               architecture, physics contracts, candidate schema, databases, HPC, roadmap, spec review
+docs/               architecture, physics contracts, scalability, candidate schema, databases, HPC, roadmap, spec review
 slurm/ scripts/ notebooks/ data/examples/
 ```
 

@@ -197,3 +197,42 @@ class DesignLevel(IntEnum):
     CONTROL = 6  # control parameters
     QEC = 7  # code family / distance
     MANUFACTURING_COST = 8  # manufacturing and cost choices
+    SCALE_OUT = 9  # tiles, modules, addressing and interconnect (scaling architecture)
+
+
+class OptimizationTarget(StrEnum):
+    """What a search optimises (see docs/scalability.md)."""
+
+    ISOLATED_QUBIT = "isolated_qubit"  # physical-layer quality of one cell
+    LOGICAL_QUBIT = "logical_qubit"  # one fault-tolerant logical qubit
+    SCALABLE_ARCHITECTURE = "scalable_architecture"  # many logical qubits (ultimate target)
+
+
+class ControlScheme(StrEnum):
+    """How control lines reach the cells of one tile (line counts in alphaqchip.scaling)."""
+
+    INDIVIDUAL = "individual"  # dedicated line(s) per cell: lines ~ n
+    CROSSBAR = "crossbar"  # shared row and column lines: lines ~ 2 sqrt(n)
+    FREQUENCY_MULTIPLEXED = "frequency_multiplexed"  # m cells per line: lines ~ n / m
+    GLOBAL = "global"  # one shared drive per tile, spectral selection: lines ~ 1
+
+
+class ReadoutScheme(StrEnum):
+    INDIVIDUAL = "individual"  # one channel per cell
+    FREQUENCY_MULTIPLEXED = "frequency_multiplexed"  # m cells per channel, read in parallel
+    IMAGING = "imaging"  # one detector array (camera) per tile, parallel
+    TIME_MULTIPLEXED = "time_multiplexed"  # m cells per channel, read one after another
+
+
+class CrosstalkRange(StrEnum):
+    NEAREST_NEIGHBOUR = "nearest_neighbour"  # residual coupling only to the z neighbours
+    POWER_LAW = "power_law"  # residual coupling ~ r^-exponent (dipolar: 3)
+    ALL_TO_ALL = "all_to_all"  # shared bus / cavity: every cell couples to every other
+
+
+class InterconnectKind(StrEnum):
+    NONE = "none"  # no module-to-module quantum link: one module must hold everything
+    ON_CHIP = "on_chip"  # modules on one substrate (tiled reticles, shuttling)
+    FLIP_CHIP = "flip_chip"  # chip-to-chip near-field coupling
+    PHOTONIC = "photonic"  # optical links (heralded entanglement, fibres)
+    MICROWAVE = "microwave"  # microwave links between modules

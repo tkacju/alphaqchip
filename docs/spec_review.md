@@ -76,14 +76,14 @@ their date.
     each output. In the toy room-temperature search, the feasible front meets
     the 10⁻⁶ target on medians while its p16–p84 band spans ~10⁻¹⁰–10⁻³.
     Setting `statistic: p84` on `logical_error_target` (one line in
-    `configs/common/room_temperature_constraints.yaml`) makes feasibility
+    `configs/common/targets.yaml`) makes feasibility
     robust. Every point on the current toy front has a p84 logical error of
     2×10⁻⁴–3×10⁻³, so all of them would become infeasible (checked on the run's
     `pareto.parquet`).
     **Decided 2026-10-04:** feasibility is a *joint chance constraint*,
     P(all hard constraints hold together) ≥ 0.84 over the joint Monte Carlo
     draws (`feasibility_probability` in
-    `configs/common/room_temperature_constraints.yaml`). This is stricter than
+    `configs/common/targets.yaml`). This is stricter than
     per-constraint p84 because it accounts for correlations between
     constraints, and its shortfall gives constrained search a gradient. With
     toy inputs the best 300 K designs reach P ≈ 0.58: the limit comes from the

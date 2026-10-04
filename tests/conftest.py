@@ -40,7 +40,7 @@ def app_config() -> AppConfig:
 
 @pytest.fixture(scope="session")
 def pipeline(app_config: AppConfig) -> Pipeline:
-    return build_pipeline(app_config.physics, app_config.cost)
+    return build_pipeline(app_config.physics, app_config.cost, app_config.scaling)
 
 
 @pytest.fixture

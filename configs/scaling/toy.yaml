@@ -1,0 +1,28 @@
+# Scalability evaluation (toy.scaling stage). See docs/scalability.md.
+# Sizes are evaluated and reported; laws are classified on dense log grids.
+# Every rate below is a TOY placeholder (not sourced) with a wide spread.
+provenance:
+  source_type: toy
+  notes: "toy scaling assumption - not sourced"
+physical_sizes: [10, 100, 1000]        # quantum cells (each gives the code one qubit)
+logical_sizes: [10, 100, 1000]         # the largest is the reference scale (scale.ref.*)
+physical_fit_range: [10, 1000000]
+logical_fit_range: [1, 10000]
+fit_points: 17
+# processor_budget: per-logical-qubit target = single-qubit target / L, so the
+# processor's failure budget per round stays constant (d grows ~ log L).
+logical_target_policy: processor_budget
+routing: litinski_intermediate         # 2L + 4 surface-code patches (Litinski 2019)
+distance_iterations: 4
+power_density_limit_W_per_cm2: 10.0    # toy on-chip dissipation limit (air/heat-sink cooling)
+min_module_yield: 0.5                  # non-reconfigurable modules: P(all cells work) >= this
+rates:
+  control_line_cost: "50 USD x/ 3"         # room-temperature control channel (DAC/AWG share)
+  control_line_power: "0.5 W x/ 3"
+  readout_channel_cost: "200 USD x/ 3"
+  readout_channel_power: "1 W x/ 3"
+  module_cost: "2000 USD x/ 3"             # packaging, carrier, assembly per module
+  link_cost: "500 USD x/ 3"                # one module-to-module quantum link
+  link_power: "0.2 W x/ 3"
+  calibration_time_per_parameter: "1 s x/ 3"
+  shared_line_fault_per_round: "1e-9 x/ 10"   # glitch on one shared control line per QEC round

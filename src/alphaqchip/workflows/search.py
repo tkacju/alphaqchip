@@ -55,7 +55,12 @@ from alphaqchip.optimization.search_space import (
     SearchSpace,
     Variable,
 )
-from alphaqchip.reporting import comparison_report, plot_tradeoff
+from alphaqchip.reporting import (
+    comparison_report,
+    plot_tradeoff,
+    scaling_comparison_table,
+    target_fronts_section,
+)
 from alphaqchip.workflows.evaluate_candidate import build_pipeline
 
 log = logging.getLogger(__name__)
@@ -101,7 +106,7 @@ class SearchRunner:
         self.store = store
         self.all_objectives = list(self.search.objectives)
         self.objectives = primary(self.all_objectives)  # define the Pareto front
-        self.pipeline = build_pipeline(cfg.physics, cfg.cost)
+        self.pipeline = build_pipeline(cfg.physics, cfg.cost, cfg.scaling)
         self.n_samples = self.search.n_samples or cfg.sampling.n_samples
         self.temperature = cfg.scenario_temperature()
         self.space = self._make_space()
@@ -167,6 +172,7 @@ class SearchRunner:
                 unknown_gsd=self.cfg.sampling.unknown_uncertainty_gsd,
                 keep_samples=self.search.keep_samples,
                 feasibility_probability=self.search.feasibility_probability,
+                constraint_sets=self.search.constraint_sets(),
             )
             F = np.array([float(o.transform(o.value(ev))) for o in self.objectives])
             points.append(
@@ -346,6 +352,17 @@ class SearchRunner:
             else title
         )
         outcome.report += self.front_variables_section(outcome)
+        complete = [e for e in evaluations if e is not None]
+        if complete and self.search.targets:
+            outcome.report += (
+                f"\n\nScalability at the reference scale (target: {self.search.target.value}):\n"
+                + scaling_comparison_table(complete)
+            )
+            outcome.report += target_fronts_section(
+                complete,
+                {t.value: self.search.target_objectives(t) for t in self.search.targets},
+                self.search.feasibility_probability,
+            )
         if self.store is None:
             return outcome
         store = self.store

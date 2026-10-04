@@ -51,6 +51,12 @@ quantity inherits the lowest fidelity of its inputs.
    Stim stage into the pipeline (median noise model, F5 QEC step) ⛔;
    code families beyond the rotated surface code ⛔.
 6. ✅ SLURM generation, HPC profile, run records, checkpoint/resume.
+7. 🟡 Scalability (requirement 2026-10-04): hierarchy roll-up, 10/100/1000
+   physical and logical sweeps, scaling-law classification, credible-path
+   checks, three optimisation targets ✅ (toy rates); next: sourced
+   per-channel/link data, Stim circuits with crosstalk / correlated faults /
+   module links, multi-logical-qubit operations (lattice-surgery schedules,
+   magic-state factories) ⛔.
 
 ## Exact next step: NequIP for N + C60
 

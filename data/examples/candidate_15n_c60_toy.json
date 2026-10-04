@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "id": "fullerene-8856041096",
+  "id": "fullerene-be7d036423",
   "name": "15N@C60 - nuclear memory + electron ancilla (toy)",
   "family": "endohedral_fullerene",
   "description": "15N@C60 molecules in a diamagnetic solid matrix. Data in the 15N nuclear spin, electron spin (S=3/2) as ancilla, neighbouring molecules coupled by magnetic dipolar interaction, thermal initialisation, hypothetical single-shot electrical readout.",
@@ -985,6 +985,133 @@
     "qec": {
       "code": "rotated_surface",
       "distance": 5
+    },
+    "scaling": {
+      "addressing": {
+        "control": "global",
+        "control_lines_per_cell": 2.0,
+        "control_multiplexing": 1,
+        "readout": "individual",
+        "readout_multiplexing": 1,
+        "io_demultiplexing": 1,
+        "min_spatial_pitch": {
+          "value": 20.0,
+          "unit": "nm",
+          "uncertainty": {
+            "source": null,
+            "kind": "lognormal",
+            "gsd": 2.0
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "spectral_slots": {
+          "value": 100.0,
+          "unit": "",
+          "uncertainty": {
+            "source": null,
+            "kind": "lognormal",
+            "gsd": 3.0
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        }
+      },
+      "crosstalk": {
+        "range": "power_law",
+        "exponent": 3.0,
+        "significance": 0.01
+      },
+      "module": {
+        "cells_per_tile": 256,
+        "max_cells_per_module": null,
+        "module_area": {
+          "value": 1.0,
+          "unit": "cm**2",
+          "uncertainty": {
+            "source": null,
+            "kind": "lognormal",
+            "gsd": 1.5
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "io_per_module": 2000,
+        "interconnect": "none",
+        "link_error": null,
+        "links_per_boundary_cell": 1.0,
+        "line_pitch": {
+          "value": 40.0,
+          "unit": "nm",
+          "uncertainty": {
+            "source": null,
+            "kind": "lognormal",
+            "gsd": 2.0
+          },
+          "provenance": {
+            "source_type": "toy",
+            "fidelity": 0,
+            "contains_toy": true,
+            "measurement_basis": "unknown",
+            "simulator": null,
+            "simulator_version": null,
+            "config_hash": null,
+            "git_commit": null,
+            "timestamp": null,
+            "reference": null,
+            "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+            "conditions": {},
+            "derived_from": []
+          }
+        },
+        "wiring_layers": 4,
+        "reconfigurable": true
+      },
+      "calibration": {
+        "parameters_per_cell": 6.0,
+        "parameters_per_coupling": 3.0,
+        "parameters_per_crosstalk_pair": 1.0
+      },
+      "notes": "TOY: global drives per tile, spectral selection, hypothetical per-molecule readout"
     }
   },
   "conditions": {
@@ -2180,6 +2307,133 @@
   "qec": {
     "code": "rotated_surface",
     "distance": 5
+  },
+  "scaling": {
+    "addressing": {
+      "control": "global",
+      "control_lines_per_cell": 2.0,
+      "control_multiplexing": 1,
+      "readout": "individual",
+      "readout_multiplexing": 1,
+      "io_demultiplexing": 1,
+      "min_spatial_pitch": {
+        "value": 20.0,
+        "unit": "nm",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 2.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "spectral_slots": {
+        "value": 100.0,
+        "unit": "",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 3.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      }
+    },
+    "crosstalk": {
+      "range": "power_law",
+      "exponent": 3.0,
+      "significance": 0.01
+    },
+    "module": {
+      "cells_per_tile": 256,
+      "max_cells_per_module": null,
+      "module_area": {
+        "value": 1.0,
+        "unit": "cm**2",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 1.5
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "io_per_module": 2000,
+      "interconnect": "none",
+      "link_error": null,
+      "links_per_boundary_cell": 1.0,
+      "line_pitch": {
+        "value": 40.0,
+        "unit": "nm",
+        "uncertainty": {
+          "source": null,
+          "kind": "lognormal",
+          "gsd": 2.0
+        },
+        "provenance": {
+          "source_type": "toy",
+          "fidelity": 0,
+          "contains_toy": true,
+          "measurement_basis": "unknown",
+          "simulator": null,
+          "simulator_version": null,
+          "config_hash": null,
+          "git_commit": null,
+          "timestamp": null,
+          "reference": null,
+          "notes": "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite",
+          "conditions": {},
+          "derived_from": []
+        }
+      },
+      "wiring_layers": 4,
+      "reconfigurable": true
+    },
+    "calibration": {
+      "parameters_per_cell": 6.0,
+      "parameters_per_coupling": 3.0,
+      "parameters_per_crosstalk_pair": 1.0
+    },
+    "notes": "TOY: global drives per tile, spectral selection, hypothetical per-molecule readout"
   },
   "tags": [
     "toy",

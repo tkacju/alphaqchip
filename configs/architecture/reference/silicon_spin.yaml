@@ -56,3 +56,21 @@ params:
   qec:
     code: rotated_surface
     distance: 5
+  scaling:
+    notes: "TOY reference: three gates per qubit, multiplexed gate-based readout, shuttling links"
+    addressing:
+      control: individual
+      control_lines_per_cell: 3
+      readout: frequency_multiplexed
+      readout_multiplexing: 10
+    crosstalk:
+      range: nearest_neighbour
+    module:
+      cells_per_tile: 64
+      module_area: "1 cm**2 x/ 1.5"
+      io_per_module: 1000
+      interconnect: on_chip
+      link_error: "0.01 x/ 2"
+      line_pitch: "50 nm x/ 1.5"
+      wiring_layers: 3
+      reconfigurable: true

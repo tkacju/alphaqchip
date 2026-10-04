@@ -115,3 +115,23 @@ params:
   qec:
     code: rotated_surface
     distance: 5
+  # Scale-out (TOY): optical spots are diffraction limited, so dense NV arrays
+  # must separate centres spectrally; readout by imaging one tile per camera.
+  scaling:
+    notes: "TOY: global microwave + optical drive per tile, camera readout, photonic links"
+    addressing:
+      control: global
+      control_lines_per_cell: 2
+      readout: imaging
+      min_spatial_pitch: "300 nm x/ 1.3"   # optical diffraction limit
+      spectral_slots: "50 x/ 3"            # orientation / strain / gradient-resolved lines
+    crosstalk:
+      range: power_law
+      exponent: 3
+    module:
+      cells_per_tile: 1024
+      module_area: "1 cm**2 x/ 1.5"
+      io_per_module: 500
+      interconnect: photonic
+      link_error: "0.05 x/ 2"
+      reconfigurable: true

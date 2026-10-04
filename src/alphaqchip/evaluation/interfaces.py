@@ -66,6 +66,9 @@ class CandidateEvaluation(BaseModel):
     feasible: bool
     total_violation: float
     feasibility_probability: float | None = None
+    target_feasibility: dict[str, float] = Field(
+        default_factory=dict, description="P(all hard constraints of each target hold)."
+    )
     contains_toy: bool
     min_fidelity: FidelityLevel
     flags: list[str]
@@ -153,6 +156,7 @@ class MonteCarloEvaluator(ABC):
 
 def run_stage(stage: MonteCarloEvaluator | Evaluator, ctx: EvaluationContext) -> EvaluationResult:
     before = set(ctx.outputs)
+    before_diagnostics = set(ctx.diagnostics)
     n_flags = len(ctx.flags)
     start = time.perf_counter()
     stage.run(ctx)
@@ -165,6 +169,7 @@ def run_stage(stage: MonteCarloEvaluator | Evaluator, ctx: EvaluationContext) ->
         is_toy=stage.is_toy,
         outputs=ctx.estimates(new_keys),
         flags=ctx.flags[n_flags:],
+        diagnostics={k: v for k, v in ctx.diagnostics.items() if k not in before_diagnostics},
         estimated_compute_cost=stage.estimated_compute_cost(ctx.candidate),
         walltime_s=walltime,
     )
