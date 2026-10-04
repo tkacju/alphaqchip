@@ -23,6 +23,8 @@ from alphaqchip.databases.materials_project import (
     MaterialsProjectClient,
     MissingAPIKeyError,
     RejectedAPIKeyError,
+    legacy_material_id,
+    summary_view,
 )
 from alphaqchip.databases.optimade import OptimadeClient
 from alphaqchip.databases.pubchem import (
@@ -324,3 +326,44 @@ def test_cli_db_works_offline_from_cache(
     assert "atom_number_density" in out and "1.772015e+29" in out
     assert main(["db", "structure", "mp:mp-149"]) == 3  # not cached -> clean offline error
     assert main(["db", "datasets", "--relevance", "high"]) == 0
+
+
+def test_legacy_material_id() -> None:
+    assert legacy_material_id("mp-aaaaaaft") == "mp-149"  # live API, 2026-10-04
+    assert legacy_material_id("mp-149") is None
+
+
+def test_summary_view_gives_every_number_a_unit() -> None:
+    """Live MP API response for mp-149 (recorded 2026-10-04)."""
+    body = (FIXTURES / "mp_api_summary_mp-149.json").read_bytes()
+    transport = FakeTransport([(lambda u: True, (200, "application/json", body))])
+    client = MaterialsProjectClient(FAKE_KEY, http=HttpClient(transport=transport))
+    ((doc, record),) = client.summary(["mp-149"])
+    view = summary_view({**doc, "mystery": 1.5}, record)
+    assert view["material_id"] == "mp-aaaaaaft" and view["legacy_material_id"] == "mp-149"
+    assert view["band_gap"] == {"value": doc["band_gap"], "unit": "eV"}
+    assert view["density"]["unit"] == "g/cm**3" and view["volume"]["unit"] == "angstrom**3"
+    assert view["formation_energy_per_atom"]["unit"] == "eV/atom"
+    assert view["nsites"] == 2 and view["symmetry"]["number"] == 227
+    assert view["symmetry"]["symprec"]["unit"] == "angstrom"
+    assert view["mystery"]["unit"] is None  # uncatalogued numbers are flagged, not unitless
+    assert str(view["database_version"]).startswith("Materials Project API 0.87")
+
+
+def test_health_checks_report_instead_of_raising(monkeypatch: pytest.MonkeyPatch) -> None:
+    from alphaqchip.databases.health import check_materials_project_api, check_optimade
+
+    info = (200, "application/json", b'{"meta": {"api_version": "1.1.0"}}')
+    up = FakeTransport(
+        [
+            (lambda u: "/v1/info" in u, info),
+            (lambda u: "/structures" in u, _json("optimade_mp-66.json")),
+        ]
+    )
+    result = check_optimade("mp", http=HttpClient(transport=up))
+    assert result.status == "ok" and "OPTIMADE 1.1.0" in result.detail
+    down = FakeTransport([(lambda u: True, (502, "text/html", b"bad gateway"))])
+    failed = check_optimade("mp", http=HttpClient(transport=down, retries=0))
+    assert failed.status == "failed" and failed.detail.startswith("HTTP 502")
+    monkeypatch.delenv("MP_API_KEY", raising=False)
+    assert check_materials_project_api(http=HttpClient(transport=down)).status == "skipped"

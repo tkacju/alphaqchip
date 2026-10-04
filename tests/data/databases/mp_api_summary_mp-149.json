@@ -1,0 +1,38 @@
+{
+ "data": [
+  {
+   "theoretical": false,
+   "band_gap": 0.6102999999999996,
+   "is_gap_direct": false,
+   "formation_energy_per_atom": 0.0,
+   "energy_above_hull": 0.0,
+   "is_stable": true,
+   "nsites": 2,
+   "formula_pretty": "Si",
+   "volume": 40.32952684741405,
+   "density": 2.3128002565764314,
+   "symmetry": {
+    "crystal_system": "Cubic",
+    "symbol": "Fd-3m",
+    "hall": "F 4d 2 3 -1d",
+    "number": 227,
+    "point_group": "m-3m",
+    "symprec": 0.1,
+    "angle_tolerance": 5.0,
+    "version": "2.7.0"
+   },
+   "material_id": "mp-aaaaaaft",
+   "last_updated": "2023-10-07T21:10:10.420000"
+  }
+ ],
+ "meta": {
+  "api_version": "0.87.3.dev20+g908cf9b24",
+  "time_stamp": "2026-10-04T07:58:31.691488+00:00",
+  "total_doc": 1,
+  "facet": null,
+  "max_limit": 1000,
+  "default_fields": [
+   "material_id"
+  ]
+ }
+}

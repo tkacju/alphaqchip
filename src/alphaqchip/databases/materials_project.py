@@ -5,8 +5,8 @@ energy above hull, density, symmetry. The endpoint path
 ``/materials/summary/`` and all :data:`DEFAULT_SUMMARY_FIELDS` were confirmed
 with a key on 2026-10-04 (mp-149). The API returns the new alphabetical IDs
 (``mp-149`` comes back as ``mp-aaaaaaft``); OPTIMADE still uses ``mp-149``.
-Values are unitless in the JSON: volume Å³, density g/cm³, band gap eV,
-formation energy and energy above hull eV/atom.
+Values are unitless in the JSON; :func:`summary_view` attaches the units from
+:data:`SUMMARY_UNITS` and the old-style ID from :func:`legacy_material_id`.
 
 The key travels only in the ``X-API-KEY`` request header: it is never logged,
 never part of a cache key and never written to disk. Surrounding whitespace (a
@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import os
 import re
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import Any
 
 from alphaqchip.databases.http import HttpClient, NetworkError, ResponseCache
@@ -46,6 +46,22 @@ DEFAULT_SUMMARY_FIELDS = (
     "last_updated",
 )
 
+#: Units of numeric summary fields. The API JSON carries none; these follow the
+#: MP documentation and were checked for mp-149 on 2026-10-04 (2 x 28.0855 u in
+#: the 40.3295 Å³ cell gives the reported 2.3128 g/cm³).
+SUMMARY_UNITS: dict[str, str] = {
+    "volume": "angstrom**3",  # per cell
+    "density": "g/cm**3",
+    "band_gap": "eV",
+    "formation_energy_per_atom": "eV/atom",
+    "energy_above_hull": "eV/atom",
+    "symmetry.symprec": "angstrom",  # spglib distance tolerance
+    "symmetry.angle_tolerance": "degree",
+}
+#: Numbers that are counts or identifiers, not quantities.
+COUNT_FIELDS = frozenset({"nsites", "nelements", "symmetry.number"})
+_ALPHABETICAL_ID = re.compile(r"(?P<prefix>[a-z]+)-(?P<letters>[a-z]+)")
+
 
 _KEY_CHARACTERS = re.compile(r"[!-~]+")  # printable ASCII, no whitespace
 
@@ -64,6 +80,61 @@ class MalformedAPIKeyError(APIKeyError):
 
 class RejectedAPIKeyError(APIKeyError):
     pass
+
+
+def legacy_material_id(material_id: str) -> str | None:
+    """Old numeric form of a new alphabetical ID: ``mp-aaaaaaft`` -> ``mp-149``.
+
+    The letters write the old number in base 26 with a = 0, padded with ``a``
+    (checked against the live API for mp-149 on 2026-10-04). Returns ``None``
+    for IDs that are not alphabetical, e.g. ``mp-149`` itself.
+    """
+    match = _ALPHABETICAL_ID.fullmatch(material_id)
+    if match is None:
+        return None
+    number = 0
+    for letter in match["letters"]:
+        number = number * 26 + ord(letter) - ord("a")
+    return f"{match['prefix']}-{number}"
+
+
+def with_units(doc: Mapping[str, Any], _prefix: str = "") -> dict[str, Any]:
+    """Copy of an API document in which every number is ``{"value", "unit"}``.
+
+    Counts and identifiers (:data:`COUNT_FIELDS`) stay plain numbers. A number
+    whose unit is not in :data:`SUMMARY_UNITS` gets ``"unit": None`` and a note
+    instead of passing as dimensionless.
+    """
+    out: dict[str, Any] = {}
+    for key, value in doc.items():
+        path = f"{_prefix}{key}"
+        if isinstance(value, Mapping):
+            out[key] = with_units(value, f"{path}.")
+        elif isinstance(value, bool) or not isinstance(value, int | float) or path in COUNT_FIELDS:
+            out[key] = value
+        elif path in SUMMARY_UNITS:
+            out[key] = {"value": value, "unit": SUMMARY_UNITS[path]}
+        else:
+            out[key] = {"value": value, "unit": None, "note": "unit not catalogued in alphaqchip"}
+    return out
+
+
+def summary_view(doc: Mapping[str, Any], record: DatabaseRecord) -> dict[str, Any]:
+    """Summary document with units on every number, both ID forms and the source."""
+    view = with_units(doc)
+    material_id = str(doc.get("material_id", ""))
+    ordered = [k for k in DEFAULT_SUMMARY_FIELDS if k in view and k != "material_id"]
+    ordered += [k for k in view if k not in DEFAULT_SUMMARY_FIELDS]
+    return {
+        "material_id": material_id,
+        "legacy_material_id": legacy_material_id(material_id),
+        **{k: view[k] for k in ordered},
+        "source": record.reference,
+        "database_version": record.database_version,
+        "level_of_theory": record.level_of_theory,
+        "licence": record.licence,
+        "from_cache": record.from_cache,
+    }
 
 
 class MaterialsProjectClient:
@@ -98,8 +169,10 @@ class MaterialsProjectClient:
                     f"opened before the change still holds the old {API_KEY_ENV}"
                 ) from exc
             raise
+        body = response.json()
+        api_version = (body.get("meta") or {}).get("api_version")
         out = []
-        for doc in response.json().get("data", []):
+        for doc in body.get("data", []):
             record = DatabaseRecord(
                 provider="mp-api",
                 database="Materials Project",
@@ -108,6 +181,7 @@ class MaterialsProjectClient:
                 retrieved_at=response.retrieved_at,
                 from_cache=response.from_cache,
                 level_of_theory="DFT (Materials Project summary; functional per property)",
+                database_version=f"Materials Project API {api_version}" if api_version else None,
                 entry_last_modified=str(doc.get("last_updated"))
                 if doc.get("last_updated")
                 else None,
