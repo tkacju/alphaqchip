@@ -22,6 +22,7 @@ from alphaqchip.databases.materials_project import (
     MalformedAPIKeyError,
     MaterialsProjectClient,
     MissingAPIKeyError,
+    RejectedAPIKeyError,
 )
 from alphaqchip.databases.optimade import OptimadeClient
 from alphaqchip.databases.pubchem import (
@@ -191,6 +192,15 @@ def test_materials_project_malformed_key_is_refused_unseen(bad: str) -> None:
         MaterialsProjectClient(bad, http=HttpClient(transport=transport)).summary(["mp-149"])
     assert FAKE_KEY[:8] not in str(info.value) and FAKE_KEY[8:] not in str(info.value)
     assert transport.requests == []
+
+
+def test_materials_project_rejected_key_is_explained() -> None:
+    body = b'{"message":"Invalid authentication credentials"}'
+    transport = FakeTransport([(lambda u: True, (401, "application/json", body))])
+    with pytest.raises(RejectedAPIKeyError) as info:
+        MaterialsProjectClient(FAKE_KEY, http=HttpClient(transport=transport)).summary(["mp-149"])
+    assert "HTTP 401" in str(info.value) and "newest key" in str(info.value)
+    assert FAKE_KEY not in str(info.value)
 
 
 class RaisingTransport:

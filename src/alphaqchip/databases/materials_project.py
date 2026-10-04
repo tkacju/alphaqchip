@@ -22,11 +22,12 @@ import re
 from collections.abc import Sequence
 from typing import Any
 
-from alphaqchip.databases.http import HttpClient, ResponseCache
+from alphaqchip.databases.http import HttpClient, NetworkError, ResponseCache
 from alphaqchip.databases.records import DatabaseRecord
 
 API_KEY_ENV = "MP_API_KEY"
 BASE_URL = "https://api.materialsproject.org"
+KEY_PAGE = "https://materialsproject.org/api"
 DEFAULT_SUMMARY_FIELDS = (
     "material_id",
     "formula_pretty",
@@ -59,6 +60,10 @@ class MalformedAPIKeyError(APIKeyError):
     pass
 
 
+class RejectedAPIKeyError(APIKeyError):
+    pass
+
+
 class MaterialsProjectClient:
     def __init__(self, api_key: str | None = None, *, http: HttpClient | None = None) -> None:
         key = api_key if api_key is not None else os.environ.get(API_KEY_ENV)
@@ -76,12 +81,21 @@ class MaterialsProjectClient:
         fields: Sequence[str] = DEFAULT_SUMMARY_FIELDS,
         refresh: bool = False,
     ) -> list[tuple[dict[str, Any], DatabaseRecord]]:
-        response = self.http.get(
-            f"{BASE_URL}/materials/summary/",
-            {"material_ids": ",".join(material_ids), "_fields": ",".join(fields)},
-            headers=self._headers(),
-            refresh=refresh,
-        )
+        try:
+            response = self.http.get(
+                f"{BASE_URL}/materials/summary/",
+                {"material_ids": ",".join(material_ids), "_fields": ",".join(fields)},
+                headers=self._headers(),
+                refresh=refresh,
+            )
+        except NetworkError as exc:
+            if exc.status == 401:
+                raise RejectedAPIKeyError(
+                    f"Materials Project rejected the API key (HTTP 401). Use the key shown now on "
+                    f"{KEY_PAGE}: after regenerating, only the newest key works, and a terminal "
+                    f"opened before the change still holds the old {API_KEY_ENV}"
+                ) from exc
+            raise
         out = []
         for doc in response.json().get("data", []):
             record = DatabaseRecord(
@@ -104,7 +118,7 @@ class MaterialsProjectClient:
     def _headers(self) -> dict[str, str]:
         if not self._api_key:
             raise MissingAPIKeyError(
-                f"set {API_KEY_ENV} (free key: https://materialsproject.org/api). Structures are "
+                f"set {API_KEY_ENV} (free key: {KEY_PAGE}). Structures are "
                 "available without a key through OPTIMADE: alphaqchip db structure mp:<id>"
             )
         if not _KEY_CHARACTERS.fullmatch(self._api_key):

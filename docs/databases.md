@@ -41,17 +41,27 @@ alphaqchip db datasets --relevance medium
 
 ### Setting `MP_API_KEY` on macOS
 
-Store the key in the login Keychain and export it from `~/.zshrc`. `read -rs`
-reads one line without echoing it, so a pasted trailing line break never
-becomes part of the key, and the key does not enter the shell history:
+Store the key in the login Keychain. Run the command unchanged: macOS asks
+twice for it ("password data for new item", "retype password for new item")
+and you paste the key at each prompt. Nothing is echoed, and the key never
+enters the command line, the shell history or the process list. Do not type
+the key into the command itself.
 
 ```bash
-read -rs "KEY?Paste MP API key, then Enter: "; echo; security add-generic-password -U -a "$USER" -s MP_API_KEY -w "$KEY" && export MP_API_KEY="$KEY"; unset KEY
+security add-generic-password -U -a "$USER" -s MP_API_KEY -w
+```
+
+Load it in every new shell (add once):
+
+```bash
 echo 'export MP_API_KEY="$(security find-generic-password -a "$USER" -s MP_API_KEY -w 2>/dev/null)"' >> ~/.zshrc
 ```
 
-`-U` updates an existing item (use it after regenerating a key). On Linux and
-HPC systems, export the key only in the shell where you fetch data.
+`-U` replaces an existing item (use it after regenerating a key). Terminals
+opened before the change keep the old value: open a new one or re-run the
+`export` line. HTTP 401 means Materials Project rejected the key that was
+sent. On Linux and HPC systems, set the key only in the shell where you fetch
+data (`read -rs MP_API_KEY && export MP_API_KEY`).
 
 ## Cross-check performed (2026-10-04)
 
