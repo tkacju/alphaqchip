@@ -91,6 +91,18 @@ for the real run:
   checkpoint (proxy-executor fallback for `linalg_det`); benchmark compiled
   vs eager on the cluster GPU before production MD.
 
+**Status 2026-10-04 (laptop part done; cluster part ready to submit):**
+`scripts/nc60_dataset.py` covers steps 2-5 (two-bond-length C60 from Hedberg
+1991, cross-checked against mp-667273; 264 site-resolved frames >= 0.8 A N-C;
+Quantum ESPRESSO inputs; collector with DFT manifest; stratified splits and
+NequIP config). Step 3 runs as `experiment=dft_label_nc60` (array). Step 7:
+`scripts/short_range_check.py` (PySCF UKS PBE/def2-TZVP) shows ZBL within 5 %
+of DFT only below 0.50 A (N-C) / 0.55 A (C-C), so the potential uses a
+*switched* ZBL (0.5 -> 0.8 A) at inference and NequIP's built-in ZBL is off;
+`atomistics.implantation` (ASE MD, adaptive step, outcome classification,
+validated on elastic two-body kinematics) and `experiment=implant_nc60`
+(45-point scan) wait for the trained model.
+
 0. **Reuse before generating.** Start from a foundation model pre-trained on
    MPtrj/OMat24 (e.g. a MACE-MP family model; check which NequIP foundation
    models exist for the installed version) and fine-tune, instead of training

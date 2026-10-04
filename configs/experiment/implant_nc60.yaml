@@ -1,0 +1,24 @@
+# @package _global_
+# N -> C60 collision scan with the trained NequIP potential + switched ZBL (ASE MD), CPU array.
+# Grid: 5 sites x 9 energies x 1 impact parameter = 45 tasks (index -> scripts/implantation_scan.py).
+# STATUS: requires the trained model (experiment nequip_fullerene) and its DFT label manifest.
+experiment:
+  name: implant_nc60
+  description: N -> C60 implantation outcomes vs site and energy (NequIP + switched ZBL, 300 K cage)
+  status: requires_data
+  notes:
+    - "model: compile the trained checkpoint (nequip-compile --mode aotinductor --target ase) to $NEQUIP_MODEL"
+    - "results are TOY unless --label-manifest shows DFT labels; the N+ charge state is not represented"
+    - "switched ZBL 0.5-0.8 A from scripts/short_range_check.py (ZBL within 5 % of PBE below 0.5 A)"
+slurm:
+  job_name: aqc-implant-nc60
+  cpus_per_task: 4
+  mem: 8G
+  time: "02:00:00"
+  array: "0-44%20"
+  env_vars:
+    NEQUIP_MODEL: $ALPHAQCHIP_DATA/atomistics/nc60/model/nc60.nequip.pt2
+    LABEL_MANIFEST: $ALPHAQCHIP_DATA/atomistics/nc60/labelled/manifest.json
+  command:
+    - 'mkdir -p "$ALPHAQCHIP_RESULTS/implant_nc60"'
+    - 'python scripts/implantation_scan.py --potential "$NEQUIP_MODEL" --label-manifest "$LABEL_MANIFEST" --sites hexagon,pentagon,bond_66,bond_56,atom --energies 5,10,20,30,50,75,100,150,200 --temperature 300 --max-time 400 --index "$SLURM_ARRAY_TASK_ID" --out "$ALPHAQCHIP_RESULTS/implant_nc60/scan_$SLURM_ARRAY_TASK_ID.jsonl"'
