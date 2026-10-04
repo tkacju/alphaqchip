@@ -11,7 +11,7 @@ experiment:
   status: requires_data
   notes:
     - "needs Quantum ESPRESSO (pw.x) and SSSP pseudopotentials: export ESPRESSO_PSEUDO=<SSSP dir>"
-    - "pseudopotential file names and cutoffs live in QESettings (alphaqchip.atomistics.dft_labels); verify against the installed SSSP version"
+    - "SSSP 1.3.0 PBE efficiency C and N files (MD5-checked by verify-pseudo before pw.x); cutoffs 60 / 480 Ry"
     - "measure the walltime of the first tasks before submitting the whole array"
 slurm:
   job_name: aqc-dft-nc60
@@ -26,6 +26,7 @@ slurm:
   require_env: [ALPHAQCHIP_DATA, ALPHAQCHIP_SCRATCH, ALPHAQCHIP_RESULTS, ESPRESSO_PSEUDO]
   launcher: none                       # only pw.x runs under srun (below)
   command:
+    - 'python scripts/nc60_dataset.py verify-pseudo'
     - 'FRAME="$QE_FRAMES/frame_$(printf %04d "$SLURM_ARRAY_TASK_ID")"'
     - 'WORK="$ALPHAQCHIP_SCRATCH/dft-$SLURM_ARRAY_JOB_ID-$SLURM_ARRAY_TASK_ID" && mkdir -p "$WORK" && cd "$WORK"'
     - 'srun pw.x -in "$FRAME.pwi" > "$FRAME.pwo"'

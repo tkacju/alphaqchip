@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 
 DEFAULT_DATA = Path(os.environ.get("ALPHAQCHIP_DATA", "data")) / "atomistics" / "nc60"
-#: SSSP efficiency file names (verify against the SSSP version installed on the cluster)
+#: SSSP 1.3.0 PBE efficiency file names (alphaqchip.atomistics.dft_labels.SSSP_EFFICIENCY)
 DEFAULT_PSEUDO = "C=C.pbe-n-kjpaw_psl.1.0.0.UPF,N=N.pbe-n-radius_5.UPF"
 
 
@@ -75,6 +75,18 @@ def cmd_qe_inputs(args: argparse.Namespace) -> None:
         "  alphaqchip --profile hpc slurm-generate experiment=dft_label_nc60 "
         f"slurm.array=0-{len(paths) - 1}%20"
     )
+
+
+def cmd_verify_pseudo(args: argparse.Namespace) -> None:
+    from alphaqchip.atomistics.dft_labels import verify_pseudopotentials
+
+    directory = args.dir or os.environ.get("ESPRESSO_PSEUDO")
+    if not directory:
+        raise SystemExit("set ESPRESSO_PSEUDO or pass --dir")
+    problems = verify_pseudopotentials(directory)
+    if problems:
+        raise SystemExit("pseudopotential check failed: " + "; ".join(problems))
+    print(f"SSSP C and N files in {directory} match the expected MD5 sums")
 
 
 def cmd_collect(args: argparse.Namespace) -> None:
@@ -139,6 +151,9 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--ecutrho", type=float, default=480.0)
         p.add_argument("--no-dispersion", action="store_true")
         p.set_defaults(func=func)
+    p = sub.add_parser("verify-pseudo")
+    p.add_argument("--dir", default=None, help="default: $ESPRESSO_PSEUDO")
+    p.set_defaults(func=cmd_verify_pseudo)
     p = sub.add_parser("train-config")
     p.add_argument("--cutoff", type=float, default=5.0)
     p.add_argument("--epochs", type=int, default=1000)

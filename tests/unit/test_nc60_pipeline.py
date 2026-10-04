@@ -146,3 +146,20 @@ def test_dimer_curve_h2() -> None:
     assert all(curve.converged)
     assert int(np.argmin(curve.interaction_eV)) == 1  # minimum near the H2 bond length
     assert -5.0 < min(curve.interaction_eV) < -4.0  # PBE binds H2 by ~4.5 eV
+
+
+def test_pseudopotential_verification(tmp_path: Path) -> None:
+    import hashlib
+
+    from alphaqchip.atomistics.dft_labels import SSSP_EFFICIENCY, verify_pseudopotentials
+
+    assert SSSP_EFFICIENCY["N"]["cutoff_rho_ry"] == 480.0  # the job uses the larger (N) cutoff
+    (tmp_path / "C.UPF").write_text("carbon")
+    (tmp_path / "N.UPF").write_text("nitrogen, edited")
+    expected = {
+        "C": {"filename": "C.UPF", "md5": hashlib.md5(b"carbon").hexdigest()},
+        "N": {"filename": "N.UPF", "md5": hashlib.md5(b"nitrogen").hexdigest()},
+        "O": {"filename": "O.UPF", "md5": "0"},
+    }
+    problems = verify_pseudopotentials(tmp_path, expected)
+    assert problems == ["N: N.UPF MD5 differs from SSSP", f"O: {tmp_path / 'O.UPF'} missing"]

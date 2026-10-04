@@ -9,14 +9,18 @@ mixing levels of theory. All frames of a set share one :class:`QESettings`.
 
 Choices to confirm before production (docs/roadmap.md, NequIP step 1 and 3):
 spin-polarised PBE with D3(BJ) dispersion, spin unconstrained (smearing,
-starting magnetisation on N only), Gamma point in a vacuum box, SSSP
-pseudopotentials at the SSSP-recommended cutoffs. The pseudopotential
-directory comes from ``ESPRESSO_PSEUDO`` on the cluster (not written into the
-inputs), so the same files run anywhere.
+starting magnetisation on N only), Gamma point in a vacuum box. The
+pseudopotentials are the SSSP PBE efficiency files for C and N
+(:data:`SSSP_EFFICIENCY`, checked on 2026-10-04 against the official SSSP
+1.3.0 metadata: unchanged since 1.1); the job uses the larger recommended
+cutoff, 60 Ry / 480 Ry (N). The pseudopotential directory comes from
+``ESPRESSO_PSEUDO`` on the cluster (not written into the inputs), and
+:func:`verify_pseudopotentials` checks names and MD5 sums before pw.x runs.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from collections.abc import Callable, Sequence
@@ -30,6 +34,28 @@ from alphaqchip.core.enums import FidelityLevel, SourceType
 from alphaqchip.core.provenance import Provenance
 
 FRAME_PATTERN = "frame_{index:04d}"
+#: SSSP 1.3.0 PBE efficiency entries (identical in 1.1 and 1.2.1), from the SSSP JSON
+#: metadata on Materials Cloud Archive (record rcyfm-68h65), read 2026-10-04.
+SSSP_EFFICIENCY: dict[str, dict[str, Any]] = {
+    "C": {"filename": "C.pbe-n-kjpaw_psl.1.0.0.UPF", "md5": "5d2aebdfa2cae82b50a7e79e9516da0f",
+          "library": "pslibrary 1.0.0 PAW", "cutoff_wfc_ry": 45.0, "cutoff_rho_ry": 360.0},
+    "N": {"filename": "N.pbe-n-radius_5.UPF", "md5": "16739722b17309cd8fe442a2ace49922",
+          "library": "THEOS", "cutoff_wfc_ry": 60.0, "cutoff_rho_ry": 480.0},
+}  # fmt: skip
+
+
+def verify_pseudopotentials(
+    directory: str | Path, expected: dict[str, dict[str, Any]] | None = None
+) -> list[str]:
+    """Problems with the pseudopotential files (missing, MD5 mismatch); empty if all is well."""
+    problems = []
+    for element, entry in (expected or SSSP_EFFICIENCY).items():
+        path = Path(directory) / entry["filename"]
+        if not path.is_file():
+            problems.append(f"{element}: {path} missing")
+        elif hashlib.md5(path.read_bytes()).hexdigest() != entry["md5"]:
+            problems.append(f"{element}: {path.name} MD5 differs from SSSP")
+    return problems
 
 
 class QESettings(BaseModel):
@@ -40,7 +66,7 @@ class QESettings(BaseModel):
     pseudopotentials: dict[str, str] = Field(
         description="element -> UPF file name in $ESPRESSO_PSEUDO (e.g. SSSP efficiency)"
     )
-    pseudopotential_family: str = "SSSP efficiency (verify version on the cluster)"
+    pseudopotential_family: str = "SSSP 1.3.0 PBE efficiency"
     ecutwfc_ry: float = Field(default=60.0, gt=0)
     ecutrho_ry: float = Field(default=480.0, gt=0)
     dispersion: Literal["none", "d3bj"] = "d3bj"
