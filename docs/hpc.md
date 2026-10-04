@@ -28,6 +28,28 @@ data -> training -> ASE calculator -> MD -> AOTInductor compile):
 `python scripts/nequip_smoke_test.py --out "$ALPHAQCHIP_SCRATCH/nequip_smoke"`.
 The `nequip_fullerene` job runs it (without compiling) before training.
 
+## N + C60 potential campaign (order of jobs)
+
+All steps write under `$ALPHAQCHIP_DATA/atomistics/nc60`; run the `python`
+steps on a login node, submit the `experiment=` jobs with
+`alphaqchip --profile hpc slurm-generate experiment=<name>`.
+
+1. `python scripts/nc60_dataset.py configs` - 264 unlabelled frames.
+2. `python scripts/nc60_dataset.py verify-pseudo` - SSSP C/N files and MD5
+   sums in `$ESPRESSO_PSEUDO` (every DFT job repeats this check).
+3. `python scripts/qe_dimer_validation.py write --out .../qe_dimers`, then
+   `experiment=qe_dimer_check` and `qe_dimer_validation.py compare` against
+   the all-electron curve (`scripts/short_range_check.py`): plane-wave labels
+   must agree at >= 0.8 A N-C before the large run.
+4. `python scripts/nc60_dataset.py qe-inputs` (prints the array range), time a
+   few tasks, then `experiment=dft_label_nc60` with that range.
+5. `python scripts/nc60_dataset.py collect`, then `train-config`.
+6. `experiment=nequip_fullerene` (runs the smoke test first), then
+   `nequip-compile --mode aotinductor --target ase` to
+   `.../model/nc60.nequip.pt2`.
+7. `experiment=implant_nc60` (45 collisions; DFT manifest makes the results
+   non-toy).
+
 ## Generating jobs
 
 ```bash

@@ -3,17 +3,21 @@
 
 The parent project's earlier UKS attempt on N@C60 did not converge. This pilot
 tests a recipe before the cluster labelling run: density fitting, a fragment
-guess (closed-shell C60 density + quartet N atom density, block-diagonal), DIIS
-with a small level shift, and Newton (second-order) SCF as a fallback.
+guess (closed-shell C60 density + N atom density, block-diagonal), DIIS with a
+small level shift, and Newton (second-order) SCF as a fallback.
 
 Points (rigid Hedberg-1991 cage, no relaxation, so barriers are upper bounds):
 N at the cage centre, in the hexagon and pentagon planes (the wall crossings of
 implantation), and 2 A outside a hexagon. Interaction energies are
 E(N + C60) - E(C60) - E(N quartet) without counterpoise correction (def2-SVP
-BSSE of a few 0.1 eV is expected). Results are appended to a JSON file after
-every point.
+BSSE of a few 0.1 eV is expected).
 
-    OMP_NUM_THREADS=4 python scripts/nc60_pyscf_pilot.py --out pilot.json
+Stages share a work directory, so the points can run as parallel processes
+(PySCF wheels for macOS are single-threaded):
+
+    python scripts/nc60_pyscf_pilot.py references --work DIR
+    python scripts/nc60_pyscf_pilot.py point --work DIR --name centre   # one per point
+    python scripts/nc60_pyscf_pilot.py collect --work DIR --out pilot.json
 """
 
 from __future__ import annotations
@@ -30,6 +34,25 @@ from alphaqchip.atomistics.c60 import c60_positions
 from alphaqchip.atomistics.nc60_configurations import cage_sites
 
 HARTREE_EV = 27.211386245988
+
+
+def _points() -> dict[str, np.ndarray]:
+    sites = cage_sites(c60_positions())
+    hexagon, pentagon = sites["hexagon"], sites["pentagon"]
+    return {
+        "centre": np.zeros(3),
+        "hexagon_plane": hexagon.direction * hexagon.wall_radius,
+        "pentagon_plane": pentagon.direction * pentagon.wall_radius,
+        "hexagon_outside_2A": hexagon.direction * (hexagon.wall_radius + 2.0),
+    }
+
+
+def _molecule(args: argparse.Namespace, n_position: np.ndarray | None, spin: int) -> Any:
+    from pyscf import gto
+
+    cage = [("C", tuple(p)) for p in c60_positions()]
+    atoms = cage if n_position is None else [*cage, ("N", tuple(n_position))]
+    return gto.M(atom=atoms, basis=args.basis, spin=spin, verbose=0, max_memory=args.max_memory)
 
 
 def _scf(mol: Any, *, unrestricted: bool, dm0: Any, args: argparse.Namespace) -> dict[str, Any]:
@@ -50,87 +73,103 @@ def _scf(mol: Any, *, unrestricted: bool, dm0: Any, args: argparse.Namespace) ->
         "converged": bool(mf.converged),
         "scf": method,
         "seconds": time.perf_counter() - start,
-        "dm": mf.make_rdm1(),
+        "dm": np.asarray(mf.make_rdm1()),
     }
     if unrestricted:
         out["spin_square"] = float(mf.spin_square()[0])
     return out
 
 
-def main(argv: list[str] | None = None) -> int:
-    from pyscf import gto, lib
+def stage_references(args: argparse.Namespace) -> None:
+    from pyscf import gto
 
+    work = Path(args.work)
+    work.mkdir(parents=True, exist_ok=True)
+    c60 = _scf(_molecule(args, None, 0), unrestricted=False, dm0=None, args=args)
+    atom = _scf(
+        gto.M(atom="N 0 0 0", basis=args.basis, spin=3, verbose=0),
+        unrestricted=True, dm0=None, args=args,
+    )  # fmt: skip
+    np.save(work / "c60_dm.npy", c60.pop("dm"))
+    np.save(work / "n_dm.npy", atom.pop("dm"))
+    (work / "references.json").write_text(json.dumps({"C60": c60, "N_quartet": atom}, indent=2))
+    print(
+        f"C60 {c60['energy_hartree']:.6f} Ha ({c60['seconds']:.0f} s), converged {c60['converged']}"
+    )
+    print(f"N quartet {atom['energy_hartree']:.6f} Ha, <S^2> {atom['spin_square']:.3f}")
+
+
+def _n_block(n_dm: np.ndarray, two_s: int) -> tuple[np.ndarray, np.ndarray]:
+    """N atom alpha/beta densities with the spin density scaled from 3 to ``two_s`` electrons."""
+    total, spin = n_dm[0] + n_dm[1], (n_dm[0] - n_dm[1]) * two_s / 3.0
+    return (total + spin) / 2.0, (total - spin) / 2.0
+
+
+def stage_point(args: argparse.Namespace) -> None:
+    work = Path(args.work)
+    refs = json.loads((work / "references.json").read_text())
+    c60_dm, n_dm = np.load(work / "c60_dm.npy"), np.load(work / "n_dm.npy")
+    position = _points()[args.name]
+    mol = _molecule(args, position, spin=args.spin)
+    n_cage = c60_dm.shape[0]
+    dm_a, dm_b = np.zeros((mol.nao, mol.nao)), np.zeros((mol.nao, mol.nao))
+    dm_a[:n_cage, :n_cage] = dm_b[:n_cage, :n_cage] = c60_dm / 2.0
+    dm_a[n_cage:, n_cage:], dm_b[n_cage:, n_cage:] = _n_block(n_dm, args.spin)
+    result = _scf(mol, unrestricted=True, dm0=(dm_a, dm_b), args=args)
+    result.pop("dm")
+    reference = refs["C60"]["energy_hartree"] + refs["N_quartet"]["energy_hartree"]
+    record = {
+        "name": args.name,
+        "multiplicity": args.spin + 1,
+        "n_position_angstrom": [float(x) for x in position],
+        "min_nc_distance_angstrom": float(
+            np.min(np.linalg.norm(c60_positions() - position, axis=1))
+        ),
+        "interaction_eV": (result["energy_hartree"] - reference) * HARTREE_EV,
+        **result,
+    }
+    (work / f"point_{args.name}_m{args.spin + 1}.json").write_text(json.dumps(record, indent=2))
+    print(
+        f"{args.name} (2S+1={args.spin + 1}): E_int = {record['interaction_eV']:+.3f} eV, "
+        f"<S^2> = {record['spin_square']:.3f}, {record['scf']}, converged {record['converged']}, "
+        f"{record['seconds']:.0f} s"
+    )
+
+
+def stage_collect(args: argparse.Namespace) -> None:
+    work = Path(args.work)
+    report = {
+        "method": f"{args.xc.upper()}/{args.basis}, DF {args.auxbasis}, grid level "
+        f"{args.grid_level}, rigid cage (Hedberg 1991), no counterpoise",
+        "references": json.loads((work / "references.json").read_text()),
+        "points": [json.loads(p.read_text()) for p in sorted(work.glob("point_*.json"))],
+    }
+    Path(args.out).write_text(json.dumps(report, indent=2))
+    for p in report["points"]:
+        print(
+            f"{p['name']:20s} 2S+1={p['multiplicity']}  E_int {p['interaction_eV']:+8.3f} eV  "
+            f"<S^2> {p['spin_square']:.3f}  min N-C {p['min_nc_distance_angstrom']:.2f} A  "
+            f"{p['scf']}  converged={p['converged']}"
+        )
+
+
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("stage", choices=["references", "point", "collect"])
+    parser.add_argument("--work", required=True)
+    parser.add_argument("--name", choices=sorted(_points()), default="centre")
+    parser.add_argument("--spin", type=int, default=3, help="2S: 3 = quartet, 1 = doublet")
     parser.add_argument("--out", default="nc60_pyscf_pilot.json")
     parser.add_argument("--basis", default="def2-svp")
     parser.add_argument("--auxbasis", default="def2-universal-jkfit")
     parser.add_argument("--xc", default="pbe")
     parser.add_argument("--grid-level", type=int, default=2)
     parser.add_argument("--max-cycle", type=int, default=60)
-    parser.add_argument("--max-memory", type=int, default=5000, help="MB")
+    parser.add_argument("--max-memory", type=int, default=1500, help="MB per process")
     args = parser.parse_args(argv)
-    out = Path(args.out)
-    report: dict[str, Any] = {
-        "method": f"{args.xc.upper()}/{args.basis}, DF {args.auxbasis}, grid level "
-        f"{args.grid_level}, rigid cage (Hedberg 1991), no counterpoise",
-        "threads": lib.num_threads(),
-        "points": {},
-    }
-
-    def save() -> None:
-        out.write_text(json.dumps(report, indent=2))
-
-    def molecule(n_position: np.ndarray | None, spin: int) -> Any:
-        cage = [("C", tuple(p)) for p in c60_positions()]
-        atoms = cage if n_position is None else [*cage, ("N", tuple(n_position))]
-        return gto.M(atom=atoms, basis=args.basis, spin=spin, verbose=0,
-                     max_memory=args.max_memory)  # fmt: skip
-
-    c60 = _scf(molecule(None, 0), unrestricted=False, dm0=None, args=args)
-    atom = _scf(
-        gto.M(atom="N 0 0 0", basis=args.basis, spin=3, verbose=0),
-        unrestricted=True, dm0=None, args=args,
-    )  # fmt: skip
-    report["references"] = {
-        "C60": {k: v for k, v in c60.items() if k != "dm"},
-        "N_quartet": {k: v for k, v in atom.items() if k != "dm"},
-    }
-    save()
-    print(f"C60 {c60['energy_hartree']:.6f} Ha ({c60['seconds']:.0f} s)")
-    print(f"N quartet {atom['energy_hartree']:.6f} Ha")
-
-    sites = cage_sites(c60_positions())
-    points = {
-        "centre": np.zeros(3),
-        "hexagon_plane": sites["hexagon"].direction * sites["hexagon"].wall_radius,
-        "pentagon_plane": sites["pentagon"].direction * sites["pentagon"].wall_radius,
-        "hexagon_outside_2A": sites["hexagon"].direction * (sites["hexagon"].wall_radius + 2.0),
-    }
-    n_ao_cage = c60["dm"].shape[0]
-    for name, position in points.items():
-        mol = molecule(position, spin=3)
-        dm_a = np.zeros((mol.nao, mol.nao))
-        dm_b = np.zeros_like(dm_a)
-        dm_a[:n_ao_cage, :n_ao_cage] = dm_b[:n_ao_cage, :n_ao_cage] = c60["dm"] / 2.0
-        dm_a[n_ao_cage:, n_ao_cage:] = atom["dm"][0]
-        dm_b[n_ao_cage:, n_ao_cage:] = atom["dm"][1]
-        result = _scf(mol, unrestricted=True, dm0=(dm_a, dm_b), args=args)
-        interaction = result["energy_hartree"] - c60["energy_hartree"] - atom["energy_hartree"]
-        report["points"][name] = {
-            "n_position_angstrom": [float(x) for x in position],
-            "min_nc_distance_angstrom": float(
-                np.min(np.linalg.norm(c60_positions() - position, axis=1))
-            ),
-            "interaction_eV": interaction * HARTREE_EV,
-            **{k: v for k, v in result.items() if k != "dm"},
-        }
-        save()
-        print(
-            f"{name:20s} E_int = {interaction * HARTREE_EV:+8.3f} eV  <S^2> = "
-            f"{result['spin_square']:.3f}  {result['scf']}  converged={result['converged']}  "
-            f"({result['seconds']:.0f} s)"
-        )
-    return 0 if all(p["converged"] for p in report["points"].values()) else 1
+    stages = {"references": stage_references, "point": stage_point, "collect": stage_collect}
+    stages[args.stage](args)
+    return 0
 
 
 if __name__ == "__main__":
