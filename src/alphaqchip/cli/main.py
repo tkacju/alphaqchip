@@ -33,10 +33,11 @@ from alphaqchip import TOY_BANNER, __version__
 from alphaqchip.cli.db import add_db_parser
 from alphaqchip.config import AppConfig, ConfigError, list_options, load_config
 from alphaqchip.core.provenance import capture_environment, config_hash
+from alphaqchip.core.redaction import redact_environment
 from alphaqchip.data.schemas import RunRecord, evaluation_row
 from alphaqchip.data.store import RunStore
 from alphaqchip.databases.http import NetworkError
-from alphaqchip.databases.materials_project import MissingAPIKeyError
+from alphaqchip.databases.materials_project import APIKeyError
 
 log = logging.getLogger("alphaqchip")
 
@@ -111,7 +112,8 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
     try:
         result = evaluate_architecture(cfg, scan_distances=scan)
     except Exception as exc:
-        run.finish(contains_toy=True, summary={}, error=f"{type(exc).__name__}: {exc}")
+        error = redact_environment(f"{type(exc).__name__}: {exc}")
+        run.finish(contains_toy=True, summary={}, error=error)
         raise
     ev = result.evaluation
     report = evaluation_report(ev)
@@ -162,7 +164,8 @@ def cmd_search(args: argparse.Namespace) -> int:
         outcome = runner.run()
         outcome = runner.write(outcome, plot=cfg.run.plot)
     except Exception as exc:
-        run.finish(contains_toy=True, summary={}, error=f"{type(exc).__name__}: {exc}")
+        error = redact_environment(f"{type(exc).__name__}: {exc}")
+        run.finish(contains_toy=True, summary={}, error=error)
         raise
     print(outcome.report)
     run.finish(
@@ -308,6 +311,14 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _fail(message: str, code: int, debug: bool) -> int:
+    """Print an error (and with ``--debug`` the traceback) with credentials redacted."""
+    print(redact_environment(message), file=sys.stderr)
+    if debug:
+        print(redact_environment(traceback.format_exc()), file=sys.stderr, end="")
+    return code
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -318,20 +329,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         return int(args.func(args))
     except ConfigError as exc:
-        print(f"configuration error: {exc}", file=sys.stderr)
-        if args.debug:
-            traceback.print_exc()
-        return 2
-    except (NetworkError, MissingAPIKeyError) as exc:
-        print(f"database access error: {exc}", file=sys.stderr)
-        if args.debug:
-            traceback.print_exc()
-        return 3
+        return _fail(f"configuration error: {exc}", 2, args.debug)
+    except (NetworkError, APIKeyError) as exc:
+        return _fail(f"database access error: {exc}", 3, args.debug)
     except Exception as exc:
-        print(f"error: {type(exc).__name__}: {exc}", file=sys.stderr)
-        if args.debug:
-            traceback.print_exc()
-        return 1
+        return _fail(f"error: {type(exc).__name__}: {exc}", 1, args.debug)
 
 
 if __name__ == "__main__":

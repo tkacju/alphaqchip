@@ -18,7 +18,11 @@ from alphaqchip.databases.hosts import (
     density_yaml_snippet,
 )
 from alphaqchip.databases.http import HttpClient, NetworkError, OfflineCacheMissError, ResponseCache
-from alphaqchip.databases.materials_project import MaterialsProjectClient, MissingAPIKeyError
+from alphaqchip.databases.materials_project import (
+    MalformedAPIKeyError,
+    MaterialsProjectClient,
+    MissingAPIKeyError,
+)
 from alphaqchip.databases.optimade import OptimadeClient
 from alphaqchip.databases.pubchem import (
     ConformerNotAvailableError,
@@ -165,6 +169,59 @@ def test_materials_project_key_handling(tmp_path: Path, monkeypatch: pytest.Monk
     assert headers["X-API-KEY"] == "SECRET-KEY" and "SECRET" not in url
     assert all("SECRET" not in p.read_text() for p in cache_dir.rglob("*.json"))
     assert "SECRET" not in record.model_dump_json()
+
+
+FAKE_KEY = "FAKEKEY0123456789abcdef"
+
+
+def test_materials_project_key_is_stripped(monkeypatch: pytest.MonkeyPatch) -> None:
+    transport = FakeTransport([(lambda u: True, (200, "application/json", b'{"data": []}'))])
+    monkeypatch.setenv("MP_API_KEY", f"  {FAKE_KEY}\n")  # pasted with a trailing line break
+    MaterialsProjectClient(http=HttpClient(transport=transport)).summary(["mp-149"])
+    assert transport.requests[0][1]["X-API-KEY"] == FAKE_KEY
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [f"{FAKE_KEY[:8]}\n{FAKE_KEY[8:]}", f"{FAKE_KEY[:8]} {FAKE_KEY[8:]}", f"{FAKE_KEY}\u00e9"],
+)
+def test_materials_project_malformed_key_is_refused_unseen(bad: str) -> None:
+    transport = FakeTransport([])
+    with pytest.raises(MalformedAPIKeyError) as info:
+        MaterialsProjectClient(bad, http=HttpClient(transport=transport)).summary(["mp-149"])
+    assert FAKE_KEY[:8] not in str(info.value) and FAKE_KEY[8:] not in str(info.value)
+    assert transport.requests == []
+
+
+class RaisingTransport:
+    """Behaves like http.client, which quotes an invalid header value in its error."""
+
+    def get(self, url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, str, bytes]:
+        raise ValueError(f"Invalid header value {headers['X-API-KEY'].encode()!r}")
+
+
+def test_http_client_never_echoes_credential_headers() -> None:
+    transport = FakeTransport([])
+    with pytest.raises(NetworkError) as info:
+        HttpClient(transport=transport).get(
+            "https://db.example/x", headers={"X-API-KEY": f"{FAKE_KEY}\n"}
+        )
+    assert "X-API-KEY" in str(info.value) and FAKE_KEY not in str(info.value)
+    assert transport.requests == []  # refused before sending
+
+    with pytest.raises(NetworkError) as info:
+        HttpClient(transport=RaisingTransport()).get(
+            "https://db.example/x", headers={"X-API-KEY": FAKE_KEY}
+        )
+    assert FAKE_KEY not in str(info.value) and "<X-API-KEY redacted>" in str(info.value)
+    assert info.value.__cause__ is None and info.value.__suppress_context__
+
+    echo = FakeTransport(
+        [(lambda u: True, (401, "application/json", f'"bad key {FAKE_KEY}"'.encode()))]
+    )
+    with pytest.raises(NetworkError) as info:
+        HttpClient(transport=echo).get("https://db.example/x", headers={"X-API-KEY": FAKE_KEY})
+    assert info.value.status == 401 and FAKE_KEY not in str(info.value)
 
 
 def test_pubchem_compound_and_conformer(tmp_path: Path) -> None:

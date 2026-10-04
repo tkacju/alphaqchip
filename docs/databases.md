@@ -39,6 +39,20 @@ alphaqchip db mp-summary mp-66 mp-11714            # needs MP_API_KEY
 alphaqchip db datasets --relevance medium
 ```
 
+### Setting `MP_API_KEY` on macOS
+
+Store the key in the login Keychain and export it from `~/.zshrc`. `read -rs`
+reads one line without echoing it, so a pasted trailing line break never
+becomes part of the key, and the key does not enter the shell history:
+
+```bash
+read -rs "KEY?Paste MP API key, then Enter: "; echo; security add-generic-password -U -a "$USER" -s MP_API_KEY -w "$KEY" && export MP_API_KEY="$KEY"; unset KEY
+echo 'export MP_API_KEY="$(security find-generic-password -a "$USER" -s MP_API_KEY -w 2>/dev/null)"' >> ~/.zshrc
+```
+
+`-U` updates an existing item (use it after regenerating a key). On Linux and
+HPC systems, export the key only in the shell where you fetch data.
+
 ## Cross-check performed (2026-10-04)
 
 | host | Materials Project (DFT) | COD (experiment) | difference |
@@ -78,8 +92,13 @@ The 2 % heuristic uncertainty on DFT densities covers these differences.
 8. **Provider capabilities differ.** COD caps `page_limit` at 10 (the client
    adapts automatically) and does not support `HAS ONLY` or `nsites` queries;
    unsupported filters return HTTP 501 with an explanation.
-9. **Credentials.** `MP_API_KEY` is read from the environment, sent only as a
-   request header, and never cached or logged.
+9. **Credentials.** `MP_API_KEY` is read from the environment, stripped of
+   surrounding whitespace (a line break pasted with the key is the usual
+   mistake), sent only as a request header, and never cached or logged. A key
+   with inner whitespace or control characters is refused without being shown.
+   CLI errors, `--debug` tracebacks and run records redact the values of
+   variables whose names contain KEY, TOKEN, SECRET, PASSWORD, ... . Compute
+   nodes do not need the key: fetch on a login node, then run offline (rule 6).
 10. **TLS.** Some Python builds (e.g. python.org on macOS) have no system CA
    store; the client uses `certifi` or `SSL_CERT_FILE`. Verification is never
    disabled.

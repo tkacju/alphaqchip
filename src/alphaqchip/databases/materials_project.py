@@ -7,7 +7,9 @@ a key); field names follow the MP API documentation. Run
 ``alphaqchip db mp-summary mp-149`` once with a key to confirm them.
 
 The key travels only in the ``X-API-KEY`` request header: it is never logged,
-never part of a cache key and never written to disk.
+never part of a cache key and never written to disk. Surrounding whitespace (a
+line break pasted along with the key) is stripped; a key with inner whitespace
+or non-ASCII characters is refused without being shown.
 
 Band gaps from semi-local DFT are systematically too small; they are labelled
 with the functional and should be used as descriptors, not as truth.
@@ -16,6 +18,7 @@ with the functional and should be used as descriptors, not as truth.
 from __future__ import annotations
 
 import os
+import re
 from collections.abc import Sequence
 from typing import Any
 
@@ -41,13 +44,25 @@ DEFAULT_SUMMARY_FIELDS = (
 )
 
 
-class MissingAPIKeyError(RuntimeError):
+_KEY_CHARACTERS = re.compile(r"[!-~]+")  # printable ASCII, no whitespace
+
+
+class APIKeyError(RuntimeError):
+    """No usable API key; messages never contain the key."""
+
+
+class MissingAPIKeyError(APIKeyError):
+    pass
+
+
+class MalformedAPIKeyError(APIKeyError):
     pass
 
 
 class MaterialsProjectClient:
     def __init__(self, api_key: str | None = None, *, http: HttpClient | None = None) -> None:
-        self._api_key = api_key if api_key is not None else os.environ.get(API_KEY_ENV)
+        key = api_key if api_key is not None else os.environ.get(API_KEY_ENV)
+        self._api_key = key.strip() if key else None
         self.http = http or HttpClient(cache=ResponseCache())
 
     @property
@@ -91,5 +106,10 @@ class MaterialsProjectClient:
             raise MissingAPIKeyError(
                 f"set {API_KEY_ENV} (free key: https://materialsproject.org/api). Structures are "
                 "available without a key through OPTIMADE: alphaqchip db structure mp:<id>"
+            )
+        if not _KEY_CHARACTERS.fullmatch(self._api_key):
+            raise MalformedAPIKeyError(
+                f"{API_KEY_ENV} contains spaces, line breaks or non-ASCII characters (value not "
+                "shown); set it again to the key alone"
             )
         return {"X-API-KEY": self._api_key}

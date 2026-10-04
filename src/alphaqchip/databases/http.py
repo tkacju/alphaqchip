@@ -6,6 +6,8 @@
 * ``ALPHAQCHIP_OFFLINE=1``: cache only, a miss raises :class:`OfflineCacheMissError`
   (fetch on a login node first, then run jobs on compute nodes)
 * retries with exponential back-off on 429 / 5xx / connection errors
+* header values with line breaks or other control characters are refused
+  before sending, and credential headers never appear in error messages
 """
 
 from __future__ import annotations
@@ -13,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import ssl
 import time
 import urllib.error
@@ -25,12 +28,14 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from alphaqchip import __version__
+from alphaqchip.core.redaction import redact, secret_items
 from alphaqchip.hpc.paths import ProjectPaths
 
 OFFLINE_ENV = "ALPHAQCHIP_OFFLINE"
 CACHE_ENV = "ALPHAQCHIP_DB_CACHE"
 USER_AGENT = f"alphaqchip/{__version__} (research software; python-urllib)"
 RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
+_CONTROL_CHARACTER = re.compile(r"[\x00-\x1f\x7f]")
 
 
 class NetworkError(RuntimeError):
@@ -93,6 +98,20 @@ class UrllibTransport:
                 return response.status, response.headers.get("Content-Type", ""), response.read()
         except urllib.error.HTTPError as exc:
             return exc.code, exc.headers.get("Content-Type", "") if exc.headers else "", exc.read()
+
+
+def check_header_values(headers: Mapping[str, str]) -> None:
+    """Refuse header values with line breaks or other control characters.
+
+    ``http.client`` would reject them with a ValueError that quotes the value,
+    which for an API key means printing the credential.
+    """
+    for name, value in headers.items():
+        if _CONTROL_CHARACTER.search(value):
+            raise NetworkError(
+                f"request header {name!r} contains a line break or another control "
+                "character (value not shown)"
+            )
 
 
 def offline() -> bool:
@@ -186,11 +205,10 @@ class HttpClient:
                 "run the same command once with network access to populate the cache"
             )
         transport = self.transport or UrllibTransport()
-        request_headers = {
-            "User-Agent": USER_AGENT,
-            "Accept": "application/json",
-            **(headers or {}),
-        }
+        supplied = dict(headers or {})
+        check_header_values(supplied)
+        request_headers = {"User-Agent": USER_AGENT, "Accept": "application/json", **supplied}
+        sensitive = secret_items(supplied)
         last_error: str = ""
         for attempt in range(self.retries + 1):
             wait = self.min_interval_s - (time.monotonic() - self._last_request)
@@ -199,9 +217,15 @@ class HttpClient:
             self._last_request = time.monotonic()
             try:
                 status, content_type, body = transport.get(full, request_headers, self.timeout)
+            except ValueError as exc:
+                # e.g. http.client's "Invalid header value b'...'": not chained, because the
+                # original exception quotes the header value
+                raise NetworkError(
+                    f"GET {full} was not sent: {type(exc).__name__}: {redact(str(exc), sensitive)}"
+                ) from None
             except (urllib.error.URLError, TimeoutError, OSError) as exc:
                 status, content_type, body = 0, "", b""
-                last_error = f"{type(exc).__name__}: {exc}"
+                last_error = redact(f"{type(exc).__name__}: {exc}", sensitive)
             if status in RETRY_STATUSES or status == 0:
                 last_error = last_error or f"HTTP {status}"
                 if attempt < self.retries:
@@ -212,9 +236,8 @@ class HttpClient:
             if status >= 400:
                 if cache_errors and self.cache is not None and status == 404:
                     self.cache.put(response)
-                raise NetworkError(
-                    f"GET {full} returned HTTP {status}: {response.text()[:200]}", status
-                )
+                detail = redact(response.text(), sensitive)[:200]
+                raise NetworkError(f"GET {full} returned HTTP {status}: {detail}", status)
             if self.cache is not None:
                 self.cache.put(response)
             return response

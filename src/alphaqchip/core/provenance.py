@@ -28,6 +28,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from alphaqchip.core.enums import NEUTRAL_SOURCES, FidelityLevel, MeasurementBasis, SourceType
+from alphaqchip.core.redaction import is_secret_name
 
 
 class ProvenanceError(ValueError):
@@ -314,7 +315,7 @@ def hardware_info() -> HardwareInfo:
 
 def capture_environment() -> RunEnvironment:
     env_vars = {
-        k: v for k, v in os.environ.items() if k.startswith("ALPHAQCHIP_") and "TOKEN" not in k
+        k: v for k, v in os.environ.items() if k.startswith("ALPHAQCHIP_") and not is_secret_name(k)
     }
     return RunEnvironment(
         captured_at=datetime.now(UTC),
