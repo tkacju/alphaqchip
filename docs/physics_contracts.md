@@ -39,6 +39,8 @@ conventions every new evaluator must follow.
 | spin operators, Zeeman/hyperfine/ZFS/dipolar Hamiltonians (exact linear algebra) | `spin.hamiltonian` |
 | ZBL universal screened-Coulomb potential | `atomistics.short_range` |
 | nuclear spins, γ, natural abundances (IUPAC tables) | `materials.isotopes` |
+| random telegraph (Kubo–Anderson) dephasing: C(t) = e^(−wt)[cosh st + (w/s) sinh st], s = √(w² − Δ²); rate w − √(w² − Δ²) (→ Δ²/2w) or w for Δ ≥ w | `spin.coherence` |
+| nuclear dephasing by electron spin flips: Δ = πA, w = 1/(2 T1,e), so the limit is 2 T1,e for πA ≫ w and 1/((πA)² T1,e) when narrowed; added to every nuclear T2 | `spin.coherence`, `toy.spin_physics` |
 
 Physical constants come from `scipy.constants` (CODATA).
 
@@ -52,6 +54,7 @@ Physical constants come from `scipy.constants` (CODATA).
 | p_L = 0.1 (p_eff / 0.01)^((d+1)/2), capped at 0.5 | `qec.logical_qubit` | calibrated fits (`calibrate_toy_model`) or direct simulation; code-specific models (XZZX, fusion-based, qLDPC) |
 | T1 ∝ T^−n extrapolation; uncertainty inflation without a model | `toy.spin_physics` | phonon/spin-phonon models (F2–F5) |
 | spin-bath scaling Γ2 = Γ2,ref [(1−f) + f (c/c_ref)^α] | `toy.spin_physics` | cluster-correlation expansion (PyCCE) |
+| telegraph dephasing uses an electron spin 1/2 at high temperature; S > 1/2 approximated by adjacent levels; electron jumps driven by ancilla resets and readouts during a QEC round are not included | `toy.spin_physics` | master-equation or Monte Carlo of the full e–n register under the cell's pulse sequence |
 | leakage folded into depolarising noise; erasures down-weighted | `toy.cell_noise` | leakage-aware / erasure-aware decoding |
 | cooling classes, costs, power, complexity score | `configs/cost/toy.yaml`, `toy.cost` | sourced engineering cost models |
 | electron–nuclear CNOT duration = factor / |A| | `toy.gates` | optimal-control pulses |

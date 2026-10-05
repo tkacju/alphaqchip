@@ -38,7 +38,7 @@ from alphaqchip.core.enums import (
     OperationKind,
     QECCodeFamily,
 )
-from alphaqchip.core.models import Component, Operation
+from alphaqchip.core.models import Component, Coupling, Operation
 from alphaqchip.cost.device_cost import carnot_input_power, select_cooling_class
 from alphaqchip.cost.manufacturing import (
     cells_to_fabricate,
@@ -62,6 +62,7 @@ from alphaqchip.spin.coherence import (
     COHERENCE_METRICS,
     effective_t2,
     enforce_t2_bound,
+    hyperfine_telegraph_rate,
     t1_power_law,
 )
 from alphaqchip.spin.hamiltonian import MU_B_OVER_H
@@ -216,11 +217,72 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
         field = ctx.sample(
             "conditions.magnetic_field", ctx.candidate.conditions.magnetic_field, "T"
         )
+        deferred = []  # nuclei whose hyperfine partner's T1 is not known yet
         for comp in ctx.candidate.components:
             if comp.spin is not None:
                 self._zeeman(ctx, comp, field)
-            if comp.coherence is not None:
+            if comp.coherence is None:
+                continue
+            partners = self._hyperfine_partners(ctx, comp)
+            if any(not ctx.has(_ckey(electron, "T1")) for _, electron in partners):
+                deferred.append(comp)
+            else:
                 self._coherence(ctx, comp)
+        for comp in deferred:
+            self._coherence(ctx, comp)
+
+    def _hyperfine_partners(
+        self, ctx: EvaluationContext, comp: Component
+    ) -> list[tuple[Coupling, str]]:
+        """Electron spins coupled to nuclear spin ``comp`` by a hyperfine coupling."""
+        cand = ctx.candidate
+        if (
+            not self.settings.hyperfine_telegraph_dephasing
+            or comp.dof is not DegreeOfFreedom.NUCLEAR_SPIN
+        ):
+            return []
+        partners = []
+        for coup in cand.couplings:
+            if coup.mechanism is not CouplingMechanism.HYPERFINE:
+                continue
+            if comp.id not in (coup.source, coup.target):
+                continue
+            other = coup.target if coup.source == comp.id else coup.source
+            if cand.component(other).dof is DegreeOfFreedom.ELECTRON_SPIN:
+                partners.append((coup, other))
+        return partners
+
+    def _telegraph_rate(
+        self, ctx: EvaluationContext, comp: Component
+    ) -> tuple[FloatArray, list[str]]:
+        """Dephasing rate (1/s) of a nucleus from electron flips (``hyperfine_telegraph_rate``)."""
+        rate, src = np.zeros(ctx.n_samples), []
+        for coup, electron in self._hyperfine_partners(ctx, comp):
+            if coup.strength is None:
+                ctx.flag(
+                    f"{comp.id}: hyperfine coupling {coup.id} has no strength; electron-T1 "
+                    "dephasing not included"
+                )
+                continue
+            a_key, t1_key = f"couplings[{coup.id}].strength", _ckey(electron, "T1")
+            hyperfine = ctx.sample(a_key, coup.strength, "Hz")
+            rate = rate + hyperfine_telegraph_rate(hyperfine, ctx.get(t1_key, "s"))
+            src += [a_key, t1_key]
+        if src and np.all(rate > 0):
+            ctx.put(
+                _ckey(comp.id, "T2_hyperfine_limit"),
+                1.0 / rate,
+                "s",
+                sources=src,
+                producer=self.producer(),
+                notes="Kubo-Anderson telegraph model: electron flips at 1/(2 T1) shift the "
+                "nuclear frequency by +-pi A",
+            )
+            ctx.flag(
+                f"{comp.id}: T2 includes dephasing by electron spin flips through the hyperfine "
+                "coupling (telegraph model)"
+            )
+        return rate, src
 
     def _g_factor(self, ctx: EvaluationContext, comp: Component) -> tuple[FloatArray, list[str]]:
         spin = comp.spin
@@ -335,6 +397,7 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
             ) ** coh.bath.exponent
             bath_src = [f_key, DECLARATIONS_KEY]
 
+        telegraph, telegraph_src = self._telegraph_rate(ctx, comp)
         t2_values: dict[str, FloatArray] = {}
         for attr, out_name in (("T2_star", "T2_star"), ("T2_hahn", "T2_hahn"), ("T2_DD", "T2_DD")):
             est = getattr(coh, attr)
@@ -348,6 +411,8 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
                     t2 = t2 * (t1 / t1_ref)
                 elif scaling is None:
                     t2 = t2 * inflation
+            if telegraph_src:  # rates add; decoupling cannot refocus the electron flips
+                t2 = 1.0 / (1.0 / t2 + telegraph)
             t2, capped = enforce_t2_bound(t2, t1)
             if capped.any():
                 ctx.flag(f"{comp.id}: {out_name} capped at 2*T1 in {capped.mean():.0%} of samples")
@@ -356,7 +421,7 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
                 _ckey(comp.id, out_name),
                 t2,
                 "s",
-                sources=[key, _ckey(comp.id, "T1"), *bath_src, *extra_src],
+                sources=[key, _ckey(comp.id, "T1"), *bath_src, *extra_src, *telegraph_src],
                 producer=prod,
             )
         if not t2_values:

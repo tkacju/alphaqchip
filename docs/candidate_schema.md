@@ -50,7 +50,7 @@ The file-level `provenance:` block is the default for shorthand values.
 | `cell.` | `readout_single_shot`, `readout_qnd`, `min_demonstration_rank` |
 | `consistency.` | `max_T2_over_2T1` |
 | `architecture.` | `platform_count` (platforms sharing the cell functions; 2+ = heterogeneous), `fabricated_parts` (1 + `Candidate.parts`) |
-| `comp.<id>.` | `larmor_frequency`, `qubit_frequency`, `thermal_polarization`, `T1`, `T2_hahn`, `T2_eff`, `stage_temperature` |
+| `comp.<id>.` | `larmor_frequency`, `qubit_frequency`, `thermal_polarization`, `T1`, `T2_hahn`, `T2_eff`, `stage_temperature`; nuclei with a hyperfine partner: `T2_hyperfine_limit` |
 | `coupling.<id>.` | `strength`, `entanglement_rate`, `link_fidelity` |
 | `op.<name>.` | `duration`, `error`, `leakage`, `erasure_fraction` |
 | `noise.` | `p_1q`, `p_2q`, `p_meas`, `p_reset`, `p_idle`, `p_leak`, `p_eff`, `t_round`, `contribution.*` |

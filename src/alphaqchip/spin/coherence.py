@@ -34,6 +34,56 @@ def combine_times(*times: ArrayLike) -> FloatArray:
     return 1.0 / rate
 
 
+def telegraph_coherence(t: ArrayLike, delta: ArrayLike, w: ArrayLike) -> FloatArray:
+    """Exact ensemble coherence under symmetric random telegraph frequency noise.
+
+    Kubo-Anderson model: the frequency offset jumps between +delta and -delta (rad/s)
+    at rate ``w`` (1/s) in each direction, starting from the stationary distribution.
+    The phase average is
+
+        C(t) = exp(-w t) [cosh(s t) + (w / s) sinh(s t)],   s = sqrt(w**2 - delta**2),
+
+    which oscillates (s imaginary) for delta > w and reduces to (1 + w t) exp(-w t)
+    at delta = w.
+    """
+    t, delta, w = (np.asarray(x, dtype=float) for x in (t, delta, w))
+    s = np.sqrt((w**2 - delta**2).astype(complex))
+    small = np.abs(s) * np.maximum(t, 1e-300) < 1e-8  # critical damping: sinh(st)/s -> t
+    s_safe = np.where(small, 1.0, s)
+    ratio = np.where(small, w * t, w * np.sinh(s_safe * t) / s_safe)
+    return np.asarray(np.exp(-w * t) * np.real(np.cosh(s * t) + ratio), dtype=float)
+
+
+def telegraph_dephasing_rate(delta: ArrayLike, w: ArrayLike) -> FloatArray:
+    """Asymptotic decay rate (1/s) of :func:`telegraph_coherence`.
+
+    w - sqrt(w**2 - delta**2) for delta < w, which tends to delta**2 / (2 w) when
+    delta << w (motional narrowing, correlation time 1 / (2 w)); w for delta >= w
+    (each jump randomises the phase). Written without cancellation for delta << w.
+    """
+    delta, w = np.abs(np.asarray(delta, dtype=float)), np.asarray(w, dtype=float)
+    slow = delta >= w
+    root = np.sqrt(np.where(slow, 0.0, w**2 - delta**2))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        narrowed = np.where(w + root > 0, delta**2 / (w + root), 0.0)
+    return np.asarray(np.where(slow, w, narrowed), dtype=float)
+
+
+def hyperfine_telegraph_rate(hyperfine_hz: ArrayLike, electron_T1: ArrayLike) -> FloatArray:
+    """Nuclear dephasing rate (1/s) caused by random flips of a hyperfine-coupled electron.
+
+    Electron spin 1/2 at high temperature: flips at rate w = 1 / (2 T1) in each
+    direction move the (secular) nuclear precession frequency between +-pi A rad/s
+    around its mean (A in Hz). Strongly coupled nuclei (pi A >> w) lose phase at
+    every flip, so the rate approaches 1 / (2 T1); weakly coupled ones see the
+    narrowed rate (pi A)**2 T1. For electron spins above 1/2 this two-level form is an
+    approximation (adjacent m_S levels also differ by A). Dynamical decoupling of the
+    nucleus does not help unless its pulse spacing is short compared to 1 / (pi A).
+    """
+    w = 0.5 / np.asarray(electron_T1, dtype=float)
+    return telegraph_dephasing_rate(np.pi * np.abs(np.asarray(hyperfine_hz, dtype=float)), w)
+
+
 def enforce_t2_bound(T2: ArrayLike, T1: ArrayLike) -> tuple[FloatArray, npt.NDArray[np.bool_]]:
     """Cap T2 at 2*T1 (physical bound). Returns capped values and a mask of capped samples."""
     T2, T1 = np.asarray(T2, dtype=float), np.asarray(T1, dtype=float)

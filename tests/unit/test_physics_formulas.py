@@ -1,6 +1,7 @@
 """Closed-form physics used by the toy pipeline, checked against independent values."""
 
 import math
+from typing import Any
 
 import numpy as np
 import pytest
@@ -27,6 +28,7 @@ from alphaqchip.spin.noise import (
     t2_star_from_quasistatic,
 )
 from alphaqchip.spin.tensors import dipolar_prefactor_ee, dipolar_secular_ee
+from alphaqchip.workflows.evaluate_candidate import build_pipeline
 
 
 def test_dipolar_coupling_two_electrons_one_nanometre() -> None:
@@ -108,3 +110,65 @@ def test_isotope_table() -> None:
     assert isotope("N", 14).spin == 1.0
     assert isotope("C", 12).spin == 0.0
     assert ("Si", 29) in ISOTOPES
+
+
+# ------------------------------------------------- telegraph (Kubo-Anderson) dephasing
+def test_telegraph_rate_limits() -> None:
+    from alphaqchip.spin.coherence import telegraph_dephasing_rate
+
+    w = 1.0
+    assert telegraph_dephasing_rate(1e-3, w) == pytest.approx(0.5e-6, rel=1e-6)  # delta^2 / 2w
+    assert telegraph_dephasing_rate(1.0, w) == pytest.approx(w)  # critical damping
+    assert telegraph_dephasing_rate(50.0, w) == pytest.approx(w)  # every jump randomises phase
+    assert telegraph_dephasing_rate(0.0, w) == 0.0
+    assert telegraph_dephasing_rate(1.0, 0.0) == 0.0  # frozen electron: no telegraph noise
+
+
+def test_telegraph_coherence_exact_forms() -> None:
+    from alphaqchip.spin.coherence import telegraph_coherence, telegraph_dephasing_rate
+
+    t = np.linspace(0.0, 6.0, 13)
+    assert np.allclose(telegraph_coherence(t, 1.0, 1.0), (1 + t) * np.exp(-t))
+    # long-time slope of ln C equals the asymptotic rate (overdamped branch)
+    c = telegraph_coherence(np.array([30.0, 31.0]), 0.5, 1.0)
+    assert -np.diff(np.log(c))[0] == pytest.approx(telegraph_dephasing_rate(0.5, 1.0), rel=1e-6)
+
+
+@pytest.mark.parametrize("delta", [0.5, 3.0])
+def test_telegraph_coherence_matches_a_direct_simulation(delta: float) -> None:
+    """Simulate +-delta frequency jumps at rate 1 and average exp(i phase)."""
+    from alphaqchip.spin.coherence import telegraph_coherence
+
+    rng = np.random.default_rng(11)
+    n, dt, steps = 20_000, 0.002, 2_000
+    state = rng.choice([-1.0, 1.0], size=n)  # stationary start
+    phase = np.zeros(n)
+    times, simulated = [], []
+    p_flip = 1.0 - np.exp(-dt)
+    for k in range(1, steps + 1):
+        phase += delta * state * dt
+        state = np.where(rng.random(n) < p_flip, -state, state)
+        if k % 400 == 0:
+            times.append(k * dt)
+            simulated.append(np.mean(np.cos(phase)))  # the sine average vanishes by symmetry
+    exact = telegraph_coherence(np.array(times), delta, 1.0)
+    assert np.allclose(simulated, exact, atol=0.015)
+
+
+def test_nuclear_t2_includes_electron_flip_dephasing(app_config: Any) -> None:
+    """15N@C60 (A = 22 MHz >> flip rate): every electron flip randomises the nuclear phase,
+    so the limit is exactly 2 T1(electron), sample by sample."""
+    from tests.conftest import candidate_for
+
+    cand = candidate_for("fullerene/full_15n_c60")
+    on = build_pipeline(app_config.physics, app_config.cost, app_config.scaling)
+    ev = on.evaluate(cand, n_samples=64, seed=2)
+    limit, t1e = ev.outputs["comp.n.T2_hyperfine_limit"], ev.outputs["comp.e.T1"]
+    assert limit.value == pytest.approx(2.0 * t1e.value, rel=1e-9)
+    assert ev.outputs["comp.n.T2_hahn"].value < limit.value
+    physics = app_config.physics.model_copy(update={"hyperfine_telegraph_dephasing": False})
+    off = build_pipeline(physics, app_config.cost, app_config.scaling).evaluate(
+        cand, n_samples=64, seed=2
+    )
+    assert "comp.n.T2_hyperfine_limit" not in off.outputs
+    assert off.outputs["comp.n.T2_hahn"].value > ev.outputs["comp.n.T2_hahn"].value

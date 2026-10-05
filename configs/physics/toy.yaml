@@ -12,6 +12,7 @@ coherence_policy: hahn          # which T2 limits gates and idling: star | hahn 
 temperature_tolerance: 0.01     # relative mismatch before coherence data are extrapolated
 temperature_extrapolation_gsd: 3.0
 hyperfine_selective_pulse_factor: 1.0   # e-n CNOT duration = factor / |A|
+hyperfine_telegraph_dephasing: true     # nuclear T2 includes electron-T1 flips via A (exact RTN model)
 zfs_warning_ratio: 0.1
 metrics: [Q_2q, J_over_Gamma2, T2_over_t1q, T2_over_t2q, T2_memory_over_round]
 early_stop: false               # true on HPC once expensive stages exist

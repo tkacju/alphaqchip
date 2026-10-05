@@ -56,6 +56,11 @@ class ToyPhysicsSettings(_Settings):
         default=3.0, ge=1.0, description="Uncertainty inflation when extrapolating without a model."
     )
     hyperfine_selective_pulse_factor: float = Field(default=1.0, gt=0)
+    hyperfine_telegraph_dephasing: bool = Field(
+        default=True,
+        description="Add the dephasing of nuclear spins by random flips of their hyperfine-"
+        "coupled electron (Kubo-Anderson telegraph model, electron flips at 1/(2 T1)).",
+    )
     zfs_warning_ratio: float = Field(default=0.1, gt=0)
     metrics: tuple[str, ...] = tuple(COHERENCE_METRICS)
     early_stop: bool = False
