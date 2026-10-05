@@ -95,6 +95,12 @@ class SearchConfig(_Cfg):
     generations: int = Field(default=10, ge=0)
     crossover_rate: float = Field(default=0.9, ge=0, le=1)
     mutation_rate: float = Field(default=0.3, ge=0, le=1)
+    proposal_tries: int = Field(
+        default=20,
+        ge=1,
+        description="nsga2: proposals per new genome until one can be built (1: evaluate "
+        "unbuildable genomes as invalid); rejected proposals are reported by reason",
+    )
     pool_size: int = Field(default=512, ge=8)
     batch_size: int = Field(default=8, ge=1)
     iterations: int = Field(default=8, ge=0)

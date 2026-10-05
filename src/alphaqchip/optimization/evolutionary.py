@@ -79,6 +79,8 @@ class NSGA2:
         crossover_rate: float = 0.9,
         mutation_rate: float = 0.3,
         on_generation: GenerationCallback | None = None,
+        is_valid: Callable[[Genome], bool] | None = None,
+        proposal_tries: int = 1,
     ) -> None:
         if population_size < 4:
             raise ValueError("population_size must be >= 4")
@@ -89,6 +91,8 @@ class NSGA2:
         self.crossover_rate = crossover_rate
         self.mutation_rate = mutation_rate
         self.on_generation = on_generation
+        self.is_valid = is_valid  # e.g. "the candidate can be built"; None: no check
+        self.proposal_tries = max(1, proposal_tries)
         self.archive: list[EvaluatedPoint] = []
         self._cache: dict[str, EvaluatedPoint] = {}
 
@@ -129,20 +133,32 @@ class NSGA2:
             return points[i if ranks[i] < ranks[j] else j].genome
         return points[i if crowd[i] >= crowd[j] else j].genome
 
+    def _propose(self, make: Callable[[], Genome]) -> Genome:
+        """A genome from ``make``, redrawn while ``is_valid`` rejects it (bounded tries; the
+        last draw is returned unchecked and evaluated as invalid if it cannot be built)."""
+        genome = make()
+        for _ in range(self.proposal_tries - 1):
+            if self.is_valid is None or self.is_valid(genome):
+                break
+            genome = make()
+        return genome
+
     def make_offspring(self, population: Sequence[EvaluatedPoint]) -> list[Genome]:
         ranks, crowd = self._rank_and_crowd(population)
-        children: list[Genome] = []
-        while len(children) < self.population_size:
-            a, b = (
-                self._tournament(population, ranks, crowd),
-                self._tournament(population, ranks, crowd),
-            )
-            if self.rng.uniform() < self.crossover_rate:
-                a, b = self.space.crossover(a, b, self.rng)
-            children.append(self.space.mutate(a, self.rng, self.mutation_rate))
-            if len(children) < self.population_size:
-                children.append(self.space.mutate(b, self.rng, self.mutation_rate))
-        return children
+        parents: list[Genome] = []
+
+        def child() -> Genome:  # same draw order as plain NSGA-II when nothing is rejected
+            if not parents:
+                a, b = (
+                    self._tournament(population, ranks, crowd),
+                    self._tournament(population, ranks, crowd),
+                )
+                if self.rng.uniform() < self.crossover_rate:
+                    a, b = self.space.crossover(a, b, self.rng)
+                parents.extend((a, b))
+            return self.space.mutate(parents.pop(0), self.rng, self.mutation_rate)
+
+        return [self._propose(child) for _ in range(self.population_size)]
 
     def survive(self, merged: Sequence[EvaluatedPoint]) -> list[EvaluatedPoint]:
         unique = list({p.genome.key: p for p in merged}.values())
@@ -159,7 +175,10 @@ class NSGA2:
             raise ValueError(
                 f"{len(genomes)} seed genomes exceed the population size {self.population_size}"
             )
-        genomes += [self.space.sample(self.rng) for _ in range(self.population_size - len(genomes))]
+        genomes += [
+            self._propose(lambda: self.space.sample(self.rng))
+            for _ in range(self.population_size - len(genomes))
+        ]
         return self.evaluate(genomes, generation=0)
 
     def run(

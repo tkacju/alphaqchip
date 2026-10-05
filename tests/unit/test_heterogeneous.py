@@ -350,7 +350,42 @@ def test_invalid_genomes_section_groups_reasons() -> None:
         SimpleNamespace(candidate_id="invalid", reason="interface a-b at 2.25 nm is too far"),
         SimpleNamespace(candidate_id="x", reason=None),
     ]
-    text = invalid_genomes_section(points)
-    assert "2 genomes could not be built" in text
-    assert "2 x interface a-b at # nm is too far" in text
+    text = invalid_genomes_section(points, resampled={"two host crystals ['4H-SiC']": 3})
+    assert "5 proposals could not be built: 3 redrawn before evaluation, 2 evaluated" in text
+    assert "    2 x interface a-b at # nm is too far" in text
+    assert "    3 x two host crystals ['4H-SiC']" in text  # '4H' is not a number
     assert invalid_genomes_section(points[2:]) == ""
+
+
+def test_fixed_assumptions_apply_to_every_genome() -> None:
+    var = CategoricalVariable(path="roles.processor", choices=["sic"], level=DesignLevel(2))
+    fixed = {
+        "interface_selectivity": 30.0,
+        "platforms.sic.defect.depth_below_surface": {"value": 0.5, "unit": "nm"},
+    }
+    space = SearchSpace(families=[FamilySpace(architecture=LIBRARY, variables=[var], fixed=fixed)])
+    overrides = space.overrides(space.sample(np.random.default_rng(0)))
+    assert overrides["interface_selectivity"].value == 30.0
+    assert overrides["platforms.sic.defect.depth_below_surface"].unit == "nm"
+    cand = candidate_for(LIBRARY, **overrides)  # a fixed assumption changes the design
+    assert cand.id != candidate_for(LIBRARY).id
+    with pytest.raises(ValueError, match="both searched and fixed"):
+        FamilySpace(architecture=LIBRARY, variables=[var], fixed={"roles.processor": "sic"})
+
+
+def test_architecture_class_summary_is_structured(pipeline: Pipeline, app_config: Any) -> None:
+    from alphaqchip.reporting import architecture_class_summary
+
+    evaluations = [
+        pipeline.evaluate(candidate_for(LIBRARY, **homogeneous("sic", "electron")), n_samples=32),
+        pipeline.evaluate(candidate_for(LIBRARY), n_samples=32),
+    ]
+    search = app_config.search
+    targets = {t.value: search.target_objectives(t) for t in search.targets}
+    summary = architecture_class_summary(evaluations, targets, search.feasibility_probability)
+    assert summary is not None
+    assert summary["designs"] == {"homogeneous": 1, "heterogeneous": 1}
+    for entry in summary["targets"].values():
+        assert set(entry) >= {"feasible"} and ("front" in entry) != ("nearest" in entry)
+        for near in entry.get("nearest", {}).values():
+            assert near["design"] and near["probability"] >= 0

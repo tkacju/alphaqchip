@@ -46,7 +46,9 @@ quantity inherits the lowest fidelity of its inputs.
 3. 🟡 Atomistics: CollisionCondition, ASE set-up, ZBL, dataset audits ✅;
    NequIP/MACE adapters (import-guarded) ✅; implantation simulator ⛔ (stub).
 4. 🟡 Spin: numpy Hamiltonian, transitions, conditional phase ✅; QuTiP
-   cross-check ✅; spin-bath / CCE coherence ⛔.
+   cross-check ✅; dephasing of nuclear spins by electron T1 flips (exact
+   Kubo-Anderson telegraph model, checked against simulation) ✅; electron jumps
+   during ancilla reset and readout, and spin-bath / CCE coherence ⛔.
 5. 🟡 QEC: Stim + PyMatching estimator and calibration ✅ (optional); wiring a
    Stim stage into the pipeline (median noise model, F5 QEC step) ⛔;
    code families beyond the rotated surface code ⛔.
@@ -62,10 +64,12 @@ quantity inherits the lowest fidelity of its inputs.
    platform library of fullerene, molecular spin, SiC and diamond seeds),
    chip-composition rules, multi-part cells, rejection reasons, and a
    homogeneous-vs-heterogeneous comparison per target ✅ (toy; see
-   `docs/heterogeneous.md`). Next: interface physics in the error model
-   (spectral selectivity, always-on coupling to neighbouring cells), surface
-   noise for near-surface defects, photonic, superconducting and semiconductor
-   cells in the role library, and a constraint-aware mutation operator ⛔.
+   `docs/heterogeneous.md`). NSGA-II redraws unbuildable proposals before
+   evaluation, and `scripts/heterogeneous_sensitivity.py` sweeps the library's
+   assumptions ✅. Next: interface physics in the error model (spectral
+   selectivity, always-on coupling to neighbouring cells), surface noise for
+   near-surface defects, and photonic, superconducting and semiconductor cells
+   in the role library ⛔.
 
 ## Exact next step: NequIP for N + C60
 

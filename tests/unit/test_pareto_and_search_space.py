@@ -118,3 +118,46 @@ def test_search_space_sampling_mutation_encoding() -> None:
     for k in a.values:
         assert {c.values[k], d.values[k]} == {a.values[k], b.values[k]}
     assert space.overrides(a)["x"].mode == "design_choice"
+
+
+def _nsga2_with(is_valid: object, tries: int) -> tuple[object, list[object]]:
+    from alphaqchip.optimization.evolutionary import NSGA2, EvaluatedPoint
+
+    space = SearchSpace(
+        families=[
+            FamilySpace(architecture="a", variables=[FloatVariable(path="x", low=0.0, high=1.0)])
+        ]
+    )
+
+    def evaluate(genomes: list, generation: int) -> list:
+        return [
+            EvaluatedPoint(
+                g, g.key, np.array([g.values["x"], 1 - g.values["x"]]), 0.0, True, generation
+            )
+            for g in genomes
+        ]
+
+    engine = NSGA2(space, evaluate, population_size=8, rng=np.random.default_rng(5),
+                   is_valid=is_valid, proposal_tries=tries)  # fmt: skip
+    population = engine.initialize()
+    return engine, population + [engine.evaluate(engine.make_offspring(population), 1)][0]
+
+
+def test_nsga2_redraws_proposals_that_cannot_be_built() -> None:
+    calls: list[float] = []
+
+    def is_valid(genome: object) -> bool:
+        calls.append(genome.values["x"])  # type: ignore[attr-defined]
+        return genome.values["x"] < 0.3  # type: ignore[attr-defined]
+
+    _, points = _nsga2_with(is_valid, tries=50)
+    assert all(p.genome.values["x"] < 0.3 for p in points)  # type: ignore[attr-defined]
+    assert any(x >= 0.3 for x in calls)  # some proposals were rejected and redrawn
+
+
+def test_nsga2_without_validation_draws_as_before() -> None:
+    _, a = _nsga2_with(None, tries=50)
+    _, b = _nsga2_with(None, tries=1)
+    _, c = _nsga2_with(lambda g: True, tries=50)  # every proposal valid: same draws
+    keys = [[p.genome.key for p in pts] for pts in (a, b, c)]  # type: ignore[attr-defined]
+    assert keys[0] == keys[1] == keys[2]

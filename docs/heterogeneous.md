@@ -114,8 +114,11 @@ boundary cells need it, and it must provide a module link.
 
 ## Rejected combinations
 
-Combinations that this model cannot build raise an error. In a search they
-become invalid genomes, and the report counts them by reason.
+Combinations that this model cannot build raise an error with the reason. An
+NSGA-II search builds every proposal before evaluating it. It redraws
+unbuildable proposals, up to `search.proposal_tries` times (default 20), so
+evaluations are not wasted on them. The report counts the redrawn proposals
+and the few that are still evaluated as invalid, grouped by reason.
 
 1. **Two host crystals.** Defects in SiC and in diamond cannot meet within a
    near-field distance. Bonded heterostructures are not modelled in v1.
@@ -167,22 +170,56 @@ distances, tile size, on-chip electronics) act on both classes.
 
 ### Example run (TOY, 2026-10-05, seed 20261003, 64 × 40 NSGA-II)
 
-- **Designs:** 974 distinct designs evaluated (49 homogeneous, 925 heterogeneous);
-  1,626 genomes rejected, 1,024 of them for combining SiC and diamond.
-- **Isolated qubit:** both classes are on the non-dominated set (13
-  homogeneous, 22 heterogeneous).
+This run includes the electron-flip dephasing of nuclear spins and redraws
+unbuildable proposals.
+
+- **Designs:** 2,344 distinct designs evaluated (149 homogeneous, 2,195
+  heterogeneous). 4,587 proposals were redrawn before evaluation, 3,014 of
+  them for combining SiC and diamond; only 9 genomes were evaluated as invalid.
+  The previous run evaluated 974 designs and wasted 62 % of its genomes.
+- **Isolated qubit:** both classes are on the non-dominated set (12
+  homogeneous, 14 heterogeneous).
 - **Logical qubit and scalable architecture:** no design of either class is
-  feasible. Nearest to threshold: heterogeneous p_eff / threshold = 3.6
-  (`proc diamond | mem diamond.n | read+link fullerene`); homogeneous 9.2
+  feasible. Nearest to threshold: heterogeneous p_eff / threshold = 3.5
+  (`proc diamond | mem diamond.e | read fullerene`); homogeneous 10.2
   (`diamond only | mem diamond.n`).
-- **Where the gap comes from:** almost entirely the idle error, 0.053 for the
-  homogeneous design and 0.0014 for the heterogeneous one. The toy diamond
-  readout is repetitive (about 10 ms per round). The heterogeneous design
-  borrows the fullerene's electrical readout (10 µs), which is *hypothetical*
-  in the seed.
+- **Where the gap comes from:** the QEC round time. The toy NV readout is
+  repetitive, so a round takes 10.1 ms; borrowing the fullerene's electrical
+  readout, which is *hypothetical* in the seed, shortens it to 36 µs. The idle
+  error falls from 0.072 to 0.006.
+- **Memory choice:** before the electron-flip dephasing was included, the best
+  heterogeneous design kept its data in the ¹⁵N nucleus. Now it uses the
+  electron. With electron T1 between 0.1 and 5 ms at 300 K, a strongly coupled
+  nuclear memory is limited to 2 T1,e and no longer pays for its transfer gates.
 - **How to read it:** this is a requirement, not a finding. A heterogeneous
   design gains here only if a fast single-shot readout can be attached about
   1 nm from the processor.
+
+### Robustness of the verdict (TOY, 2026-10-05, 64 × 20 per scenario)
+
+`scripts/heterogeneous_sensitivity.py` reruns the search with one assumption
+changed for every design (`FamilySpace.fixed`). It varies the interface
+selectivity margin S and the depth of the near-surface SiC and diamond
+defects. The numbers are p_eff / threshold of the design nearest to threshold;
+no design is feasible in any scenario.
+
+| scenario | homogeneous | heterogeneous | ratio | isolated-qubit front (hom / het) |
+|---|---|---|---|---|
+| baseline: S = 10, depth 1 nm | 10.2 | 3.5 | 2.9 | 12 / 12 |
+| S = 3 | 10.6 | 3.4 | 3.1 | 10 / 22 |
+| S = 30 | 9.9 | 3.2 | 3.1 | 11 / 15 |
+| depth 0.5 nm | 10.0 | 3.4 | 2.9 | 9 / 23 |
+| depth 2 nm | 10.3 | 4.3 | 2.4 | 17 / 21 |
+
+- **Search noise:** homogeneous designs do not depend on either assumption,
+  so their 9.9-10.6 spread is the run-to-run noise of the search (about
+  ±4 %).
+- **Depth:** the only effect clearly above that noise. At 2 nm, interfaces
+  need r ≥ 2 nm, so the dipolar swaps are weaker and slower.
+- **Verdict:** stable in every scenario. The nearest heterogeneous design is
+  2.4-3.1× closer to threshold, both classes appear on the isolated-qubit
+  front, and the leading design is always a diamond processor with the
+  fullerene's hypothetical fast readout.
 
 ## Known limitations (v1)
 
@@ -192,16 +229,19 @@ distances, tile size, on-chip electronics) act on both classes.
   build-time rule.
 - Near-surface defects keep their bulk coherence: surface noise is not modelled,
   which is optimistic.
-- Nuclear memories use the given T2. Electron-T1-limited nuclear dephasing
-  through the hyperfine coupling is not modelled, which is optimistic for every
-  nuclear-memory design, homogeneous or not.
+- Nuclear T2 includes random electron flips at the electron's T1 (exact
+  telegraph model, `docs/physics_contracts.md`). Electron jumps caused by
+  ancilla resets and readouts during a round are not included yet, which is
+  optimistic for nuclear memories that share a site with their ancilla.
 - There is one control scheme per tile and one magnetic field per chip. The
   coupler is always the processor platform.
 - The role library holds spin-site platforms only. Photonic, superconducting and
   semiconductor cells stay separate families, and `hybrid/spin_photonic_sic`
   covers an optical coupler.
-- Many role combinations are invalid (62 % of genomes in the example run). A
-  constraint-aware mutation operator would make the search more efficient.
+- Redrawing builds each proposal (about 20 ms) and steers the search away from
+  combinations that are rarely valid. The redraws are reported. When
+  `proposal_tries` is exhausted, an invalid genome is still evaluated (and
+  recorded), so no region is excluded silently.
 
 To add a platform, write a `Platform` class (a site block plus `ChipBlocks`,
 `site_materials`, `host_crystal`, `depth`), map its seed builder in

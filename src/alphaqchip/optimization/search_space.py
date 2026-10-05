@@ -90,10 +90,20 @@ class FamilySpace(BaseModel):
         description="Genomes placed in the initial population (values by variable path; "
         "variables not given are sampled), e.g. every homogeneous role assignment.",
     )
+    fixed: dict[str, Any] = Field(
+        default_factory=dict,
+        description="Parameter values applied to every genome of this family and not "
+        "searched (assumptions, e.g. for sensitivity runs); estimates take {value, unit}.",
+    )
 
     @model_validator(mode="after")
     def _seed_paths(self) -> FamilySpace:
         variables = {v.path: v for v in self.variables}
+        searched_and_fixed = set(self.fixed) & set(variables)
+        if searched_and_fixed:
+            raise ValueError(
+                f"{self.architecture}: paths both searched and fixed {sorted(searched_and_fixed)}"
+            )
         for seed in self.seeds:
             unknown = set(seed) - set(variables)
             if unknown:
@@ -217,8 +227,14 @@ class SearchSpace(BaseModel):
         return np.asarray(out, dtype=float)
 
     def overrides(self, genome: Genome) -> dict[str, Override]:
+        family = self.families[genome.family]
         result: dict[str, Override] = {}
-        for var in self.families[genome.family].variables:
+        for path, value in family.fixed.items():
+            if isinstance(value, dict) and "value" in value:
+                result[path] = Override(float(value["value"]), unit=value.get("unit"))
+            else:
+                result[path] = Override(value)
+        for var in family.variables:
             value = genome.values[var.path]
             if isinstance(var, FloatVariable):
                 result[var.path] = Override(float(value), unit=var.unit, mode=var.mode)

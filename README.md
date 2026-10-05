@@ -190,4 +190,10 @@ CollisionCondition set-up, Stim/PyMatching estimator, numpy spin Hamiltonian
 with QuTiP cross-check, SLURM generation, checkpointing); expensive simulators
 are not integrated yet. See `docs/roadmap.md`.
 
+## Development
+
+Private repository: `github.com/tkacju/alphaqchip`. CI runs `make check` on
+every push to `main` and on every pull request. Working rules (branches, no
+secrets in files, provenance of data) are in `CONTRIBUTING.md`.
+
 Licence: proprietary, all rights reserved (see `LICENSE`).

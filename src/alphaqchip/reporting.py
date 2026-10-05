@@ -8,7 +8,7 @@ a single architecture "the winner".
 from __future__ import annotations
 
 import math
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -565,20 +565,18 @@ def target_fronts_section(
     return "\n".join(lines)
 
 
-def architecture_class_section(
+def architecture_class_summary(
     evaluations: Sequence[CandidateEvaluation],
     target_objectives: dict[str, Sequence[Objective]],
     feasibility_probability: float | None,
-    *,
-    caveats: Sequence[str] = (),
-) -> str:
-    """Homogeneous vs heterogeneous designs under each target (never a single winner).
-
-    Heterogeneous: two or more platforms share the cell functions (memory, processor,
-    readout, initialisation, coupler); the module interconnect is not counted. Per
-    target: feasible designs per class, which classes the non-dominated set of all
-    feasible designs contains, and the best design of each class for every primary
-    objective (statistic of the objective). Empty if only one class was evaluated.
+) -> dict[str, Any] | None:
+    """Homogeneous vs heterogeneous designs under each target, as data (None if only one
+    class was evaluated). Heterogeneous: two or more platforms share the cell functions
+    (memory, processor, readout, initialisation, coupler); the module interconnect is not
+    counted. Per target: feasible designs per class, the class make-up of the
+    non-dominated set of all feasible designs, the best design of each class for every
+    primary objective, and, when nothing is feasible, each class's design nearest to the
+    QEC threshold (median p_eff / threshold).
     """
     from alphaqchip.optimization.objectives import objective_matrix
     from alphaqchip.optimization.pareto import pareto_mask
@@ -589,12 +587,78 @@ def architecture_class_section(
         "heterogeneous": [ev for ev in unique if ev.heterogeneous],
     }
     if not all(classes.values()):
-        return ""
+        return None
     level = feasibility_probability or 1.0
+    summary: dict[str, Any] = {
+        "designs": {name: len(evs) for name, evs in classes.items()},
+        "targets": {},
+    }
+    for target, objectives in target_objectives.items():
+        primary_objectives = [o for o in objectives if o.role == "primary"]
+        feasible = {
+            name: [ev for ev in evs if ev.target_feasibility.get(target, 0.0) >= level]
+            for name, evs in classes.items()
+        }
+        entry: dict[str, Any] = {"feasible": {n: len(e) for n, e in feasible.items()}}
+        pool = feasible["homogeneous"] + feasible["heterogeneous"]
+        if pool:
+            mask = pareto_mask(objective_matrix(pool, primary_objectives))
+            members = [ev for ev, m in zip(pool, mask, strict=True) if m]
+            n_het = sum(ev.heterogeneous for ev in members)
+            entry["front"] = {"homogeneous": len(members) - n_het, "heterogeneous": n_het}
+            best: dict[str, dict[str, Any]] = {}
+            for o in primary_objectives:
+                best[o.name] = {"direction": o.direction.value, "statistic": o.statistic}
+                for name in classes:
+                    evs = feasible[name]
+                    values = np.array([o.value(ev) for ev in evs])
+                    scores = o.transform(values)
+                    if not evs or not np.any(np.isfinite(scores)):
+                        best[o.name][name] = None
+                        continue
+                    i = int(np.argmin(scores))
+                    best[o.name][name] = {
+                        "value": float(values[i]),
+                        "unit": o.unit,
+                        "design": evs[i].candidate_name,
+                    }
+            entry["best"] = best
+        else:
+            nearest: dict[str, Any] = {}
+            for name, evs in classes.items():
+                top = max(evs, key=lambda ev: ev.target_feasibility.get(target, 0.0))
+                p_top = top.target_feasibility.get(target, 0.0)
+                if p_top > 0:
+                    nearest[name] = {"design": top.candidate_name, "probability": p_top}
+                    continue
+                ratio = [_median(ev, "qec.p_eff_over_threshold") for ev in evs]
+                i = int(np.nanargmin(ratio)) if np.any(np.isfinite(ratio)) else 0
+                nearest[name] = {
+                    "design": evs[i].candidate_name,
+                    "probability": 0.0,
+                    "p_eff_over_threshold": float(ratio[i]),
+                }
+            entry["nearest"] = nearest
+        summary["targets"][target] = entry
+    return summary
+
+
+def architecture_class_section(
+    evaluations: Sequence[CandidateEvaluation],
+    target_objectives: dict[str, Sequence[Objective]],
+    feasibility_probability: float | None,
+    *,
+    caveats: Sequence[str] = (),
+) -> str:
+    """Text form of :func:`architecture_class_summary` (never a single winner)."""
+    summary = architecture_class_summary(evaluations, target_objectives, feasibility_probability)
+    if summary is None:
+        return ""
+    designs = summary["designs"]
     lines = [
         "",
-        f"Homogeneous vs heterogeneous designs ({len(unique)} distinct designs evaluated: "
-        f"{len(classes['homogeneous'])} homogeneous, {len(classes['heterogeneous'])} "
+        f"Homogeneous vs heterogeneous designs ({sum(designs.values())} distinct designs "
+        f"evaluated: {designs['homogeneous']} homogeneous, {designs['heterogeneous']} "
         "heterogeneous;",
         "heterogeneous = two or more platforms share the cell functions; module interconnect "
         "not counted):",
@@ -605,37 +669,27 @@ def architecture_class_section(
             "comparison:"
         )
         lines += [f"    {c}" for c in caveats]
-    for target, objectives in target_objectives.items():
-        primary_objectives = [o for o in objectives if o.role == "primary"]
-        feasible = {
-            name: [ev for ev in evs if ev.target_feasibility.get(target, 0.0) >= level]
-            for name, evs in classes.items()
-        }
+    for target, entry in summary["targets"].items():
+        f = entry["feasible"]
         lines.append(
-            f"  {target}: feasible {len(feasible['homogeneous'])}/{len(classes['homogeneous'])} "
-            f"homogeneous, {len(feasible['heterogeneous'])}/{len(classes['heterogeneous'])} "
-            "heterogeneous"
+            f"  {target}: feasible {f['homogeneous']}/{designs['homogeneous']} homogeneous, "
+            f"{f['heterogeneous']}/{designs['heterogeneous']} heterogeneous"
         )
-        pool = feasible["homogeneous"] + feasible["heterogeneous"]
-        if not pool:
-            for name, evs in classes.items():
-                best = max(evs, key=lambda ev: ev.target_feasibility.get(target, 0.0))
-                p = best.target_feasibility.get(target, 0.0)
-                if p > 0:
-                    lines.append(f"    closest {name}: {best.candidate_name[:64]} (P = {p:.2f})")
-                    continue
-                ratio = [_median(ev, "qec.p_eff_over_threshold") for ev in evs]
-                i = int(np.nanargmin(ratio)) if np.any(np.isfinite(ratio)) else 0
-                nearest = evs[i].candidate_name[:64]
-                lines.append(
-                    f"    {name}: P = 0 for all; nearest to threshold: {nearest} "
-                    f"(p_eff / threshold = {fmt(ratio[i])})"
-                )
+        if "nearest" in entry:
+            for name, near in entry["nearest"].items():
+                if near["probability"] > 0:
+                    lines.append(
+                        f"    closest {name}: {near['design'][:64]} (P = {near['probability']:.2f})"
+                    )
+                else:
+                    lines.append(
+                        f"    {name}: P = 0 for all; nearest to threshold: "
+                        f"{near['design'][:64]} "
+                        f"(p_eff / threshold = {fmt(near['p_eff_over_threshold'])})"
+                    )
             continue
-        mask = pareto_mask(objective_matrix(pool, primary_objectives))
-        members = [ev for ev, m in zip(pool, mask, strict=True) if m]
-        n_het = sum(ev.heterogeneous for ev in members)
-        n_hom = len(members) - n_het
+        front = entry["front"]
+        n_hom, n_het = front["homogeneous"], front["heterogeneous"]
         if n_het and n_hom:
             verdict = "both classes"
         else:
@@ -644,33 +698,44 @@ def architecture_class_section(
             f"    non-dominated set: {verdict} ({n_hom} homogeneous, {n_het} heterogeneous)"
         )
         rows = []
-        for o in primary_objectives:
-            row = [f"{o.name} ({o.direction.value}, {o.statistic})"]
-            for name in classes:
-                evs = feasible[name]
-                values = np.array([o.value(ev) for ev in evs])
-                scores = o.transform(values)
-                if not evs or not np.any(np.isfinite(scores)):
-                    row.append("-")
-                    continue
-                i = int(np.argmin(scores))
-                row.append(f"{fmt(float(values[i]), o.unit)}  {evs[i].candidate_name[:56]}")
+        for name, best in entry["best"].items():
+            row = [f"{name} ({best['direction']}, {best['statistic']})"]
+            for cls in ("homogeneous", "heterogeneous"):
+                b = best[cls]
+                row.append(
+                    "-" if b is None else f"{fmt(b['value'], b['unit'])}  {b['design'][:56]}"
+                )
             rows.append(row)
         body = table(["primary objective", "best homogeneous", "best heterogeneous"], rows)
         lines += ["    " + line for line in body.splitlines()]
     return "\n".join(lines)
 
 
-def invalid_genomes_section(points: Sequence[Any]) -> str:
-    """Genomes rejected at build time, grouped by reason (numbers masked)."""
+def invalid_genomes_section(
+    points: Sequence[Any], resampled: Mapping[str, int] | None = None
+) -> str:
+    """Proposals that could not be built, grouped by reason (numbers masked): those
+    redrawn before evaluation (``resampled``) and those evaluated as invalid."""
     import re
     from collections import Counter
 
-    reasons = [getattr(p, "reason", None) for p in points if p.candidate_id == "invalid"]
-    if not reasons:
-        return ""
     number = r"(?<![\w.])\d+(\.\d+)?(e[-+]?\d+)?(?!\w)"  # not '4H', 'v1'
-    counts = Counter(re.sub(number, "#", r or "unknown reason") for r in reasons)
-    lines = ["", f"Rejected combinations ({len(reasons)} genomes could not be built):"]
-    lines += [f"  {n:4d} x {reason}" for reason, n in counts.most_common()]
+
+    def mask(reason: str | None) -> str:
+        return re.sub(number, "#", reason or "unknown reason")
+
+    counts: Counter[str] = Counter()
+    invalid = [getattr(p, "reason", None) for p in points if p.candidate_id == "invalid"]
+    counts.update(mask(r) for r in invalid)
+    for reason, n in (resampled or {}).items():
+        counts[mask(reason)] += n
+    if not counts:
+        return ""
+    n_resampled = sum((resampled or {}).values())
+    lines = [
+        "",
+        f"Rejected combinations ({n_resampled + len(invalid)} proposals could not be built: "
+        f"{n_resampled} redrawn before evaluation, {len(invalid)} evaluated as invalid):",
+    ]
+    lines += [f"  {n:5d} x {reason}" for reason, n in counts.most_common()]
     return "\n".join(lines)

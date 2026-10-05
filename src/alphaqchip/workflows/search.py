@@ -19,6 +19,7 @@ and ``run_record.json`` (written by the CLI).
 from __future__ import annotations
 
 import logging
+from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -124,6 +125,8 @@ class SearchRunner:
         self.temperature = cfg.scenario_temperature()
         self.space = self._make_space()
         self._architectures: dict[int, ArchitectureConfig] = {}
+        self._built: dict[str, Candidate] = {}  # candidates built while checking proposals
+        self.rejected: Counter[str] = Counter()  # proposals redrawn because unbuildable
 
     # ---------------------------------------------------------------- setup
     def _make_space(self) -> SearchSpace:
@@ -157,12 +160,22 @@ class SearchRunner:
             parents=genome.parents,
         )
 
+    def is_valid(self, genome: Genome) -> bool:
+        """Whether the genome's candidate can be built; rejections are counted by reason."""
+        try:
+            self._built[genome.key] = self.candidate(genome)
+        except ValueError as exc:
+            self.rejected[invalid_reason(exc)] += 1
+            return False
+        return True
+
     # ------------------------------------------------------------ evaluation
     def evaluate_genomes(self, genomes: Sequence[Genome], generation: int) -> list[EvaluatedPoint]:
         points = []
+        built, self._built = self._built, {}
         for genome in genomes:
             try:
-                cand = self.candidate(genome)
+                cand = built.get(genome.key) or self.candidate(genome)
             except ValueError as exc:
                 reason = invalid_reason(exc)
                 log.warning("invalid genome %s: %s", genome.values, reason)
@@ -283,6 +296,8 @@ class SearchRunner:
             crossover_rate=self.search.crossover_rate,
             mutation_rate=self.search.mutation_rate,
             on_generation=on_generation,
+            is_valid=self.is_valid if self.search.proposal_tries > 1 else None,
+            proposal_tries=self.search.proposal_tries,
         )
         if self.cfg.run.resume:
             state = load_checkpoint(Path(self.cfg.run.resume) / CHECKPOINT_NAME)
@@ -403,7 +418,7 @@ class SearchRunner:
                 self.search.feasibility_probability,
                 caveats=self.one_class_requirement_variables(outcome),
             )
-        outcome.report += invalid_genomes_section(outcome.points)
+        outcome.report += invalid_genomes_section(outcome.points, resampled=self.rejected)
         if self.store is None:
             return outcome
         store = self.store
