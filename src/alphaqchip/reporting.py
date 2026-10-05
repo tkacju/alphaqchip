@@ -563,3 +563,114 @@ def target_fronts_section(
         if feasible and len(names) > max_listed:
             lines.append(f"    ... {len(names) - max_listed} more")
     return "\n".join(lines)
+
+
+def architecture_class_section(
+    evaluations: Sequence[CandidateEvaluation],
+    target_objectives: dict[str, Sequence[Objective]],
+    feasibility_probability: float | None,
+    *,
+    caveats: Sequence[str] = (),
+) -> str:
+    """Homogeneous vs heterogeneous designs under each target (never a single winner).
+
+    Heterogeneous: two or more platforms share the cell functions (memory, processor,
+    readout, initialisation, coupler); the module interconnect is not counted. Per
+    target: feasible designs per class, which classes the non-dominated set of all
+    feasible designs contains, and the best design of each class for every primary
+    objective (statistic of the objective). Empty if only one class was evaluated.
+    """
+    from alphaqchip.optimization.objectives import objective_matrix
+    from alphaqchip.optimization.pareto import pareto_mask
+
+    unique = list({ev.candidate_id: ev for ev in evaluations}.values())
+    classes = {
+        "homogeneous": [ev for ev in unique if not ev.heterogeneous],
+        "heterogeneous": [ev for ev in unique if ev.heterogeneous],
+    }
+    if not all(classes.values()):
+        return ""
+    level = feasibility_probability or 1.0
+    lines = [
+        "",
+        f"Homogeneous vs heterogeneous designs ({len(unique)} distinct designs evaluated: "
+        f"{len(classes['homogeneous'])} homogeneous, {len(classes['heterogeneous'])} "
+        "heterogeneous;",
+        "heterogeneous = two or more platforms share the cell functions; module interconnect "
+        "not counted):",
+    ]
+    if caveats:
+        lines.append(
+            "  CAUTION - requirement-exploration variables open to one class only bias this "
+            "comparison:"
+        )
+        lines += [f"    {c}" for c in caveats]
+    for target, objectives in target_objectives.items():
+        primary_objectives = [o for o in objectives if o.role == "primary"]
+        feasible = {
+            name: [ev for ev in evs if ev.target_feasibility.get(target, 0.0) >= level]
+            for name, evs in classes.items()
+        }
+        lines.append(
+            f"  {target}: feasible {len(feasible['homogeneous'])}/{len(classes['homogeneous'])} "
+            f"homogeneous, {len(feasible['heterogeneous'])}/{len(classes['heterogeneous'])} "
+            "heterogeneous"
+        )
+        pool = feasible["homogeneous"] + feasible["heterogeneous"]
+        if not pool:
+            for name, evs in classes.items():
+                best = max(evs, key=lambda ev: ev.target_feasibility.get(target, 0.0))
+                p = best.target_feasibility.get(target, 0.0)
+                if p > 0:
+                    lines.append(f"    closest {name}: {best.candidate_name[:64]} (P = {p:.2f})")
+                    continue
+                ratio = [_median(ev, "qec.p_eff_over_threshold") for ev in evs]
+                i = int(np.nanargmin(ratio)) if np.any(np.isfinite(ratio)) else 0
+                nearest = evs[i].candidate_name[:64]
+                lines.append(
+                    f"    {name}: P = 0 for all; nearest to threshold: {nearest} "
+                    f"(p_eff / threshold = {fmt(ratio[i])})"
+                )
+            continue
+        mask = pareto_mask(objective_matrix(pool, primary_objectives))
+        members = [ev for ev, m in zip(pool, mask, strict=True) if m]
+        n_het = sum(ev.heterogeneous for ev in members)
+        n_hom = len(members) - n_het
+        if n_het and n_hom:
+            verdict = "both classes"
+        else:
+            verdict = "heterogeneous designs only" if n_het else "homogeneous designs only"
+        lines.append(
+            f"    non-dominated set: {verdict} ({n_hom} homogeneous, {n_het} heterogeneous)"
+        )
+        rows = []
+        for o in primary_objectives:
+            row = [f"{o.name} ({o.direction.value}, {o.statistic})"]
+            for name in classes:
+                evs = feasible[name]
+                values = np.array([o.value(ev) for ev in evs])
+                scores = o.transform(values)
+                if not evs or not np.any(np.isfinite(scores)):
+                    row.append("-")
+                    continue
+                i = int(np.argmin(scores))
+                row.append(f"{fmt(float(values[i]), o.unit)}  {evs[i].candidate_name[:56]}")
+            rows.append(row)
+        body = table(["primary objective", "best homogeneous", "best heterogeneous"], rows)
+        lines += ["    " + line for line in body.splitlines()]
+    return "\n".join(lines)
+
+
+def invalid_genomes_section(points: Sequence[Any]) -> str:
+    """Genomes rejected at build time, grouped by reason (numbers masked)."""
+    import re
+    from collections import Counter
+
+    reasons = [getattr(p, "reason", None) for p in points if p.candidate_id == "invalid"]
+    if not reasons:
+        return ""
+    number = r"(?<![\w.])\d+(\.\d+)?(e[-+]?\d+)?(?!\w)"  # not '4H', 'v1'
+    counts = Counter(re.sub(number, "#", r or "unknown reason") for r in reasons)
+    lines = ["", f"Rejected combinations ({len(reasons)} genomes could not be built):"]
+    lines += [f"  {n:4d} x {reason}" for reason, n in counts.most_common()]
+    return "\n".join(lines)

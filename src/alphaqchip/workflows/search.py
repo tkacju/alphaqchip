@@ -56,7 +56,9 @@ from alphaqchip.optimization.search_space import (
     Variable,
 )
 from alphaqchip.reporting import (
+    architecture_class_section,
     comparison_report,
+    invalid_genomes_section,
     plot_tradeoff,
     scaling_comparison_table,
     target_fronts_section,
@@ -64,6 +66,17 @@ from alphaqchip.reporting import (
 from alphaqchip.workflows.evaluate_candidate import build_pipeline
 
 log = logging.getLogger(__name__)
+
+
+def invalid_reason(exc: ValueError) -> str:
+    """One-line reason from a build error (pydantic: the first 'Value error, ...' entry)."""
+    for line in str(exc).splitlines():
+        text = line.strip()
+        if text.startswith("Value error, "):
+            return text.removeprefix("Value error, ").split(" [type=")[0]
+    lines = [line.strip() for line in str(exc).splitlines() if line.strip()]
+    return lines[0] if lines else type(exc).__name__
+
 
 FloatArray = npt.NDArray[np.float64]
 INVALID_VIOLATION = 1e6
@@ -151,7 +164,8 @@ class SearchRunner:
             try:
                 cand = self.candidate(genome)
             except ValueError as exc:
-                log.warning("invalid genome %s: %s", genome.values, exc)
+                reason = invalid_reason(exc)
+                log.warning("invalid genome %s: %s", genome.values, reason)
                 points.append(
                     EvaluatedPoint(
                         genome,
@@ -160,6 +174,7 @@ class SearchRunner:
                         INVALID_VIOLATION,
                         False,
                         generation,
+                        reason=reason,
                     )
                 )
                 continue
@@ -305,6 +320,24 @@ class SearchRunner:
         )
 
     # ------------------------------------------------------------- artifacts
+    def one_class_requirement_variables(self, outcome: SearchOutcome) -> list[str]:
+        """Requirement-exploration variables of families whose designs all fall into one
+        class (homogeneous or heterogeneous): free knobs the other class does not have."""
+        classes: dict[int, set[bool]] = {}
+        for p in outcome.points:
+            if p.evaluation is not None:
+                classes.setdefault(p.genome.family, set()).add(p.evaluation.heterogeneous)
+        notes = []
+        for index, fam in enumerate(self.space.families):
+            paths = [
+                v.path for v in fam.variables if v.description.startswith("requirement exploration")
+            ]
+            seen = classes.get(index, set())
+            if paths and len(seen) == 1:
+                kind = "heterogeneous" if True in seen else "homogeneous"
+                notes.append(f"{fam.architecture} ({kind} only): {', '.join(paths)}")
+        return notes
+
     def front_variables_section(self, outcome: SearchOutcome) -> str:
         """Ranges of search variables on the feasible front (shows requirement targets)."""
         front = [p for i, p in enumerate(outcome.final) if outcome.pareto_feasible[i]]
@@ -363,6 +396,14 @@ class SearchRunner:
                 {t.value: self.search.target_objectives(t) for t in self.search.targets},
                 self.search.feasibility_probability,
             )
+            evaluated = [p.evaluation for p in outcome.points if p.evaluation is not None]
+            outcome.report += architecture_class_section(
+                evaluated,
+                {t.value: self.search.target_objectives(t) for t in self.search.targets},
+                self.search.feasibility_probability,
+                caveats=self.one_class_requirement_variables(outcome),
+            )
+        outcome.report += invalid_genomes_section(outcome.points)
         if self.store is None:
             return outcome
         store = self.store

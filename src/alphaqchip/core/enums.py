@@ -60,6 +60,7 @@ class ArchitectureFamily(StrEnum):
     PHOTONIC = "photonic"
     HYBRID_SPIN_PHOTONIC = "hybrid_spin_photonic"
     HYBRID_NUCLEAR_ELECTRON = "hybrid_nuclear_memory_electron_ancilla"
+    HETEROGENEOUS = "heterogeneous"  # role-based composition of several platforms
     SUPERCONDUCTING = "superconducting"
     SEMICONDUCTOR_SPIN = "semiconductor_spin"
     OTHER = "other"

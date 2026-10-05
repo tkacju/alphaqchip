@@ -85,6 +85,26 @@ class FamilySpace(BaseModel):
     )
     weight: float = Field(default=1.0, gt=0)
     variables: list[Variable] = Field(default_factory=list)
+    seeds: list[dict[str, Any]] = Field(
+        default_factory=list,
+        description="Genomes placed in the initial population (values by variable path; "
+        "variables not given are sampled), e.g. every homogeneous role assignment.",
+    )
+
+    @model_validator(mode="after")
+    def _seed_paths(self) -> FamilySpace:
+        variables = {v.path: v for v in self.variables}
+        for seed in self.seeds:
+            unknown = set(seed) - set(variables)
+            if unknown:
+                raise ValueError(
+                    f"{self.architecture}: seed sets unknown variables {sorted(unknown)}"
+                )
+            for path, value in seed.items():
+                var = variables[path]
+                if isinstance(var, CategoricalVariable) and value not in var.choices:
+                    raise ValueError(f"{self.architecture}: seed {path}={value!r} not in choices")
+        return self
 
 
 class Genome(BaseModel):
@@ -119,6 +139,15 @@ class SearchSpace(BaseModel):
     def sample_family(self, family: int, rng: np.random.Generator) -> Genome:
         values = {v.path: self._sample_value(v, rng) for v in self.families[family].variables}
         return Genome(family=family, values=values)
+
+    def seed_genomes(self, rng: np.random.Generator) -> list[Genome]:
+        """The families' declared seeds (unset variables sampled), in declaration order."""
+        genomes = []
+        for index, fam in enumerate(self.families):
+            for seed in fam.seeds:
+                sampled = self.sample_family(index, rng)
+                genomes.append(Genome(family=index, values={**sampled.values, **seed}))
+        return genomes
 
     # ------------------------------------------------------------ variation
     def mutate(

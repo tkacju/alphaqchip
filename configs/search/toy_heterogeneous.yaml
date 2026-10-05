@@ -1,0 +1,64 @@
+# Heterogeneous architecture search (TOY): NSGA-II over role assignments of the
+# platform library configs/architecture/heterogeneous/role_library.yaml (endohedral
+# fullerene, molecular spin, SiC V_Si, diamond NV). Homogeneous designs are the
+# assignments that give every cell role to one platform; all eight of them (each
+# platform with electron or nuclear memory) are seeded into the first generation
+# next to two heterogeneous examples, so both classes are compared from the start.
+# The report states per target whether the non-dominated set holds homogeneous,
+# heterogeneous or both kinds of design; it never names a single winner.
+# Combinations the model cannot build (two host crystals, a defect deeper than its
+# interface, a dipolar interface without coupling selectivity against neighbouring
+# cells, an interconnect-only platform without a module link) are rejected with reasons.
+# Fair comparison: no requirement-exploration variable that only one class has (an
+# interface error target would give heterogeneous designs a free knob; explore such
+# targets in a separate search). Shared knobs (link distances, tiles, on-chip
+# electronics) act on both classes.
+defaults:
+  - /common/targets@_here_
+  - _self_
+
+name: toy_heterogeneous
+description: NSGA-II over platform role assignments (homogeneous and heterogeneous), toy physics (F0).
+strategy: nsga2
+scenario_temperature: 300
+population_size: 64
+generations: 40
+mutation_rate: 0.3
+crossover_rate: 0.9
+keep_samples: true
+space:
+  family_switch_rate: 0.0
+  families:
+    - architecture: heterogeneous/role_library
+      variables:
+        - {kind: categorical, path: roles.memory, level: 2,
+           choices: [fullerene.nuclear, fullerene.electron, molecule.nuclear, molecule.electron,
+                     sic.nuclear, sic.electron, diamond.nuclear, diamond.electron]}
+        - {kind: categorical, path: roles.processor, choices: [fullerene, molecule, sic, diamond], level: 2}
+        - {kind: categorical, path: roles.readout, choices: [fullerene, molecule, sic, diamond], level: 3}
+        - {kind: categorical, path: roles.initialization, choices: [fullerene, molecule, sic, diamond], level: 3}
+        - {kind: categorical, path: roles.interconnect, choices: [fullerene, molecule, sic, diamond], level: 9,
+           description: "platform whose module-to-module link is used (SiC, diamond: photonic; others: none)"}
+        - {kind: float, path: interface.distance, low: 0.5, high: 8.0, unit: nm, log: true, level: 5}
+        - {kind: float, path: platforms.fullerene.link.distance, low: 0.9, high: 3.0, unit: nm, level: 5}
+        - {kind: float, path: platforms.sic.link.distance, low: 3.0, high: 30.0, unit: nm, log: true, level: 5}
+        - {kind: float, path: platforms.diamond.link.distance, low: 3.0, high: 30.0, unit: nm, log: true, level: 5}
+        - {kind: categorical, path: chip.cells_per_tile, choices: [16, 64, 256, 1024], level: 9}
+        - {kind: categorical, path: chip.io_demultiplexing, choices: [1, 16, 256, 4096], level: 9,
+           description: "requirement exploration: internal lines per external I/O line (on-chip semiconductor electronics)"}
+      seeds:
+        # homogeneous: one platform performs every cell function
+        - {roles.memory: fullerene.nuclear, roles.processor: fullerene, roles.readout: fullerene, roles.initialization: fullerene, roles.interconnect: fullerene}
+        - {roles.memory: fullerene.electron, roles.processor: fullerene, roles.readout: fullerene, roles.initialization: fullerene, roles.interconnect: fullerene}
+        - {roles.memory: molecule.nuclear, roles.processor: molecule, roles.readout: molecule, roles.initialization: molecule, roles.interconnect: molecule}
+        - {roles.memory: molecule.electron, roles.processor: molecule, roles.readout: molecule, roles.initialization: molecule, roles.interconnect: molecule}
+        - {roles.memory: sic.nuclear, roles.processor: sic, roles.readout: sic, roles.initialization: sic, roles.interconnect: sic}
+        - {roles.memory: sic.electron, roles.processor: sic, roles.readout: sic, roles.initialization: sic, roles.interconnect: sic}
+        - {roles.memory: diamond.nuclear, roles.processor: diamond, roles.readout: diamond, roles.initialization: diamond, roles.interconnect: diamond}
+        - {roles.memory: diamond.electron, roles.processor: diamond, roles.readout: diamond, roles.initialization: diamond, roles.interconnect: diamond}
+        # heterogeneous examples: the requirement's molecular memory + SiC optical
+        # interface, and the fullerene memory + SiC interface of the hybrid seed
+        - {roles.memory: molecule.nuclear, roles.processor: molecule, roles.readout: sic, roles.initialization: sic, roles.interconnect: sic,
+           interface.distance: 1.0}
+        - {roles.memory: fullerene.nuclear, roles.processor: fullerene, roles.readout: sic, roles.initialization: sic, roles.interconnect: sic,
+           interface.distance: 1.2, platforms.fullerene.link.distance: 2.5}

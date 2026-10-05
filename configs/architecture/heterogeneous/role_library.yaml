@@ -1,0 +1,76 @@
+# TOY / NOT EXPERIMENTAL DATA - heterogeneous role library (builder heterogeneous_roles).
+# The platform entries ARE the single-platform seed configs, composed by Hydra
+# rather than copied: editing a seed changes it here too. Endohedral fullerenes
+# are one platform among four. Values added below for functions the seeds do not
+# cover (a molecular 15N memory, near-surface defect depths, the interface
+# coupling) are TOY placeholders chosen by the developer; do not cite.
+# See docs/heterogeneous.md for the roles and the chip-composition rules.
+defaults:
+  - /architecture/fullerene/full_15n_c60@params.platforms.fullerene
+  - /architecture/molecular_spin/generic_s_half@params.platforms.molecule
+  - /architecture/sic/sic_vsi@params.platforms.sic
+  - /architecture/diamond/nv_like@params.platforms.diamond
+  - _self_
+
+name: "Role library: fullerene, molecular spin, SiC V_Si, diamond NV (toy)"
+builder: heterogeneous_roles
+description: >-
+  Four spin platforms that can each serve as quantum memory, processor (QEC
+  ancilla), readout, initialisation and interconnect interface. The default
+  role assignment is the heterogeneous example of the requirement: a molecular
+  15N nuclear-spin memory, the molecule's electron as processor, a near-surface
+  V_Si defect in 4H-SiC as optical readout / initialisation interface and
+  photonic module interconnect; on-chip electronics via chip.io_demultiplexing.
+tags: [toy, seed, room_temperature, heterogeneous, demo]
+provenance:
+  source_type: toy
+  measurement_basis: unknown
+  notes: "AlphaQChip toy seed v0.1 - synthetic, not curated, do not cite"
+params:
+  temperature: "300 K exact"
+  magnetic_field: null   # one field per chip; null: the processor platform's design field
+  environment: "platform library; integration hypothetical (see roles)"
+  qec: {code: rotated_surface, distance: 5}
+  roles:
+    memory: molecule.nuclear
+    processor: molecule
+    readout: sic
+    initialization: sic
+    interconnect: sic
+  # Near-field coupling between electrons of two platforms (TOY, hypothetical
+  # placement; mirrors the fullerene-SiC hybrid seed at a shorter distance). A
+  # dipolar interface must couple its own processor interface_selectivity (10)
+  # times more strongly than a neighbouring one: r <= pitch / sqrt(S^(2/3) - 1),
+  # 1.05 nm at the 2 nm molecular pitch.
+  interface:
+    mechanism: magnetic_dipolar
+    distance: "1 nm +- 0.2"
+    angle_to_field_deg: 90
+    control_error: "5e-3 x/ 3"
+    demonstration: hypothetical
+  interfaces: {}
+  chip: {}
+  platforms:
+    molecule:
+      params:
+        # TOY: 15N ligand nucleus as memory (the seed has no nuclear spin).
+        # Electron-T1-limited nuclear dephasing via the hyperfine coupling is not
+        # modelled by the toy physics (optimistic, as for every nuclear memory).
+        molecule: {memory_isotope: "15N"}
+        nuclear:
+          coherence:
+            reference_temperature: "300 K exact"
+            T1: "10 ms x/ 10"
+            T2_hahn: "0.1 ms x/ 10"
+        hyperfine: "1 MHz x/ 3"
+        nuclear_drive: {mechanism: rf, rabi_frequency: "10 kHz x/ 2", control_error: "1e-3 x/ 3", demonstration: proposed}
+        en_gate: {mechanism: hyperfine_selective_pulse, control_error: "2e-3 x/ 3", demonstration: proposed}
+    sic:
+      params:
+        # TOY: near-surface defects so they can meet a surface platform within the
+        # interface distance. Surface noise is not modelled (bulk coherence kept,
+        # optimistic); depth is a geometric descriptor only.
+        defect: {depth_below_surface: "1 nm +- 0.5"}
+    diamond:
+      params:
+        defect: {depth_below_surface: "1 nm +- 0.5"}

@@ -9,11 +9,20 @@ provenance tracking, search and active-learning machinery and HPC tooling
 needed to *compare* candidate architectures systematically, and to replace
 today's toy models with real simulators one stage at a time.
 
-**No material platform is assumed to be optimal.** The search space may
-combine molecules (e.g. endohedral fullerenes such as 15N@C60), crystals and
-point defects (diamond, SiC), 2D materials, photonics and electronics, as well
-as heterogeneous hybrids, e.g. a fullerene nuclear memory with a SiC
-electron/optical interface and a photonic interconnect.
+**No material platform is assumed to be optimal.** The search space covers
+molecules, crystals and point defects (diamond, SiC), 2D materials, photonics
+and electronics. Endohedral fullerenes such as 15N@C60 are one example
+platform among these.
+
+**No single technology has to do everything.** Heterogeneous architectures are
+first-class candidates. Different platforms can specialise in quantum memory,
+processing, two-qubit coupling, initialisation, readout, interconnect and
+error-correction ancillas, for example a molecular nuclear-spin memory with an
+electron-spin processor, a SiC or diamond optical interface, a photonic
+interconnect and on-chip semiconductor electronics. One role-based builder
+produces homogeneous and heterogeneous designs alike. For every target, the
+optimiser reports whether the non-dominated designs are homogeneous,
+heterogeneous or both. See `docs/heterogeneous.md`.
 
 > ⚠️ **Every number produced by the shipped configuration is TOY / NOT
 > EXPERIMENTAL DATA.** Seed values are synthetic placeholders, the built-in
@@ -135,6 +144,7 @@ Hydra-style overrides on `configs/<profile>.yaml` (`--profile local|hpc`):
 ```bash
 alphaqchip evaluate architecture=hybrid/fullerene_sic temperature='77 K' sampling.n_samples=1024
 alphaqchip --profile hpc search search=toy_room_temperature seed=7
+alphaqchip search search=toy_heterogeneous             # role assignments: homogeneous vs heterogeneous
 alphaqchip search search.target=logical_qubit          # isolated_qubit | logical_qubit | scalable_architecture
 alphaqchip list architectures | searches | experiments | builders
 alphaqchip show-config architecture=sic/sic_vsi
@@ -148,6 +158,7 @@ src/alphaqchip/
   core/             units (pint), uncertainty, provenance, Estimate, candidate graph, constraints
   candidates/       material specs (molecule, endohedral fullerene, crystal, defect, photonic, electronic), hybrid composition
   architectures/    family builders (fullerene, diamond, SiC, molecular, photonic, hybrids, cryogenic references)
+                    and the role-based heterogeneous builder (platform library + role assignment)
   materials/        isotope data (real, referenced), descriptors, materials-simulation interfaces
   spin/ device/ control/ phonons/   physics building blocks (exact relations, toy inputs)
   evaluation/       Evaluator protocol, Monte Carlo context with toy-taint propagation, DAG pipeline, toy stages
@@ -162,8 +173,9 @@ src/alphaqchip/
   graph/            networkx graphs, tiling, GNN features, optional PyG export
   agents/           hierarchical design-agent interfaces (no RL yet)
   workflows/ data/ hpc/ cli/   evaluate, search, active learning; run records; SLURM; CLI
-tests/              unit + integration (CPU only, ~7 s)
-docs/               architecture, physics contracts, scalability, candidate schema, databases, HPC, roadmap, spec review
+tests/              unit + integration (CPU only, ~15 s)
+docs/               architecture, physics contracts, scalability, heterogeneous architectures, candidate schema,
+                    databases, HPC, roadmap, spec review
 slurm/ scripts/ notebooks/ data/examples/
 ```
 

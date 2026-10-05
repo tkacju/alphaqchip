@@ -163,6 +163,7 @@ class Pipeline:
             total_violation=total_violation(outcomes),
             feasibility_probability=p_feasible if hard else None,
             target_feasibility=target_feasibility,
+            platforms=candidate.role_platforms(),
             contains_toy=any(e.contains_toy for e in outputs.values()) or candidate.contains_toy,
             min_fidelity=min((e.fidelity for e in informative), default=self.fidelity),
             flags=list(ctx.flags),

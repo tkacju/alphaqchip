@@ -467,6 +467,17 @@ class ModuleSpec(_Frozen):
     )
 
 
+class PartSpec(_Frozen):
+    """An independently fabricated part of every cell (one platform of a heterogeneous
+    architecture). Evaluation: cell yields multiply, per-cell and fixed costs and powers add,
+    the manufacturing-complexity base is the largest declared one."""
+
+    name: str
+    manufacturing: ManufacturingSpec = ManufacturingSpec()
+    cost_inputs: CostInputs = CostInputs()
+    notes: str | None = None
+
+
 class CalibrationSpec(_Frozen):
     parameters_per_cell: float = Field(default=6.0, ge=0)
     parameters_per_coupling: float = Field(default=3.0, ge=0)
@@ -506,6 +517,11 @@ class Candidate(_Frozen):
     error_budget: ErrorBudgetInputs = ErrorBudgetInputs()
     qec: QECSpec = QECSpec()
     scaling: ScalingSpec = ScalingSpec()
+    parts: tuple[PartSpec, ...] = Field(
+        default=(),
+        description="further fabricated parts per cell, on top of ``manufacturing`` and "
+        "``cost_inputs`` (heterogeneous architectures)",
+    )
     tags: tuple[str, ...] = ()
     notes: str | None = None
 
@@ -513,6 +529,7 @@ class Candidate(_Frozen):
     def _check_references(self) -> Candidate:
         comp_ids = [c.id for c in self.components]
         _require_unique(comp_ids, "component id")
+        _require_unique([p.name for p in self.parts], "part name")
         _require_unique([c.id for c in self.couplings], "coupling id")
         _require_unique([o.name for o in self.operations], "operation name")
         known = set(comp_ids)
@@ -567,6 +584,60 @@ class Candidate(_Frozen):
 
     def material_of(self, component_id: str) -> Any:
         return self.materials[self.component(component_id).material]
+
+    def platforms(self) -> list[str]:
+        """Physical platforms used for quantum functions (sorted, unique): qubit carriers
+        ('endohedral fullerene', 'V_Si- in 4H-SiC', ...) plus photonic or microwave links
+        used for gates or module interconnect."""
+        return sorted(set(self.role_platforms().values()) - {"none"})
+
+    def cell_platforms(self) -> list[str]:
+        """Platforms performing the functions inside a cell (all roles except the module
+        interconnect). Two or more: a heterogeneous architecture."""
+        roles = self.role_platforms()
+        roles.pop("interconnect")
+        return sorted(set(roles.values()) - {"none"})
+
+    def role_platforms(self) -> dict[str, str]:
+        """Which platform performs each quantum function of the cell (see docs/heterogeneous.md)."""
+
+        def carrier(component_id: str | None) -> str:
+            if component_id is None:
+                return "none"
+            return _platform_label(self.materials, self.component(component_id).material)
+
+        def last_target(names: tuple[str, ...], kind: OperationKind) -> str | None:
+            for name in reversed(names):
+                op = self.operation(name)
+                if op.kind is kind:
+                    # spin-transfer initialisation: the polarisation comes from its source op
+                    sources = [s for s in op.source_operations if self.operation(s).kind is kind]
+                    return last_target(tuple(sources), kind) if sources else op.targets[0]
+            return None
+
+        roles = {
+            "memory": carrier(self.cell.data_component),
+            "processor": carrier(self.cell.ancilla_component or self.cell.data_component),
+            "readout": carrier(last_target(self.cell.measurement, OperationKind.READOUT)),
+            "initialization": carrier(last_target(self.cell.reset, OperationKind.INITIALIZATION)),
+        }
+        coupler = "none"
+        for name in self.cell.two_qubit_gate:
+            op = self.operation(name)
+            if op.intercell and op.coupling is not None:
+                optical = self.coupling(op.coupling).mechanism is CouplingMechanism.OPTICAL
+                coupler = "photonic" if optical else carrier(op.targets[0])
+        roles["coupler"] = coupler
+        roles["interconnect"] = _INTERCONNECT_PLATFORMS.get(
+            self.scaling.module.interconnect, "none"
+        )
+        for comp in self.components:  # carriers outside the named roles (e.g. photonic modes)
+            if comp.dof is not DegreeOfFreedom.CLASSICAL and comp.id not in {
+                self.cell.data_component,
+                self.cell.ancilla_component,
+            }:
+                roles.setdefault(f"carrier:{comp.id}", carrier(comp.id))
+        return roles
 
     def cell_operations(self) -> list[Operation]:
         return [self.operation(n) for n in sorted(self.cell.operation_names())]
@@ -625,8 +696,36 @@ def make_candidate_id(family: ArchitectureFamily, payload: Any) -> str:
         ArchitectureFamily.HYBRID_NUCLEAR_ELECTRON: "hybrid-ne",
         ArchitectureFamily.SUPERCONDUCTING: "sc-ref",
         ArchitectureFamily.SEMICONDUCTOR_SPIN: "si-ref",
+        ArchitectureFamily.HETEROGENEOUS: "hetero",
     }.get(family, "candidate")
     return f"{prefix}-{stable_hash(payload, length=10)}"
+
+
+#: Module interconnects that are a technology of their own (on-chip links are not).
+_INTERCONNECT_PLATFORMS = {
+    InterconnectKind.PHOTONIC: "photonic",
+    InterconnectKind.MICROWAVE: "microwave link",
+}
+
+
+def _platform_label(materials: dict[str, Any], key: str) -> str:
+    spec = materials[key]
+    kind = getattr(spec, "kind", "material")
+    if kind == "point_defect":
+        if " in " in spec.name:
+            return str(spec.name)
+        host = materials.get(getattr(spec, "host", ""))
+        return f"{spec.name} in {getattr(host, 'host', getattr(spec, 'host', '?'))}"
+    if kind == "molecule":
+        return f"molecule ({spec.name})"
+    if kind == "semiconductor_device":
+        return f"semiconductor device ({getattr(spec, 'host', None) or spec.name})"
+    return {
+        "endohedral_fullerene": "endohedral fullerene",
+        "photonic": "photonic",  # photonic qubits and optical links: one technology
+        "superconducting_circuit": "superconducting circuit",
+        "crystal": f"crystal ({getattr(spec, 'host', spec.name)})",
+    }.get(kind, str(kind))
 
 
 def _require_unique(items: list[str], what: str) -> None:

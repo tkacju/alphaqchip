@@ -58,9 +58,14 @@ networkx graph (the object a placement/topology agent would act on);
 `graph.features.graph_to_arrays` gives GNN-ready arrays; `graph.pyg.to_pyg`
 converts to PyTorch Geometric when installed.
 
-Hybrids are built from `Subsystem`s (`candidates.hybrid`): each part is
-namespaced (`f.e`, `v.e`), merged with collision checks, then joined with
-interface couplings/operations.
+Hybrids are built from `Subsystem`s (`candidates.hybrid`). Each part is
+namespaced (`f.e`, `v.e`), including references nested in property blocks such
+as the spin-bath material, merged with collision checks, and then joined with
+interface couplings and operations. The general form is the role-based builder
+`heterogeneous_roles` (`docs/heterogeneous.md`): platforms from a library are
+assigned to memory, processor, readout, initialisation, coupler and
+interconnect roles. Every platform after the first becomes a `PartSpec`, so
+yields multiply and costs add.
 
 ## Evaluators
 

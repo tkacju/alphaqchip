@@ -69,6 +69,10 @@ class CandidateEvaluation(BaseModel):
     target_feasibility: dict[str, float] = Field(
         default_factory=dict, description="P(all hard constraints of each target hold)."
     )
+    platforms: dict[str, str] = Field(
+        default_factory=dict,
+        description="Quantum function -> platform performing it (Candidate.role_platforms).",
+    )
     contains_toy: bool
     min_fidelity: FidelityLevel
     flags: list[str]
@@ -84,6 +88,17 @@ class CandidateEvaluation(BaseModel):
 
     def attach_samples(self, samples: dict[str, FloatArray]) -> None:
         self._samples = samples
+
+    @property
+    def cell_platforms(self) -> list[str]:
+        """Platforms performing functions inside the cell (all roles but the interconnect)."""
+        roles = {k: v for k, v in self.platforms.items() if k != "interconnect"}
+        return sorted(set(roles.values()) - {"none"})
+
+    @property
+    def heterogeneous(self) -> bool:
+        """Two or more platforms share the cell's quantum functions."""
+        return len(self.cell_platforms) > 1
 
 
 @runtime_checkable

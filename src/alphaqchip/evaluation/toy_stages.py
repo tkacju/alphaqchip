@@ -182,6 +182,24 @@ class ToyPrefilterStage(MonteCarloEvaluator):
                     ratio_src += [t1_key, t2_key]
         ctx.put("consistency.max_T2_over_2T1", max(ratios), "", sources=ratio_src, producer=prod)
 
+        cell_platforms = cand.cell_platforms()
+        ctx.put(
+            "architecture.platform_count",
+            float(len(cell_platforms)),
+            "",
+            sources=[DECLARATIONS_KEY],
+            producer=prod,
+            notes="platforms sharing the cell's quantum functions: " + ", ".join(cell_platforms),
+        )
+        ctx.put(
+            "architecture.fabricated_parts",
+            float(1 + len(cand.parts)),
+            "",
+            sources=[DECLARATIONS_KEY],
+            producer=prod,
+            notes="independently fabricated parts per cell",
+        )
+
 
 # ============================================================ spin physics
 class ToySpinPhysicsStage(MonteCarloEvaluator):
@@ -924,6 +942,18 @@ class ToyCostStage(MonteCarloEvaluator):
         ctx.flag(f"cost input '{what}' missing; cost marked undefined")
         return _nan(ctx), [DECLARATIONS_KEY]
 
+    def _summed(self, ctx: EvaluationContext, attr: str, unit: str) -> tuple[FloatArray, list[str]]:
+        """Top-level cost input (missing-input policy applies) plus what each part declares."""
+        cand = ctx.candidate
+        est = getattr(cand.cost_inputs, attr)
+        total, src = self._input(ctx, f"cost_inputs.{attr}", est, unit, attr)
+        for part in cand.parts:
+            part_est = getattr(part.cost_inputs, attr)
+            if part_est is not None:
+                path = f"parts[{part.name}].cost_inputs.{attr}"
+                total, src = total + ctx.sample(path, part_est, unit), [*src, path]
+        return total, src
+
     def run(self, ctx: EvaluationContext) -> None:
         cand, prod, s = ctx.candidate, self.producer(), self.settings
         ci, mf = cand.cost_inputs, cand.manufacturing
@@ -935,31 +965,45 @@ class ToyCostStage(MonteCarloEvaluator):
         n_cells = ctx.get(cells_key)
 
         yields, y_src = [], []
-        use_model = mf.placement_precision is not None and cand.integration.cell_pitch is not None
-        for attr in ("synthesis_yield", "placement_yield", "device_yield"):
-            est = getattr(mf, attr)
-            if est is not None and not (attr == "placement_yield" and use_model):
-                yields.append(ctx.sample(f"manufacturing.{attr}", est, ""))
-                y_src.append(f"manufacturing.{attr}")
-        if use_model:
-            assert mf.placement_precision is not None
-            assert cand.integration.cell_pitch is not None
-            pitch = ctx.sample("integration.cell_pitch", cand.integration.cell_pitch, "m")
-            sigma = ctx.sample("manufacturing.placement_precision", mf.placement_precision, "m")
-            per_axis = gaussian_placement_yield(pitch, sigma, mf.placement_tolerance_fraction)
-            yields.append(per_axis**2)
-            y_src += ["integration.cell_pitch", "manufacturing.placement_precision"]
+        placed: list[FloatArray] = []
+        p_src: list[str] = []
+        pitch_est = cand.integration.cell_pitch
+        blocks = [("manufacturing", mf)]  # every part of the cell must succeed
+        blocks += [(f"parts[{p.name}].manufacturing", p.manufacturing) for p in cand.parts]
+        for prefix, block in blocks:
+            use_model = block.placement_precision is not None and pitch_est is not None
+            for attr in ("synthesis_yield", "placement_yield", "device_yield"):
+                est = getattr(block, attr)
+                if est is not None and not (attr == "placement_yield" and use_model):
+                    yields.append(ctx.sample(f"{prefix}.{attr}", est, ""))
+                    y_src.append(f"{prefix}.{attr}")
+            if use_model:
+                assert block.placement_precision is not None
+                assert pitch_est is not None
+                pitch = ctx.sample("integration.cell_pitch", pitch_est, "m")
+                sigma = ctx.sample(f"{prefix}.placement_precision", block.placement_precision, "m")
+                per_axis = gaussian_placement_yield(
+                    pitch, sigma, block.placement_tolerance_fraction
+                )
+                placed.append(per_axis**2)
+                p_src += ["integration.cell_pitch", f"{prefix}.placement_precision"]
+                which = "" if prefix == "manufacturing" else f" of {prefix.split('.')[0]}"
+                ctx.flag(
+                    f"placement yield{which} from Gaussian placement-error model (tolerance "
+                    f"{block.placement_tolerance_fraction:g} x pitch per axis)"
+                )
+        if placed:
+            placement_yield = compound_yield(placed)
+            yields.append(placement_yield)
+            y_src += p_src
             ctx.put(
                 "cost.placement_yield",
-                per_axis**2,
+                placement_yield,
                 "",
-                sources=y_src[-2:],
+                sources=list(dict.fromkeys(p_src)),
                 producer=prod,
-                notes="Gaussian 2-D placement model",
-            )
-            ctx.flag(
-                "placement yield from Gaussian placement-error model (tolerance "
-                f"{mf.placement_tolerance_fraction:g} x pitch per axis)"
+                notes="Gaussian 2-D placement model"
+                + (f", product over {len(placed)} placed parts" if len(placed) > 1 else ""),
             )
         if not yields:
             ctx.flag("no yield data; perfect yield assumed (optimistic)")
@@ -987,20 +1031,14 @@ class ToyCostStage(MonteCarloEvaluator):
             "fabrication_cost_per_cell",
             "control_cost_per_cell",
         ):
-            value, src = self._input(ctx, f"cost_inputs.{attr}", getattr(ci, attr), "USD", attr)
+            value, src = self._summed(ctx, attr, "USD")
             per_cell, pc_src = per_cell + value, pc_src + src
             if attr == "fabrication_cost_per_cell":  # hardware only; the scaling stage
                 ctx.put(  # prices control per channel instead of per cell
                     "cost.hardware_per_cell", per_cell, "USD", sources=pc_src, producer=prod
                 )
         ctx.put("cost.marginal_per_cell", per_cell, "USD", sources=pc_src, producer=prod)
-        fixed_infra, fi_src = self._input(
-            ctx,
-            "cost_inputs.fixed_infrastructure_cost",
-            ci.fixed_infrastructure_cost,
-            "USD",
-            "fixed_infrastructure_cost",
-        )
+        fixed_infra, fi_src = self._summed(ctx, "fixed_infrastructure_cost", "USD")
 
         coldest = ctx.get("thermal.coldest_stage_temperature", "K")
         cooling = select_cooling_class(s.cooling_classes, float(np.median(coldest)))
@@ -1020,10 +1058,17 @@ class ToyCostStage(MonteCarloEvaluator):
             notes=f"cooling class: {cooling.name}",
         )
 
-        heat_src: list[str] = []
-        if ci.heat_load_per_cell is not None:
-            heat = ctx.sample("cost_inputs.heat_load_per_cell", ci.heat_load_per_cell, "W")
-            heat_src = ["cost_inputs.heat_load_per_cell"]
+        heat_inputs = [("cost_inputs.heat_load_per_cell", ci.heat_load_per_cell)]
+        heat_inputs += [
+            (f"parts[{p.name}].cost_inputs.heat_load_per_cell", p.cost_inputs.heat_load_per_cell)
+            for p in cand.parts
+        ]
+        heat_src = [path for path, est in heat_inputs if est is not None]
+        if heat_src:
+            heat = np.zeros(ctx.n_samples)
+            for path, est in heat_inputs:
+                if est is not None:
+                    heat = heat + ctx.sample(path, est, "W")
         else:
             heat = np.zeros(ctx.n_samples)
             if cooling.min_stage_temperature_K < s.hot_side_temperature_K * 0.8:
@@ -1032,16 +1077,8 @@ class ToyCostStage(MonteCarloEvaluator):
             carnot_input_power(heat * n_cells, coldest, s.hot_side_temperature_K)
             / cooling.carnot_fraction
         )
-        ctrl_power, cp_src = self._input(
-            ctx,
-            "cost_inputs.control_power_per_cell",
-            ci.control_power_per_cell,
-            "W",
-            "control_power_per_cell",
-        )
-        fixed_power, fp_src = self._input(
-            ctx, "cost_inputs.fixed_power", ci.fixed_power, "W", "fixed_power"
-        )
+        ctrl_power, cp_src = self._summed(ctx, "control_power_per_cell", "W")
+        fixed_power, fp_src = self._summed(ctx, "fixed_power", "W")
         power = fixed_power + cool_power + lift + n_cells * ctrl_power
         # size-independent and per-cell parts, used by the scaling stage
         ctx.put(
@@ -1104,11 +1141,23 @@ class ToyCostStage(MonteCarloEvaluator):
         base, b_src = self._input(
             ctx, "manufacturing.process_complexity", mf.process_complexity, "", "process_complexity"
         )
+        placement_status = mf.deterministic_placement
+        for part in cand.parts:  # the hardest process sets the base, the least mature placement
+            pm = part.manufacturing  # the penalty; heterogeneity adds per material kind below
+            if pm.process_complexity is not None:
+                path = f"parts[{part.name}].manufacturing.process_complexity"
+                base = np.fmax(base, ctx.sample(path, pm.process_complexity, ""))
+                b_src.append(path)
+            status = pm.deterministic_placement
+            if status is not None and (
+                placement_status is None or status.rank < placement_status.rank
+            ):
+                placement_status = status
         used_materials = {cand.materials[c.material].kind for c in cand.components}
         complexity = toy_complexity_score(
             base,
             len(used_materials),
-            mf.deterministic_placement,
+            placement_status,
             per_material_kind=s.complexity_per_material_kind,
             placement_penalty_per_rank=s.complexity_placement_penalty_per_rank,
         )

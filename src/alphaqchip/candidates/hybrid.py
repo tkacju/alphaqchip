@@ -13,7 +13,14 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from alphaqchip.candidates import MaterialSpec, PointDefectSpec
-from alphaqchip.core.models import Candidate, Component, Coupling, OperatingConditions, Operation
+from alphaqchip.core.models import (
+    Candidate,
+    CoherenceProperties,
+    Component,
+    Coupling,
+    OperatingConditions,
+    Operation,
+)
 
 
 class HybridCompatibilityError(ValueError):
@@ -38,8 +45,19 @@ class Subsystem:
             if isinstance(mat, PointDefectSpec) and mat.host in self.materials:
                 mat = mat.model_copy(update={"host": p(mat.host)})
             materials[p(key)] = mat
+
+        def coherence(comp: Component) -> CoherenceProperties | None:
+            coh = comp.coherence  # the spin bath may name another material of the subsystem
+            if coh is None or coh.bath is None or coh.bath.material not in self.materials:
+                return coh
+            bath = coh.bath.model_copy(update={"material": p(coh.bath.material)})
+            return coh.model_copy(update={"bath": bath})
+
         components = tuple(
-            c.model_copy(update={"id": p(c.id), "material": p(c.material)}) for c in self.components
+            c.model_copy(
+                update={"id": p(c.id), "material": p(c.material), "coherence": coherence(c)}
+            )
+            for c in self.components
         )
         couplings = tuple(
             c.model_copy(update={"id": p(c.id), "source": p(c.source), "target": p(c.target)})

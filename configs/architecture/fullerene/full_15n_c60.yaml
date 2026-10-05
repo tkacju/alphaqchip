@@ -81,7 +81,8 @@ params:
     demonstration: hypothetical
   integration:
     lattice: square
-    cell_pitch: "1.5 nm +- 0.1"
+    # cell_pitch not set: it follows link.distance (near-field coupling between
+    # neighbouring cells), so searches over link.distance stay geometrically consistent
     connectivity: 4
     requires_microwave_delivery: true
     wiring: "microwave/RF lines and electrical readout electrodes (hypothetical)"

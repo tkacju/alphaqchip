@@ -37,14 +37,8 @@ class MolecularSpinParams(SpinSiteParams):
     molecule: MoleculeBlock
 
 
-@register_builder(
-    BUILDER,
-    ArchitectureFamily.MOLECULAR_SPIN,
-    MolecularSpinParams,
-    "Molecular spin qubit: electron spin (+ optional nuclear memory) per cell, inter-cell link",
-)
-def build_molecular_spin_site(params: MolecularSpinParams, info: BuildInfo) -> Candidate:
-    mol = params.molecule
+def molecular_site_materials(mol: MoleculeBlock, *, has_nuclear: bool) -> SiteMaterials:
+    """Site materials of a molecular spin (nuclear memory from ``memory_isotope``)."""
     spec = MoleculeSpec(
         name=mol.name,
         formula=mol.formula,
@@ -59,12 +53,12 @@ def build_molecular_spin_site(params: MolecularSpinParams, info: BuildInfo) -> C
     )
     nuclear_spin = nuclear_gamma = None
     nuclear_label = ""
-    if params.nuclear is not None and mol.memory_isotope is not None:
+    if has_nuclear and mol.memory_isotope is not None:
         iso = parse_isotope_label(mol.memory_isotope)
         nuclear_spin = iso.spin
         nuclear_gamma = nuclear_constant(iso.gamma_hz_per_t, ISOTOPE_REFERENCE)
         nuclear_label = f"{iso.label} nuclear spin"
-    materials = SiteMaterials(
+    return SiteMaterials(
         materials={"molecule": spec},
         electron_material="molecule",
         nuclear_material="molecule",
@@ -73,6 +67,16 @@ def build_molecular_spin_site(params: MolecularSpinParams, info: BuildInfo) -> C
         nuclear_spin=nuclear_spin,
         nuclear_gamma=nuclear_gamma,
     )
+
+
+@register_builder(
+    BUILDER,
+    ArchitectureFamily.MOLECULAR_SPIN,
+    MolecularSpinParams,
+    "Molecular spin qubit: electron spin (+ optional nuclear memory) per cell, inter-cell link",
+)
+def build_molecular_spin_site(params: MolecularSpinParams, info: BuildInfo) -> Candidate:
+    materials = molecular_site_materials(params.molecule, has_nuclear=params.nuclear is not None)
     return build_spin_site(
         params, info, family=ArchitectureFamily.MOLECULAR_SPIN, builder=BUILDER, materials=materials
     )

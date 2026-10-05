@@ -2,6 +2,10 @@
 # 15N@C60 holds data in its 15N nucleus; the fullerene electron is the ancilla;
 # a near-surface V_Si defect in 4H-SiC initialises and reads out the ancilla
 # through a dipolar interface. Nanometre interface placement is hypothetical.
+# Note (2026-10-04): this seed predates the geometric checks of the role library
+# (architecture/heterogeneous/role_library): its 3 nm interface is longer than
+# pitch/sqrt(2) for the 1.5 nm fullerene link, and its cell pitch (3 nm) differs
+# from that link distance. The role library builds the same concept consistently.
 name: "15N@C60 memory + V_Si (SiC) optical interface (toy)"
 builder: fullerene_sic_hybrid
 description: >-

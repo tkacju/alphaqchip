@@ -49,6 +49,7 @@ The file-level `provenance:` block is the default for shorthand values.
 | `thermal.` | `coldest_stage_temperature`, `max_temperature_excess` |
 | `cell.` | `readout_single_shot`, `readout_qnd`, `min_demonstration_rank` |
 | `consistency.` | `max_T2_over_2T1` |
+| `architecture.` | `platform_count` (platforms sharing the cell functions; 2+ = heterogeneous), `fabricated_parts` (1 + `Candidate.parts`) |
 | `comp.<id>.` | `larmor_frequency`, `qubit_frequency`, `thermal_polarization`, `T1`, `T2_hahn`, `T2_eff`, `stage_temperature` |
 | `coupling.<id>.` | `strength`, `entanglement_rate`, `link_fidelity` |
 | `op.<name>.` | `duration`, `error`, `leakage`, `erasure_fraction` |
@@ -60,3 +61,10 @@ The file-level `provenance:` block is the default for shorthand values.
 | `scale.` / `scaling.` | `credible_path`, `check.<name>`, `max_resource_exponent`; `<sweep>.<quantity>.exponent` |
 
 An example serialized candidate is in `data/examples/candidate_15n_c60_toy.json`.
+
+Heterogeneous cells (`docs/heterogeneous.md`) list further fabricated parts in
+`Candidate.parts` (`PartSpec`: name, `manufacturing`, `cost_inputs`). Cell
+yields multiply over the top-level blocks and the parts; per-cell and fixed
+costs and powers add. `Candidate.role_platforms()` names the platform behind
+each quantum function, and `Candidate.cell_platforms()` lists the platforms
+inside the cell.

@@ -57,6 +57,15 @@ quantity inherits the lowest fidelity of its inputs.
    per-channel/link data, Stim circuits with crosstalk / correlated faults /
    module links, multi-logical-qubit operations (lattice-surgery schedules,
    magic-state factories) ⛔.
+8. 🟡 Heterogeneous architectures (requirement 2026-10-04): role-based builder
+   (memory, processor, readout, initialisation, coupler, interconnect across a
+   platform library of fullerene, molecular spin, SiC and diamond seeds),
+   chip-composition rules, multi-part cells, rejection reasons, and a
+   homogeneous-vs-heterogeneous comparison per target ✅ (toy; see
+   `docs/heterogeneous.md`). Next: interface physics in the error model
+   (spectral selectivity, always-on coupling to neighbouring cells), surface
+   noise for near-surface defects, photonic, superconducting and semiconductor
+   cells in the role library, and a constraint-aware mutation operator ⛔.
 
 ## Exact next step: NequIP for N + C60
 
@@ -102,6 +111,19 @@ of DFT only below 0.50 A (N-C) / 0.55 A (C-C), so the potential uses a
 `atomistics.implantation` (ASE MD, adaptive step, outcome classification,
 validated on elastic two-body kinematics) and `experiment=implant_nc60`
 (45-point scan) wait for the trained model.
+
+**PySCF open-shell pilot (2026-10-05, stopped at the 2 h laptop limit).**
+`scripts/nc60_pyscf_pilot.py` used UKS PBE/def2-SVP with density fitting,
+grid level 2, the rigid Hedberg cage and no counterpoise correction. It
+converged with plain DIIS from the fragment guess, without the Newton fallback.
+- N at the centre: E_int = -0.152 eV, <S^2> = 3.752. The quartet is kept and
+  the atom is nearly unbound, within the expected basis-set superposition error.
+- N in the hexagon plane: +16.23 eV, a rigid-cage upper bound.
+- Pentagon-plane and 2 A-outside points: not finished.
+
+Results are in `results/pilots/nc60_pyscf/`. Before the cluster labelling
+run, finish these points with OpenMP-enabled PySCF or CP2K, add a relaxed-cage
+barrier, and use the fragment guess for open-shell frames.
 
 0. **Reuse before generating.** Start from a foundation model pre-trained on
    MPtrj/OMat24 (e.g. a MACE-MP family model; check which NequIP foundation

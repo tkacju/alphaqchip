@@ -34,9 +34,10 @@ class EvaluatedPoint:
     feasible: bool
     generation: int
     evaluation: Any = None  # CandidateEvaluation, kept in memory only
+    reason: str | None = None  # why the genome could not be built (invalid genomes)
 
     def to_record(self) -> dict[str, Any]:
-        return {
+        record = {
             "genome": self.genome.model_dump(mode="json"),
             "candidate_id": self.candidate_id,
             "F": [float(x) if np.isfinite(x) else None for x in self.F],
@@ -44,6 +45,9 @@ class EvaluatedPoint:
             "feasible": self.feasible,
             "generation": self.generation,
         }
+        if self.reason is not None:
+            record["reason"] = self.reason
+        return record
 
     @classmethod
     def from_record(cls, record: dict[str, Any]) -> EvaluatedPoint:
@@ -54,6 +58,7 @@ class EvaluatedPoint:
             violation=float(record["violation"]),
             feasible=bool(record["feasible"]),
             generation=int(record["generation"]),
+            reason=record.get("reason"),
         )
 
 
@@ -149,7 +154,12 @@ class NSGA2:
 
     # ------------------------------------------------------------ driver
     def initialize(self) -> list[EvaluatedPoint]:
-        genomes = [self.space.sample(self.rng) for _ in range(self.population_size)]
+        genomes = self.space.seed_genomes(self.rng)
+        if len(genomes) > self.population_size:
+            raise ValueError(
+                f"{len(genomes)} seed genomes exceed the population size {self.population_size}"
+            )
+        genomes += [self.space.sample(self.rng) for _ in range(self.population_size - len(genomes))]
         return self.evaluate(genomes, generation=0)
 
     def run(

@@ -3,6 +3,7 @@
 from alphaqchip.architectures import (  # noqa: F401  (imports register builders)
     diamond,
     fullerene,
+    heterogeneous,
     hybrid,
     molecular_spin,
     photonic,
