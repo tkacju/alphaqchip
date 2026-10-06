@@ -53,7 +53,12 @@ from alphaqchip.device.initialization import (
     thermal_polarization,
 )
 from alphaqchip.device.readout import repetitive_readout_error
-from alphaqchip.evaluation.context import DECLARATIONS_KEY, EvaluationContext, expand_operations
+from alphaqchip.evaluation.context import (
+    DECLARATIONS_KEY,
+    EvaluationContext,
+    ProducerInfo,
+    expand_operations,
+)
 from alphaqchip.evaluation.interfaces import MonteCarloEvaluator
 from alphaqchip.evaluation.settings import ToyCostSettings, ToyPhysicsSettings, ToyScalingSettings
 from alphaqchip.qec.logical_qubit import ToySurfaceCodeModel, rotated_surface_code_cells
@@ -63,6 +68,7 @@ from alphaqchip.spin.coherence import (
     effective_t2,
     enforce_t2_bound,
     hyperfine_telegraph_rate,
+    t1_orbach,
     t1_power_law,
 )
 from alphaqchip.spin.hamiltonian import MU_B_OVER_H
@@ -204,7 +210,14 @@ class ToyPrefilterStage(MonteCarloEvaluator):
 
 # ============================================================ spin physics
 class ToySpinPhysicsStage(MonteCarloEvaluator):
-    """Zeeman frequencies, thermal polarisation and coherence at operating conditions."""
+    """Zeeman frequencies, thermal polarisation and coherence at operating conditions.
+
+    Outputs computed with exact relations only (Zeeman, Boltzmann polarisation, the
+    Orbach law with a measured gap, the telegraph model, T2 <= 2 T1) are not tainted
+    by the stage; outputs that used a TOY rule (power-law T1 extrapolation, uncertainty
+    inflation, a bath scaling without a computed exponent, Zeeman approximation of a
+    large ZFS) are. Inputs carry their own provenance either way.
+    """
 
     name = "toy.spin_physics"
     requires = frozenset({"prefilter"})
@@ -212,6 +225,13 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
 
     def __init__(self, settings: ToyPhysicsSettings) -> None:
         self.settings = settings
+
+    def exact(self) -> ProducerInfo:
+        """Producer for outputs computed with exact relations only."""
+        return ProducerInfo(self.name, self.version, self.fidelity, False)
+
+    def _producer(self, toy: bool) -> ProducerInfo:
+        return self.producer() if toy else self.exact()
 
     def run(self, ctx: EvaluationContext) -> None:
         field = ctx.sample(
@@ -274,7 +294,7 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
                 1.0 / rate,
                 "s",
                 sources=src,
-                producer=self.producer(),
+                producer=self.exact(),
                 notes="Kubo-Anderson telegraph model: electron flips at 1/(2 T1) shift the "
                 "nuclear frequency by +-pi A",
             )
@@ -301,7 +321,7 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
         return np.full(ctx.n_samples, FREE_ELECTRON_G), [DECLARATIONS_KEY]
 
     def _zeeman(self, ctx: EvaluationContext, comp: Component, field: FloatArray) -> None:
-        spin, prod = comp.spin, self.producer()
+        spin, prod = comp.spin, self.exact()
         assert spin is not None
         if comp.dof is DegreeOfFreedom.NUCLEAR_SPIN or (
             spin.gyromagnetic_ratio is not None and spin.g_iso is None
@@ -328,6 +348,7 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
                     ctx.flag(
                         f"{comp.id}: qubit frequency approximated by Zeeman splitting; ZFS ignored"
                     )
+                    prod = self.producer()  # TOY approximation
         ctx.put(_ckey(comp.id, "qubit_frequency"), qubit_f, "Hz", sources=qsrc, producer=prod)
         stage_key = _ckey(comp.id, "stage_temperature")
         ctx.put(
@@ -339,7 +360,8 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
         )
 
     def _coherence(self, ctx: EvaluationContext, comp: Component) -> None:
-        coh, prod, s = comp.coherence, self.producer(), self.settings
+        coh, s = comp.coherence, self.settings
+        toy_t1 = toy_t2 = False
         assert coh is not None
         stage_key = _ckey(comp.id, "stage_temperature")
         t_stage = ctx.get(stage_key, "K")
@@ -369,13 +391,24 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
         inflation = np.ones(ctx.n_samples)
         t1 = t1_ref
         if extrapolate and t_ref is not None:
-            if coh.temperature_scaling is not None:
+            scaling = coh.temperature_scaling
+            if scaling is not None and scaling.process == "orbach":
+                assert scaling.orbach_gap is not None
+                gap_key = _in(comp, "coherence.temperature_scaling.orbach_gap")
+                gap = ctx.sample(gap_key, scaling.orbach_gap, "J")
+                t1 = t1_orbach(t1_ref, t_ref, t_stage, gap)
+                extra_src.append(gap_key)
+                ctx.flag(f"{comp.id}: T1 extrapolated to operating temperature with the Orbach law")
+            elif scaling is not None:
+                assert scaling.T1_exponent is not None
                 exp_key = _in(comp, "coherence.temperature_scaling.T1_exponent")
-                exponent = ctx.sample(exp_key, coh.temperature_scaling.T1_exponent, "")
+                exponent = ctx.sample(exp_key, scaling.T1_exponent, "")
                 t1 = t1_power_law(t1_ref, t_ref, t_stage, exponent)
                 extra_src.append(exp_key)
+                toy_t1 = True
                 ctx.flag(f"{comp.id}: T1 extrapolated to operating temperature with TOY power law")
             else:
+                toy_t1 = True
                 inflation = np.exp(
                     ctx.rng.normal(0.0, np.log(s.temperature_extrapolation_gsd), ctx.n_samples)
                 )
@@ -384,7 +417,13 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
                     f"{comp.id}: coherence data are for another temperature and no scaling "
                     f"model is given; uncertainty inflated x/{s.temperature_extrapolation_gsd:g}"
                 )
-        ctx.put(_ckey(comp.id, "T1"), t1, "s", sources=[*t1_src, *extra_src], producer=prod)
+        ctx.put(
+            _ckey(comp.id, "T1"),
+            t1,
+            "s",
+            sources=[*t1_src, *extra_src],
+            producer=self._producer(toy_t1),
+        )
 
         bath_factor, bath_src = np.ones(ctx.n_samples), []
         if coh.bath is not None:
@@ -395,7 +434,10 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
             bath_factor = (1.0 - f_b) + f_b * (
                 conc / coh.bath.reference_fraction
             ) ** coh.bath.exponent
-            bath_src = [f_key, DECLARATIONS_KEY]
+            toy_t2 = coh.bath.exponent_source is None
+            # a computed exponent is documented by ``exponent_source``; a default one is
+            # part of the (possibly toy) declarations
+            bath_src = [f_key] if not toy_t2 else [f_key, DECLARATIONS_KEY]
 
         telegraph, telegraph_src = self._telegraph_rate(ctx, comp)
         t2_values: dict[str, FloatArray] = {}
@@ -411,6 +453,7 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
                     t2 = t2 * (t1 / t1_ref)
                 elif scaling is None:
                     t2 = t2 * inflation
+                    toy_t2 = True
             if telegraph_src:  # rates add; decoupling cannot refocus the electron flips
                 t2 = 1.0 / (1.0 / t2 + telegraph)
             t2, capped = enforce_t2_bound(t2, t1)
@@ -422,7 +465,7 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
                 t2,
                 "s",
                 sources=[key, _ckey(comp.id, "T1"), *bath_src, *extra_src, *telegraph_src],
-                producer=prod,
+                producer=self._producer(toy_t2),
             )
         if not t2_values:
             return
@@ -438,7 +481,7 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
             t2_eff,
             "s",
             sources=[_ckey(comp.id, name_map[used])],
-            producer=prod,
+            producer=self.exact(),
         )
         ctx.diagnostics[f"{comp.id}.T2_eff_source"] = used
 

@@ -19,6 +19,7 @@ from typing import Literal
 
 import numpy as np
 import numpy.typing as npt
+from scipy import constants
 
 FloatArray = npt.NDArray[np.float64]
 ArrayLike = float | FloatArray
@@ -99,6 +100,20 @@ def t1_power_law(
     return np.asarray(T1_ref, dtype=float) * (
         np.asarray(T_ref, dtype=float) / np.asarray(T, dtype=float)
     ) ** np.asarray(exponent, dtype=float)
+
+
+def t1_orbach(T1_ref: ArrayLike, T_ref: ArrayLike, T: ArrayLike, gap_J: ArrayLike) -> FloatArray:
+    """T1(T) for a two-phonon Orbach process through an excited level at energy Delta:
+    1/T1 proportional to 1/(exp(Delta / kT) - 1), anchored at T1(T_ref) = T1_ref.
+
+    A physical relation once Delta is measured (e.g. N@C60: Delta = 32(1) meV from
+    T1(T) in CS2, Morton et al., J. Chem. Phys. 124, 014508 (2006)); it holds only
+    while the Orbach process dominates (other processes take over far from the
+    fitted range)."""
+    kT = constants.k * np.asarray(T, dtype=float)
+    kT_ref = constants.k * np.asarray(T_ref, dtype=float)
+    gap = np.asarray(gap_J, dtype=float)
+    return np.asarray(T1_ref, dtype=float) * np.expm1(gap / kT) / np.expm1(gap / kT_ref)
 
 
 def spin_lattice_rate(

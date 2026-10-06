@@ -21,7 +21,8 @@ description: >-
 tags: [literature, room_temperature, diamond]
 params:
   # 0.161 T: field of the room-temperature single-shot readout (Dreau 2013).
-  magnetic_field: "0.161 T exact"
+  magnetic_field: {value: 0.161, unit: T, exact: true, source: design_choice, notes: "field of the room-temperature single-shot readout (Dreau 2013)"}
+  temperature: {value: 300, unit: K, exact: true, source: design_choice, notes: "operating temperature"}
   defect:
     memory_isotope: "14N"
     creation_method: "native or implanted nitrogen; NV pairs at 25 nm by 15N+ implantation (Dolde 2013)"
@@ -45,7 +46,13 @@ params:
       reference: "Felton et al., Phys. Rev. B 79, 075203 (2009), doi:10.1103/PhysRevB.79.075203"
       notes: "EPR, D_par = 3/2 D_z = 2.872(2) GHz"
     coherence:
-      reference_temperature: "300 K exact"
+      reference_temperature:
+        value: 300
+        unit: K
+        exact: true
+        source: experiment
+        reference: "Jarmola et al. 2012; Mizuochi et al. 2009; Rong et al. 2015"
+        notes: "room-temperature measurements of T1, T2 and T2*"
       T1:
         value: 6.0
         unit: ms
@@ -81,13 +88,16 @@ params:
         mass_number: 13
         reference_fraction: 0.011
         bath_limited_fraction:
-          value: 0.94
-          low: 0.85
+          value: 0.79
+          low: 0.6
           high: 1.0
+          uncertainty_source: "spread of the computed T2 over bath configurations (0.80 +- 0.14 ms)"
           source: derived
-          reference: "fit to Mizuochi et al. 2009: T2 = 0.65 ms at 1.1 % and 1.8 ms at 0.35 % 13C with exponent 1"
-          notes: "Gamma2(c) = Gamma2_ref [(1 - f) + f c/c_ref]; Mizuochi report T2 ~ 1/n"
-        exponent: 1.0
+          fidelity: 5
+          reference: "f = T2(measured) / T2(13C bath, CCE) = 0.65 ms / 0.82 ms; scripts/cce_t2.py nv"
+          notes: "CCE-2 (PyCCE 1.1.1), NV ms = -1 <-> 0, 500 G along [111], diamond COD 9008564, natural 13C, 8 bath configurations, echo-revival sampling (0.76 ms with larger cut-offs). Earlier estimate 0.94 from the two Mizuochi T2 values assuming T2 ~ 1/c."
+        exponent: 1.23
+        exponent_source: "CCE-2 (PyCCE 1.1.1): T2 ~ c^-1.23 over 13C = 0.35-1.07 % in diamond COD 9008564 (scripts/cce_t2.py nv); computed 3.2 ms at 0.35 % against 1.8 ms measured"
         material: host
   hyperfine:
     value: 2.14

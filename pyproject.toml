@@ -121,7 +121,7 @@ show_error_codes = true
 [[tool.mypy.overrides]]
 module = [
   "networkx.*", "scipy.*", "qutip.*", "stim.*", "pymatching.*", "ase.*",
-  "nequip.*", "mace.*", "torch.*", "torch_geometric.*", "pyscf.*", "duckdb.*",
+  "nequip.*", "mace.*", "torch.*", "torch_geometric.*", "pyscf.*", "duckdb.*", "pycce.*",
   "matplotlib.*", "pyarrow.*", "pandas.*", "nbformat.*", "nbclient.*",
 ]
 ignore_missing_imports = true

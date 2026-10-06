@@ -38,7 +38,7 @@ from different samples, so no single device has been shown with all of them.
 | electron T2 (Hahn) | 0.65 ms, best value at natural 13C | 1.1 % 13C, ~20 °C, single NV | Mizuochi et al., PRB 80, 041201(R) (2009) |
 | electron T2 (Hahn), 12C-enriched | 1.8 ms | 0.35 % (0.3 %) 13C | Mizuochi 2009; Balasubramanian et al., Nat. Mater. 8, 383 (2009) |
 | electron T2* | 1.68(3) µs | natural 13C, 513 G, single NV | Rong et al., Nat. Commun. 6, 8748 (2015) |
-| 13C bath fraction f | 0.94 (derived) | fit to the two Mizuochi T2 values, T2 ~ 1/n | derived |
+| 13C bath fraction f | 0.79 (derived), exponent 1.23 | f = 0.65 ms / 0.82 ms, against the CCE bath limit (see below) | computed (CCE) |
 | zero-field splitting D | 2.872(2) GHz | EPR | Felton et al., PRB 79, 075203 (2009) |
 | g (isotropic) | 2.0030(2) | trace of g∥ = 2.0029(2), g⊥ = 2.0031(2) | Felton 2009 |
 | 14N hyperfine A∥ | −2.14(7) MHz (A⊥ −2.70(7) MHz) | room temperature | Felton 2009, Table II |
@@ -70,11 +70,113 @@ These are the targets a room-temperature NV architecture has to beat:
 - deterministic charge-state preparation;
 - a coupler stronger than direct dipolar coupling at resolvable distances.
 
+## 15N@C60 in crystalline C60 at room temperature (`fullerene/n15_c60_literature`)
+
+Values verified 2026-10-06 from the full texts. This is an assembled platform:
+the values come from different samples, solvents and temperatures.
+
+| parameter | value | conditions | source |
+|---|---|---|---|
+| electron spin | S = 3/2 | 15N@C60 | Brown et al., PRL 106, 110504 (2011) |
+| g (isotropic) | 2.002 099 09(3) | toluene-d8, 300 K, 396 GHz / 14 T | Stephen et al., arXiv:2601.14321, Table 1 |
+| g, solid state | 2.002 04(4) | rotating molecules, ambient, 5 T | Wittmann et al., J. Magn. Reson. 290, 12 (2018), as cited by Stephen et al. |
+| 15N hyperfine | 22 MHz, isotropic | | Brown 2011 |
+| 14N hyperfine | 15.8 MHz (0.565 mT), isotropic | | Zhang et al., Chem. Phys. Lett. (2006), arXiv:physics/0609090; Tóth et al., PRB 77, 214409 (2008) |
+| electron T1 | 120 µs | crystalline N@C60, 300 K (13 µs in nanotubes) | Tóth 2008, Table 1 |
+| electron T2 (Hahn) | 80 µs | pristine N@C60 in CS2, room temperature | Zhang 2006 |
+| T1 mechanism | Orbach, Δ = 32(1) meV; T2 ≈ (2/3) T1 | CS2, 160–300 K; Δ matches the C60 Hg(1) mode (34 meV) | Morton et al., J. Chem. Phys. 124, 014508 (2006) |
+| Orbach gap in toluene | 60(2) meV | toluene | Morton et al., PRB 76, 085418 (2007) |
+| electron T2 at 10 K | 160 µs; T1 several s | dilute 15N@C60 in C60, 2.5e15 cm⁻³ | Brown 2011 |
+| 15N nuclear T2 | 135 ± 13 ms | 10 K | Brown 2011 |
+| electron→nucleus transfer | 88 % two-way process fidelity (94 % with BB1) | 10 K, process tomography | Brown 2011 |
+| pulses | microwave π 80 ns; rf π 10 µs | X-band | Brown 2011 |
+| thermal stability | nitrogen escapes above ~550 K | crystalline N@C60 | Tóth 2008 |
+| nearest C60–C60 distance | 1.008 nm (measured fcc: 1.00 nm) | | Materials Project mp-667273 |
+
+**Derived.** These values are computed from the sourced ones:
+- Rabi frequencies (6.25 MHz, 50 kHz) from the pulse lengths.
+- The electron–nuclear gate error 1 − √0.94 ≈ 0.03 from the BB1 transfer
+  fidelity.
+
+**Assumptions** (stated in the seed):
+- The CS2 Orbach gap and the T2/T1 ratio hold in solid C60.
+- The intrinsic 15N T2 measured at 10 K is temperature-independent. The
+  electron-flip dephasing at 300 K is computed separately (telegraph model).
+
+**Computed from the database structure.** 13C-bath limit by CCE (see below):
+- Natural 13C: T2 = 1.72 ms (1.52 ms with larger cut-offs).
+- 0.5 % 13C: 4.7 ms; 0.1 %: ~37 ms. Scaling T2 ∝ c^−1.29.
+- The bath therefore causes only f = 80 µs / 1.72 ms ≈ 5 % of the decoherence
+  at 300 K.
+
+**Still toy in this seed:**
+- the readout: single-molecule spin readout of N@C60 has never been
+  demonstrated;
+- the control errors of the single-qubit drives and of the molecule–molecule
+  gate;
+- the 15N nuclear T1;
+- manufacturing: deterministic placement of single molecules is
+  hypothetical;
+- cost and scale-out.
+
+**What the real data imply (toy QEC model and circuit level).**
+- **Electron T1 limits the cell.** At 300 K the electron T1 (120 µs) limits
+  everything. It is set by an Orbach process through a C60 cage vibration.
+  The electron T2 is 80 µs, and electron flips cap the 15N memory at
+  2 T1 ≈ 240 µs. The toy seed assumed ~1 ms, and the intrinsic value at
+  10 K is 135 ms.
+- **12C enrichment does not help at 300 K.** The 13C bath causes only ~5 % of
+  the decoherence.
+- **At 10 K, something other than 13C limits T2.** The measured electron T2
+  (160 µs) is 10× below the computed 13C limit (1.7 ms), so another
+  mechanism dominates. Instantaneous diffusion or paramagnetic impurities
+  are candidates; this is not resolved.
+- **Thermal initialisation fails at 300 K.** The polarisation is ~0.1 %, so
+  the reset error saturates at ~0.5. Initialisation must come from another
+  platform (heterogeneous designs) or a polarisation-transfer scheme.
+- **Cooling helps little.** Going to 250 K raises T1 by only 1.4× (Orbach
+  law).
+- **Further from threshold than the toy seed.** Circuit level gives a
+  threshold scale of 0.071 (every error must shrink ~14×), against 0.105 for
+  the toy seed.
+- **The levers for endohedral fullerenes at room temperature**, in order:
+  1. a longer electron T1, i.e. a higher Orbach gap or a weaker coupling to
+     the 34 meV cage mode. The 60 meV gap measured in toluene shows that the
+     environment matters;
+  2. a non-thermal initialisation;
+  3. any single-molecule spin readout.
+
+## Computed from database structures: bath-limited T2 (CCE)
+
+`scripts/cce_t2.py` computes the Hahn-echo T2 that the nuclear-spin bath alone
+allows. The bath comes from a database crystal structure and the isotope
+table (natural abundance or a design fraction), using cluster-correlation
+expansion. PyCCE (Onizhuk & Galli, arXiv:2107.05843) runs in a pinned
+environment (`make install-cce`), at order 2 with point-dipole couplings,
+averaged over bath configurations, and sampled at echo revivals so that
+nuclear modulation does not alias into the decay. The same method gave T2 for
+over 12,000 hosts (Kanai et al., PNAS 119, e2121808119 (2022)). Structures
+with record-level provenance are in `data/examples/structures/`.
+
+| system | 13C | computed T2 (bath limit) | measured T2 |
+|---|---|---|---|
+| NV- in diamond (COD 9008564), 500 G | 1.07 % | 0.82 ms (0.80 ± 0.14 ms per configuration) | 0.65 ms (Mizuochi 2009) |
+| NV- in diamond | 0.35 % | 3.2 ms | 1.8 ms (Mizuochi 2009; Balasubramanian 2009) |
+| N@C60 in C60 (mp-667273), 0.35 T | 1.07 % | 1.72 ms | 0.16 ms at 10 K; 0.08 ms at 300 K (T1-limited) |
+| N@C60 in C60 | 0.5 % / 0.1 % | 4.7 ms / ~37 ms | |
+
+- **Validation passes.** Measured values sit below the computed bath limit,
+  as they must, within 20 % for NV at natural abundance.
+- **Fitted exponents** (T2 ∝ c^−1.23 for NV, c^−1.29 for N@C60) and the
+  ratio f = T2(measured)/T2(bath) replace the TOY parameters of the
+  spin-bath scaling in both literature seeds.
+
 ## Next platforms
 
 - SiC V_Si.
 - Molecular spins.
-- Endohedral fullerenes (15N@C60 coherence and the readout question).
+- Other endohedral fullerenes (P@C60, N@C70) and matrices that change the
+  Orbach gap.
 
 Each new platform follows the rules above. Where a capability has never been
 demonstrated, for example single-molecule spin readout at 300 K, that is

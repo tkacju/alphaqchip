@@ -2,7 +2,7 @@
 PY ?= .venv/bin/python
 CLI ?= .venv/bin/alphaqchip
 
-.PHONY: install install-cpu install-layout lint format typecheck test test-all test-network check demo search layout-smoke layout-demo slurm-examples clean-results
+.PHONY: install install-cpu install-layout install-cce lint format typecheck test test-all test-network check demo search layout-smoke layout-demo slurm-examples clean-results
 
 install:            ## base + dev tools
 	uv pip install --python $(PY) -e ".[dev]"
@@ -12,6 +12,10 @@ install-cpu:        ## everything that runs on a laptop (QuTiP, Stim, PyMatching
 
 install-layout:     ## layout agent (PyTorch; CPU / Apple GPU locally; on clusters see docs/hpc.md)
 	uv pip install --python $(PY) -e ".[dev,layout]"
+
+install-cce:        ## pinned PyCCE environment (.venv-cce) for bath-limited T2 (scripts/cce_t2.py)
+	uv venv --python 3.11 .venv-cce
+	uv pip install --python .venv-cce/bin/python "pycce==1.1.1" "numpy==1.26.4" "scipy==1.11.4" "pandas==2.0.3" "numba==0.59.1" "ase==3.23.0"
 
 lint:
 	$(PY) -m ruff check src tests scripts

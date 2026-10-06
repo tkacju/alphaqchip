@@ -48,6 +48,7 @@ from alphaqchip.core.estimate import (
     CostEstimate,
     DimensionlessEstimate,
     ElectricFieldEstimate,
+    EnergyEstimate,
     Estimate,
     FrequencyEstimate,
     GyromagneticEstimate,
@@ -122,12 +123,15 @@ class SpinProperties(_Frozen):
 
 
 class SpinBathSensitivity(_Frozen):
-    """TOY HOOK - how Hahn-echo T2 scales with one nuclear-spin isotope fraction.
+    """How Hahn-echo T2 scales with one nuclear-spin isotope fraction.
 
     Gamma2(c) = Gamma2_ref * [(1 - f) + f * (c / c_ref) ** exponent]
-    with ``f = bath_limited_fraction``. This is a placeholder scaling for
-    pipeline testing (qualitatively, bath-limited T2 grows as the spin
-    concentration falls). Replace with cluster-correlation expansion (F5).
+    with ``f = bath_limited_fraction``: the share of the decoherence rate at the
+    reference fraction that the nuclear bath causes. TOY unless ``f`` and the
+    exponent come from a bath calculation: f = T2(measured) / T2(bath) and the
+    exponent from bath-limited T2 at several fractions, both from cluster-correlation
+    expansion (``alphaqchip.spin.cce``, ``scripts/cce_t2.py``); then set
+    ``exponent_source``.
     """
 
     element: str
@@ -135,16 +139,35 @@ class SpinBathSensitivity(_Frozen):
     reference_fraction: float = Field(gt=0.0, le=1.0)
     bath_limited_fraction: ProbabilityEstimate
     exponent: float = Field(default=1.0, gt=0)
+    exponent_source: str | None = Field(
+        default=None, description="computation the exponent comes from; null: TOY default"
+    )
     material: str | None = Field(
         default=None, description="Material whose isotope fraction drives the bath (default: own)."
     )
 
 
 class TemperatureScaling(_Frozen):
-    """TOY/phenomenological hook: T1 ∝ T^-n around the reference temperature."""
+    """T1 at the operating temperature from T1 at the reference temperature.
 
-    T1_exponent: DimensionlessEstimate
+    ``power_law`` (TOY/phenomenological): T1 ∝ T^-n.
+    ``orbach``: 1/T1 ∝ 1/(exp(Delta/kT) - 1), a two-phonon Orbach process through an
+    excited level at the measured energy ``orbach_gap`` (``spin.coherence.t1_orbach``).
+    ``T2_tracks_T1``: T2 scales with T1 (measured, e.g. T2 ≈ 2/3 T1 for N@C60).
+    """
+
+    process: Literal["power_law", "orbach"] = "power_law"
+    T1_exponent: DimensionlessEstimate | None = None
+    orbach_gap: EnergyEstimate | None = None
     T2_tracks_T1: bool = False
+
+    @model_validator(mode="after")
+    def _parameters(self) -> TemperatureScaling:
+        if self.process == "power_law" and self.T1_exponent is None:
+            raise ValueError("power_law temperature scaling needs T1_exponent")
+        if self.process == "orbach" and self.orbach_gap is None:
+            raise ValueError("orbach temperature scaling needs orbach_gap (energy)")
+        return self
 
 
 class CoherenceProperties(_Frozen):

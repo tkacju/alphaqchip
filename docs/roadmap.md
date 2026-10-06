@@ -47,8 +47,11 @@ quantity inherits the lowest fidelity of its inputs.
    NequIP/MACE adapters (import-guarded) ✅; implantation simulator ⛔ (stub).
 4. 🟡 Spin: numpy Hamiltonian, transitions, conditional phase ✅; QuTiP
    cross-check ✅; dephasing of nuclear spins by electron T1 flips (exact
-   Kubo-Anderson telegraph model, checked against simulation) ✅; electron jumps
-   during ancilla reset and readout, and spin-bath / CCE coherence ⛔.
+   Kubo-Anderson telegraph model, checked against simulation) ✅; nuclear-bath
+   T2 from database structures by CCE (PyCCE in a pinned environment, validated
+   on NV) and the Orbach T1 law with measured gaps ✅; electron jumps during
+   ancilla reset and readout, electron-spin baths and first-principles
+   spin-phonon T1 ⛔.
 5. 🟡 QEC: circuit-level stage `circuit.surface_code` (`physics=circuit`) ✅.
    Stim + PyMatching calibrate the surface-code law for each design's own
    noise mix, with separate 1q/2q gate noise; validated on uniform noise
@@ -77,9 +80,12 @@ quantity inherits the lowest fidelity of its inputs.
    in the role library ⛔.
 9. 🟡 Sourced data (`docs/data_sources.md`): NV- at room temperature with
    published physics values (T1, T2, T2*, D, g, 14N hyperfine, gate
-   fidelities, single-shot readout, NV-NV coupling, charge state) ✅. Next:
-   SiC V_Si, molecular spins, endohedral fullerenes; sourced fabrication and
-   cost data ⛔.
+   fidelities, single-shot readout, NV-NV coupling, charge state) ✅; 15N@C60
+   in crystalline C60 (g, hyperfine, T1 and T2 at 300 K, Orbach gap, nuclear
+   T2, transfer fidelity, pulses, thermal stability; 13C-bath limit computed
+   from the Materials Project structure) ✅. Next: SiC V_Si, molecular spins,
+   P@C60 and matrices for endohedral fullerenes; sourced fabrication and cost
+   data ⛔.
 
 10. 🟡 Layout agent (request 2026-10-06, AlphaChip, arXiv:2004.10746):
    qubit netlist (rotated surface-code patch, checked against Stim); a

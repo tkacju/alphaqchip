@@ -1,0 +1,80 @@
+{
+ "cell": [
+  [
+   3.56679,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   3.56679,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   3.56679
+  ]
+ ],
+ "symbols": [
+  "C",
+  "C",
+  "C",
+  "C",
+  "C",
+  "C",
+  "C",
+  "C"
+ ],
+ "positions": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2.18402897836539e-16,
+   1.783395,
+   1.783395
+  ],
+  [
+   1.783395,
+   1.0920144891827e-16,
+   1.783395
+  ],
+  [
+   1.783395,
+   1.783395,
+   0.0
+  ],
+  [
+   2.6750925,
+   2.6750925,
+   0.8916975
+  ],
+  [
+   2.6750925,
+   0.8916975,
+   2.6750925
+  ],
+  [
+   0.8916975,
+   2.6750925,
+   2.6750925
+  ],
+  [
+   0.8916975,
+   0.8916975,
+   0.8916975
+  ]
+ ],
+ "source": {
+  "database": "Crystallography Open Database",
+  "entry": "9008564",
+  "reference": "Crystallography Open Database 9008564, entry modified 2024-05-06T07:55:59Z (https://www.crystallography.net/cod/optimade/v1/structures/9008564), retrieved 2026-10-06",
+  "level_of_theory": "experiment (diffraction)",
+  "licence": "CC0 / public domain (verified 2026-10-04)",
+  "url": "https://www.crystallography.net/cod/optimade/v1/structures/9008564",
+  "retrieved": "2026-10-06"
+ }
+}

@@ -1,0 +1,189 @@
+# 15N@C60 in a crystalline C60 matrix at room temperature: PHYSICS VALUES FROM
+# THE LITERATURE AND FROM A DATABASE STRUCTURE.
+# Every sourced value carries `source`, a reference and its conditions; values
+# come from different samples and groups (an assembled platform, not one device).
+# Computed: the 13C-bath limit of the electron T2 and its isotope scaling, by
+# cluster-correlation expansion (PyCCE) on the Materials Project C60 crystal
+# mp-667273 (scripts/cce_t2.py n_c60; docs/data_sources.md).
+# Still TOY (inherited from fullerene/full_15n_c60 and marked there): the
+# readout (single-molecule spin readout of N@C60 has never been demonstrated),
+# the control errors of single-qubit drives and of the molecule-molecule gate,
+# the nuclear T1, manufacturing (deterministic placement of single molecules is
+# hypothetical), cost and scale-out.
+# Values verified 2026-10-06 from the cited papers (full text).
+defaults:
+  - fullerene/full_15n_c60@_here_
+  - _self_
+
+name: "15N@C60 in crystalline C60, room temperature - literature physics values"
+description: >-
+  15N nuclear-spin memory with the N@C60 electron spin (S = 3/2) as ancilla, in a
+  crystalline C60 matrix. Physics inputs from published EPR measurements: g,
+  15N hyperfine, electron T1 and T2 at 300 K, the Orbach mechanism and its gap,
+  15N nuclear coherence, electron-nuclear state-transfer fidelity, pulse
+  lengths and the thermal stability of the molecule; nearest-neighbour spacing
+  and the 13C-bath limit from the database crystal structure.
+tags: [literature, room_temperature, fullerene, endohedral]
+params:
+  temperature: {value: 300, unit: K, exact: true, source: design_choice, notes: "operating temperature"}
+  magnetic_field: {value: 0.35, unit: T, exact: true, source: design_choice, notes: "X-band EPR field, as in Brown et al. 2011"}
+  environment: "dilute 15N@C60 in crystalline C60 (Brown et al., PRL 106, 110504 (2011): 2.5e15 spins/cm3)"
+  host_matrix: "crystalline C60 (Materials Project mp-667273)"
+  electron:
+    g_iso:
+      value: 2.0020991
+      std: 0.00006
+      uncertainty_source: "covers the solution value 2.002 099 09(3) and the solid-state value 2.002 04(4)"
+      source: experiment
+      basis: ensemble
+      fidelity: 6
+      reference: "Stephen et al., High-Resolution Electron Paramagnetic Resonance, arXiv:2601.14321, Table 1"
+      notes: "N@C60 in toluene-d8, 300 K, 0.664 mg/ml, 396 GHz / 14 T; solid state (rotating molecules, ambient, 5 T): 2.002 04(4), Wittmann et al., J. Magn. Reson. 290, 12 (2018), as cited there. The older value 2.0036 (CS2) is an outlier."
+    max_operating_temperature:
+      value: 550
+      unit: K
+      gsd: 1.1
+      uncertainty_source: "onset temperature read from the text ('above ~550 K')"
+      source: experiment
+      basis: ensemble
+      fidelity: 6
+      reference: "Toth et al., Phys. Rev. B 77, 214409 (2008), arXiv:0801.4783"
+      notes: "crystalline N@C60: the N@C60 ESR signal decays sharply above ~550 K (nitrogen escapes the cage); in nanotube peapods the decay is smoother and slower"
+    coherence:
+      reference_temperature:
+        value: 300
+        unit: K
+        exact: true
+        source: experiment
+        reference: "Toth et al., Phys. Rev. B 77, 214409 (2008); Zhang et al., Chem. Phys. Lett. (2006)"
+        notes: "temperature of the T1 and T2 measurements"
+      T1:
+        value: 120
+        unit: us
+        gsd: 1.3
+        uncertainty_source: "heuristic: single value reported, no error bar quoted in the text"
+        source: experiment
+        basis: ensemble
+        fidelity: 6
+        reference: "Toth et al., Phys. Rev. B 77, 214409 (2008), arXiv:0801.4783, Table 1"
+        notes: "crystalline N@C60 (C60 matrix), 300 K, ESR; 13 us inside carbon nanotubes"
+      T2_star: null
+      T2_DD: null
+      T2_hahn:
+        value: 80
+        unit: us
+        gsd: 1.5
+        uncertainty_source: "heuristic: measured in CS2 solution; transfer to the solid C60 matrix assumed"
+        source: experiment
+        basis: ensemble
+        fidelity: 6
+        reference: "Zhang et al., Chem. Phys. Lett. (2006), doi:10.1016/j.cplett.2006.10.116, arXiv:physics/0609090"
+        notes: "pristine N@C60 in CS2 at room temperature, Hahn echo. Consistent with T2 ~ (2/3) T1 (Morton et al. 2006) and the crystalline T1 = 120 us (Toth 2008). In solid matrices the low-temperature T2 can be shorter for unidentified reasons (Morton et al., PRB 76, 085418 (2007)): 20 us in low-purity powders at 4 K, 160 us for dilute 15N@C60/C60 at 10 K (Brown 2011)."
+      temperature_scaling:
+        process: orbach
+        orbach_gap:
+          value: 32
+          unit: meV
+          std: 1
+          source: experiment
+          basis: ensemble
+          fidelity: 6
+          reference: "Morton et al., J. Chem. Phys. 124, 014508 (2006), doi:10.1063/1.2147262"
+          notes: "Arrhenius (Orbach) fit of T1 for N@C60 in CS2, 160-300 K; matches the first C60 vibrational mode Hg(1) (34 meV). In toluene the gap is 60(2) meV (Morton 2007): the gap in solid C60 is assumed equal to the CS2 value."
+        T2_tracks_T1: true   # T2 ~ (2/3) T1 over 160-300 K in CS2 (Morton 2006)
+      bath:
+        element: C
+        mass_number: 13
+        reference_fraction: 0.0107
+        bath_limited_fraction:
+          value: 0.047
+          gsd: 1.6
+          uncertainty_source: "spread of the computed T2 over bath configurations (+-30 %) and of the measured T2"
+          source: derived
+          basis: not_applicable
+          fidelity: 5
+          reference: "f = T2(measured, 300 K) / T2(13C bath, CCE) = 80 us / 1.72 ms; scripts/cce_t2.py n_c60"
+          notes: "CCE-2 (PyCCE 1.1.1), nitrogen at the cage centre, central transition, 0.35 T, crystal Materials Project mp-667273, natural 13C (1.07 %), 8 bath configurations, echo-revival sampling: T2 = 1.72 ms (1.52 ms with larger cut-offs)"
+        exponent: 1.29
+        exponent_source: "CCE-2 (PyCCE 1.1.1): T2 ~ c^-1.29 over 13C = 0.1-1.07 % in C60 mp-667273 (scripts/cce_t2.py n_c60)"
+  nuclear:
+    coherence:
+      reference_temperature:
+        value: 300
+        unit: K
+        exact: true
+        source: heuristic
+        notes: "assumption: the intrinsic 15N T2 (measured at 10 K, Brown 2011) does not depend on temperature; electron-flip dephasing is added separately"
+      T2_hahn:
+        value: 135
+        unit: ms
+        std: 13
+        source: experiment
+        basis: ensemble
+        fidelity: 6
+        reference: "Brown et al., Phys. Rev. Lett. 106, 110504 (2011), arXiv:1011.5157"
+        notes: "15N nuclear coherence measured at 10 K (electron T1 ~ seconds). Taken as the intrinsic nuclear T2 at 300 K (assumption); the dephasing by electron flips at 300 K is added by the pipeline (telegraph model with the electron T1)."
+  hyperfine:
+    value: 22
+    unit: MHz
+    std: 0.5
+    uncertainty_source: "heuristic: stated as 22 MHz"
+    source: experiment
+    basis: ensemble
+    fidelity: 6
+    reference: "Brown et al., Phys. Rev. Lett. 106, 110504 (2011), arXiv:1011.5157"
+    notes: "isotropic hyperfine coupling, S = 3/2 electron to the 15N nucleus (I = 1/2)"
+  electron_drive:
+    mechanism: microwave
+    rabi_frequency:
+      value: 6.25
+      unit: MHz
+      std: 0.3
+      source: derived
+      basis: ensemble
+      fidelity: 6
+      reference: "Brown et al., Phys. Rev. Lett. 106, 110504 (2011): 80 ns microwave pi pulse (TWT amplifier)"
+      notes: "Rabi frequency 1 / (2 x 80 ns)"
+    control_error: "1e-3 x/ 3"
+    demonstration: demonstrated_ensemble
+  nuclear_drive:
+    mechanism: rf
+    rabi_frequency:
+      value: 50
+      unit: kHz
+      std: 3
+      source: derived
+      basis: ensemble
+      fidelity: 6
+      reference: "Brown et al., Phys. Rev. Lett. 106, 110504 (2011): 10 us rf pi pulse (500 W amplifier)"
+      notes: "Rabi frequency 1 / (2 x 10 us)"
+    control_error: "1e-3 x/ 3"
+    demonstration: demonstrated_ensemble
+  en_gate:
+    mechanism: hyperfine_selective_pulse
+    control_error:
+      value: 0.03
+      gsd: 1.5
+      uncertainty_source: "two-way fidelity 88 % plain, 94 % with BB1 pulses"
+      source: derived
+      basis: ensemble
+      fidelity: 6
+      reference: "Brown et al., Phys. Rev. Lett. 106, 110504 (2011)"
+      notes: "one-way electron-nuclear transfer error 1 - sqrt(0.94) from the BB1 two-way process fidelity at 10 K (process tomography); used as the control error of the electron-nuclear gate"
+    demonstration: demonstrated_ensemble
+  link:
+    mechanism: magnetic_dipolar
+    distance:
+      value: 1.008
+      unit: nm
+      std: 0.01
+      uncertainty_source: "semi-local DFT lattice constant (~1 %)"
+      source: simulation
+      basis: not_applicable
+      fidelity: 3
+      reference: "Materials Project mp-667273 (C60 crystal, fcc primitive cell a = 10.08 A), retrieved 2026-10-04"
+      notes: "nearest-neighbour C60 centre distance; measured fcc C60: 1.00 nm. Neighbouring N@C60 on adjacent lattice sites (deterministic placement is hypothetical)."
+    angle_to_field_deg: 90
+    control_error: "3e-3 x/ 3"
+    crosstalk: "1e-3 x/ 3"
+    demonstration: hypothetical

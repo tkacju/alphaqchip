@@ -41,8 +41,16 @@ conventions every new evaluator must follow.
 | nuclear spins, γ, natural abundances (IUPAC tables) | `materials.isotopes` |
 | random telegraph (Kubo–Anderson) dephasing: C(t) = e^(−wt)[cosh st + (w/s) sinh st], s = √(w² − Δ²); rate w − √(w² − Δ²) (→ Δ²/2w) or w for Δ ≥ w | `spin.coherence` |
 | nuclear dephasing by electron spin flips: Δ = πA, w = 1/(2 T1,e), so the limit is 2 T1,e for πA ≫ w and 1/((πA)² T1,e) when narrowed; added to every nuclear T2 | `spin.coherence`, `toy.spin_physics` |
+| Orbach spin-lattice relaxation 1/T1 ∝ 1/(exp(Δ/kT) − 1), anchored at a measured T1 (`temperature_scaling: {process: orbach}`); Δ is measured (N@C60: 32 meV) | `spin.coherence.t1_orbach` |
+| nuclear-spin-bath-limited Hahn-echo T2 from a database crystal structure and isotope fractions: cluster-correlation expansion (PyCCE, order 2, point-dipole couplings), validated on NV in diamond | `spin.cce`, `scripts/cce_t2.py` |
 
 Physical constants come from `scipy.constants` (CODATA).
+
+The spin-physics stage taints an output only when it applies a toy rule
+(power-law T1 extrapolation, uncertainty inflation, a spin-bath scaling
+without a computed exponent, the Zeeman approximation of a large ZFS). Outputs
+computed with the exact relations above carry the provenance of their inputs.
+A sourced T1 therefore stays sourced (tested).
 
 ## Toy rules (placeholders - replace before drawing conclusions)
 
@@ -52,8 +60,8 @@ Physical constants come from `scipy.constants` (CODATA).
 | QEC round = reset + 2·t_1q + 4·t_2q + measurement (sequential) | `toy.cell_noise` | architecture-specific schedules with parallelism |
 | effective error p_eff = weighted sum of circuit errors (weights sum to 1) | `qec.noise_model` | Stim + PyMatching on the full circuit noise model |
 | p_L = 0.1 (p_eff / 0.01)^((d+1)/2), capped at 0.5 | `qec.logical_qubit` | `physics=circuit`: the law is fitted per design to Stim + PyMatching simulations of its noise mix (`docs/qec.md`); next: code-specific models (XZZX, fusion-based, qLDPC) |
-| T1 ∝ T^−n extrapolation; uncertainty inflation without a model | `toy.spin_physics` | phonon/spin-phonon models (F2–F5) |
-| spin-bath scaling Γ2 = Γ2,ref [(1−f) + f (c/c_ref)^α] | `toy.spin_physics` | cluster-correlation expansion (PyCCE) |
+| T1 ∝ T^−n extrapolation; uncertainty inflation without a model | `toy.spin_physics` | the Orbach law with a measured gap (done for N@C60); first-principles spin-phonon models (F2–F5) |
+| spin-bath scaling Γ2 = Γ2,ref [(1−f) + f (c/c_ref)^α] with a default α | `toy.spin_physics` | not toy when f and α come from CCE (`exponent_source`; done for NV and 15N@C60) |
 | telegraph dephasing uses an electron spin 1/2 at high temperature; S > 1/2 approximated by adjacent levels; electron jumps driven by ancilla resets and readouts during a QEC round are not included | `toy.spin_physics` | master-equation or Monte Carlo of the full e–n register under the cell's pulse sequence |
 | leakage folded into depolarising noise; erasures down-weighted | `toy.cell_noise` | leakage-aware / erasure-aware decoding |
 | cooling classes, costs, power, complexity score | `configs/cost/toy.yaml`, `toy.cost` | sourced engineering cost models |

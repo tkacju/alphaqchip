@@ -131,9 +131,20 @@ DEFAULT_FIELDS = (
     "lattice_vectors",
     "cartesian_site_positions",
     "species_at_sites",
+    "species",
     "dimension_types",
     "last_modified",
 )
+
+
+def _species_symbols(species: Any) -> dict[str, str]:
+    """name -> symbol for ordered species (one chemical symbol, no vacancy)."""
+    out: dict[str, str] = {}
+    for sp in species or []:
+        symbols = [s for s in sp.get("chemical_symbols", []) if s not in ("vacancy", "X")]
+        if sp.get("name") and len(symbols) == 1:
+            out[str(sp["name"])] = str(symbols[0])
+    return out
 
 
 class OptimadeStructure(BaseModel):
@@ -147,6 +158,11 @@ class OptimadeStructure(BaseModel):
     lattice_vectors: list[list[float]] | None = None
     cartesian_site_positions: list[list[float]] | None = None
     species_at_sites: list[str] | None = None
+    species_symbols: dict[str, str] = Field(
+        default_factory=dict,
+        description="species name -> chemical symbol, from the OPTIMADE 'species' field "
+        "(names such as 'C_2_555' in COD are site labels, not symbols)",
+    )
     dimension_types: list[int] | None = None
     last_modified: str | None = None
     extra: dict[str, Any] = Field(default_factory=dict)
@@ -170,8 +186,23 @@ class OptimadeStructure(BaseModel):
         return n / (volume * 1e-30)
 
     @property
+    def site_symbols(self) -> list[str]:
+        """Chemical symbol of every site (species names mapped through ``species``; without
+        that field, the leading element symbol of the name)."""
+        out = []
+        for name in self.species_at_sites or []:
+            symbol = self.species_symbols.get(name)
+            if symbol is None:
+                match = re.match(r"[A-Z][a-z]?", name)
+                if match is None:
+                    raise ValueError(f"{self.id}: cannot read an element from species {name!r}")
+                symbol = match.group(0)
+            out.append(symbol)
+        return out
+
+    @property
     def composition(self) -> dict[str, int]:
-        return dict(Counter(self.species_at_sites or []))
+        return dict(Counter(self.site_symbols))
 
     @property
     def atomic_fractions(self) -> dict[str, float]:
@@ -192,9 +223,7 @@ class OptimadeStructure(BaseModel):
         lines = [str(len(self.species_at_sites)), header]
         lines += [
             f"{s} {x:.8f} {y:.8f} {z:.8f}"
-            for s, (x, y, z) in zip(
-                self.species_at_sites, self.cartesian_site_positions, strict=True
-            )
+            for s, (x, y, z) in zip(self.site_symbols, self.cartesian_site_positions, strict=True)
         ]
         return "\n".join(lines) + "\n"
 
@@ -285,6 +314,7 @@ class OptimadeClient:
             lattice_vectors=standard.get("lattice_vectors"),
             cartesian_site_positions=standard.get("cartesian_site_positions"),
             species_at_sites=standard.get("species_at_sites"),
+            species_symbols=_species_symbols(standard.get("species")),
             dimension_types=standard.get("dimension_types"),
             last_modified=standard.get("last_modified"),
             extra=attrs,

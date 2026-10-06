@@ -29,8 +29,10 @@ heterogeneous or both. See `docs/heterogeneous.md`.
 > evaluators are fidelity-F0 toy models, and the code propagates a `toy`
 > flag to every derived number, report and plot. Nothing here is a finding
 > about real hardware. Sourced values are being added one platform at a time:
-> `diamond/nv_literature` is NV- with published room-temperature physics values
-> (`docs/data_sources.md`).
+> `diamond/nv_literature` (NV-) and `fullerene/n15_c60_literature` (15N@C60 in
+> crystalline C60) carry published room-temperature physics values. Their 13C-bath
+> limits are computed from database crystal structures (CCE). See
+> `docs/data_sources.md`.
 
 ## The idea
 
@@ -102,6 +104,7 @@ alphaqchip search search=toy_room_temperature     # constrained NSGA-II at 300 K
 alphaqchip slurm-generate experiment=nequip_fullerene
 make check                                        # ruff + mypy + pytest
 
+make install-cce && python scripts/cce_t2.py n_c60   # bath-limited T2 from a database structure (PyCCE)
 uv pip install --python .venv/bin/python -e ".[layout]"   # PyTorch (CPU / Apple GPU / CUDA)
 alphaqchip layout baselines layout=anisotropic_sic         # regular / best lattice / greedy / annealing
 alphaqchip layout train layout=anisotropic_sic             # PPO layout agent, then verification

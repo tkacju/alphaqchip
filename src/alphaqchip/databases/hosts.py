@@ -10,6 +10,7 @@ strings say so.
 from __future__ import annotations
 
 from collections.abc import Mapping
+from typing import Any
 
 import yaml
 
@@ -98,3 +99,30 @@ def density_yaml_snippet(structure: OptimadeStructure, record: DatabaseRecord) -
         }
     }
     return yaml.safe_dump(block, sort_keys=False, width=110)
+
+
+def bath_structure(structure: OptimadeStructure, record: DatabaseRecord) -> Any:
+    """Periodic structure for spin-bath (CCE) calculations, with the record's provenance."""
+    from alphaqchip.spin.cce import Structure, triples
+
+    if (
+        not structure.is_3d_periodic
+        or structure.lattice_vectors is None
+        or structure.cartesian_site_positions is None
+        or structure.species_at_sites is None
+    ):
+        raise ValueError(f"{record.entry_id}: not a 3D-periodic structure with site positions")
+    return Structure(
+        cell=triples(structure.lattice_vectors),
+        symbols=tuple(structure.site_symbols),
+        positions=triples(structure.cartesian_site_positions),
+        source={
+            "database": record.database,
+            "entry": record.entry_id,
+            "reference": record.reference,
+            "level_of_theory": record.level_of_theory or "",
+            "licence": record.licence or "",
+            "url": record.url,
+            "retrieved": record.retrieved_at.date().isoformat(),
+        },
+    )
