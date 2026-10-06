@@ -145,6 +145,7 @@ Hydra-style overrides on `configs/<profile>.yaml` (`--profile local|hpc`):
 alphaqchip evaluate architecture=hybrid/fullerene_sic temperature='77 K' sampling.n_samples=1024
 alphaqchip --profile hpc search search=toy_room_temperature seed=7
 alphaqchip search search=toy_heterogeneous             # role assignments: homogeneous vs heterogeneous
+alphaqchip search search=toy_heterogeneous search.workers=4   # same results, evaluated on 4 processes
 alphaqchip search search.target=logical_qubit          # isolated_qubit | logical_qubit | scalable_architecture
 alphaqchip list architectures | searches | experiments | builders
 alphaqchip show-config architecture=sic/sic_vsi

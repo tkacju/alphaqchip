@@ -83,7 +83,12 @@ for candidates already known to be infeasible.
 * `optimization.search_space`: mixed conditional genomes (family + variables
   addressing builder parameters by dotted path, tagged with design levels).
 * `optimization.evolutionary.NSGA2`: constrained NSGA-II (Deb's rules),
-  checkpointed every generation, exactly resumable.
+  checkpointed every generation, exactly resumable. Before evaluation it
+  redraws proposals that cannot be built (`search.proposal_tries`).
+* Parallel evaluation: `search.workers=N` evaluates each generation in N
+  processes (spawn). Each candidate's random draws depend only on its physics
+  hash and the seed, so a run gives identical results for any N (tested).
+  Scripts that start a search need an `if __name__ == "__main__":` guard.
 * `optimization.bayesian.PoolMOBO`: ParEGO-style random Chebyshev
   scalarisation with bootstrap-ensemble surrogates and EI/LCB/uncertainty
   acquisition over a sampled pool.
@@ -92,6 +97,27 @@ for candidates already known to be infeasible.
   generation, experiments).
 * `agents`: hierarchical design levels, policy/reward protocols, an episode
   environment and a random baseline policy.
+
+## Performance
+
+Optimisations must not change results. `tests/unit/test_performance_equivalence.py`
+compares each fast path with its reference form.
+- Search candidates reuse validated parameters (`prepare_params`).
+- Overrides re-validate only the branches on their paths; immutable
+  sub-models are shared (`apply_overrides`).
+- Output summaries are computed once per output, in one vectorised pass per
+  stage (`EvaluationContext.estimates`, `to_estimates`).
+- Identical derived provenances are reused within an evaluation.
+- The optimal photon-count threshold has a closed form
+  (`device.readout.optimal_threshold`).
+- Scaling-law fits take all medians in one pass.
+
+Laptop measurements (Apple M3, 256 samples):
+- About 17 ms per evaluation, about 70 % of it in the scaling stage.
+- About 1 ms per candidate build.
+- The 64 x 40 heterogeneous search takes 83 s on one process (253 s before
+  2026-10-06) and 55 s with 8 workers on a loaded laptop with 4 performance
+  cores. On dedicated cluster cores the workers scale further.
 
 ## External databases
 

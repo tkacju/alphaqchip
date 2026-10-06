@@ -19,8 +19,10 @@ and ``run_record.json`` (written by the CLI).
 from __future__ import annotations
 
 import logging
+import multiprocessing
 from collections import Counter
 from collections.abc import Sequence
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -29,6 +31,7 @@ import numpy as np
 import numpy.typing as npt
 
 from alphaqchip.architectures import ArchitectureConfig, build_candidate
+from alphaqchip.architectures.base import PreparedParams, prepare_params
 from alphaqchip.config import AppConfig, ConfigError, load_architecture
 from alphaqchip.core.models import Candidate
 from alphaqchip.data.checkpoint import (
@@ -67,6 +70,18 @@ from alphaqchip.reporting import (
 from alphaqchip.workflows.evaluate_candidate import build_pipeline
 
 log = logging.getLogger(__name__)
+
+_WORKER: SearchRunner | None = None  # per worker process (search.workers > 1)
+
+
+def _init_worker(cfg: AppConfig, profile: str, config_dir: str | Path | None) -> None:
+    global _WORKER
+    _WORKER = SearchRunner(cfg, profile=profile, config_dir=config_dir)
+
+
+def _worker_evaluate(genome: Genome, generation: int) -> EvaluatedPoint:
+    assert _WORKER is not None, "worker not initialised"
+    return _WORKER.evaluate_genome(genome, generation)
 
 
 def invalid_reason(exc: ValueError) -> str:
@@ -126,6 +141,8 @@ class SearchRunner:
         self.space = self._make_space()
         self._architectures: dict[int, ArchitectureConfig] = {}
         self._built: dict[str, Candidate] = {}  # candidates built while checking proposals
+        self._prepared: dict[int, PreparedParams] = {}  # validated params per family
+        self._pool: ProcessPoolExecutor | None = None  # set while run() uses workers
         self.rejected: Counter[str] = Counter()  # proposals redrawn because unbuildable
 
     # ---------------------------------------------------------------- setup
@@ -153,11 +170,15 @@ class SearchRunner:
         return self._architectures[family]
 
     def candidate(self, genome: Genome) -> Candidate:
+        config = self.architecture(genome.family)
+        if genome.family not in self._prepared:
+            self._prepared[genome.family] = prepare_params(config)
         return build_candidate(
-            self.architecture(genome.family),
+            config,
             overrides=self.space.overrides(genome),
             temperature=self.temperature,
             parents=genome.parents,
+            prepared=self._prepared[genome.family],
         )
 
     def is_valid(self, genome: Genome) -> bool:
@@ -171,42 +192,44 @@ class SearchRunner:
 
     # ------------------------------------------------------------ evaluation
     def evaluate_genomes(self, genomes: Sequence[Genome], generation: int) -> list[EvaluatedPoint]:
-        points = []
+        """Evaluate genomes in order; with ``search.workers > 1`` in parallel processes.
+        Each candidate's random draws depend only on its physics, so the points are
+        identical for any number of workers."""
         built, self._built = self._built, {}
-        for genome in genomes:
-            try:
-                cand = built.get(genome.key) or self.candidate(genome)
-            except ValueError as exc:
-                reason = invalid_reason(exc)
-                log.warning("invalid genome %s: %s", genome.values, reason)
-                points.append(
-                    EvaluatedPoint(
-                        genome,
-                        "invalid",
-                        np.full(len(self.objectives), np.inf),
-                        INVALID_VIOLATION,
-                        False,
-                        generation,
-                        reason=reason,
-                    )
-                )
-                continue
-            ev = self.pipeline.evaluate(
-                cand,
-                n_samples=self.n_samples,
-                seed=self.cfg.seed,
-                objectives=self.all_objectives,
-                constraints=self.search.constraints,
-                unknown_gsd=self.cfg.sampling.unknown_uncertainty_gsd,
-                keep_samples=self.search.keep_samples,
-                feasibility_probability=self.search.feasibility_probability,
-                constraint_sets=self.search.constraint_sets(),
+        if self._pool is not None and len(genomes) > 1:
+            return list(self._pool.map(_worker_evaluate, genomes, [generation] * len(genomes)))
+        return [self.evaluate_genome(g, generation, built.get(g.key)) for g in genomes]
+
+    def evaluate_genome(
+        self, genome: Genome, generation: int, candidate: Candidate | None = None
+    ) -> EvaluatedPoint:
+        try:
+            cand = candidate or self.candidate(genome)
+        except ValueError as exc:
+            reason = invalid_reason(exc)
+            log.warning("invalid genome %s: %s", genome.values, reason)
+            return EvaluatedPoint(
+                genome,
+                "invalid",
+                np.full(len(self.objectives), np.inf),
+                INVALID_VIOLATION,
+                False,
+                generation,
+                reason=reason,
             )
-            F = np.array([float(o.transform(o.value(ev))) for o in self.objectives])
-            points.append(
-                EvaluatedPoint(genome, cand.id, F, ev.total_violation, ev.feasible, generation, ev)
-            )
-        return points
+        ev = self.pipeline.evaluate(
+            cand,
+            n_samples=self.n_samples,
+            seed=self.cfg.seed,
+            objectives=self.all_objectives,
+            constraints=self.search.constraints,
+            unknown_gsd=self.cfg.sampling.unknown_uncertainty_gsd,
+            keep_samples=self.search.keep_samples,
+            feasibility_probability=self.search.feasibility_probability,
+            constraint_sets=self.search.constraint_sets(),
+        )
+        F = np.array([float(o.transform(o.value(ev))) for o in self.objectives])
+        return EvaluatedPoint(genome, cand.id, F, ev.total_violation, ev.feasible, generation, ev)
 
     def _ensure_evaluations(self, points: list[EvaluatedPoint]) -> list[EvaluatedPoint]:
         """Re-evaluate restored points (checkpoints keep summaries only); deterministic."""
@@ -220,6 +243,22 @@ class SearchRunner:
 
     # ------------------------------------------------------------ strategies
     def run(self) -> SearchOutcome:
+        if self.search.workers <= 1:
+            return self._run()
+        context = multiprocessing.get_context("spawn")  # fork is unsafe with threaded libraries
+        with ProcessPoolExecutor(
+            max_workers=self.search.workers,
+            mp_context=context,
+            initializer=_init_worker,
+            initargs=(self.cfg, self.profile, self.config_dir),
+        ) as pool:
+            self._pool = pool
+            try:
+                return self._run()
+            finally:
+                self._pool = None
+
+    def _run(self) -> SearchOutcome:
         strategy = self.search.strategy
         rng = np.random.default_rng(self.cfg.seed)
         if strategy == "seed_grid":

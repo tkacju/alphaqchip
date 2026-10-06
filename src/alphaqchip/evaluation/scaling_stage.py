@@ -19,6 +19,7 @@ hardware descriptors and rates of the seeds are TOY, and the stage is toy.
 from __future__ import annotations
 
 import math
+from collections.abc import Sequence
 from typing import Any
 
 import numpy as np
@@ -417,14 +418,19 @@ class ToyScalingStage(MonteCarloEvaluator):
             "logical": log_grid(*s.logical_fit_range, s.fit_points),
         }
         series: dict[str, dict[str, list[float]]] = {"physical": {}, "logical": {}}
+
+        def record(sweep: str, state: dict[str, Any]) -> None:
+            names = LAW_QUANTITIES[sweep]
+            medians = _row_medians([state[q] for q in names], len(p_eff_cell))
+            for q, value in zip(names, medians, strict=True):
+                series[sweep].setdefault(q, []).append(float(value))
+
         for n in grids["physical"]:
-            state = array_state(n, cell, arch, rates, self.rules)
-            for q in LAW_QUANTITIES["physical"]:
-                series["physical"].setdefault(q, []).append(_median(state[q]))
+            record("physical", array_state(n, cell, arch, rates, self.rules))
         for n_logical in grids["logical"]:
-            state, _ = logical_state(n_logical, p_eff_cell, cell, arch, rates, self.rules)
-            for q in LAW_QUANTITIES["logical"]:
-                series["logical"].setdefault(q, []).append(_median(state[q]))
+            record(
+                "logical", logical_state(n_logical, p_eff_cell, cell, arch, rates, self.rules)[0]
+            )
         return {
             sweep: {
                 _LAW_NAMES.get(q, q): classify(grids[sweep], values).as_dict()
@@ -437,3 +443,19 @@ class ToyScalingStage(MonteCarloEvaluator):
 def _median(values: FloatArray) -> float:
     finite = values[np.isfinite(values)]
     return float(np.median(finite)) if finite.size else float("nan")
+
+
+def _row_medians(rows: Sequence[Any], n_samples: int) -> FloatArray:
+    """``_median`` of many sample arrays in one pass (identical values: the middle element,
+    or the mean (a + b) / 2 of the two middle elements, of each row's finite values)."""
+    matrix = np.stack([np.broadcast_to(np.asarray(r, dtype=float), (n_samples,)) for r in rows])
+    finite = np.isfinite(matrix)
+    counts = finite.sum(axis=1)
+    ordered = np.sort(np.where(finite, matrix, np.inf), axis=1)  # non-finite values last
+    upper = np.minimum(counts // 2, n_samples - 1)
+    lower = np.where(counts % 2 == 1, upper, np.maximum(upper - 1, 0))
+    hi = np.take_along_axis(ordered, upper[:, None], axis=1)[:, 0]
+    lo = np.take_along_axis(ordered, lower[:, None], axis=1)[:, 0]
+    with np.errstate(invalid="ignore"):
+        medians = np.where(counts % 2 == 1, hi, (lo + hi) / 2.0)
+    return np.where(counts == 0, np.nan, medians)

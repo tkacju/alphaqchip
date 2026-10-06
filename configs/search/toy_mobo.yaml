@@ -6,6 +6,7 @@ defaults:
 name: toy_mobo
 description: ParEGO-style pool MOBO with bootstrap-ensemble surrogates (toy physics labels).
 strategy: mobo
+workers: 1                      # parallel evaluation processes (same results for any value)
 n_initial: 24
 iterations: 8
 batch_size: 8

@@ -316,16 +316,32 @@ def validate_params(config: ArchitectureConfig) -> BaseModel:
     )
 
 
+@dataclass(frozen=True)
+class PreparedParams:
+    """Validated parameters of a config, computed once (searches build many candidates
+    from one config)."""
+
+    params: BaseModel
+
+
+def prepare_params(config: ArchitectureConfig) -> PreparedParams:
+    return PreparedParams(validate_params(config))
+
+
 def build_candidate(
     config: ArchitectureConfig,
     *,
     overrides: Mapping[str, Any] | None = None,
     temperature: Estimate | None = None,
     parents: Sequence[str] = (),
+    prepared: PreparedParams | None = None,
 ) -> Candidate:
-    """Validate parameters, apply overrides (search variables) and build the candidate."""
+    """Validate parameters, apply overrides (search variables) and build the candidate.
+    ``prepared`` (from :func:`prepare_params` for this config) skips re-validation."""
     builder = BUILDERS.get(config.builder)
-    params = validate_params(config)
+    if prepared is None:
+        prepared = prepare_params(config)
+    params = prepared.params
     if overrides:
         params = apply_overrides(params, overrides, config.default_provenance())
     if temperature is not None:
@@ -389,11 +405,41 @@ def set_path(tree: dict[str, Any], path: str, override: Override) -> None:
         node[leaf] = override.value
 
 
+def _shallow(node: Any) -> Any:
+    """One level of a model (its field values) or a dict, as a new dict."""
+    if isinstance(node, BaseModel):
+        return {name: getattr(node, name) for name in type(node).model_fields}
+    if isinstance(node, dict):
+        return dict(node)
+    return node
+
+
+def _open_path(tree: dict[str, Any], path: str) -> None:
+    """Turn the models along ``path`` into dicts (copy-on-write) and the leaf estimate into
+    its JSON form, so :func:`set_path` can edit it; everything off the path is shared."""
+    parts = path.split(".")
+    node = tree
+    for part in parts[:-1]:
+        child = node.get(part)
+        if not isinstance(child, BaseModel | dict):
+            return  # set_path reports the missing path
+        node[part] = node = _shallow(child)
+    if isinstance(node.get(parts[-1]), Estimate):
+        node[parts[-1]] = node[parts[-1]].model_dump(mode="json")
+
+
 def apply_overrides(
     params: BaseModel, overrides: Mapping[str, Any], provenance: Provenance
 ) -> BaseModel:
-    tree = params.model_dump(mode="json")
+    """Parameters with values replaced at dotted paths, re-validated along those paths.
+
+    Sub-models off the override paths are reused as they are (they are immutable and
+    were validated before); every model on a path is validated again, including the
+    top level, so cross-field checks see the new values.
+    """
+    tree = _shallow(params)
     for path, raw in overrides.items():
+        _open_path(tree, path)
         set_path(tree, path, raw if isinstance(raw, Override) else Override(raw))
     return type(params).model_validate(tree, context=estimate_context(provenance))
 
@@ -420,6 +466,7 @@ __all__ = [
     "InitBlock",
     "LinkBlock",
     "Override",
+    "PreparedParams",
     "ReadoutBlock",
     "SpinBlock",
     "apply_overrides",
@@ -428,6 +475,7 @@ __all__ = [
     "drive_op",
     "init_op",
     "nuclear_constant",
+    "prepare_params",
     "readout_op",
     "register_builder",
     "two_qubit_op",

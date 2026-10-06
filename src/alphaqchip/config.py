@@ -95,6 +95,12 @@ class SearchConfig(_Cfg):
     generations: int = Field(default=10, ge=0)
     crossover_rate: float = Field(default=0.9, ge=0, le=1)
     mutation_rate: float = Field(default=0.3, ge=0, le=1)
+    workers: int = Field(
+        default=1,
+        ge=1,
+        description="processes evaluating candidates in parallel (identical results for any "
+        "value; each worker loads the configuration once)",
+    )
     proposal_tries: int = Field(
         default=20,
         ge=1,

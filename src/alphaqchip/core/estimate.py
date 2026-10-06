@@ -72,6 +72,9 @@ _SHORTHAND = re.compile(
 )
 
 
+_FIELD_NAMES = frozenset({"value", "unit", "uncertainty", "provenance"})
+
+
 class Estimate(BaseModel):
     """A physical or derived quantity with unit, uncertainty and provenance."""
 
@@ -86,6 +89,13 @@ class Estimate(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def _expand_shorthand(cls, data: Any, info: ValidationInfo) -> Any:
+        if (  # already-typed fields (constructed in code): nothing to expand
+            type(data) is dict
+            and isinstance(data.get("provenance"), Provenance)
+            and isinstance(data.get("uncertainty"), BaseModel)
+            and data.keys() <= _FIELD_NAMES
+        ):
+            return data
         default = None
         if info.context and DEFAULT_PROVENANCE_KEY in info.context:
             default = info.context[DEFAULT_PROVENANCE_KEY]

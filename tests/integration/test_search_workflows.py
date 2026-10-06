@@ -87,3 +87,15 @@ def test_results_database_queries(tmp_path: Path) -> None:
     assert count == 7
     families = {r[0] for r in db.query("SELECT DISTINCT family FROM evaluations")}
     assert "endohedral_fullerene" in families
+
+
+def test_parallel_workers_reproduce_the_serial_search() -> None:
+    """Candidate draws depend only on the candidate, so any worker count gives the same run."""
+    overrides = ["search=toy_heterogeneous", "search.population_size=12", "search.generations=1"]
+    traces = []
+    for workers in (1, 2):
+        cfg, _ = load_config([*overrides, f"search.workers={workers}"], "local", CONFIG_DIR)
+        outcome = SearchRunner(cfg, config_dir=CONFIG_DIR).run()
+        traces.append([(p.genome.key, p.candidate_id, list(p.F)) for p in outcome.points])
+    assert traces[0] == traces[1]
+    assert len(traces[0]) >= 12

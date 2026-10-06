@@ -22,7 +22,12 @@ from alphaqchip.core.enums import FidelityLevel, SourceType
 from alphaqchip.core.estimate import Estimate
 from alphaqchip.core.models import Candidate
 from alphaqchip.core.provenance import Provenance
-from alphaqchip.core.uncertainty import ExactUncertainty, UnknownUncertainty
+from alphaqchip.core.uncertainty import (
+    SUMMARY_QUANTILES,
+    EmpiricalUncertainty,
+    ExactUncertainty,
+    UnknownUncertainty,
+)
 
 FloatArray = npt.NDArray[np.float64]
 
@@ -54,6 +59,10 @@ class EvaluationContext:
     outputs: dict[str, Quantity] = field(default_factory=dict)
     flags: list[str] = field(default_factory=list)
     diagnostics: dict[str, Any] = field(default_factory=dict)
+    # summary of each output, reused while the output object is unchanged
+    _summaries: dict[str, tuple[Quantity, Estimate]] = field(default_factory=dict, repr=False)
+    # derived provenances by (input provenance identities, producer, notes): immutable
+    _derived: dict[tuple[Any, ...], Provenance] = field(default_factory=dict, repr=False)
 
     def __post_init__(self) -> None:
         # Structural declarations (booleans, enums, sequences) have no Estimate of
@@ -104,15 +113,20 @@ class EvaluationContext:
     ) -> FloatArray:
         arr = np.broadcast_to(np.asarray(samples, dtype=float), (self.n_samples,)).copy()
         source_keys = sorted(set(sources))
-        provenance = Provenance.derived(
-            [self.provenance(k) for k in source_keys],
-            producer=producer.name,
-            producer_fidelity=producer.fidelity,
-            producer_is_toy=producer.is_toy,
-            input_keys=source_keys,
-            producer_version=producer.version,
-            notes=notes,
-        )
+        parents = [self.provenance(k) for k in source_keys]
+        memo = (tuple(source_keys), tuple(map(id, parents)), producer, notes)
+        provenance = self._derived.get(memo)
+        if provenance is None:  # parents stay referenced by outputs, so their ids are unique
+            provenance = Provenance.derived(
+                parents,
+                producer=producer.name,
+                producer_fidelity=producer.fidelity,
+                producer_is_toy=producer.is_toy,
+                input_keys=source_keys,
+                producer_version=producer.version,
+                notes=notes,
+            )
+            self._derived[memo] = provenance
         self.outputs[key] = Quantity(arr, unit, provenance)
         return arr
 
@@ -137,8 +151,19 @@ class EvaluationContext:
             self.flags.append(message)
 
     def estimates(self, keys: Iterable[str] | None = None) -> dict[str, Estimate]:
-        selected = self.outputs.keys() if keys is None else keys
-        return {k: to_estimate(self.outputs[k]) for k in sorted(selected) if k in self.outputs}
+        selected = sorted(k for k in (self.outputs.keys() if keys is None else keys))
+        selected = [k for k in selected if k in self.outputs]
+        stale = [  # summarise each output once; a re-put creates a new Quantity object
+            k
+            for k in selected
+            if (cached := self._summaries.get(k)) is None or cached[0] is not self.outputs[k]
+        ]
+        quantities = [self.outputs[k] for k in stale]
+        for key, quantity, estimate in zip(
+            stale, quantities, to_estimates(quantities), strict=True
+        ):
+            self._summaries[key] = (quantity, estimate)
+        return {k: self._summaries[k][1] for k in selected}
 
     @staticmethod
     def _in_unit(q: Quantity, unit: str) -> FloatArray:
@@ -159,6 +184,42 @@ def to_estimate(q: Quantity) -> Estimate:
             provenance=q.provenance,
         )
     return Estimate.from_samples(q.samples, q.unit, q.provenance)
+
+
+def to_estimates(quantities: Sequence[Quantity]) -> list[Estimate]:
+    """:func:`to_estimate` for many outputs: finite, varying samples are summarised in one
+    vectorised pass (row-wise numpy reductions give the same values as per-array calls)."""
+    out: list[Estimate | None] = [None] * len(quantities)
+    batch = []
+    for i, q in enumerate(quantities):
+        s = q.samples
+        if s.size and np.all(np.isfinite(s)) and not np.all(s == s[0]):
+            batch.append(i)
+        else:  # constant (exact) or with non-finite draws
+            out[i] = to_estimate(q)
+    if batch:
+        matrix = np.stack([quantities[i].samples for i in batch])
+        quantiles = np.quantile(matrix, list(SUMMARY_QUANTILES.values()), axis=1)
+        means, stds = np.mean(matrix, axis=1), np.std(matrix, axis=1)
+        for j, i in enumerate(batch):
+            q = quantities[i]
+            summary = EmpiricalUncertainty(
+                mean=float(means[j]),
+                std=float(stds[j]),
+                quantiles={
+                    k: float(v) for k, v in zip(SUMMARY_QUANTILES, quantiles[:, j], strict=True)
+                },
+                n_samples=int(q.samples.size),
+                fraction_nonfinite=0.0,
+                source="Monte Carlo propagation",
+            )
+            out[i] = Estimate(
+                value=float(quantiles[2, j]),
+                unit=q.unit,
+                uncertainty=summary,
+                provenance=q.provenance,
+            )
+    return [e for e in out if e is not None]
 
 
 def rng_for(physics_hash: str, seed: int) -> np.random.Generator:

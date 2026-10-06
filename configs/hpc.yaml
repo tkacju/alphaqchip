@@ -20,6 +20,8 @@ run:
   plot: false
 physics:
   early_stop: true                # skip later (expensive) stages once a hard constraint fails
+search:
+  workers: ${oc.env:SLURM_CPUS_PER_TASK,1}   # evaluate candidates on every allocated core
 slurm:
   cpus_per_task: 8
   mem: 32G

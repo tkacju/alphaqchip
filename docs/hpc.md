@@ -66,6 +66,10 @@ Override resources on the command line, e.g.
 `slurm.container='{image: /path/aqc.sif, binds: [/project, /scratch]}'`
 (rendered as `apptainer exec [--nv] ...`).
 
+Searches use every allocated core: the hpc profile sets
+`search.workers` from `SLURM_CPUS_PER_TASK`. The results do not depend on the
+worker count.
+
 Every script: `set -euo pipefail`, checks `ALPHAQCHIP_*` variables, activates
 the environment, logs job id / host / GPUs, then runs the payload. Examples
 generated from the configs are committed in `slurm/` and syntax-checked by the

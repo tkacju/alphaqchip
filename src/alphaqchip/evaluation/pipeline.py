@@ -107,9 +107,8 @@ class Pipeline:
         P(feasible) from the same draws, reported in ``target_feasibility``.
         """
         start = time.perf_counter()
-        ctx = EvaluationContext(
-            candidate, n_samples, rng_for(candidate.physics_hash(), seed), unknown_gsd
-        )
+        physics_hash = candidate.physics_hash()
+        ctx = EvaluationContext(candidate, n_samples, rng_for(physics_hash, seed), unknown_gsd)
         results: list[EvaluationResult] = []
         stopped = False
         hard = [c for c in constraints if c.severity is ConstraintSeverity.HARD]
@@ -151,7 +150,7 @@ class Pipeline:
             candidate_id=candidate.id,
             candidate_name=candidate.name,
             family=candidate.family,
-            physics_hash=candidate.physics_hash(),
+            physics_hash=physics_hash,
             seed=seed,
             n_samples=n_samples,
             pipeline=self.name,

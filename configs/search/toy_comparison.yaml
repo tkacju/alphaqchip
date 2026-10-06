@@ -11,6 +11,7 @@ description: >-
   reference is included as a pipeline sanity check and violates the 300 K
   constraint by design.
 strategy: seed_grid
+workers: 1                      # parallel evaluation processes (same results for any value)
 scenario_temperature: null        # each architecture at its own operating temperature
 seeds:
   - fullerene/full_15n_c60

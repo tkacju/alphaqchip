@@ -20,12 +20,11 @@ from dataclasses import dataclass
 
 import numpy as np
 import numpy.typing as npt
+from scipy.special import pdtr, pdtrc
 from scipy.stats import poisson
 
 FloatArray = npt.NDArray[np.float64]
 ArrayLike = float | FloatArray
-
-_MAX_GRID = 4000
 
 
 @dataclass(frozen=True)
@@ -57,17 +56,29 @@ def poisson_threshold_readout(mean_bright: float, mean_dark: float) -> ReadoutSt
     )
 
 
+def optimal_threshold(mean_bright: ArrayLike, mean_dark: ArrayLike) -> FloatArray:
+    """Integer threshold k ("bright" if n >= k) minimising e_bright + e_dark.
+
+    Raising the threshold from k to k + 1 changes the error sum by
+    P(n = k | lambda_b) - P(n = k | lambda_d), negative while
+    k < x* = (lambda_b - lambda_d) / ln(lambda_b / lambda_d) (the likelihood-ratio
+    crossing, i.e. the maximum-likelihood rule). Hence k = max(1, ceil(x*)).
+    Requires lambda_b > lambda_d >= 0.
+    """
+    lam_b, lam_d = np.asarray(mean_bright, dtype=float), np.asarray(mean_dark, dtype=float)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        crossing = (lam_b - lam_d) / (np.log(lam_b) - np.log(lam_d))
+    return np.maximum(1.0, np.ceil(np.nan_to_num(crossing, nan=1.0)))
+
+
 def poisson_threshold_error(mean_bright: ArrayLike, mean_dark: ArrayLike) -> FloatArray:
     """Vectorised optimal-threshold assignment error (average of the two errors)."""
     lam_b = np.atleast_1d(np.asarray(mean_bright, dtype=float))
     lam_d = np.atleast_1d(np.asarray(mean_dark, dtype=float))
     lam_b, lam_d = np.broadcast_arrays(lam_b, lam_d)
-    k_hi = float(np.max(lam_b + 10.0 * np.sqrt(lam_b) + 10.0))
-    step = max(1, int(np.ceil(k_hi / _MAX_GRID)))
-    k = np.arange(1, int(np.ceil(k_hi)) + 1, step, dtype=float)[:, None]
-    err = 0.5 * (poisson.cdf(k - 1, lam_b[None, :]) + poisson.sf(k - 1, lam_d[None, :]))
-    best = np.min(err, axis=0)
     no_contrast = lam_b <= lam_d
+    k = optimal_threshold(np.where(no_contrast, 2.0, lam_b), np.where(no_contrast, 1.0, lam_d))
+    best = 0.5 * (pdtr(k - 1, lam_b) + pdtrc(k - 1, lam_d))  # P(n<k|b), P(n>=k|d)
     best = np.where(no_contrast, 0.5, best)
     return best.reshape(
         np.shape(np.asarray(mean_bright, dtype=float) + np.asarray(mean_dark, dtype=float))

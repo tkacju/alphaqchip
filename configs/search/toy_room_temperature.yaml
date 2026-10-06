@@ -11,6 +11,7 @@ defaults:
 name: toy_room_temperature
 description: NSGA-II over room-temperature families with toy physics (F0).
 strategy: nsga2
+workers: 1                      # parallel evaluation processes (same results for any value)
 scenario_temperature: 300
 population_size: 24
 generations: 20

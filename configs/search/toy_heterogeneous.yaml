@@ -20,6 +20,7 @@ defaults:
 name: toy_heterogeneous
 description: NSGA-II over platform role assignments (homogeneous and heterogeneous), toy physics (F0).
 strategy: nsga2
+workers: 1                      # parallel evaluation processes (same results for any value)
 scenario_temperature: 300
 population_size: 64
 generations: 40
