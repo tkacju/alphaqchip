@@ -148,6 +148,7 @@ alphaqchip evaluate architecture=hybrid/fullerene_sic temperature='77 K' samplin
 alphaqchip --profile hpc search search=toy_room_temperature seed=7
 alphaqchip search search=toy_heterogeneous             # role assignments: homogeneous vs heterogeneous
 alphaqchip search search=toy_heterogeneous search.workers=4   # same results, evaluated on 4 processes
+alphaqchip evaluate architecture=diamond/nv_literature physics=circuit   # circuit-level QEC (Stim + PyMatching)
 alphaqchip search search.target=logical_qubit          # isolated_qubit | logical_qubit | scalable_architecture
 alphaqchip list architectures | searches | experiments | builders
 alphaqchip show-config architecture=sic/sic_vsi
@@ -177,8 +178,8 @@ src/alphaqchip/
   agents/           hierarchical design-agent interfaces (no RL yet)
   workflows/ data/ hpc/ cli/   evaluate, search, active learning; run records; SLURM; CLI
 tests/              unit + integration (CPU only, ~15 s)
-docs/               architecture, physics contracts, scalability, heterogeneous architectures, candidate schema,
-                    databases, HPC, roadmap, spec review
+docs/               architecture, physics contracts, scalability, heterogeneous architectures, circuit-level QEC,
+                    data sources, candidate schema, databases, HPC, roadmap, spec review
 slurm/ scripts/ notebooks/ data/examples/
 ```
 

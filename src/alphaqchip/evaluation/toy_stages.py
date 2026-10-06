@@ -915,12 +915,31 @@ class ToySurfaceCodeStage(MonteCarloEvaluator):
             threshold=q.threshold, prefactor=q.prefactor, max_logical_error=q.max_logical_error
         )
 
+    def law(self, ctx: EvaluationContext) -> tuple[ToySurfaceCodeModel, list[str], str]:
+        """The circuit-level law calibrated for this design if available, else the toy law."""
+        q = self.settings.qec
+        if ctx.has("qec.circuit.threshold") and ctx.has("qec.circuit.prefactor"):
+            threshold = float(np.median(ctx.get("qec.circuit.threshold")))
+            prefactor = float(np.median(ctx.get("qec.circuit.prefactor")))
+            model = ToySurfaceCodeModel(
+                threshold=min(threshold, 0.999),
+                prefactor=prefactor,
+                max_logical_error=q.max_logical_error,
+            )
+            note = (
+                f"circuit-level law p_L = {prefactor:.3g} (p_eff/{threshold:.3g})^((d+1)/2), "
+                "calibrated with Stim + PyMatching for this design's noise mix"
+            )
+            return model, ["qec.circuit.threshold", "qec.circuit.prefactor"], note
+        return self.model, [], f"heuristic p_L = {q.prefactor} (p_eff/{q.threshold})^((d+1)/2)"
+
     def run(self, ctx: EvaluationContext) -> None:
         cand, prod, q = ctx.candidate, self.producer(), self.settings.qec
         p_eff, t_round = ctx.get("noise.p_eff"), ctx.get("noise.t_round", "s")
         d = cand.qec.distance
-        p_l = self.model.logical_error_per_round(p_eff, d)
-        src = ["noise.p_eff", DECLARATIONS_KEY]
+        model, law_src, law_note = self.law(ctx)
+        p_l = model.logical_error_per_round(p_eff, d)
+        src = ["noise.p_eff", DECLARATIONS_KEY, *law_src]
         ctx.put("qec.code_distance", float(d), "", sources=[DECLARATIONS_KEY], producer=prod)
         ctx.put(
             "qec.cells_per_logical_qubit",
@@ -935,7 +954,7 @@ class ToySurfaceCodeStage(MonteCarloEvaluator):
             "",
             sources=src,
             producer=prod,
-            notes=f"heuristic p_L = {q.prefactor} (p_eff/{q.threshold})^((d+1)/2)",
+            notes=law_note,
         )
         ctx.put(
             "qec.logical_error_per_second",
@@ -949,20 +968,24 @@ class ToySurfaceCodeStage(MonteCarloEvaluator):
         )
         ctx.put(
             "qec.p_eff_over_threshold",
-            p_eff / q.threshold,
+            p_eff / model.threshold,
             "",
-            sources=["noise.p_eff"],
+            sources=["noise.p_eff", *law_src],
             producer=prod,
         )
-        below = float(np.mean(p_eff < q.threshold))
+        below = float(np.mean(p_eff < model.threshold))
         ctx.put(
-            "qec.below_threshold_probability", below, "", sources=["noise.p_eff"], producer=prod
+            "qec.below_threshold_probability",
+            below,
+            "",
+            sources=["noise.p_eff", *law_src],
+            producer=prod,
         )
 
         stat = {"median": 50.0, "p84": 84.0, "p97.5": 97.5}[q.target_statistic]
         finite = p_eff[np.isfinite(p_eff)]
         p_stat = float(np.percentile(finite, stat)) if finite.size else float("nan")
-        d_req = self.model.required_distance(p_stat, q.target_logical_error_per_round, q.d_max)
+        d_req = model.required_distance(p_stat, q.target_logical_error_per_round, q.d_max)
         if d_req is None:
             ctx.flag(
                 f"target logical error {q.target_logical_error_per_round:g}/round unreachable for "
@@ -1240,9 +1263,11 @@ def build_toy_stages(
     cost: ToyCostSettings,
     scaling: ToyScalingSettings | None = None,
 ) -> list[MonteCarloEvaluator]:
+    from alphaqchip.evaluation.circuit_qec_stage import CircuitSurfaceCodeStage
     from alphaqchip.evaluation.scaling_stage import ToyScalingStage
 
     available: dict[str, MonteCarloEvaluator] = {
+        "circuit.surface_code": CircuitSurfaceCodeStage(physics),
         "toy.prefilter": ToyPrefilterStage(),
         "toy.spin_physics": ToySpinPhysicsStage(physics),
         "toy.couplings": ToyCouplingStage(),

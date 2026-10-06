@@ -55,6 +55,7 @@ The file-level `provenance:` block is the default for shorthand values.
 | `op.<name>.` | `duration`, `error`, `leakage`, `erasure_fraction` |
 | `noise.` | `p_1q`, `p_2q`, `p_meas`, `p_reset`, `p_idle`, `p_leak`, `p_eff`, `t_round`, `contribution.*` |
 | `metric.` | `Q_2q`, `J_over_Gamma2`, `T2_over_t1q`, `T2_over_t2q`, `T2_memory_over_round` |
+| `qec.circuit.` (`physics=circuit`) | `threshold_scale`, `threshold`, `prefactor`, `logical_error_d3` / `d5` / `d7` (see `docs/qec.md`) |
 | `qec.` | `code_distance`, `logical_error_per_round`, `logical_error_per_second`, `logical_cycle_time`, `required_distance`, `cells_per_logical_qubit`, `below_threshold_probability` |
 | `cost.` | `total_per_logical_qubit`, `power_per_logical_qubit`, `area_per_logical_qubit`, `manufacturing_complexity`, `cell_yield`, `cells_fabricated`, `hardware_per_cell`, `fixed_power`, `heat_load_per_cell` |
 | `scale.physical.<N>.` / `scale.logical.<L>.` / `scale.ref.` | `control_channels`, `readout_channels`, `crosstalk_error`, `calibration_parameters`, `power`, `area`, `array_yield`, `modules`, `interconnect_links`, `total_cost`, `p_eff`; logical also `code_distance`, `physical_qubits_per_logical`, `cost_per_logical_qubit`, margins |

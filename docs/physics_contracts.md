@@ -51,7 +51,7 @@ Physical constants come from `scipy.constants` (CODATA).
 | errors along a cell sequence compose as 1 − Π(1 − e) and durations add | `toy.cell_noise` | compiled syndrome circuits per architecture; control optimisation (GRAPE) |
 | QEC round = reset + 2·t_1q + 4·t_2q + measurement (sequential) | `toy.cell_noise` | architecture-specific schedules with parallelism |
 | effective error p_eff = weighted sum of circuit errors (weights sum to 1) | `qec.noise_model` | Stim + PyMatching on the full circuit noise model |
-| p_L = 0.1 (p_eff / 0.01)^((d+1)/2), capped at 0.5 | `qec.logical_qubit` | calibrated fits (`calibrate_toy_model`) or direct simulation; code-specific models (XZZX, fusion-based, qLDPC) |
+| p_L = 0.1 (p_eff / 0.01)^((d+1)/2), capped at 0.5 | `qec.logical_qubit` | `physics=circuit`: the law is fitted per design to Stim + PyMatching simulations of its noise mix (`docs/qec.md`); next: code-specific models (XZZX, fusion-based, qLDPC) |
 | T1 ∝ T^−n extrapolation; uncertainty inflation without a model | `toy.spin_physics` | phonon/spin-phonon models (F2–F5) |
 | spin-bath scaling Γ2 = Γ2,ref [(1−f) + f (c/c_ref)^α] | `toy.spin_physics` | cluster-correlation expansion (PyCCE) |
 | telegraph dephasing uses an electron spin 1/2 at high temperature; S > 1/2 approximated by adjacent levels; electron jumps driven by ancilla resets and readouts during a QEC round are not included | `toy.spin_physics` | master-equation or Monte Carlo of the full e–n register under the cell's pulse sequence |

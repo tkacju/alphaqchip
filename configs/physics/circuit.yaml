@@ -1,0 +1,26 @@
+# Toy physics with circuit-level QEC: Stim + PyMatching calibrate the
+# surface-code law for each design's own noise mix (docs/qec.md). Needs the
+# `qec` extra: pip install -e ".[qec]". Slower (about a second per new noise
+# mix); use for evaluations and for verifying search finalists.
+defaults:
+  - toy
+  - _self_
+
+stages:
+  - toy.prefilter
+  - toy.spin_physics
+  - toy.couplings
+  - toy.gates
+  - toy.cell_noise
+  - circuit.surface_code
+  - toy.surface_code
+  - toy.cost
+  - toy.scaling
+circuit_qec:
+  distances: [3, 5]             # bracket the threshold and fit the law with this pair
+  design_distances: [3, 5, 7]   # simulate the design point itself at these distances
+  max_shots: 100000
+  target_errors: 200            # stop sampling a point after this many logical errors
+  fit_scales: [0.25, 0.5]       # fit points at these multiples of the threshold scale
+  max_bracket_steps: 8
+  seed: 0

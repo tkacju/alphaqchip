@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Sequence
+from dataclasses import replace
 from typing import Any
 
 import numpy as np
@@ -327,6 +328,7 @@ class ToyScalingStage(MonteCarloEvaluator):
     def run(self, ctx: EvaluationContext) -> None:
         prod, s = self.producer(), self.settings
         sources: list[str] = [DECLARATIONS_KEY]
+        rules = self._rules(ctx, sources)
         cell = self._cell(ctx, sources)
         arch = self._architecture(ctx, cell, sources)
         rates = self._rates(ctx, sources)
@@ -338,14 +340,14 @@ class ToyScalingStage(MonteCarloEvaluator):
             ctx.put(key, values * factor, unit, sources=sources, producer=prod, notes=notes)
 
         for n in s.physical_sizes:
-            state = array_state(n, cell, arch, rates, self.rules)
+            state = array_state(n, cell, arch, rates, rules)
             for q, unit in PHYSICAL_QUANTITIES.items():
                 put(f"scale.physical.{n}.{q}", state[q], unit)
 
         reasons: dict[int, str] = {}
         reference: dict[str, FloatArray] = {}
         for n_logical in s.logical_sizes:
-            state, reason = logical_state(n_logical, p_eff_cell, cell, arch, rates, self.rules)
+            state, reason = logical_state(n_logical, p_eff_cell, cell, arch, rates, rules)
             if reason:
                 reasons[n_logical] = reason
             for q, unit in LOGICAL_QUANTITIES.items():
@@ -384,7 +386,7 @@ class ToyScalingStage(MonteCarloEvaluator):
         if arch.link_error is None and _median(reference["modules"]) > 1:
             ctx.flag("scaling: inter-module link error not given; links treated as ideal")
 
-        laws = self._laws(cell, arch, rates, p_eff_cell)
+        laws = self._laws(cell, arch, rates, p_eff_cell, rules)
         exponents = []
         for sweep, quantities in laws.items():
             for q, law in quantities.items():
@@ -409,8 +411,25 @@ class ToyScalingStage(MonteCarloEvaluator):
             "unreachable": reasons,
         }
 
+    def _rules(self, ctx: EvaluationContext, sources: list[str]) -> ScaleRules:
+        """Scale rules with the circuit-level surface-code law if this design has one."""
+        if not (ctx.has("qec.circuit.threshold") and ctx.has("qec.circuit.prefactor")):
+            return self.rules
+        sources += ["qec.circuit.threshold", "qec.circuit.prefactor"]
+        model = ToySurfaceCodeModel(
+            threshold=min(float(np.median(ctx.get("qec.circuit.threshold"))), 0.999),
+            prefactor=float(np.median(ctx.get("qec.circuit.prefactor"))),
+            max_logical_error=self.rules.model.max_logical_error,
+        )
+        return replace(self.rules, model=model)
+
     def _laws(
-        self, cell: CellState, arch: ArchitectureScaling, rates: Rates, p_eff_cell: FloatArray
+        self,
+        cell: CellState,
+        arch: ArchitectureScaling,
+        rates: Rates,
+        p_eff_cell: FloatArray,
+        rules: ScaleRules,
     ) -> dict[str, dict[str, dict[str, Any]]]:
         s = self.settings
         grids = {
@@ -426,11 +445,9 @@ class ToyScalingStage(MonteCarloEvaluator):
                 series[sweep].setdefault(q, []).append(float(value))
 
         for n in grids["physical"]:
-            record("physical", array_state(n, cell, arch, rates, self.rules))
+            record("physical", array_state(n, cell, arch, rates, rules))
         for n_logical in grids["logical"]:
-            record(
-                "logical", logical_state(n_logical, p_eff_cell, cell, arch, rates, self.rules)[0]
-            )
+            record("logical", logical_state(n_logical, p_eff_cell, cell, arch, rates, rules)[0])
         return {
             sweep: {
                 _LAW_NAMES.get(q, q): classify(grids[sweep], values).as_dict()

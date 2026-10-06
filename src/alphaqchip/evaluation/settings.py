@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from alphaqchip.core.estimate import (
     CostEstimate,
@@ -44,6 +44,32 @@ class ToyQECSettings(_Settings):
     weights: ToyNoiseWeights = ToyNoiseWeights()
 
 
+class CircuitQECSettings(_Settings):
+    """Circuit-level surface-code calibration (stage ``circuit.surface_code``)."""
+
+    distances: tuple[int, int] = Field(default=(3, 5), description="pair to bracket and fit")
+    design_distances: tuple[int, ...] = (3, 5, 7)
+    max_shots: int = Field(default=100_000, ge=100)
+    target_errors: int = Field(default=200, ge=10)
+    fit_scales: tuple[float, ...] = (0.25, 0.5)
+    max_bracket_steps: int = Field(default=8, ge=2)
+    seed: int = 0
+
+    @model_validator(mode="after")
+    def _distances(self) -> CircuitQECSettings:
+        for d in (*self.distances, *self.design_distances):
+            if d < 3 or d % 2 == 0:
+                raise ValueError(f"surface-code distances must be odd and >= 3, got {d}")
+        if self.distances[0] >= self.distances[1]:
+            raise ValueError("distances must be (smaller, larger)")
+        return self
+
+    def calibration(self) -> Any:
+        from alphaqchip.qec.calibration import CalibrationSettings
+
+        return CalibrationSettings(**self.model_dump())
+
+
 class ToyPhysicsSettings(_Settings):
     stages: tuple[str, ...] = DEFAULT_STAGES
     coherence_policy: CoherencePolicy = "hahn"
@@ -65,6 +91,7 @@ class ToyPhysicsSettings(_Settings):
     metrics: tuple[str, ...] = tuple(COHERENCE_METRICS)
     early_stop: bool = False
     qec: ToyQECSettings = ToyQECSettings()
+    circuit_qec: CircuitQECSettings = CircuitQECSettings()
 
 
 class ToyCostSettings(_Settings):

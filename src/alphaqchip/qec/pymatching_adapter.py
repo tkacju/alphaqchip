@@ -41,23 +41,60 @@ def count_logical_errors(circuit: Any, shots: int, seed: int | None = None) -> i
     return int(np.sum(np.any(predictions != observables, axis=1)))
 
 
+def sample_logical_errors(
+    circuit: Any,
+    *,
+    max_shots: int,
+    target_errors: int | None = None,
+    batch: int = 1024,
+    seed: int | None = None,
+) -> tuple[int, int]:
+    """(logical errors, shots): decode growing batches until ``target_errors`` errors
+    have been seen or ``max_shots`` shots taken (deterministic for a fixed seed)."""
+    try:
+        import pymatching
+    except ImportError as exc:
+        raise ImportError('PyMatching is optional: pip install -e ".[qec]"') from exc
+    sampler = circuit.compile_detector_sampler(seed=seed)
+    matching = pymatching.Matching.from_detector_error_model(
+        circuit.detector_error_model(decompose_errors=True)
+    )
+    errors = shots = 0
+    size = batch
+    while shots < max_shots and (target_errors is None or errors < target_errors):
+        n = min(size, max_shots - shots)
+        detectors, observables = sampler.sample(n, separate_observables=True)
+        predictions = matching.decode_batch(detectors)
+        errors += int(np.sum(np.any(predictions != observables, axis=1)))
+        shots += n
+        size = min(2 * size, 65_536)
+    return errors, shots
+
+
 class StimMatchingEstimator:
     name = "stim+pymatching"
     fidelity = FidelityLevel.F5_OPEN_SYSTEM
     is_toy = False
 
-    def __init__(self, shots: int = 20_000, seed: int | None = 0) -> None:
+    def __init__(
+        self, shots: int = 20_000, seed: int | None = 0, target_errors: int | None = None
+    ) -> None:
+        """``shots`` is the maximum; with ``target_errors`` sampling stops once that many
+        logical errors have been seen (adaptive)."""
         self.shots = shots
         self.seed = seed
+        self.target_errors = target_errors
 
     def estimate(
         self, noise: CircuitNoiseModel, distance: int, rounds: int | None = None
     ) -> LogicalErrorEstimate:
         rounds = rounds or distance
         circuit = build_memory_circuit(noise, distance, rounds)
-        k = count_logical_errors(circuit, self.shots, self.seed)
-        p_shot = k / self.shots
-        lo, hi = wilson_interval(k, self.shots)
+        k, n = sample_logical_errors(
+            circuit, max_shots=self.shots, target_errors=self.target_errors, seed=self.seed
+        )
+        p_shot = k / n
+        lo, hi = wilson_interval(k, n)
         versions = package_versions(["stim", "pymatching"])
         inputs = [noise.provenance] if noise.provenance is not None else []
         provenance = Provenance.derived(
@@ -78,7 +115,7 @@ class StimMatchingEstimator:
             logical_error_per_round=per_round_from_per_shot(p_shot, rounds),
             ci_low_per_round=per_round_from_per_shot(lo, rounds),
             ci_high_per_round=per_round_from_per_shot(hi, rounds),
-            shots=self.shots,
+            shots=n,
             method=self.name,
             provenance=provenance,
         )

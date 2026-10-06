@@ -54,6 +54,31 @@ class CircuitNoiseModel(BaseModel):
             "after_reset_flip_probability": min(self.p_reset, 0.5),
         }
 
+    def stim_channels(self) -> dict[str, float]:
+        """Channel parameters for a circuit with separate gate noise (``build_memory_circuit``).
+
+        Average gate infidelities r become depolarising parameters (1q: 3r/2, 2q: 5r/4);
+        leakage is folded into the two-qubit channel, erasures count as Pauli errors.
+        """
+        p1 = float(depolarizing_parameter(min(1.0, self.p_1q), 1))
+        p2 = float(depolarizing_parameter(min(1.0, self.p_2q + self.p_leak), 2))
+        return {
+            "depolarize1": min(p1, 0.75),
+            "depolarize2": min(p2, 15.0 / 16.0),
+            "idle": min(self.p_idle, 0.75),
+            "measure": min(self.p_meas, 0.5),
+            "reset": min(self.p_reset, 0.5),
+        }
+
+    def scaled(self, factor: float) -> CircuitNoiseModel:
+        """Every error probability multiplied by ``factor`` (capped at 1): the same noise
+        mix at another overall strength."""
+        update = {
+            name: min(1.0, getattr(self, name) * factor)
+            for name in ("p_1q", "p_2q", "p_meas", "p_reset", "p_idle", "p_leak")
+        }
+        return self.model_copy(update=update)
+
 
 class ToyNoiseWeights(BaseModel):
     """TOY weights for collapsing a circuit noise model into one effective error rate."""

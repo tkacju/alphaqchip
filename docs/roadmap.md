@@ -49,9 +49,14 @@ quantity inherits the lowest fidelity of its inputs.
    cross-check ✅; dephasing of nuclear spins by electron T1 flips (exact
    Kubo-Anderson telegraph model, checked against simulation) ✅; electron jumps
    during ancilla reset and readout, and spin-bath / CCE coherence ⛔.
-5. 🟡 QEC: Stim + PyMatching estimator and calibration ✅ (optional); wiring a
-   Stim stage into the pipeline (median noise model, F5 QEC step) ⛔;
-   code families beyond the rotated surface code ⛔.
+5. 🟡 QEC: circuit-level stage `circuit.surface_code` (`physics=circuit`) ✅.
+   Stim + PyMatching calibrate the surface-code law for each design's own
+   noise mix, with separate 1q/2q gate noise; validated on uniform noise
+   (threshold ~1 %); used by the surface-code and scaling stages
+   (`docs/qec.md`). Next: logical operations (lattice surgery, magic
+   states), erasure- and leakage-aware circuits, code families beyond the
+   rotated surface code, and compiling each architecture's cell sequence
+   into the syndrome circuit ⛔.
 6. ✅ SLURM generation, HPC profile, run records, checkpoint/resume.
 7. 🟡 Scalability (requirement 2026-10-04): hierarchy roll-up, 10/100/1000
    physical and logical sweeps, scaling-law classification, credible-path
