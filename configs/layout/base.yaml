@@ -1,0 +1,73 @@
+# Defaults of every layout configuration (alphaqchip.layout.config.LayoutConfig);
+# the other files in configs/layout inherit them (`defaults: [base, _self_]`) so
+# every key can be overridden from the command line, e.g. layout.ppo.envs=256.
+# Not runnable on its own: it has no designs. Keep in sync with the pydantic
+# defaults (tests/unit/test_layout.py checks).
+name: base
+description: Field defaults of every layout configuration (no designs; not runnable on its own)
+designs: []
+eval_designs: []
+distances:
+- 3
+eval_distances: []
+crosstalk_suppression: 0.001
+min_spacing_fraction: 0.5
+area_weight: 0.1
+n_samples: 256
+device: auto
+seed: null
+checkpoint_every: 10
+resume: null
+encoder: null
+policy: null
+layout_file: null
+search_run: null
+search_top: 5
+search_train: false
+canvas:
+  grid_per_spacing: 4
+  canvas_factor: 1.6
+  max_grid: 128
+  reach_pitches: 3.0
+model:
+  hidden: 32
+  gnn_layers: 3
+  conv_channels: 32
+  dilations:
+  - 1
+  - 2
+  - 4
+  - 8
+  coupling_prior: 4.0
+ppo:
+  iterations: 200
+  envs: 64
+  epochs: 4
+  minibatches: 4
+  clip: 0.2
+  lr: 0.0003
+  gae_lambda: 0.95
+  entropy: 0.01
+  entropy_final: 0.001
+  value_coef: 0.5
+  max_grad_norm: 0.5
+  target_kl: 0.05
+  randomize_physics: 0.0
+  max_forward_batch: 512
+pretrain:
+  netlists: 8
+  placements: 512
+  epochs: 30
+  batch_size: 256
+  lr: 0.001
+  validation_fraction: 0.1
+baselines:
+  lattice_samples: 2048
+  lattice_rounds: 3
+  anneal_chains: 32
+  anneal_steps: 10000
+  random_samples: 64
+evaluation:
+  samples: 64
+  finetune_iterations: 0
+  refine_steps: 2000

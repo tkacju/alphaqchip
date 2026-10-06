@@ -35,6 +35,7 @@ from alphaqchip.evaluation.settings import (
     load_scaling_settings,
 )
 from alphaqchip.hpc.slurm import SlurmJobSpec
+from alphaqchip.layout.config import LayoutConfig
 from alphaqchip.optimization.acquisition import AcquisitionName
 from alphaqchip.optimization.objectives import Objective
 from alphaqchip.optimization.search_space import SearchSpace
@@ -194,6 +195,7 @@ class AppConfig(_Cfg):
     search: SearchConfig
     slurm: SlurmJobSpec = SlurmJobSpec()
     experiment: ExperimentConfig | None = None
+    layout: LayoutConfig | None = None
 
     @field_validator("cost", mode="before")
     @classmethod

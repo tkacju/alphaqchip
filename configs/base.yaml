@@ -8,6 +8,7 @@ defaults:
   - cost: toy
   - scaling: toy
   - search: toy_room_temperature
+  - layout: null                  # layout agent: alphaqchip layout <action> layout=default
   - _self_
 
 profile: base

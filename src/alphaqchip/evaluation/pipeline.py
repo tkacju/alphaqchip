@@ -98,6 +98,7 @@ class Pipeline:
         keep_samples: bool = False,
         feasibility_probability: float | None = None,
         constraint_sets: Mapping[str, Sequence[Constraint]] | None = None,
+        common_random_numbers: str | None = None,
     ) -> CandidateEvaluation:
         """Run all stages and summarise.
 
@@ -105,10 +106,14 @@ class Pipeline:
         P(all hard constraints hold) >= value (see :mod:`alphaqchip.core.constraints`).
         ``constraint_sets`` (e.g. one per optimisation target) get their own
         P(feasible) from the same draws, reported in ``target_feasibility``.
+        ``common_random_numbers`` (a physics hash) seeds the draws instead of the
+        candidate's own hash, so a modified candidate is compared with its original
+        on the same random numbers (e.g. a layout's effect, ``alphaqchip.layout.verify``).
         """
         start = time.perf_counter()
         physics_hash = candidate.physics_hash()
-        ctx = EvaluationContext(candidate, n_samples, rng_for(physics_hash, seed), unknown_gsd)
+        stream = common_random_numbers or physics_hash
+        ctx = EvaluationContext(candidate, n_samples, rng_for(stream, seed), unknown_gsd)
         results: list[EvaluationResult] = []
         stopped = False
         hard = [c for c in constraints if c.severity is ConstraintSeverity.HARD]

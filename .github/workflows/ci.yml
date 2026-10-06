@@ -1,6 +1,7 @@
 # Lint, type-check and test on every push to main and every pull request.
-# CPU only with the dev and qec (Stim, PyMatching) extras: tests that need
-# other optional heavy packages (NequIP/torch, PySCF, ASE, QuTiP) skip themselves. Actions are pinned
+# CPU only with the dev and qec (Stim, PyMatching) extras and CPU PyTorch for the
+# layout agent: tests that need other optional heavy packages (NequIP, PySCF, ASE,
+# QuTiP) skip themselves. Actions are pinned
 # to commit SHAs (tag in the comment) so a moved tag cannot change the build.
 name: CI
 
@@ -24,9 +25,10 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7  # v10.2.0
-      - name: Install (Python 3.12, dev + qec extras)
+      - name: Install (Python 3.12, dev + qec extras, CPU PyTorch + matplotlib for the layout agent)
         run: |
           uv venv --python 3.12 .venv
-          uv pip install --python .venv/bin/python -e ".[dev,qec]"
+          uv pip install --python .venv/bin/python torch --index-url https://download.pytorch.org/whl/cpu
+          uv pip install --python .venv/bin/python -e ".[dev,qec]" "matplotlib>=3.8"
       - name: make check (ruff, mypy, pytest)
         run: make check

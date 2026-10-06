@@ -1,0 +1,17 @@
+# @package _global_
+# Layout agent smoke test on a CPU node (about a minute): netlist from the
+# pipeline -> baselines -> 2 PPO iterations -> evaluation -> full-pipeline
+# verification. Run it first after installing ".[layout]" (docs/hpc.md "Layout agent").
+experiment:
+  name: layout_smoke_cpu
+  description: Layout agent end-to-end smoke test (CPU, TOY)
+  status: ready
+slurm:
+  job_name: aqc-layout-smoke
+  cpus_per_task: 4
+  mem: 8G
+  time: "00:20:00"
+  command:
+    - 'python -c "import torch; print(\"torch\", torch.__version__, \"cuda\", torch.cuda.is_available())"'
+    - 'alphaqchip --profile hpc layout baselines layout=smoke'
+    - 'alphaqchip --profile hpc layout train layout=smoke'

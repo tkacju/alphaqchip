@@ -97,6 +97,15 @@ for candidates already known to be infeasible.
   generation, experiments).
 * `agents`: hierarchical design levels, policy/reward protocols, an episode
   environment and a random baseline policy.
+* `layout` (placement level, needs torch): the AlphaChip-style layout agent.
+  `netlist` builds a surface-code patch and the physics of a design from its
+  evaluation; `proxy` is a batched torch proxy matching the pipeline formulas;
+  `env` is the batched placement MDP; `model` holds the Edge-GNN and the conv
+  policy; `train` runs PPO, checkpoints and pre-training; `baselines` holds
+  the lattice, annealing, greedy and random layouts; `verify` feeds a layout
+  back into the pipeline (common random numbers). `workflows.layout` drives
+  it (`alphaqchip layout ...`), including designs taken from a search run.
+  See `docs/layout_agent.md`.
 
 ## Performance
 
@@ -139,7 +148,7 @@ run record.
 core ◄─ candidates ◄─ architectures ◄─ config ◄─ workflows ◄─ cli
   ▲          ▲              ▲
   │      materials          │
-spin, device, control, qec, cost ◄─ evaluation ◄─ optimization, surrogate, agents
+spin, device, control, qec, cost ◄─ evaluation ◄─ optimization, surrogate, agents, layout
 ```
 
 `core` never imports from higher layers; optional third-party imports happen

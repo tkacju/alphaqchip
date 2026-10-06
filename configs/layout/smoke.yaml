@@ -1,0 +1,18 @@
+# Layout agent smoke test (CPU, about a minute): every stage with tiny budgets.
+# TOY inputs. Used by the tests and the CPU smoke job (experiment=layout_smoke_cpu).
+defaults:
+  - base
+  - _self_
+
+name: smoke
+description: Tiny end-to-end run of the layout agent (pipeline -> baselines -> PPO -> evaluation -> verification)
+designs:
+  - {architecture: sic/sic_vsi, field_direction: [1.0, 0.0, 0.0]}
+distances: [3]
+n_samples: 64
+device: cpu
+checkpoint_every: 1
+ppo: {iterations: 2, envs: 4, epochs: 1, minibatches: 1}
+pretrain: {netlists: 1, placements: 32, epochs: 2, batch_size: 16}
+baselines: {lattice_samples: 64, lattice_rounds: 1, anneal_chains: 2, anneal_steps: 20, random_samples: 4}
+evaluation: {samples: 4, finetune_iterations: 1, refine_steps: 10}

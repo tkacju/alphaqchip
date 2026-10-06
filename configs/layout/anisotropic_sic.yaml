@@ -1,0 +1,22 @@
+# Layout agent demo (laptop GPU / CPU, about 31 min on an Apple M-series GPU):
+# SiC V_Si cells (TOY seed) with the magnetic field in the chip plane, so the
+# dipolar coupling J ~ (1 - 3 cos^2 theta) / r^3 depends on the direction of each
+# pair. One policy is trained at d = 3 on two field directions (0 and 45 degrees,
+# plus 20 % randomised physics) and evaluated on the 0-degree netlist and zero-shot
+# on d = 5 and on a field at 30 degrees.
+defaults:
+  - base
+  - _self_
+
+name: anisotropic_sic
+description: SiC V_Si with in-plane fields; train d=3 at 0 and 45 deg, zero-shot d=5 and 30 deg (TOY)
+designs:
+  - {architecture: sic/sic_vsi, field_direction: [1.0, 0.0, 0.0], label: "SiC V_Si, B in plane"}
+  - {architecture: sic/sic_vsi, field_direction: [0.7071, 0.7071, 0.0], label: "SiC V_Si, B in plane at 45 deg"}
+eval_designs:
+  - {architecture: sic/sic_vsi, field_direction: [1.0, 0.0, 0.0], label: "SiC V_Si, B in plane"}
+  - {architecture: sic/sic_vsi, field_direction: [0.866, 0.5, 0.0], label: "SiC V_Si, B in plane at 30 deg"}
+distances: [3]
+eval_distances: [3, 5]
+ppo: {iterations: 240, envs: 64, randomize_physics: 0.2}
+evaluation: {samples: 64, finetune_iterations: 0, refine_steps: 1000}

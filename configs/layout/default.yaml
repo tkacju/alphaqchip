@@ -1,0 +1,34 @@
+# Layout agent over the near-field designs of the seed library. TOY inputs except
+# diamond/nv_literature (sourced). Trains one policy at d = 3 on every design
+# (declared field and an in-plane field); evaluates on d = 3 and zero-shot on
+# d = 5 and on unseen field directions. Photonic and transmon designs have no
+# near-field spin link and are out of scope (docs/layout_agent.md).
+defaults:
+  - base
+  - _self_
+
+name: default
+description: One layout policy for the near-field designs of the seed library (TOY)
+designs:
+  - {architecture: sic/sic_vsi}
+  - {architecture: sic/sic_vsi, field_direction: [1.0, 0.0, 0.0]}
+  - {architecture: diamond/nv_literature}
+  - {architecture: diamond/nv_literature, field_direction: [1.0, 0.0, 0.0]}
+  - {architecture: diamond/nv_like, field_direction: [1.0, 0.0, 0.0]}
+  - {architecture: molecular_spin/generic_s_half}
+  - {architecture: heterogeneous/role_library}
+eval_designs:
+  - {architecture: sic/sic_vsi}
+  - {architecture: sic/sic_vsi, field_direction: [1.0, 0.0, 0.0]}
+  - {architecture: sic/sic_vsi, field_direction: [0.866, 0.5, 0.0]}           # zero-shot field
+  - {architecture: diamond/nv_literature, field_direction: [1.0, 0.0, 0.0]}
+  - {architecture: diamond/nv_like, field_direction: [0.707, 0.0, 0.707]}     # zero-shot tilted field
+  - {architecture: molecular_spin/generic_s_half}
+  - {architecture: heterogeneous/role_library}
+  # zero-shot design; C60 cages cannot come closer than the fcc C60 nearest-neighbour
+  # distance a / sqrt(2) = 1.00 nm (a = 14.17 A, Heiney et al., PRL 66, 2911, 1991)
+  - {architecture: fullerene/full_15n_c60, field_direction: [1.0, 0.0, 0.0], min_spacing: "1.0 nm"}
+distances: [3]
+eval_distances: [3, 5]
+ppo: {iterations: 600, envs: 64, randomize_physics: 0.2}
+evaluation: {samples: 64, finetune_iterations: 0, refine_steps: 2000}

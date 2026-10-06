@@ -1,0 +1,22 @@
+# @package _global_
+# Layout agent step 2: PPO training of the placement policy, then evaluation of
+# the test netlists against the baselines and verification by the full pipeline.
+# Resumable: the job checkpoints to $ALPHAQCHIP_SCRATCH/layout/cluster/latest.pt.
+# SLURM signals USR1 10 minutes before the time limit; training stops with a
+# checkpoint, exits with code 4 and the job requeues itself and resumes
+# (layout.resume=auto). Uses the pre-trained encoder when present.
+experiment:
+  name: layout_train_gpu
+  description: Layout agent PPO training + evaluation + verification (1 GPU, resumable, TOY)
+  status: ready
+slurm:
+  job_name: aqc-layout-train
+  cpus_per_task: 8
+  mem: 64G
+  time: "24:00:00"
+  gpus_per_node: 1
+  extra_directives: ["--signal=USR1@600", "--requeue", "--open-mode=append"]
+  command:
+    - 'python -c "import torch; assert torch.cuda.is_available(), \"no CUDA device\"; print(\"torch\", torch.__version__, torch.cuda.get_device_name(0))"'
+    - 'ENCODER="$ALPHAQCHIP_SCRATCH/layout/cluster/encoder.pt"; EXTRA=""; if [ -f "$ENCODER" ]; then EXTRA="layout.encoder=$ENCODER"; fi'
+    - 'srun alphaqchip --profile hpc layout train layout=cluster layout.device=cuda layout.resume=auto $EXTRA || { rc=$?; if [ "$rc" -eq 4 ]; then scontrol requeue "$SLURM_JOB_ID"; fi; exit "$rc"; }'

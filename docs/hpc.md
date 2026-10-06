@@ -50,6 +50,78 @@ steps on a login node, submit the `experiment=` jobs with
 7. `experiment=implant_nc60` (45 collisions; DFT manifest makes the results
    non-toy).
 
+## Layout agent on GPUs (order of jobs)
+
+The AlphaChip-style layout agent (`docs/layout_agent.md`) trains a placement
+policy for qubit cells with PPO on one GPU per job. Everything below is TOY
+while the designs are.
+
+**Install once** (login node, inside `$ALPHAQCHIP_VENV`): PyTorch for the
+site's CUDA first, then the extras. Stim and PyMatching (`qec`) are only needed
+for circuit-level evaluation.
+
+```bash
+pip install torch --index-url https://download.pytorch.org/whl/cu124   # match the cluster's CUDA
+pip install -e ".[layout,qec]"
+python -c "import torch; print(torch.__version__, torch.cuda.is_available())"   # on a GPU node
+```
+
+**Jobs, in order** (`alphaqchip --profile hpc slurm-generate experiment=<name>`,
+then `sbatch "$ALPHAQCHIP_RESULTS/slurm/<name>.sbatch"`):
+
+| step | experiment | resources | what it does |
+|---|---|---|---|
+| 0 | `layout_smoke_cpu` | 4 CPUs, 20 min | every stage with tiny budgets (environment check) |
+| 1 | `layout_pretrain_gpu` | 1 GPU, 4 h | encoder pre-training -> `$ALPHAQCHIP_SCRATCH/layout/cluster/encoder.pt` (optional) |
+| 2 | `layout_train_gpu` | 1 GPU, 24 h, resumable | PPO (`layout=cluster`: d = 3 and 5, 256 parallel episodes, 4,000 iterations), then evaluation against the baselines and verification by the full pipeline |
+| 2' | `layout_seeds_array` | 4 x 1 GPU | the same with 4 seeds (spread of the learned layouts) |
+| 3 | `layout_evaluate_circuit` | 1 GPU, 8 h | the trained policy with circuit-level QEC (`physics=circuit`) |
+
+Chain them with dependencies, e.g.
+`sbatch --dependency=afterok:<pretrain job id> .../layout_train_gpu.sbatch`.
+Step 2 uses the encoder from step 1 when it exists.
+
+**From the architecture search to the layout.** Run the search on CPU nodes
+first (e.g. `experiment=toy_search_array`, or
+`alphaqchip --profile hpc search search=toy_heterogeneous physics=circuit`).
+Then lay out its best designs on a GPU by adding
+`layout.search_run=$ALPHAQCHIP_RESULTS/runs/<search run> layout.search_top=5`
+to step 2 or 3 (`slurm.command` or a copy of the experiment). Add
+`layout.search_train=true` to also train on them. The designs are rebuilt
+exactly from their genomes.
+
+**Time limits and pre-emption.** Training checkpoints every 25 iterations to
+`$ALPHAQCHIP_SCRATCH/layout/<layout.name>/latest.pt`. SLURM sends `USR1` ten
+minutes before the limit (`--signal=USR1@600`); training then stops with a
+checkpoint and exits with code 4, and the job requeues itself
+(`scontrol requeue`) and continues with `layout.resume=auto`. A new job with
+the same `layout.name` also resumes. `ppo.iterations` is the total, so resumed
+runs stop at the same point. Start from scratch with another `layout.name`
+or by deleting the scratch directory.
+
+**Monitoring.** One line per iteration in the job log (netlist, mean and best
+cost, regular-lattice cost, KL, entropy, seconds);
+`$ALPHAQCHIP_SCRATCH/layout/<name>/metrics.jsonl` holds every iteration across
+restarts. The run directory (`$ALPHAQCHIP_RESULTS/runs/*-layout-train-*`) gets
+`report.md` (agent vs baselines per netlist, then the full-pipeline check),
+`layouts/<netlist>/<method>.json` (positions in metres, metrics),
+`plots/<netlist>.png`, `results.json`, `metrics.jsonl` and
+`checkpoints/policy.pt`.
+
+**Sizing.** GPU memory in updates is about `layout.ppo.max_forward_batch`
+(default 512 samples per forward/backward pass) times the activation memory
+per sample: 5 MB at d = 3 (68 x 68 canvas), 12 MB at d = 5 (104 x 104) and
+19 MB at d = 7 (128 x 128), measured from the saved tensors of the backward
+pass. That is about 3, 6 and 10 GB, plus under 2 GB of replayed observations
+with the `cluster` settings. If a GPU runs out of memory, lower
+`max_forward_batch`; `ppo.envs` mostly affects speed and gradient noise.
+On CPU-only nodes use `layout.device=cpu` (correct, much slower).
+
+**Reproducibility.** `layout.seed` (default: the global `seed`) fixes the
+policy initialisation and sampling; the checkpoint stores the random states.
+GPU kernels are not bitwise deterministic, so two runs with the same seed can
+differ slightly.
+
 ## Generating jobs
 
 ```bash
@@ -57,6 +129,7 @@ alphaqchip --profile hpc slurm-generate experiment=toy_demo_cpu       # 1 CPU jo
 alphaqchip --profile hpc slurm-generate experiment=toy_search_array   # CPU job array (10 seeds)
 alphaqchip --profile hpc slurm-generate experiment=nequip_fullerene   # 1 node, 1 GPU
 alphaqchip --profile hpc slurm-generate experiment=mace_multi_gpu_md  # 1 node, 4 GPUs (template)
+alphaqchip --profile hpc slurm-generate experiment=layout_train_gpu   # 1 GPU, resumable PPO (layout agent)
 sbatch "$ALPHAQCHIP_RESULTS/slurm/toy_search_array.sbatch"
 ```
 

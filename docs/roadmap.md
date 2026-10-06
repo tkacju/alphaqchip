@@ -81,6 +81,20 @@ quantity inherits the lowest fidelity of its inputs.
    SiC V_Si, molecular spins, endohedral fullerenes; sourced fabrication and
    cost data ⛔.
 
+10. 🟡 Layout agent (request 2026-10-06, AlphaChip, arXiv:2004.10746):
+   qubit netlist (rotated surface-code patch, checked against Stim); a
+   torch physics proxy that matches the pipeline formulas (couplings,
+   crosstalk with a TOY decoupling residual, decoherence, the design's
+   surface-code law); a batched placement environment; Edge-GNN encoder with
+   a convolutional policy; PPO with checkpoints, resume and requeue;
+   reward-prediction pre-training; baselines (regular and best affine
+   lattice, greedy, annealing, random); verification by the full pipeline;
+   SLURM jobs ✅ (`docs/layout_agent.md`). Next: frequency
+   crowding/addressability and control wiring in the reward; fabrication
+   placement errors; several patches with lattice-surgery seams; interface
+   sites of heterogeneous cells as separate nodes; co-design with the
+   architecture search (layout inside the NSGA-II loop) ⛔.
+
 ## Exact next step: NequIP for N + C60
 
 The existing data in `simulation/nequip/training_data` (parent project) must
@@ -179,10 +193,13 @@ barrier, and use the fragment guess for open-shell frames.
    impact energies; then implement `ImplantationSimulator` (ASE MD with the
    blended calculator) and label `CollisionResult` outcomes.
 
-## Hierarchical design agent (future)
+## Hierarchical design agent
 
 Interfaces exist (`agents/`): design levels 1–8, `LevelPolicy`,
-`RewardFunction`, `HierarchicalDesignEnvironment`, random baseline. Training an
-RL/tree-search policy is deliberately deferred until the reward signal (the
-evaluation pipeline) is at least partly non-toy; until then NSGA-II and pool
-MOBO are the search baselines.
+`RewardFunction`, `HierarchicalDesignEnvironment`, random baseline. Level 5
+(placement) has a trained agent, the layout agent (`alphaqchip.layout`,
+`docs/layout_agent.md`). Its reward is a fast physics proxy, so it can learn
+before the rest of the pipeline is non-toy; its layouts go back into the
+pipeline for verification. Learned policies for the other levels are deferred
+until the evaluation pipeline is at least partly non-toy; until then NSGA-II
+and pool MOBO search them.

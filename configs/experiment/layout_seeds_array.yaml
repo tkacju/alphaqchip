@@ -1,0 +1,18 @@
+# @package _global_
+# Layout agent: independent PPO runs with 4 seeds (one GPU each, job array), to
+# measure the spread of the learned layouts. Each task has its own checkpoint
+# directory ($ALPHAQCHIP_SCRATCH/layout/cluster-seed<i>) and requeues itself.
+experiment:
+  name: layout_seeds_array
+  description: Layout agent PPO over 4 seeds (GPU job array, resumable, TOY)
+  status: ready
+slurm:
+  job_name: aqc-layout-seeds
+  cpus_per_task: 8
+  mem: 64G
+  time: "24:00:00"
+  gpus_per_node: 1
+  array: "0-3"
+  extra_directives: ["--signal=USR1@600", "--requeue", "--open-mode=append"]
+  command:
+    - 'srun alphaqchip --profile hpc layout train layout=cluster layout.device=cuda layout.name=cluster-seed$SLURM_ARRAY_TASK_ID layout.seed=$((1000 + SLURM_ARRAY_TASK_ID)) layout.resume=auto || { rc=$?; if [ "$rc" -eq 4 ]; then scontrol requeue "$SLURM_JOB_ID"; fi; exit "$rc"; }'

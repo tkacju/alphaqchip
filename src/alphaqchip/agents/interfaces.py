@@ -8,8 +8,10 @@ and the reward is logical performance under cost, temperature, power and
 manufacturability constraints.
 
 This mirrors the decomposition idea of AlphaChip-style placement agents; this
-repository is not affiliated with DeepMind or AlphaChip. Only interfaces and a
-random baseline policy exist; training is out of scope for this phase.
+repository is not affiliated with DeepMind or AlphaChip. Level 5 (placement)
+has a trained agent of its own, the layout agent (:mod:`alphaqchip.layout`,
+PPO on a batched placement environment); for the other levels only these
+interfaces and a random baseline policy exist.
 """
 
 from __future__ import annotations

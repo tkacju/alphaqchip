@@ -1,0 +1,17 @@
+# @package _global_
+# Layout agent step 3: evaluate the trained policy with circuit-level error
+# correction (Stim + PyMatching, the qec extra): every netlist uses its own
+# calibrated surface-code law, and the verification re-calibrates each layout.
+experiment:
+  name: layout_evaluate_circuit
+  description: Trained layout policy vs baselines with circuit-level QEC (1 GPU, TOY)
+  status: ready
+slurm:
+  job_name: aqc-layout-eval
+  cpus_per_task: 8
+  mem: 32G
+  time: "08:00:00"
+  gpus_per_node: 1
+  command:
+    - 'python -c "import stim, pymatching, torch; print(\"stim\", stim.__version__, \"cuda\", torch.cuda.is_available())"'
+    - 'alphaqchip --profile hpc layout evaluate layout=cluster layout.device=cuda physics=circuit layout.policy=$ALPHAQCHIP_SCRATCH/layout/cluster'

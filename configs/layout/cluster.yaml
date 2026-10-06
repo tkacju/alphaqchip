@@ -1,0 +1,17 @@
+# GPU-cluster scale of the default layout run: more designs, d = 3 and 5 in
+# training, larger batches, physics randomisation, zero-shot d = 7.
+# Run order (docs/hpc.md "Layout agent"): pretrain -> train (resumable) -> evaluate.
+defaults:
+  - default
+  - _self_
+
+name: cluster
+description: Layout policy at cluster scale (d = 3, 5 training; zero-shot d = 7) (TOY)
+distances: [3, 5]
+eval_distances: [3, 5, 7]
+device: cuda
+checkpoint_every: 25
+ppo: {iterations: 4000, envs: 256, minibatches: 8, randomize_physics: 0.3}
+pretrain: {netlists: 16, placements: 1024, epochs: 40}
+baselines: {lattice_samples: 8192, lattice_rounds: 4, anneal_chains: 128, anneal_steps: 20000, random_samples: 256}
+evaluation: {samples: 512, finetune_iterations: 50, refine_steps: 10000}

@@ -1,0 +1,18 @@
+# @package _global_
+# Layout agent step 1 (optional, as in AlphaChip): supervised reward-prediction
+# pre-training of the encoder on labelled placements of the training designs and
+# randomised variants. Writes $ALPHAQCHIP_SCRATCH/layout/cluster/encoder.pt, which
+# layout_train_gpu picks up automatically.
+experiment:
+  name: layout_pretrain_gpu
+  description: Layout agent encoder pre-training (1 GPU, TOY)
+  status: ready
+slurm:
+  job_name: aqc-layout-pretrain
+  cpus_per_task: 8
+  mem: 32G
+  time: "04:00:00"
+  gpus_per_node: 1
+  command:
+    - 'python -c "import torch; assert torch.cuda.is_available(), \"no CUDA device\"; print(\"torch\", torch.__version__, torch.cuda.get_device_name(0))"'
+    - 'alphaqchip --profile hpc layout pretrain layout=cluster layout.device=cuda'

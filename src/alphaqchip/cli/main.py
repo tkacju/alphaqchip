@@ -9,6 +9,8 @@ Examples::
     alphaqchip --profile hpc search search=toy_room_temperature seed=7
     alphaqchip list architectures
     alphaqchip show-config architecture=sic/sic_vsi
+    alphaqchip layout baselines layout=anisotropic_sic
+    alphaqchip layout train layout=anisotropic_sic layout.device=mps
 
 Positional ``key=value`` arguments are Hydra overrides applied to
 ``configs/<profile>.yaml``.
@@ -190,6 +192,32 @@ def cmd_demo(args: argparse.Namespace) -> int:
     return cmd_search(args)
 
 
+def cmd_layout(args: argparse.Namespace) -> int:
+    from alphaqchip.workflows.layout import INTERRUPTED, run_layout
+
+    if not any(o.startswith("layout=") for o in args.overrides):
+        args.overrides = ["layout=default", *args.overrides]
+    cfg, raw = load_config(args.overrides, args.profile, args.config_dir)
+    assert cfg.layout is not None
+    run = RunContext(args, cfg, raw, f"layout-{args.action}", cfg.layout.name)
+    try:
+        outcome = run_layout(
+            args.action, cfg, profile=args.profile, config_dir=args.config_dir, store=run.store
+        )
+    except Exception as exc:
+        error = redact_environment(f"{type(exc).__name__}: {exc}")
+        run.finish(contains_toy=True, summary={}, error=error)
+        raise
+    print(outcome.report)
+    run.finish(
+        contains_toy=outcome.contains_toy, summary=outcome.summary, warnings=outcome.warnings
+    )
+    if run.store is not None:
+        print(f"\nrun directory: {run.store.path}")
+    # exit code 4: stopped by a signal with a checkpoint; resubmit with layout.resume=auto
+    return 4 if outcome.summary.get("status") == INTERRUPTED else 0
+
+
 def cmd_slurm_generate(args: argparse.Namespace) -> int:
     from alphaqchip.hpc.slurm import render_sbatch
 
@@ -230,6 +258,7 @@ def cmd_list(args: argparse.Namespace) -> int:
         "experiments": "experiment",
         "physics": "physics",
         "cost": "cost",
+        "layouts": "layout",
     }[what]
     for option in list_options(group, args.config_dir):
         print(option)
@@ -290,6 +319,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--scan-distances", default=None, help="comma-separated code distances, e.g. 3,5,7"
     )
     add("search", cmd_search, "run a search / comparison")
+    p_layout = sub.add_parser(
+        "layout", help="AlphaChip-style layout agent (needs the layout extra: torch)"
+    )
+    p_layout.add_argument(
+        "action", choices=["baselines", "pretrain", "train", "evaluate", "verify"]
+    )
+    p_layout.add_argument("overrides", nargs="*", help="Hydra overrides key=value")
+    p_layout.set_defaults(func=cmd_layout)
     add("demo", cmd_demo, "toy comparison of seed architectures with Pareto front")
     p_slurm = add("slurm-generate", cmd_slurm_generate, "render an sbatch script for an experiment")
     p_slurm.add_argument(
@@ -297,7 +334,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_list = add("list", cmd_list, "list available configs or builders", overrides=False)
     p_list.add_argument(
-        "what", choices=["architectures", "searches", "experiments", "physics", "cost", "builders"]
+        "what",
+        choices=[
+            "architectures",
+            "searches",
+            "experiments",
+            "physics",
+            "cost",
+            "layouts",
+            "builders",
+        ],
     )
     add("show-config", cmd_show_config, "print the composed configuration")
     add("info", cmd_info, "print environment / provenance snapshot", overrides=False)

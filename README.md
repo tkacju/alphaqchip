@@ -78,9 +78,16 @@ a design far above threshold.
 **AlphaChip-inspired principle.** Search over physical architectures using
 learned and simulated reward signals, decomposed into decision levels
 (material → unit cell → coupling/readout → topology → placement → control →
-QEC → manufacturing/cost). The interfaces for such a hierarchical agent exist
-(`alphaqchip.agents`); the agent itself is future work. *This repository is
-not affiliated with Google DeepMind or the AlphaChip project.*
+QEC → manufacturing/cost). Level 5 (placement) has a learned agent: the
+**layout agent** applies the method of Mirhoseini et al. (Chip Placement with
+Deep RL, arXiv:2004.10746) to qubit cells. It uses an Edge-GNN encoder, a
+convolutional placement policy, PPO on GPUs, encoder pre-training, and
+zero-shot transfer to larger codes and other designs. A physics reward covers
+couplings, crosstalk, decoherence and the design's surface-code law. Each
+layout is verified by the full pipeline, and SLURM jobs train it on a cluster
+(`docs/layout_agent.md`). The other levels are searched by NSGA-II / MOBO; the
+interfaces for a full hierarchical agent are in `alphaqchip.agents`. *This
+repository is not affiliated with Google DeepMind or the AlphaChip project.*
 
 ## Quick start (laptop, CPU only)
 
@@ -94,6 +101,10 @@ alphaqchip demo                                   # toy comparison + Pareto fron
 alphaqchip search search=toy_room_temperature     # constrained NSGA-II at 300 K
 alphaqchip slurm-generate experiment=nequip_fullerene
 make check                                        # ruff + mypy + pytest
+
+uv pip install --python .venv/bin/python -e ".[layout]"   # PyTorch (CPU / Apple GPU / CUDA)
+alphaqchip layout baselines layout=anisotropic_sic         # regular / best lattice / greedy / annealing
+alphaqchip layout train layout=anisotropic_sic             # PPO layout agent, then verification
 ```
 
 The base install (`pip install -e .`) needs only numpy, scipy, pydantic, pint,
@@ -108,6 +119,7 @@ networkx, PyYAML, Hydra/OmegaConf and pyarrow. Optional extras:
 | `atomistics` | ase | structures, collision set-up, dataset audits |
 | `nequip` / `mace` | NequIP / MACE (+torch) | ML interatomic potentials (GPU cluster) |
 | `gnn` | torch, torch-geometric | graph models of architectures |
+| `layout` | torch, matplotlib | the layout agent (CPU, Apple GPU or CUDA) |
 | `qchem` | pyscf | spin-Hamiltonian parameters (future) |
 | `cpu` | analysis+viz+spin+qec+atomistics | everything that runs on a laptop |
 
@@ -150,7 +162,9 @@ alphaqchip search search=toy_heterogeneous             # role assignments: homog
 alphaqchip search search=toy_heterogeneous search.workers=4   # same results, evaluated on 4 processes
 alphaqchip evaluate architecture=diamond/nv_literature physics=circuit   # circuit-level QEC (Stim + PyMatching)
 alphaqchip search search.target=logical_qubit          # isolated_qubit | logical_qubit | scalable_architecture
-alphaqchip list architectures | searches | experiments | builders
+alphaqchip layout train layout=default layout.device=mps   # layout agent over the seed designs (Apple GPU)
+alphaqchip --profile hpc slurm-generate experiment=layout_train_gpu   # the same on a cluster GPU, resumable
+alphaqchip list architectures | searches | experiments | layouts | builders
 alphaqchip show-config architecture=sic/sic_vsi
 ```
 
@@ -175,11 +189,13 @@ src/alphaqchip/
   databases/        OPTIMADE (Materials Project, COD, Alexandria, ...), MP API, PubChem, dataset catalog
   quantum_chemistry/ ORCA/PySCF spin-parameter interfaces
   graph/            networkx graphs, tiling, GNN features, optional PyG export
-  agents/           hierarchical design-agent interfaces (no RL yet)
+  layout/           AlphaChip-style layout agent: qubit netlist, torch physics proxy, placement env,
+                    Edge-GNN + conv policy, PPO + pre-training, baselines, pipeline verification
+  agents/           hierarchical design-agent interfaces
   workflows/ data/ hpc/ cli/   evaluate, search, active learning; run records; SLURM; CLI
-tests/              unit + integration (CPU only, ~15 s)
+tests/              unit + integration (CPU only, ~30 s)
 docs/               architecture, physics contracts, scalability, heterogeneous architectures, circuit-level QEC,
-                    data sources, candidate schema, databases, HPC, roadmap, spec review
+                    layout agent, data sources, candidate schema, databases, HPC, roadmap, spec review
 slurm/ scripts/ notebooks/ data/examples/
 ```
 
@@ -192,7 +208,9 @@ multi-objective metrics, Pareto analysis, demo) are implemented and tested.
 Phases 3–6 have working interfaces and selected implementations (ZBL,
 CollisionCondition set-up, Stim/PyMatching estimator, numpy spin Hamiltonian
 with QuTiP cross-check, SLURM generation, checkpointing); expensive simulators
-are not integrated yet. See `docs/roadmap.md`.
+are not integrated yet. The layout agent (placement level) trains on CPU,
+Apple GPU and CUDA and is ready for GPU-cluster runs (`docs/hpc.md`). See
+`docs/roadmap.md`.
 
 ## Development
 
