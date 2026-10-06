@@ -1,0 +1,192 @@
+# NV- centre in diamond at room temperature: PHYSICS VALUES FROM THE LITERATURE.
+# Each sourced value carries `source: experiment`, a reference and its
+# measurement conditions. The values come from different samples and groups:
+# this is an assembled best-available platform, not one device.
+# Still TOY (inherited from diamond/nv_like and marked there): manufacturing,
+# cost, scale-out, nuclear-spin coherence and drive, optical-pumping duration,
+# the spin-polarisation part of the initialisation error, the control error of
+# the NV-NV gate, the maximum operating temperature.
+# Values verified 2026-10-06 from the cited papers (abstract or full text).
+defaults:
+  - diamond/nv_like@_here_
+  - _self_
+
+name: "NV- in diamond, room temperature - literature physics values"
+description: >-
+  NV- electron spin as data qubit (natural 14N nucleus, natural-abundance 13C
+  host) with physics inputs from published room-temperature measurements:
+  T1, Hahn-echo T2 and T2*, zero-field splitting, g, 14N hyperfine, gate
+  fidelities, nuclear-assisted single-shot readout, NV-NV dipolar coupling and
+  the NV-/NV0 charge-state limit on optical initialisation.
+tags: [literature, room_temperature, diamond]
+params:
+  # 0.161 T: field of the room-temperature single-shot readout (Dreau 2013).
+  magnetic_field: "0.161 T exact"
+  defect:
+    memory_isotope: "14N"
+    creation_method: "native or implanted nitrogen; NV pairs at 25 nm by 15N+ implantation (Dolde 2013)"
+  electron:
+    g_iso:
+      value: 2.0030
+      std: 0.0002
+      uncertainty_source: "trace of g_par = 2.0029(2), g_perp = 2.0031(2)"
+      source: experiment
+      basis: ensemble
+      fidelity: 6
+      reference: "Felton et al., Phys. Rev. B 79, 075203 (2009), doi:10.1103/PhysRevB.79.075203"
+      notes: "EPR; isotropic part (g_par + 2 g_perp)/3 of the measured g tensor"
+    zfs_D:
+      value: 2872
+      unit: MHz
+      std: 2
+      source: experiment
+      basis: ensemble
+      fidelity: 6
+      reference: "Felton et al., Phys. Rev. B 79, 075203 (2009), doi:10.1103/PhysRevB.79.075203"
+      notes: "EPR, D_par = 3/2 D_z = 2.872(2) GHz"
+    coherence:
+      reference_temperature: "300 K exact"
+      T1:
+        value: 6.0
+        unit: ms
+        std: 0.3
+        uncertainty_source: "sample spread 5.5(1)-6.0(1) ms for [NV] 0.3-0.01 ppm; 2.9 ms at 16 ppm"
+        source: experiment
+        basis: ensemble
+        fidelity: 6
+        reference: "Jarmola et al., Phys. Rev. Lett. 108, 197601 (2012), arXiv:1112.5936"
+        notes: "300 K, B ~ 25 G, CVD sample S3 ([NV] 0.01 ppm); Raman-limited above room temperature. Implanted NV pairs showed 1.12(26) ms (Dolde 2013)."
+      T2_star:
+        value: 1.68
+        unit: us
+        std: 0.03
+        source: experiment
+        basis: single_system
+        fidelity: 6
+        reference: "Rong et al., Nat. Commun. 6, 8748 (2015), arXiv:1506.08627"
+        notes: "single NV, natural-abundance 13C, B = 513 G, room temperature (FID)"
+      T2_hahn:
+        value: 0.65
+        unit: ms
+        gsd: 1.5
+        uncertainty_source: "heuristic: best value reported for natural abundance; NV-to-NV spread not given"
+        source: experiment
+        basis: single_system
+        fidelity: 6
+        reference: "Mizuochi et al., Phys. Rev. B 80, 041201(R) (2009), arXiv:0811.4731"
+        notes: "single NV, 1.1 % 13C, ~20 C; 1.8 ms at 0.35 % 13C (same work; Balasubramanian et al., Nat. Mater. 8, 383 (2009): 1.8 ms at 0.3 %)"
+      T2_DD: null
+      bath:
+        element: C
+        mass_number: 13
+        reference_fraction: 0.011
+        bath_limited_fraction:
+          value: 0.94
+          low: 0.85
+          high: 1.0
+          source: derived
+          reference: "fit to Mizuochi et al. 2009: T2 = 0.65 ms at 1.1 % and 1.8 ms at 0.35 % 13C with exponent 1"
+          notes: "Gamma2(c) = Gamma2_ref [(1 - f) + f c/c_ref]; Mizuochi report T2 ~ 1/n"
+        exponent: 1.0
+        material: host
+  hyperfine:
+    value: 2.14
+    unit: MHz
+    std: 0.07
+    source: experiment
+    basis: ensemble
+    fidelity: 6
+    reference: "Felton et al., Phys. Rev. B 79, 075203 (2009), Table II"
+    notes: "14N A_par = -2.14(7) MHz at room temperature (secular part for B along the NV axis; A_perp = -2.70(7) MHz); the model uses |A|"
+  electron_drive:
+    mechanism: microwave
+    rabi_frequency:
+      value: 10
+      unit: MHz
+      std: 0.5
+      uncertainty_source: "heuristic: drive amplitude is a design choice; 10 MHz used in the cited gates"
+      source: experiment
+      basis: single_system
+      fidelity: 6
+      reference: "Rong et al., Nat. Commun. 6, 8748 (2015), arXiv:1506.08627"
+    control_error:
+      value: 4.8e-5
+      gsd: 2
+      uncertainty_source: "heuristic: one demonstration with composite pulses"
+      source: experiment
+      basis: single_system
+      fidelity: 6
+      reference: "Rong et al., Nat. Commun. 6, 8748 (2015), arXiv:1506.08627"
+      notes: "1 - average single-qubit gate fidelity 0.999952, room temperature, natural-abundance 13C"
+    demonstration: demonstrated_single
+  en_gate:
+    mechanism: hyperfine_selective_pulse
+    control_error:
+      value: 0.008
+      gsd: 1.5
+      uncertainty_source: "heuristic: one demonstration"
+      source: experiment
+      basis: single_system
+      fidelity: 6
+      reference: "Rong et al., Nat. Commun. 6, 8748 (2015), arXiv:1506.08627"
+      notes: "1 - two-qubit (electron-14N CNOT, 696 ns) gate fidelity 0.992; includes dephasing during the gate, so using it as control error is conservative"
+    demonstration: demonstrated_single
+  link:
+    mechanism: magnetic_dipolar
+    distance:
+      value: 25
+      unit: nm
+      std: 2
+      source: experiment
+      basis: single_system
+      fidelity: 6
+      reference: "Dolde et al., Nat. Phys. 9, 139 (2013), arXiv:1212.2804"
+      notes: "implanted NV pair, super-resolution distance"
+    strength:
+      value: 4.93
+      unit: kHz
+      std: 0.05
+      source: experiment
+      basis: single_system
+      fidelity: 6
+      reference: "Dolde et al., Nat. Phys. 9, 139 (2013), arXiv:1212.2804"
+      notes: "dipolar coupling constant (Delta m_S = 1); 19.72(20) kHz on double-quantum transitions. Entangled-state fidelity 0.67(4) at room temperature."
+    control_error: "2e-3 x/ 3"   # TOY (not sourced)
+    demonstration: demonstrated_single
+  initialization:
+    mechanism: optical_pumping
+    duration: "3 us x/ 1.5"      # TOY (not sourced)
+    error:
+      value: 0.37
+      low: 0.30
+      high: 0.45
+      source: toy
+      notes: >-
+        lower bound 0.30 from the NV-/NV0 charge-state equilibrium (~70 % NV-
+        under illumination; Waldherr et al., Phys. Rev. Lett. 106, 157601 (2011),
+        arXiv:1012.5017); the spin-polarisation part (up to ~0.15) is not sourced (toy)
+    demonstration: demonstrated_single
+  readout:
+    mechanism: nuclear_assisted_repetitive
+    single_shot: true
+    qnd: true
+    photon_counting: null
+    error:
+      value: 0.04
+      std: 0.012
+      source: experiment
+      basis: single_system
+      fidelity: 6
+      reference: "Dreau et al., Phys. Rev. Lett. 110, 060502 (2013), arXiv:1210.6195"
+      notes: "single-shot readout of a 13C nuclear spin, fidelity 96(1.2) %, B = 1610 G, ambient conditions; the electron state is mapped to the nucleus first"
+    duration:
+      value: 120
+      unit: ms
+      std: 10
+      uncertainty_source: "heuristic: integration window chosen in the experiment"
+      source: experiment
+      basis: single_system
+      fidelity: 6
+      reference: "Dreau et al., Phys. Rev. Lett. 110, 060502 (2013), arXiv:1210.6195"
+      notes: "~20,000 repetitions of a 300 ns readout per measurement"
+    demonstration: demonstrated_single

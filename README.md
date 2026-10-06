@@ -28,7 +28,9 @@ heterogeneous or both. See `docs/heterogeneous.md`.
 > EXPERIMENTAL DATA.** Seed values are synthetic placeholders, the built-in
 > evaluators are fidelity-F0 toy models, and the code propagates a `toy`
 > flag to every derived number, report and plot. Nothing here is a finding
-> about real hardware.
+> about real hardware. Sourced values are being added one platform at a time:
+> `diamond/nv_literature` is NV- with published room-temperature physics values
+> (`docs/data_sources.md`).
 
 ## The idea
 

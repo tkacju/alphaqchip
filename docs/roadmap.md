@@ -70,6 +70,11 @@ quantity inherits the lowest fidelity of its inputs.
    selectivity, always-on coupling to neighbouring cells), surface noise for
    near-surface defects, and photonic, superconducting and semiconductor cells
    in the role library ⛔.
+9. 🟡 Sourced data (`docs/data_sources.md`): NV- at room temperature with
+   published physics values (T1, T2, T2*, D, g, 14N hyperfine, gate
+   fidelities, single-shot readout, NV-NV coupling, charge state) ✅. Next:
+   SiC V_Si, molecular spins, endohedral fullerenes; sourced fabrication and
+   cost data ⛔.
 
 ## Exact next step: NequIP for N + C60
 
