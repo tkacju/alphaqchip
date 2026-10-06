@@ -117,6 +117,13 @@ All inputs are toy except `diamond/nv_literature`
   reset error at their design point (flagged). Scaling a saturated rate
   understates the improvement they need.
 
+**Search at circuit level.** The heterogeneous role search ran with
+`physics=circuit`: 2,490 designs on 8 workers in about 20 minutes.
+- Nearest to threshold: heterogeneous 1.5×, homogeneous 5.8×. The toy law
+  gave 3.5× and 10.2× (`docs/heterogeneous.md`).
+- The leading designs are dominated by measurement and reset errors, which
+  the code tolerates better than the toy weights assumed.
+
 ## Limitations
 
 - **Memory only:** rotated surface-code memory in the Z basis. No logical

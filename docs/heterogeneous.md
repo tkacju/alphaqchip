@@ -195,6 +195,35 @@ unbuildable proposals.
   design gains here only if a fast single-shot readout can be attached about
   1 nm from the processor.
 
+### At circuit level (TOY inputs, 2026-10-06, `physics=circuit`, 64 × 40 NSGA-II)
+
+The same search with the surface-code law calibrated per design by Stim +
+PyMatching (`docs/qec.md`) ran in about 20 minutes on 8 workers.
+
+- **Designs:** 2,490 distinct designs (145 homogeneous, 2,345 heterogeneous).
+- **Isolated qubit:** both classes are on the non-dominated set (33 / 44).
+- **Logical qubit and scalable architecture:** nothing feasible in either
+  class. Nearest to threshold: heterogeneous 1.5×
+  (`proc diamond | mem diamond.n | read molecule`), homogeneous 5.8×
+  (`sic only | mem sic.n`). The toy law gave 3.5× and 10.2×.
+- **Why the gap to threshold shrinks:** the leading designs' noise is
+  dominated by measurement and reset errors (about 0.12 and 0.11). The
+  surface code tolerates those much better than gate errors, so their
+  calibrated thresholds are 1.6-2.3 % in p_eff units instead of the toy 1 %.
+- **What does not change:** the heterogeneous designs gain by borrowing a
+  fast readout that is *hypothetical* in the toy seeds (molecular or
+  fullerene electrical readout). The SiC design's readout is saturated
+  (error 0.5), so it needs more than its 5.8× shows.
+
+The verdict is the same in both laws: the heterogeneous class is about 3-4×
+closer to threshold, conditional on a fast near-field readout partner.
+
+What it would take, simulated rather than inferred: halving the borrowed
+readout error and the reset error to 0.05 moves the leading design only from
+1.5× to 1.3× above threshold. Its cell-level measurement error stays around
+0.1 because the measurement path includes the interface swap, so the
+interface gate is the next bottleneck.
+
 ### Robustness of the verdict (TOY, 2026-10-05, 64 × 20 per scenario)
 
 `scripts/heterogeneous_sensitivity.py` reruns the search with one assumption
