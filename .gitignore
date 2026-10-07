@@ -41,3 +41,6 @@ data/examples/*.extxyz
 .DS_Store
 lightning_logs/
 outputs/
+
+# Local tooling
+.claude/

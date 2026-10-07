@@ -19,7 +19,7 @@ import glob
 import json
 import math
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -405,31 +405,58 @@ def run_campaign(
     report = render(cc, runs, stats, finalists, tasks, execute)
     toy = any(f.evaluation.contains_toy for f in finalists)
     summary = {
+        "campaign": cc.model_dump(mode="json"),
+        "executed": execute,
+        "contains_toy": toy,
         "runs": [str(r) for r in runs],
         "screen": stats,
         "finalists": [
             {
                 "label": f.label,
+                "candidate_name": f.row.get("candidate_name"),
                 "architecture": f.architecture,
                 "front": f.front,
                 "run": f.run,
                 "candidate_id": f.row.get("candidate_id"),
                 "metrics": f.metrics,
+                "score": asdict(score(f.dossier)),
+                "dossier": f"dossiers/{i:02d}.json",
             }
-            for f in finalists
+            for i, f in enumerate(finalists, start=1)
         ],
         "tasks": [
             {
                 "resolver": t.resolver.name,
+                "title": t.resolver.title,
+                "representation": t.resolver.representation.value,
                 "resource": t.resolver.resource.value,
                 "status": t.status,
+                "cost": t.resolver.cost,
+                "command": t.resolver.command,
+                "experiment": t.resolver.experiment,
                 "designs": t.designs,
                 "aspects": sorted(t.aspects),
+                "outcome": t.outcome,
             }
             for t in tasks
         ],
+        "data_needs": data_needs(finalists, tasks),
     }
     return CampaignOutcome(report, summary, toy, finalists, tasks)
+
+
+def data_needs(finalists: list[Finalist], tasks: list[Task]) -> list[dict[str, Any]]:
+    """Gaps only a measurement or a literature value can close, most common first."""
+    needs = {a for t in tasks if t.resolver.name == "measurement" for a in t.aspects}
+    counts: dict[str, dict[str, Any]] = {}
+    for f in finalists:
+        for g in gaps(f.dossier):
+            if g.aspect.id in needs:
+                entry = counts.setdefault(
+                    g.aspect.id, {"aspect": g.aspect.id, "title": g.aspect.title, "designs": 0}
+                )
+                entry["designs"] += 1
+    return sorted(counts.values(), key=lambda e: (-e["designs"], e["title"]))
 
 
 def _fmt(x: float | None, digits: int = 3) -> str:
@@ -515,16 +542,11 @@ def render(
             lines.append(f"**{t.resolver.title}**")
             lines += [f"- {label}: {text}" for label, text in t.outcome.items()]
             lines.append("")
-    needs = {a for t in tasks if t.resolver.name == "measurement" for a in t.aspects}
+    needs = data_needs(finalists, tasks)
     if needs:
         lines += ["## Data needs (measurement or literature)", ""]
-        counts: dict[str, int] = {}
-        for f in finalists:
-            for g in gaps(f.dossier):
-                if g.aspect.id in needs:
-                    counts[g.aspect.title] = counts.get(g.aspect.title, 0) + 1
-        for title, n in sorted(counts.items(), key=lambda kv: -kv[1]):
-            lines.append(f"- {title}: {n} of {len(finalists)} finalists")
+        for need in needs:
+            lines.append(f"- {need['title']}: {need['designs']} of {len(finalists)} finalists")
     if not executed:
         lines += ["", "(plan only: no resolver was run)"]
     return "\n".join(lines) + "\n"

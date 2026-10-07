@@ -114,6 +114,9 @@ for candidates already known to be infeasible.
   dossiers -> `planner` (gaps -> resolvers, each with a representation and a
   resource: CPU, GPU, HPC, accelerator, external / TSGP QPU, lab) -> local
   resolvers run, the rest listed with their commands -> report.
+* `ui` (`docs/ui.md`): a standard-library HTTP server on 127.0.0.1 with one static
+  page over campaign records (intake form -> CLI subprocess; workload-plan grid;
+  evidence and dossiers); token, Host and Origin checks, strict CSP.
 
 ## Performance
 

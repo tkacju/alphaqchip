@@ -24,7 +24,7 @@ from __future__ import annotations
 import math
 import re
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from enum import StrEnum
 from typing import Any
 
@@ -730,6 +730,28 @@ def score(results: Sequence[AspectResult]) -> Score:
         toy=sum(r.status is Status.TOY for r in crit),
         missing=sum(r.status is Status.MISSING for r in crit),
     )
+
+
+def to_dict(candidate: Any, results: Sequence[AspectResult]) -> dict[str, Any]:
+    """The dossier as data (``dossiers/NN.json`` of a campaign, read by the UI)."""
+    s = score(results)
+    return {
+        "name": candidate.name,
+        "score": {**asdict(s), "fraction": s.fraction, "end_to_end": s.end_to_end},
+        "aspects": [
+            {
+                "id": r.aspect.id,
+                "layer": r.aspect.layer,
+                "title": r.aspect.title,
+                "critical": r.aspect.critical,
+                "status": r.status.value,
+                "value": r.value,
+                "source": r.source,
+                "impact": r.aspect.impact,
+            }
+            for r in results
+        ],
+    }
 
 
 def render(candidate: Any, evaluation: Any, results: Sequence[AspectResult]) -> str:

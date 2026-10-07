@@ -116,6 +116,12 @@ quantity inherits the lowest fidelity of its inputs.
    pre-checks: validation in the main process caps the speed-up of `search.workers`
    at ~2x) ⛔.
 
+12. ✅ Lean UI (request 2026-10-07, `docs/ui.md`): `alphaqchip ui` serves campaign
+   intake, the workload plan as the TSGP representation x resource grid (job
+   scripts written, never submitted) and the evidence (finalists, dossiers, data
+   needs) on 127.0.0.1. Next, if a platform product follows: accounts, shared
+   runs, connectors and an object model (outputs/2026-10-07_quantum-palantir-scope.md).
+
 ## Exact next step: NequIP for N + C60
 
 The existing data in `simulation/nequip/training_data` (parent project) must
