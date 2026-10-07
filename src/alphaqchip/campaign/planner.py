@@ -78,7 +78,7 @@ class Resolver:
     resource: Resource
     cost: str
     local: bool  # can run in this process
-    available: Callable[[], bool] = _always
+    available: Callable[[], bool] = _always  # here (local) or on the backend (QPU)
     command: str = ""  # how to run it elsewhere (cluster)
 
     def handles(self, aspect_id: str) -> bool:
@@ -195,14 +195,15 @@ def _status(resolver: Resolver, cfg: CampaignConfig) -> str:
         return (
             "no backend" if not (cfg.resources.qpu and resolver.available()) else "to submit (QPU)"
         )
+    if resolver.resource is Resource.HPC and not resolver.local:
+        # a cluster job runs in the cluster's environment, not in this one
+        return "to submit (HPC)" if cfg.resources.hpc else "needs HPC"
     if not resolver.available():
         return "unavailable here"
     if resolver.local and cfg.escalate.run_local:
         return "run here"
     if resolver.resource is Resource.GPU:
         return "run here (GPU)" if gpu_available(cfg.resources.gpu) else "needs GPU"
-    if resolver.resource is Resource.HPC:
-        return "to submit (HPC)" if cfg.resources.hpc else "needs HPC"
     return "to run elsewhere"
 
 

@@ -40,7 +40,8 @@ def test_planner_routes_gaps_to_resources():
     assert "readout.error" in tasks["measurement"].aspects
     assert tasks["measurement"].resolver.resource is Resource.LAB
     dft = tasks["dft_hyperfine"]
-    assert dft.resolver.resource is Resource.HPC and dft.status in ("needs HPC", "unavailable here")
+    # a cluster job, whatever is installed here (CI has no PySCF)
+    assert dft.resolver.resource is Resource.HPC and dft.status == "needs HPC"
     qpu = tasks["qpu_chemistry"]  # the QPU route stays visible but never runs
     assert qpu.resolver.resource is Resource.TSGP_QPU and qpu.status == "no backend"
     assert "coh.bath" in (tasks.get("cce_bath") or tasks["measurement"]).aspects
@@ -51,8 +52,7 @@ def test_hpc_jobs_are_ready_to_submit_on_a_cluster():
     tasks = {
         t.resolver.name: t for t in plan([("d", _results({"spin.hyperfine": Status.TOY}))], cfg)
     }
-    if tasks["dft_hyperfine"].status != "unavailable here":  # PySCF installed
-        assert tasks["dft_hyperfine"].status == "to submit (HPC)"
+    assert tasks["dft_hyperfine"].status == "to submit (HPC)"
 
 
 def test_constrained_fronts_put_feasible_designs_first():
@@ -89,6 +89,20 @@ def test_platforms_of_a_design_come_from_its_roles():
         "var.interface.distance": 1.2,
     }
     assert _platforms(row) == {"fullerene_lit", "diamond_lit"}
+
+
+def test_cluster_jobs_do_not_depend_on_local_packages(monkeypatch):
+    import importlib.util
+
+    real = importlib.util.find_spec
+
+    def without_pyscf(name, *args, **kwargs):
+        return None if name == "pyscf" else real(name, *args, **kwargs)
+
+    monkeypatch.setattr(importlib.util, "find_spec", without_pyscf)
+    results = _results({"spin.hyperfine": Status.TOY})
+    tasks = {t.resolver.name: t for t in plan([("d", results)], CampaignConfig())}
+    assert tasks["dft_hyperfine"].status == "needs HPC"
 
 
 def test_every_critical_aspect_has_a_resolver():
