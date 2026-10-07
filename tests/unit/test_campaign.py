@@ -109,6 +109,9 @@ def test_campaign_configs_match_defaults():
         assert (
             cfg.campaign is not None and cfg.campaign.screen.search == "room_temperature_discovery"
         )
+    cfg, _ = load_config(["campaign=real_data"])
+    assert cfg.campaign is not None and cfg.campaign.screen.search == "room_temperature_real_data"
+    assert set(cfg.campaign.select.platforms) == {"diamond_lit", "fullerene_lit"}
 
 
 @pytest.mark.slow

@@ -1,7 +1,8 @@
 # Discovery campaign restricted to the platforms with sourced physics (NV- in diamond,
 # 15N@C60): the finalists' gaps are the real open questions of these platforms, not
-# placeholders of toy ones. Same screen as room_temperature (its runs can be reused:
-# campaign.screen.runs=[...]).
+# placeholders of toy ones. The screen searches these platforms only (a mixed screen
+# drifts to the optimistic toy placeholders); runs of other screens can be merged with
+# campaign.screen.runs=[...], the platform filter then keeps the sourced designs.
 defaults:
   - base
   - _self_
@@ -9,7 +10,7 @@ defaults:
 name: real_data
 description: Room-temperature discovery among real-data platforms only (NV-, 15N@C60)
 screen:
-  search: room_temperature_discovery
+  search: room_temperature_real_data
 select:
   top_k: 8
   per_class: 2

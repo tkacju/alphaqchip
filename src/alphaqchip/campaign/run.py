@@ -460,7 +460,8 @@ def render(
         f"- {stats['evaluated']} evaluations in {len(runs)} search run(s), "
         f"{stats['unique']} unique designs, {stats['feasible']} feasible "
         "(every hard constraint met at the median)",
-        f"- finalists: {sel.top_k} from {stats['candidates']} candidates{only}; {how}; "
+        f"- finalists: {len(finalists)} (at most {sel.top_k}) from {stats['candidates']} "
+        f"candidates{only}; {how}; "
         f"at most {sel.per_class} per role assignment",
         "",
         "## Finalists",

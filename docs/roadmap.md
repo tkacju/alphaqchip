@@ -106,7 +106,9 @@ quantity inherits the lowest fidelity of its inputs.
    physics), selects finalists from constrained Pareto fronts, escalates each by
    its dossier gaps through a workload planner (representation x resource, QPU
    slot included) and reports the data needs; SLURM array + campaign + DFT jobs;
-   hyperfine DFT with free-atom calibration ✅ (`docs/discovery.md`). Next: a
+   hyperfine DFT with free-atom calibration ✅ (`docs/discovery.md`). Next:
+   sourced near-surface NV data (depth, T2 vs depth) so NV-molecule hybrids can be
+   built (the placeholder NV depth of 20 nm rules them out), a
    surrogate pre-screen for 10^5-10^6 designs (GPU), DFT recipes for more spin
    centres (P@C60, V_Si), CCE presets for more hosts, re-ranking the screen with
    escalated results (multi-fidelity), automatic job submission behind an explicit

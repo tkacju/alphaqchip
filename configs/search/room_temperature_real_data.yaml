@@ -1,0 +1,44 @@
+# Discovery search at room temperature over the platforms with sourced physics only:
+# NV- in diamond and 15N@C60 in crystalline C60 (configs/architecture/heterogeneous/
+# discovery_library.yaml), in every role assignment, homogeneous and mixed. A mixed
+# screen with the toy platforms drifts to their optimistic placeholders (2026-10-07:
+# 7 of 2,972 designs used only sourced platforms), so a real-data campaign screens
+# this space instead (campaign=real_data). 64 x 20 = 1,280 evaluations per run.
+defaults:
+  - /common/targets@_here_
+  - _self_
+
+name: room_temperature_real_data
+description: NSGA-II over role assignments of the real-data platforms (NV-, 15N@C60), 300 K
+strategy: nsga2
+workers: 1
+scenario_temperature: 300
+population_size: 64
+generations: 20
+n_samples: 128
+mutation_rate: 0.3
+crossover_rate: 0.9
+keep_samples: false
+space:
+  family_switch_rate: 0.0
+  families:
+    - architecture: heterogeneous/discovery_library
+      variables:
+        - {kind: categorical, path: roles.memory, level: 2,
+           choices: [fullerene_lit.nuclear, fullerene_lit.electron, diamond_lit.nuclear, diamond_lit.electron]}
+        - {kind: categorical, path: roles.processor, level: 2, choices: [fullerene_lit, diamond_lit]}
+        - {kind: categorical, path: roles.readout, level: 3, choices: [fullerene_lit, diamond_lit]}
+        - {kind: categorical, path: roles.initialization, level: 3, choices: [fullerene_lit, diamond_lit]}
+        - {kind: categorical, path: roles.interconnect, level: 9, choices: [fullerene_lit, diamond_lit]}
+        - {kind: float, path: interface.distance, low: 0.5, high: 8.0, unit: nm, log: true, level: 5}
+        - {kind: float, path: platforms.fullerene_lit.link.distance, low: 1.0, high: 3.0, unit: nm, level: 5,
+           description: "C60 nearest-neighbour distance 1.0 nm (Materials Project mp-667273) is the minimum"}
+        - {kind: float, path: platforms.diamond_lit.link.distance, low: 5.0, high: 50.0, unit: nm, log: true, level: 5}
+        - {kind: categorical, path: chip.cells_per_tile, choices: [16, 64, 256, 1024], level: 9}
+        - {kind: categorical, path: chip.io_demultiplexing, choices: [1, 16, 256, 4096], level: 9,
+           description: "requirement exploration: internal lines per external I/O line (on-chip electronics)"}
+      seeds:
+        - {roles.memory: fullerene_lit.nuclear, roles.processor: fullerene_lit, roles.readout: fullerene_lit, roles.initialization: fullerene_lit, roles.interconnect: fullerene_lit}
+        - {roles.memory: fullerene_lit.electron, roles.processor: fullerene_lit, roles.readout: fullerene_lit, roles.initialization: fullerene_lit, roles.interconnect: fullerene_lit}
+        - {roles.memory: diamond_lit.nuclear, roles.processor: diamond_lit, roles.readout: diamond_lit, roles.initialization: diamond_lit, roles.interconnect: diamond_lit}
+        - {roles.memory: diamond_lit.electron, roles.processor: diamond_lit, roles.readout: diamond_lit, roles.initialization: diamond_lit, roles.interconnect: diamond_lit}

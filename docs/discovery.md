@@ -199,6 +199,16 @@ N@C60 value, 15.8 MHz (about 1.5 x the atom), is the validation target.
   mix):
   - 15N@C60 has a threshold scale of 0.070-0.076: every error rate must shrink ~13-14x;
   - NV- has 0.046-0.047: ~21-22x.
+- The real-data screen (`campaign=real_data`, search `room_temperature_real_data`)
+  ran 1,226 evaluations (336 unique designs, 55 s with dossiers and escalation). Its
+  finalists are all homogeneous:
+  - 15N@C60 has threshold scales 0.067-0.080 (errors must shrink ~12.5-15x);
+  - NV- has 0.044-0.051 (~20-23x).
+
+  No NV- + 15N@C60 hybrid could be built. The NV- sits 20 +- 10 nm below the surface
+  (a placeholder from `diamond/nv_like`), deeper than any dipolar interface allows
+  (<= 8 nm). Hybrids of these two platforms need sourced near-surface NV data (depth
+  <= ~5 nm, with its shorter T2): a data gap, not a computation.
 - In the mixed screen, the 12 finalists use toy platforms (dossier scores ~3 %):
   their placeholder values are optimistic, so they crowd out the sourced ones.
   Circuit threshold scales range from 0.027 to 0.20. Conclusions about real
