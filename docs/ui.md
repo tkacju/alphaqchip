@@ -11,16 +11,28 @@ laptop, a cluster and the UI all produce the same records.
 
 ## Views
 
-**TSGP Fabric** (the first view, `docs/fabric.md`) shows:
-- the architecture strip (packs, Workload IR, planner, runtime, backends, evidence);
-- the workload packs;
-- a workload with its parameters and mode (classical, hybrid, benchmark);
-- the execution plan, kernel by kernel: backend, fallback, measured estimates, quantum
-  routes with reasons, rationale;
-- the run result: acceptance, incidents, entities with evidence, kernels as executed,
-  the quantum path, hardware requirements, provenance;
-- recent runs, backend capabilities, deployment posture, the audit log and the
-  hardware-requirements registry.
+**TSGP Fabric** (the first view, `docs/fabric.md`) is built for analysts and decision
+makers. A header names the workload and shows trust badges from the live posture checks.
+Three tabs follow.
+
+- **Analysis**:
+  - a one-row scenario: users, log window, and compute (*Classical*, *+ Quantum test* or
+    *CPU vs GPU*), with one *Analyse* button and a one-line plan;
+  - a step tracker while the run executes;
+  - then the briefing: the number of incidents, one card per incident with ATT&CK chips
+    and a plain-language timeline, exercise scoring with an optional answer key, and
+    *Where it ran*;
+  - the execution plan, the steps as executed, the quantum path, the recognition
+    rules, the hardware requirements and provenance, in a drawer on request;
+  - *Print briefing*, which prints without the controls.
+- **Platform**:
+  - the architecture strip;
+  - the workload packs;
+  - the compute backends;
+  - the security posture;
+  - the audit log;
+  - the hardware-requirements registry.
+- **Run history**: every run; opening one shows its briefing with its scenario.
 
 **Kernel benchmarks** (`docs/engine.md`) shows the resource strip of this machine, a
 catalogue of single kernels (processor design, compute), a request form, the decision

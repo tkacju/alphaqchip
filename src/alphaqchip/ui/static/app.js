@@ -34,8 +34,24 @@ async function api(path, { method = "GET", body } = {}) {
   } catch (_) {
     data = null;
   }
+  if (res.status === 403 && data && data.error === "missing or wrong token") staleSession();
   if (!res.ok) throw new Error((data && data.error) || `${res.status} ${res.statusText}`);
   return data;
+}
+
+function staleSession() {
+  // the server issues a new session token on every start: an open page from before a
+  // restart can no longer act, so say so once, with the way out
+  if (document.getElementById("stale-session")) return;
+  document.body.prepend(
+    h(
+      "div",
+      { class: "banner error stale", id: "stale-session", role: "alert" },
+      h("strong", {}, "The UI server was restarted."),
+      h("span", {}, "This page belongs to the previous session."),
+      h("button", { class: "btn small", type: "button", onclick: () => location.reload() }, "Reload the page"),
+    ),
+  );
 }
 
 function h(tag, attrs, ...children) {
@@ -198,9 +214,13 @@ const drawer = document.getElementById("drawer");
 const drawerBackdrop = document.getElementById("drawer-backdrop");
 const modal = document.getElementById("modal");
 
+function present(content) {
+  return content.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false);
+}
+
 function openDrawer(title, ...content) {
   document.getElementById("drawer-title").textContent = title;
-  document.getElementById("drawer-body").replaceChildren(...content.flat());
+  document.getElementById("drawer-body").replaceChildren(...present(content));
   drawer.hidden = false;
   drawerBackdrop.hidden = false;
   drawer.setAttribute("aria-hidden", "false");
@@ -208,10 +228,11 @@ function openDrawer(title, ...content) {
 }
 
 function setDrawerBody(...content) {
-  document.getElementById("drawer-body").replaceChildren(...content.flat());
+  document.getElementById("drawer-body").replaceChildren(...present(content));
 }
 
 function closeDrawer() {
+  drawer.classList.remove("wide");
   drawer.hidden = true;
   drawerBackdrop.hidden = true;
   drawer.setAttribute("aria-hidden", "true");
@@ -219,7 +240,7 @@ function closeDrawer() {
 
 function openModal(title, ...content) {
   document.getElementById("modal-title").textContent = title;
-  document.getElementById("modal-body").replaceChildren(...content.flat());
+  document.getElementById("modal-body").replaceChildren(...present(content));
   modal.hidden = false;
   document.getElementById("modal-close").focus();
 }
@@ -1800,22 +1821,68 @@ async function renderEngine(id) {
 }
 
 /* ------------------------------------------------------------------ TSGP Fabric */
+/* Analyst view first (what happened, how sure, where it ran); everything technical on
+   demand in a drawer; platform and history on their own tabs. */
 const MODE_COPY = {
-  classical: ["Classical", "Every kernel on its measured-fastest classical backend. Quantum routes are listed and ruled out with their reasons."],
-  hybrid: ["Hybrid", "The quantum-candidate kernel also runs through the provider interface (local emulator) next to the classical baseline. Its result is adopted only if it passes the acceptance test."],
-  benchmark: ["Benchmark", "Kernels with a GPU implementation also run on every other available classical backend; the record shows how far the results agree (strategy exit P0)."],
+  classical: ["Classical", "Every step on this machine's fastest processor, measured before the run. Recommended."],
+  hybrid: ["+ Quantum test", "Also runs the incident-grouping step as an emulated quantum algorithm next to the classical method, and keeps it only if it does better."],
+  benchmark: ["CPU vs GPU", "Also runs the GPU-capable steps on the other processor and checks that both give the same answer."],
 };
-
+const SIZES = [[200, "200"], [800, "800"], [2000, "2,000"]];
+const WINDOWS = [[12, "12 h"], [24, "24 h"], [72, "72 h"]];
+const STEP_NAME = {
+  ingest: "Read logs",
+  entities: "Resolve identities",
+  features: "Profile behaviour",
+  anomaly: "Score anomalies",
+  graph: "Correlate entities",
+  partition: "Group into incidents",
+};
 const BACKEND_LABEL = { cpu: "CPU", gpu: "GPU", "qpu.emulator": "QPU emulator", "qpu.classiq": "Classiq", "qpu.tsgp": "TSGP QPU" };
+const KIND_PLURAL = { user: "accounts", host: "hosts", ip: "external addresses" };
+const POSTURE_SHORT = {
+  "On-prem / local execution; cloud optional": "Runs on this machine",
+  "No mandatory external telemetry; outbound access auditable": "No outbound network",
+  "Offline / local models for AI components": "Local AI models",
+  "Data lineage and result provenance through every stage": "Every result traceable",
+  "Immutable audit logs": "Audit log",
+};
 const VERDICT = { accepted: ["ok", "Accepted"], "not accepted": ["bad", "Not accepted"] };
 const POSTURE = { met: ["ok", "met"], partial: ["warn", "partial"], "not yet": ["idle", "not yet"], broken: ["bad", "broken"] };
 const AUDIT_HIDDEN = new Set(["seq", "ts", "event", "run", "prev", "hash"]);
 const OPS = { ">=": "≥", "<=": "≤" };
+const FABRIC_TABS = [["analysis", "Analysis"], ["platform", "Platform"], ["history", "Run history"]];
 
-const fabric = { catalog: null, workload: null, params: {}, mode: "classical", plan: null, planning: false, planSeq: 0, planTimer: null, error: "", run: null, runPoll: null, recent: [], audit: null, requirements: [] };
+const fabric = {
+  catalog: null,
+  workload: null,
+  tab: "analysis",
+  params: {},
+  mode: "classical",
+  plan: null,
+  planning: false,
+  planSeq: 0,
+  planTimer: null,
+  error: "",
+  run: null,
+  runPoll: null,
+  latestChecked: false,
+  answers: false,
+  recent: [],
+  audit: null,
+  requirements: [],
+};
 
 function backendLabel(id) {
   return BACKEND_LABEL[id] || id;
+}
+
+function capitalize(text) {
+  return text ? text.charAt(0).toUpperCase() + text.slice(1) : "";
+}
+
+function fmtInt(x) {
+  return Number.isFinite(x) ? Math.round(x).toLocaleString("en-US") : "—";
 }
 
 function percent(x) {
@@ -1824,6 +1891,12 @@ function percent(x) {
 
 function short(text, n = 12) {
   return text ? `${String(text).slice(0, n)}…` : "—";
+}
+
+function clock(hour, hours) {
+  if (hour === null || hour === undefined) return "—";
+  const hh = `${String(hour % 24).padStart(2, "0")}:00`;
+  return hours > 24 ? `Day ${Math.floor(hour / 24) + 1} · ${hh}` : hh;
 }
 
 function selectedWorkload() {
@@ -1850,110 +1923,141 @@ function table(head, rows, cls = "") {
   );
 }
 
-function fabricStrip(cat) {
-  const available = cat.capabilities.filter((c) => c.available).length;
-  const active = cat.packs.filter((p) => p.status === "active").map((p) => p.title.split(" / ")[0]);
-  const arrow = () => h("div", { class: "flow-arrow" }, "→");
-  return h(
-    "div",
-    { class: "flow", "aria-label": "TSGP Fabric architecture" },
-    flowStep("Workload packs", active.join(" · "), "adapters and templates over one platform"),
-    arrow(),
-    flowStep("Workload IR", "kernels + criteria", "objective, inputs, targets, security constraints"),
-    arrow(),
-    flowStep("Planner v0", "classical first", "measured estimates; may decide not to use quantum"),
-    arrow(),
-    flowStep("Runtime", "fallback · compare", "provider calls: estimate, compile, execute, result"),
-    arrow(),
-    flowStep("Backends", `${available} of ${cat.capabilities.length} available`, "CPU · GPU · HPC · QPU · accelerator"),
-    arrow(),
-    flowStep("Evidence", `${fmt(cat.audit.entries)} audit entries`, `${fmt(cat.requirements)} hardware-requirement rows · provenance per run`),
-  );
+function wideDrawer(title, ...content) {
+  drawer.classList.add("wide");
+  openDrawer(title, ...content);
 }
 
-function packsView(cat) {
+/* ---------------------------------------------------------------- hero and tabs */
+function fabricHero(cat, w) {
+  const count = (status) => cat.posture.filter((p) => p.status === status).length;
+  const badges = cat.posture
+    .filter((p) => POSTURE_SHORT[p.requirement])
+    .map((p) => {
+      const audit = p.requirement === "Immutable audit logs";
+      const ok = audit ? p.status !== "broken" : p.status === "met";
+      const label = audit ? (ok ? "Audit log verified" : "Audit log broken") : POSTURE_SHORT[p.requirement];
+      return h("span", { class: `trust${ok ? "" : " bad"}`, title: p.evidence }, h("span", { class: "tick", "aria-hidden": "true" }, ok ? "✓" : "!"), label);
+    });
+  const pack = cat.packs.find((p) => p.id === w.pack);
   return h(
     "div",
-    { class: "packs" },
-    cat.packs.map((p) =>
-      h(
-        "div",
-        { class: `pack${p.status === "planned" ? " planned" : ""}` },
-        h("div", { class: "pack-head" }, h("strong", {}, p.title), pill(p.status, p.status === "active" ? "ok" : "idle")),
-        h("span", { class: "hint" }, p.role),
-        h("dl", { class: "kv compact" }, h("dt", {}, "classical"), h("dd", {}, p.classical), h("dt", {}, "quantum"), h("dd", {}, p.quantum)),
-        p.workloads.map((id) => {
-          const w = cat.workloads.find((x) => x.id === id);
-          return w
-            ? h(
-                "a",
-                { class: `usecase compact${fabric.workload === id ? " selected" : ""}`, href: `#/fabric/${id}` },
-                h("span", { class: "usecase-title" }, w.title),
-              )
-            : null;
-        }),
-        p.link ? h("a", { class: "usecase compact", href: p.link }, h("span", { class: "usecase-title" }, p.link_title)) : null,
-      ),
+    { class: "hero" },
+    h(
+      "div",
+      {},
+      h("div", { class: "overline" }, `TSGP Fabric · ${pack ? pack.title : w.pack} pack`),
+      h("h1", {}, w.title),
+      h("p", { class: "lede" }, `${w.objective} Everything runs on this machine.`),
     ),
     h(
       "div",
-      { class: "pack" },
-      h("div", { class: "pack-head" }, h("strong", {}, "Kernel benchmarks"), pill("harness", "info")),
-      h("span", { class: "hint" }, "single kernels, each routed to CPU, GPU or QPU"),
-      cat.kernel_benchmarks.map((u) => h("a", { class: "usecase compact", href: `#/engine/${u.id}` }, h("span", { class: "usecase-title" }, u.title))),
+      { class: "trust-row" },
+      badges,
+      h("a", { class: "trust link", href: "#/fabric/platform" }, `Security posture: ${count("met")} met · ${count("partial")} partial · ${count("not yet")} not yet`),
     ),
   );
 }
 
-function workloadCard(w) {
+function fabricTabs() {
+  return h(
+    "nav",
+    { class: "subtabs", "aria-label": "TSGP Fabric views" },
+    FABRIC_TABS.map(([id, label]) =>
+      h("a", { href: id === "analysis" ? "#/fabric" : `#/fabric/${id}`, class: fabric.tab === id ? "active" : null, "aria-current": fabric.tab === id ? "page" : null }, label),
+    ),
+  );
+}
+
+/* ---------------------------------------------------------------- scenario and plan */
+function choice(label, options, current, onPick) {
   return h(
     "div",
-    { class: "card stack" },
-    h("div", { class: "stack", style: "gap:4px" }, h("h2", {}, w.title), h("p", { class: "hint" }, w.objective)),
+    { class: "field" },
+    h("span", { class: "label" }, label),
     h(
-      "dl",
-      { class: "kv compact wide" },
-      h("dt", {}, "inputs"),
-      h("dd", {}, h("ul", { class: "plain" }, w.inputs.map((x) => h("li", {}, x)))),
-      Object.entries(w.targets).map(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]),
-      Object.entries(w.security).map(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]),
+      "div",
+      { class: "segmented", role: "group", "aria-label": label },
+      options.map(([value, text]) =>
+        h("button", { type: "button", class: current === value ? "on" : "", "aria-pressed": String(current === value), onclick: () => onPick(value) }, text),
+      ),
     ),
-    h("div", { class: "fields two" }, w.params.map((p) => paramField(p, fabric.params[p.name] ?? p.default, setFabricParam, "f"))),
-    h("div", { id: "fabric-mode", class: "stack", style: "gap:8px" }),
   );
 }
 
-function renderMode() {
-  const holder = document.getElementById("fabric-mode");
+function renderScenario() {
+  const holder = document.getElementById("fabric-scenario");
   if (!holder) return;
+  const p = fabric.params;
   holder.replaceChildren(
-    h("h3", {}, "Mode"),
     h(
       "div",
-      { class: "segmented", role: "group", "aria-label": "Run mode" },
-      Object.entries(MODE_COPY).map(([mode, [label]]) =>
-        h(
-          "button",
-          { type: "button", class: fabric.mode === mode ? "on" : "", "aria-pressed": String(fabric.mode === mode), onclick: () => setMode(mode) },
-          label,
-        ),
-      ),
+      { class: "scenario-grid" },
+      choice("Users", SIZES, p.users, (v) => setFabricParam("users", v)),
+      choice("Log window", WINDOWS, p.hours, (v) => setFabricParam("hours", v)),
+      choice("Compute", Object.entries(MODE_COPY).map(([m, [label]]) => [m, label]), fabric.mode, setMode),
+      h("div", { class: "cta", id: "fabric-cta" }),
     ),
-    h("p", { class: "hint" }, MODE_COPY[fabric.mode][1]),
+    h("div", { id: "fabric-plan-line", class: "plan-line" }),
+  );
+  renderCta();
+  renderPlanLine();
+}
+
+function renderCta() {
+  const holder = document.getElementById("fabric-cta");
+  if (!holder) return;
+  const busy = fabric.run?.status === "running";
+  holder.replaceChildren(
+    h(
+      "button",
+      { class: "btn primary big", type: "button", disabled: busy || !fabric.plan || fabric.planning, onclick: startFabricRun },
+      busy ? "Analysing…" : `Analyse ${fabric.params.hours} h of logs`,
+    ),
+  );
+}
+
+function renderPlanLine() {
+  const holder = document.getElementById("fabric-plan-line");
+  if (!holder) return;
+  const d = fabric.plan;
+  if (fabric.error) {
+    holder.replaceChildren(errorBanner(fabric.error));
+    return;
+  }
+  if (!d) {
+    holder.replaceChildren(h("span", { class: "loading" }, fabric.planning ? "Measuring this machine and planning…" : ""));
+    return;
+  }
+  const used = [...new Set(d.kernels.map((k) => backendLabel(k.selected)))];
+  const quantum =
+    d.mode === "hybrid"
+      ? "quantum: emulated next to the classical method, kept only if better"
+      : "quantum: not used (no quantum route has passed a test against the classical method)";
+  holder.replaceChildren(
+    h("span", {}, MODE_COPY[d.mode][1]),
+    h("span", { class: "plan-facts" }, `Plan: ${d.kernels.length} steps on the ${used.join(" + ")} · ${quantum}`),
+    h(
+      "span",
+      { class: "row", style: "gap:14px" },
+      h("button", { class: "linkish", type: "button", onclick: openPlanDrawer }, "See the plan"),
+      h("button", { class: "linkish", type: "button", onclick: openSettingsDrawer }, "Advanced settings"),
+    ),
   );
 }
 
 function setMode(mode) {
   if (fabric.mode === mode) return;
   fabric.mode = mode;
-  renderMode();
+  renderScenario();
   planNow();
 }
 
 function setFabricParam(name, value) {
   fabric.params[name] = value;
+  renderScenario();
   clearTimeout(fabric.planTimer);
-  fabric.planTimer = setTimeout(planNow, 450);
+  fabric.planTimer = setTimeout(planNow, 350);
 }
 
 async function planNow() {
@@ -1961,7 +2065,8 @@ async function planNow() {
   if (!w) return;
   const seq = ++fabric.planSeq;
   fabric.planning = true;
-  renderPlanArea();
+  renderCta();
+  renderPlanLine();
   let planned = null;
   let error = "";
   try {
@@ -1973,7 +2078,8 @@ async function planNow() {
   fabric.plan = planned;
   fabric.error = error;
   fabric.planning = false;
-  renderPlanArea();
+  renderCta();
+  renderPlanLine();
 }
 
 function quantumCell(k) {
@@ -1981,9 +2087,7 @@ function quantumCell(k) {
   if (!quantum.length) return h("span", { class: "muted" }, "—");
   return [
     h("span", { class: "chip" }, "quantum candidate"),
-    quantum.map((r) =>
-      h("span", { class: "sub", title: r.reason }, `${r.method.replace(/^QAOA via /, "")}: ${r.emulates ? "emulation, demo only" : r.status}`),
-    ),
+    quantum.map((r) => h("span", { class: "sub", title: r.reason }, `${r.method.replace(/^QAOA via /, "")}: ${r.emulates ? "emulation, demo only" : r.status}`)),
     h("span", { class: "sub" }, k.quantum_path ? pill("runs next to the baseline", "info") : pill("not used", "idle")),
   ];
 }
@@ -1995,7 +2099,7 @@ function planTable(d) {
       "tr",
       {},
       h("td", { class: "num" }, i + 1),
-      h("td", {}, h("span", { class: "res" }, k.title), h("span", { class: "sub" }, k.representation)),
+      h("td", {}, h("span", { class: "res" }, STEP_NAME[k.kernel] || k.title), h("span", { class: "sub" }, `${k.title} · ${k.representation}`)),
       h(
         "td",
         {},
@@ -2020,44 +2124,53 @@ function planTable(d) {
       h("td", { class: "why" }, k.rationale),
     );
   });
-  return table([["#", true], ["Kernel"], ["Backend"], ["Estimates"], ["Quantum"], ["Why"]], rows);
+  return table([["#", true], ["Step"], ["Backend"], ["Estimates"], ["Quantum"], ["Why"]], rows);
 }
 
-function renderPlanArea() {
-  const area = document.getElementById("fabric-plan");
-  if (!area) return;
+function openPlanDrawer() {
   const d = fabric.plan;
-  const busy = fabric.run?.status === "running";
-  const modeName = d ? MODE_COPY[d.mode][0].toLowerCase() : "";
-  area.replaceChildren(
+  if (!d) return;
+  wideDrawer(
+    "Execution plan",
+    h(
+      "p",
+      { class: "hint" },
+      "Planner v0: deterministic and classical first. Each step goes to the processor measured fastest on this machine; quantum routes need a passed test against the classical method before they are used.",
+    ),
+    planTable(d),
+    h("p", { class: "hint" }, `Recorded with every run: ${d.evidence_required.join(", ")}.`),
+  );
+}
+
+function openSettingsDrawer() {
+  const w = selectedWorkload();
+  if (!w) return;
+  openDrawer(
+    "Advanced settings",
+    h("p", { class: "hint" }, "The exercise data are synthetic and seeded: the same settings give the same logs and the same result."),
+    h("div", { class: "fields two" }, w.params.map((p) => paramField(p, fabric.params[p.name] ?? p.default, setFabricParam, "f"))),
     h(
       "div",
-      { class: "card stack" },
+      { class: "row" },
       h(
-        "div",
-        { class: "card-head" },
-        h("h2", {}, "Execution plan"),
-        h("span", { class: "hint" }, fabric.planning ? "planning…" : d ? `${modeName} mode · planned ${when(d.created)}` : ""),
+        "button",
+        {
+          class: "btn",
+          type: "button",
+          onclick: () => {
+            fabric.params = Object.fromEntries(w.params.map((p) => [p.name, p.default]));
+            renderScenario();
+            planNow();
+            openSettingsDrawer();
+          },
+        },
+        "Reset to defaults",
       ),
-      fabric.error ? errorBanner(fabric.error) : null,
-      !d && fabric.planning ? h("p", { class: "loading" }, "Measuring this machine and planning…") : null,
-      d ? planTable(d) : null,
-      d
-        ? h(
-            "div",
-            { class: "row" },
-            h(
-              "button",
-              { class: "btn primary", type: "button", disabled: busy || fabric.planning, onclick: startFabricRun },
-              busy ? "Running…" : `Run the ${modeName} plan`,
-            ),
-            h("span", { class: "hint" }, `Recorded with every run: ${d.evidence_required.join(", ")}.`),
-          )
-        : null,
     ),
   );
 }
 
+/* ---------------------------------------------------------------- runs */
 async function startFabricRun() {
   const w = selectedWorkload();
   if (!w) return;
@@ -2067,9 +2180,8 @@ async function startFabricRun() {
     toast(e.message);
     return;
   }
-  renderPlanArea();
+  renderCta();
   renderResult();
-  document.getElementById("fabric-result")?.scrollIntoView({ behavior: "smooth", block: "start" });
   pollFabricRun();
 }
 
@@ -2084,101 +2196,351 @@ function pollFabricRun() {
     }
     if (fabric.run.status !== "running") {
       clearInterval(fabric.runPoll);
-      renderPlanArea();
-      refreshEvidence();
+      renderCta();
+      document.getElementById("fabric-result")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     renderResult();
-  }, 600);
+  }, 400);
+}
+
+function adoptRun(run) {
+  // what is on screen is what produced the result: the scenario follows the run shown
+  fabric.run = run;
+  if (run.plan?.params) fabric.params = { ...run.plan.params };
+  if (run.mode) fabric.mode = run.mode;
 }
 
 async function openFabricRun(id) {
   try {
-    fabric.run = await api(`/api/fabric/runs/${id}`);
+    adoptRun(await api(`/api/fabric/runs/${id}`));
   } catch (e) {
     toast(e.message);
     return;
   }
-  renderResult();
-  document.getElementById("fabric-result")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  pollFabricRun();
+  fabric.plan = null;
+  location.hash = "#/fabric";
 }
 
-function acceptanceView(r) {
+async function loadLatestRun() {
+  fabric.latestChecked = true;
+  try {
+    const recent = await api("/api/fabric/runs");
+    const latest = recent.find((r) => r.status === "finished" && r.workload === fabric.workload);
+    if (!latest) return;
+    const run = await api(`/api/fabric/runs/${latest.id}`);
+    if (!run.result?.report?.summary || fabric.run) return; // older records: run again for the briefing view
+    adoptRun(run);
+  } catch (_) {
+    return;
+  }
+  renderScenario();
+  planNow();
+  renderResult();
+}
+
+/* ---------------------------------------------------------------- the briefing */
+function renderResult() {
+  const holder = document.getElementById("fabric-result-holder");
+  if (holder) holder.replaceChildren(...briefingView());
+}
+
+function briefingView() {
+  const run = fabric.run;
+  if (!run) {
+    return [
+      h(
+        "section",
+        { class: "card empty-state" },
+        h("h2", {}, "No analysis yet"),
+        h("p", { class: "hint" }, "Pick the scenario above and press Analyse. A run takes a few seconds on this machine."),
+      ),
+    ];
+  }
+  if (run.status === "running") return [progressCard(run)];
+  if (run.status === "failed") return [h("section", { class: "card", id: "fabric-result" }, errorBanner(run.error || "the run failed"))];
+  if (!run.result?.report?.summary) {
+    return [h("section", { class: "card empty-state", id: "fabric-result" }, h("p", {}, "This run was recorded by an earlier version of the pack. Run the analysis again for the briefing view."))];
+  }
+  return [verdictCard(run), incidentsGrid(run), h("div", { class: "grid-2" }, scoringCard(run), computeCard(run))];
+}
+
+function progressCard(run) {
+  const kernels = run.plan?.kernels || [];
+  const current = (run.progress || "").split(":")[0];
+  const at = kernels.findIndex((k) => k.kernel === current);
   return h(
-    "div",
-    { class: "headline" },
-    (r.acceptance || []).map((a) => {
-      const [cls, label] = a.passed === true ? ["ok", "pass"] : a.passed === false ? ["bad", "fail"] : ["idle", "no value"];
-      const unit = a.unit ? ` ${a.unit}` : "";
-      return h(
-        "div",
-        { class: `stat ${cls === "ok" ? "pass" : "fail"}` },
-        h("div", { class: "stat-value small-value" }, a.metric.endsWith("seconds") ? fmtSeconds(a.value) : fmt(a.value)),
-        h("div", { class: "stat-label" }, a.name),
-        h("div", { class: "row", style: "gap:6px;margin-top:4px" }, pill(label, cls), h("span", { class: "hint" }, `target ${OPS[a.op] || a.op} ${fmt(a.threshold)}${unit}`)),
-      );
-    }),
+    "section",
+    { class: "card stack", id: "fabric-result", "aria-live": "polite" },
+    h("h2", {}, "Analysing…"),
+    h(
+      "ol",
+      { class: "steps" },
+      kernels.map((k, i) =>
+        h(
+          "li",
+          { class: i < at ? "done" : i === at ? "now" : "" },
+          h("span", { class: "dot", "aria-hidden": "true" }),
+          h("span", { class: "step-name" }, STEP_NAME[k.kernel] || k.title),
+          h("span", { class: "sub" }, i < at ? "done" : i === at ? `on the ${backendLabel(k.selected)}` : "waiting"),
+        ),
+      ),
+    ),
   );
 }
 
-function incidentsView(report) {
-  const techniques = Object.entries(report.techniques || {});
+function verdictCard(run) {
+  const r = run.result;
+  const report = r.report;
+  const s = report.summary;
+  const incidents = report.incidents || [];
+  const flagged = (report["suspicious entities"] || []).length;
+  const found = (report["recognised techniques"] || []).length;
+  const checks = r.acceptance || [];
+  const passed = checks.filter((a) => a.passed === true).length;
+  const used = [...new Set((r.kernels || []).map((k) => backendLabel(k.backend)))];
   return h(
-    "div",
-    { class: "stack", style: "gap:10px" },
-    h("h3", {}, "Incidents"),
+    "section",
+    { class: "card verdict", id: "fabric-result" },
     h(
       "div",
-      { class: "grid-2" },
-      (report.incidents || []).map((c, i) => {
-        const match = c["matches (synthetic truth)"];
-        return h(
-          "div",
-          { class: "incident" },
-          h(
-            "div",
-            { class: "pack-head" },
-            h("strong", {}, `Incident ${i + 1}`),
-            h("span", { class: "hint" }, `${c.entities.length} entities · ${match === "none" ? "matches no campaign" : `matches campaign ${match}`} (synthetic truth)`),
-          ),
-          h("div", { class: "chips" }, c.entities.map((e) => h("span", { class: "chip mono" }, e))),
-        );
-      }),
+      { class: "verdict-main" },
+      h("div", { class: "verdict-number" }, incidents.length),
+      h(
+        "div",
+        {},
+        h("h2", {}, incidents.length === 1 ? "incident detected" : "incidents detected"),
+        h("p", { class: "verdict-sub" }, `${flagged} suspicious entities · ${found} attack technique${found === 1 ? "" : "s"} recognised`),
+      ),
+      h(
+        "div",
+        { class: "verdict-actions" },
+        h(
+          "button",
+          { class: `pill-btn ${passed === checks.length ? "ok" : "bad"}`, type: "button", onclick: () => openChecksDrawer(run) },
+          `${passed} of ${checks.length} checks passed`,
+        ),
+        h("button", { class: "btn small", type: "button", onclick: () => openTechDrawer(run) }, "Technical details"),
+        h("button", { class: "btn small", type: "button", onclick: () => window.print() }, "Print briefing"),
+      ),
     ),
-    techniques.length
-      ? h("div", { class: "row", style: "gap:6px" }, h("span", { class: "hint" }, "Techniques:"), techniques.map(([t, s]) => pill(`${t}: ${s}`, s === "found" ? "ok" : "bad")))
-      : null,
+    h(
+      "p",
+      { class: "verdict-meta" },
+      `${fmtInt(s.users)} users · ${s.hours} h of logs · ${fmtInt(s["log lines"])} log lines (${fmtInt(s["malformed lines"])} malformed, skipped) · ${fmtInt(s.entities)} entities: ${fmtInt(s.accounts)} accounts, ${fmtInt(s.hosts)} hosts, ${fmtInt(s["external addresses"])} external addresses · analysed in ${fmtSeconds(r.metrics?.["end-to-end seconds"])} on this machine (${used.join(" + ")}) · ${when(run.started)}`,
+    ),
+    h(
+      "div",
+      { class: "banner toy" },
+      h("strong", {}, "Synthetic exercise data (TOY)."),
+      h("span", {}, "Logs generated on this machine with two injected attack campaigns, so detection can be scored. Not real network data."),
+    ),
   );
 }
 
-function entitiesView(report) {
-  const rows = (report["suspicious entities"] || []).map((e) => {
-    const truth = e["ground truth (synthetic)"];
+function incidentsGrid(run) {
+  const report = run.result.report;
+  const truth = Object.fromEntries((report["suspicious entities"] || []).map((e) => [e.name, e["ground truth (synthetic)"]]));
+  const hours = report.summary.hours;
+  return h("div", { class: "incidents" }, (report.incidents || []).map((x) => incidentCard(x, truth, hours)));
+}
+
+function incidentCard(x, truth, hours) {
+  const first = x["first hour"];
+  const last = x["last hour"];
+  const span =
+    first === null || first === undefined
+      ? ""
+      : first === last
+        ? `${clock(first, hours)}–${String(first % 24).padStart(2, "0")}:59 UTC`
+        : `${clock(first, hours)} – ${clock(last, hours).replace(/:00$/, ":59")} UTC`;
+  const match = x["matches (synthetic truth)"];
+  return h(
+    "article",
+    { class: "incident-card" },
+    h(
+      "header",
+      { class: "stack", style: "gap:6px" },
+      h("div", { class: "incident-top" }, h("span", { class: "incident-no" }, `Incident ${x.incident}`), h("span", { class: "hint mono" }, span)),
+      h("h3", { class: "incident-title" }, x.title),
+      x.techniques.length
+        ? h(
+            "div",
+            { class: "chips" },
+            x.techniques.map((t) =>
+              h(
+                "span",
+                { class: "tech", title: `MITRE ATT&CK ${t.tactic}${t.technique ? `, technique ${t.technique}` : ""}. Recognised by rule: ${t.rule || "—"}.` },
+                capitalize(t.name),
+                h("span", { class: "tech-id" }, t.technique || (t.tactic.match(/TA\d+/) || [""])[0]),
+              ),
+            ),
+          )
+        : null,
+    ),
+    h("ol", { class: `timeline${hours > 24 ? " days" : ""}` }, x.timeline.map((line) => timelineItem(line, truth, hours))),
+    fabric.answers ? h("footer", { class: "answer" }, match === "none" ? "Answer key: matches no injected campaign." : `Answer key: matches injected campaign ${match}.`) : null,
+  );
+}
+
+function timelineItem(line, truth, hours) {
+  const many = line.entities.length > 1;
+  let key = null;
+  if (fabric.answers) {
+    const attackers = line.entities.filter((n) => (truth[n] || "benign") !== "benign").length;
+    key =
+      attackers === line.entities.length
+        ? pill(many ? `all ${attackers} attackers` : "attacker", "warn")
+        : attackers === 0
+          ? pill(many ? "benign" : "benign: false alarm", "idle")
+          : pill(`${attackers} of ${line.entities.length} attackers`, "warn");
+  }
+  return h(
+    "li",
+    {},
+    h("span", { class: "t" }, clock(line.hour, hours)),
+    h(
+      "div",
+      {},
+      h(
+        "div",
+        { class: "who" },
+        h("strong", { class: many ? null : "mono" }, many ? `${line.entities.length} ${KIND_PLURAL[line.kind] || "entities"}` : line.entities[0]),
+        many ? null : h("span", { class: "role" }, line.role),
+        line["on threat feed"] ? h("span", { class: "chip warn" }, "on threat feed") : null,
+        (line.techniques || []).map((t) => h("span", { class: "tech small" }, capitalize(t))),
+        key,
+      ),
+      h("div", { class: "did" }, capitalize(line.text)),
+      many ? h("div", { class: "names mono" }, line.entities.join(", ")) : null,
+    ),
+  );
+}
+
+function scoringCard(run) {
+  const r = run.result;
+  const m = r.metrics || {};
+  const report = r.report;
+  const flagged = (report["suspicious entities"] || []).length;
+  const injected = report.summary["injected campaign entities"];
+  const hits = Math.round((m["precision at k"] ?? 0) * flagged);
+  const techniques = Object.values(report.techniques || {});
+  const found = techniques.filter((x) => x === "found").length;
+  const check = (metric) => (r.acceptance || []).find((a) => a.metric === metric)?.passed === true;
+  const line = (ok, text) => h("li", { class: ok ? "ok" : "bad" }, h("span", { class: "tick", "aria-hidden": "true" }, ok ? "✓" : "✗"), h("span", {}, text));
+  return h(
+    "section",
+    { class: "card stack" },
+    h(
+      "div",
+      { class: "card-head", style: "margin-bottom:0" },
+      h("h2", {}, "Exercise scoring"),
+      h(
+        "label",
+        { class: "switch" },
+        h("input", {
+          type: "checkbox",
+          checked: fabric.answers,
+          onchange: (e) => {
+            fabric.answers = e.target.checked;
+            renderResult();
+          },
+        }),
+        "Show answer key",
+      ),
+    ),
+    h(
+      "ul",
+      { class: "checklist" },
+      line(check("precision at k"), `${hits} of ${flagged} flagged entities are attackers (the exercise has ${injected})`),
+      line(check("techniques recovered"), `${found} of ${techniques.length} injected attack techniques are among the flagged entities`),
+      line(check("campaign separation"), `Attackers placed in the right incident: ${percent(m["campaign separation"])}`),
+      line(check("entity resolution accuracy"), `Identity aliases merged correctly: ${percent(m["entity resolution accuracy"])}`),
+      line(check("end-to-end seconds"), `Finished in ${fmtSeconds(m["end-to-end seconds"])} (target: under 2 minutes)`),
+    ),
+    h(
+      "p",
+      { class: "hint" },
+      "Scored against the injected ground truth of the synthetic exercise: this shows the pipeline works end to end. Performance on real logs needs a labelled real dataset.",
+    ),
+  );
+}
+
+function computeCard(run) {
+  const r = run.result;
+  const kernels = r.kernels || [];
+  const items = [];
+  const backends = [...new Set(kernels.map((k) => k.backend))];
+  const gpuThere = (run.plan?.kernels || []).some((k) => k.routes.some((x) => x.id === "gpu" && x.status === "available"));
+  if (backends.length === 1) {
+    const why = backends[0] === "cpu" ? (gpuThere ? "the planner measured it faster than the GPU at this size" : "no GPU on this machine") : "the planner measured it fastest";
+    items.push(`All ${kernels.length} steps ran on this machine's ${backendLabel(backends[0])}: ${why}.`);
+  } else {
+    for (const b of backends) {
+      items.push(`${backendLabel(b)}: ${kernels.filter((k) => k.backend === b).map((k) => STEP_NAME[k.kernel] || k.title).join(", ")}.`);
+    }
+  }
+  for (const k of kernels.filter((x) => x["fallback reason"])) {
+    items.push(`${STEP_NAME[k.kernel] || k.title} fell back from the ${backendLabel(k.planned)} to the ${backendLabel(k.backend)}.`);
+  }
+  for (const k of kernels.filter((x) => x.benchmark && Object.keys(x.benchmark).length)) {
+    for (const [b, x] of Object.entries(k.benchmark)) {
+      items.push(
+        `${STEP_NAME[k.kernel] || k.title} on the ${backendLabel(b)}: ${x.agrees ? "same answer" : "a different answer"} (rank correlation ${fmt(x["rank correlation"])}, top-20 overlap ${fmt(x["top-20 overlap"])}) in ${fmtSeconds(x.seconds)}${x.timing ? ` ${x.timing}` : ""}, against ${fmtSeconds(k.seconds)} on the ${backendLabel(k.backend)}.`,
+      );
+    }
+  }
+  const qk = kernels.find((x) => x.quantum);
+  const q = qk?.quantum;
+  const step = STEP_NAME[qk?.kernel] || "Group into incidents";
+  if (q && String(q.status).startsWith("ran")) {
+    const passed = String(q.acceptance).startsWith("passed");
+    items.push(
+      `Quantum test: "${step}" also ran as an emulated quantum algorithm (QAOA on ${fmt(q.resources?.["logical qubits"])} simulated qubits, on the CPU). ${passed ? "It did better and was adopted." : "It did not beat the classical method, so the classical result was kept."}`,
+    );
+  } else if (q) {
+    items.push(`Quantum test not run: ${q.reason}`);
+  } else {
+    items.push("Quantum: not used. No quantum route has passed a test against the classical method on this problem.");
+  }
+  const need = (r.requirements || [])[0];
+  if (need) {
+    items.push(
+      `For a quantum computer to take over "${step}" at this size it would need ${fmt(need["logical qubits"])} logical qubits and ${fmt(need["two-qubit gates"])} two-qubit gates, each with an error below ${fmt(need["error budget per two-qubit gate"])} (stated gate model).`,
+    );
+  }
+  return h(
+    "section",
+    { class: "card stack" },
+    h(
+      "div",
+      { class: "card-head", style: "margin-bottom:0" },
+      h("h2", {}, "Where it ran"),
+      h("button", { class: "linkish", type: "button", onclick: () => openTechDrawer(run) }, "Technical details"),
+    ),
+    h("ul", { class: "plain-list" }, items.map((t) => h("li", {}, t))),
+  );
+}
+
+function openChecksDrawer(run) {
+  const rows = (run.result.acceptance || []).map((a) => {
+    const [cls, label] = a.passed === true ? ["ok", "pass"] : a.passed === false ? ["bad", "fail"] : ["idle", "no value"];
     return h(
       "tr",
       {},
-      h("td", { class: "num" }, e.rank),
-      h("td", {}, h("span", { class: "mono" }, e.entity)),
-      h("td", { class: "num" }, fmt(e.score)),
-      h("td", {}, `Incident ${e.cluster + 1}`),
-      h(
-        "td",
-        {},
-        e.evidence.length
-          ? h("ul", { class: "plain small" }, e.evidence.map((x) => h("li", {}, x)))
-          : h("span", { class: "muted small" }, "no single rare feature: ranked by the autoencoder and graph links"),
-      ),
-      h("td", {}, pill(truth, truth === "benign" ? "idle" : "warn")),
+      h("td", {}, a.name),
+      h("td", { class: "num" }, a.metric.endsWith("seconds") ? fmtSeconds(a.value) : fmt(a.value)),
+      h("td", {}, `${OPS[a.op] || a.op} ${fmt(a.threshold)}${a.unit ? ` ${a.unit}` : ""}`),
+      h("td", {}, pill(label, cls)),
     );
   });
-  return h(
-    "div",
-    { class: "stack", style: "gap:8px" },
-    h("h3", {}, "Suspicious entities"),
-    table([["#", true], ["Entity"], ["Score", true], ["Incident"], ["Evidence"], ["Synthetic truth"]], rows),
+  openDrawer(
+    "Acceptance checks",
+    h("p", { class: "hint" }, "Targets fixed in the workload specification before any run."),
+    table([["Check"], ["Value", true], ["Target"], ["Result"]], rows),
   );
 }
 
+/* ---------------------------------------------------------------- technical details */
 function metricsText(m) {
   return Object.entries(m || {})
     .map(([k, v]) => `${k} ${fmtValue(v)}`)
@@ -2191,7 +2553,7 @@ function kernelsView(r) {
     return h(
       "tr",
       {},
-      h("td", {}, h("span", { class: "res" }, k.title)),
+      h("td", {}, h("span", { class: "res" }, STEP_NAME[k.kernel] || k.title)),
       h(
         "td",
         {},
@@ -2219,12 +2581,7 @@ function kernelsView(r) {
       h("td", {}, h("span", { class: "mono small", title: k.output_digest }, short(k.output_digest, 10))),
     );
   });
-  return h(
-    "div",
-    { class: "stack", style: "gap:8px" },
-    h("h3", {}, "Kernels as executed"),
-    table([["Kernel"], ["Backend"], ["Est.", true], ["Measured", true], ["Metrics"], ["Benchmark"], ["Output digest"]], rows),
-  );
+  return section("Steps as executed", table([["Step"], ["Backend"], ["Est.", true], ["Measured", true], ["Metrics"], ["Benchmark"], ["Output digest"]], rows));
 }
 
 function quantumView(r) {
@@ -2234,17 +2591,10 @@ function quantumView(r) {
   const res = q.resources || {};
   const out = q.result || {};
   const passed = (q.acceptance || "").startsWith("passed");
-  return h(
-    "div",
-    { class: "stack", style: "gap:8px" },
-    h("h3", {}, `Quantum path · ${k.title}`),
+  return section(
+    `Quantum path · ${STEP_NAME[k.kernel] || k.title}`,
     q.emulated
-      ? h(
-          "div",
-          { class: "banner toy" },
-          h("strong", {}, "Emulation."),
-          h("span", {}, "A classical statevector simulation on this machine's CPU of what a QPU would run. Not a QPU result."),
-        )
+      ? h("div", { class: "banner toy" }, h("strong", {}, "Emulation."), h("span", {}, "A classical statevector simulation on this machine's CPU of what a QPU would run. Not a QPU result."))
       : null,
     h(
       "dl",
@@ -2257,26 +2607,16 @@ function quantumView(r) {
       q.resources
         ? [
             h("dt", {}, "circuit"),
-            h(
-              "dd",
-              {},
-              `${fmt(res["logical qubits"])} logical qubits · ${fmt(res["QAOA layers"])} QAOA layers · ${fmt(res["two-qubit gates"])} two-qubit gates · error budget ${fmt(res["error budget per two-qubit gate"])} per two-qubit gate`,
-            ),
+            h("dd", {}, `${fmt(res["logical qubits"])} logical qubits · ${fmt(res["QAOA layers"])} QAOA layers · ${fmt(res["two-qubit gates"])} two-qubit gates · error budget ${fmt(res["error budget per two-qubit gate"])} per two-qubit gate`),
           ]
         : null,
       q.result
         ? [
             h("dt", {}, "result"),
-            h(
-              "dd",
-              {},
-              `most likely cut ${fmt(out.cut)} (optimum ${fmt(out.optimum)}) · ⟨C⟩/C* ${fmt(out.ratio)} · P(optimal) ${fmt(out.p_optimal)} · ${fmt(out.amplitudes)} amplitudes · ${fmtSeconds(q.seconds)}`,
-            ),
+            h("dd", {}, `most likely cut ${fmt(out.cut)} (optimum ${fmt(out.optimum)}) · ⟨C⟩/C* ${fmt(out.ratio)} · P(optimal) ${fmt(out.p_optimal)} · ${fmt(out.amplitudes)} amplitudes · ${fmtSeconds(q.seconds)}`),
           ]
         : null,
-      q.acceptance
-        ? [h("dt", {}, "acceptance"), h("dd", {}, pill(passed ? "passed" : "not passed", passed ? "ok" : "warn"), " ", q.acceptance.replace(/^(not )?passed: /, ""))]
-        : null,
+      q.acceptance ? [h("dt", {}, "acceptance"), h("dd", {}, pill(passed ? "passed" : "not passed", passed ? "ok" : "warn"), " ", q.acceptance.replace(/^(not )?passed: /, ""))] : null,
       q.adopted ? [h("dt", {}, "adopted"), h("dd", {}, q.adopted)] : null,
     ),
   );
@@ -2302,10 +2642,8 @@ function requirementsView(rows, title, hint, showRun = false) {
       h("td", {}, row.connectivity),
     ),
   );
-  return h(
-    "div",
-    { class: "stack", style: "gap:8px" },
-    h("h3", {}, title),
+  return section(
+    title,
     hint ? h("p", { class: "hint" }, hint) : null,
     table([["Scale"], ["Logical qubits", true], ["QAOA layers", true], ["Two-qubit gates", true], ["Error budget / 2q gate", true], ["Connectivity"]], body),
   );
@@ -2313,10 +2651,8 @@ function requirementsView(rows, title, hint, showRun = false) {
 
 function provenanceView(r, run) {
   const p = r.provenance || {};
-  return h(
-    "div",
-    { class: "stack", style: "gap:8px" },
-    h("h3", {}, "Provenance"),
+  return section(
+    "Provenance",
     h(
       "dl",
       { class: "kv" },
@@ -2338,53 +2674,83 @@ function provenanceView(r, run) {
   );
 }
 
-function fabricResult() {
-  const run = fabric.run;
-  if (!run) return null;
-  const w = fabric.catalog?.workloads.find((x) => x.id === run.workload);
-  const r = run.result || {};
-  const report = r.report || {};
-  return h(
-    "div",
-    { class: "card stack", id: "fabric-result" },
-    h(
-      "div",
-      { class: "card-head" },
-      h("h2", {}, `Run result · ${MODE_COPY[run.mode]?.[0] || run.mode} mode`),
-      h("span", { class: "row" }, runVerdict(run), h("span", { class: "hint mono" }, run.id)),
-    ),
-    w?.synthetic_data
-      ? h("div", { class: "banner toy" }, h("strong", {}, "Synthetic input (TOY)."), h("span", {}, report.input || "Generated for the demonstration; not real data."))
-      : null,
-    run.status === "running" ? h("p", { class: "loading" }, `Running… ${run.progress}`) : null,
-    run.status === "failed" ? errorBanner(run.error || "the run failed") : null,
-    run.status === "finished"
-      ? [
-          acceptanceView(r),
-          incidentsView(report),
-          entitiesView(report),
-          kernelsView(r),
-          quantumView(r),
-          requirementsView(r.requirements, "Hardware requirements derived from this run", "What the quantum-candidate kernel would need from a QPU (stated gate model, not a hardware claim)."),
-          provenanceView(r, run),
-        ]
-      : null,
+function openTechDrawer(run) {
+  const r = run.result;
+  wideDrawer(
+    "Technical details",
+    run.plan ? section("Execution plan", planTable(run.plan)) : null,
+    kernelsView(r),
+    quantumView(r),
+    rulesView(r.report),
+    requirementsView(r.requirements, "Hardware requirements derived from this run", "What the quantum-candidate step would need from a QPU: a stated gate model, not a hardware claim."),
+    provenanceView(r, run),
   );
 }
 
-function renderResult() {
-  const holder = document.getElementById("fabric-result-holder");
-  if (holder) holder.replaceChildren(fabricResult() || "");
+function rulesView(report) {
+  const rules = Object.entries(report?.["technique rules"] || {});
+  if (!rules.length) return null;
+  return section(
+    "How techniques are recognised",
+    h("p", { class: "hint" }, "Fixed rules over each flagged entity's own evidence (its rarest behaviour in its worst hour). The exercise answer key is never used to label anything; it only scores the result."),
+    h("dl", { class: "kv" }, rules.map(([name, rule]) => [h("dt", {}, capitalize(name)), h("dd", {}, rule)])),
+  );
+}
+
+/* ---------------------------------------------------------------- platform and history */
+function fabricStrip(cat) {
+  const available = cat.capabilities.filter((c) => c.available).length;
+  const active = cat.packs.filter((p) => p.status === "active").map((p) => p.title.split(" / ")[0]);
+  const arrow = () => h("div", { class: "flow-arrow" }, "→");
+  return h(
+    "div",
+    { class: "flow", "aria-label": "TSGP Fabric architecture" },
+    flowStep("Workload packs", active.join(" · "), "adapters and templates over one platform"),
+    arrow(),
+    flowStep("Workload IR", "steps + checks", "objective, inputs, targets, security constraints"),
+    arrow(),
+    flowStep("Planner v0", "classical first", "measured estimates; may decide not to use quantum"),
+    arrow(),
+    flowStep("Runtime", "fallback · compare", "provider calls: estimate, compile, execute, result"),
+    arrow(),
+    flowStep("Backends", `${available} of ${cat.capabilities.length} available`, "CPU · GPU · HPC · QPU · accelerator"),
+    arrow(),
+    flowStep("Evidence", `${fmtInt(cat.audit.entries)} audit entries`, `${fmtInt(cat.requirements)} hardware-requirement rows · provenance per run`),
+  );
+}
+
+function packsView(cat) {
+  return h(
+    "div",
+    { class: "packs" },
+    cat.packs.map((p) =>
+      h(
+        "div",
+        { class: `pack${p.status === "planned" ? " planned" : ""}` },
+        h("div", { class: "pack-head" }, h("strong", {}, p.title), pill(p.status, p.status === "active" ? "ok" : "idle")),
+        h("span", { class: "hint" }, p.role),
+        h("dl", { class: "kv compact" }, h("dt", {}, "classical"), h("dd", {}, p.classical), h("dt", {}, "quantum"), h("dd", {}, p.quantum)),
+        p.workloads.map((id) => {
+          const w = cat.workloads.find((x) => x.id === id);
+          return w ? h("a", { class: "usecase compact", href: "#/fabric" }, h("span", { class: "usecase-title" }, w.title)) : null;
+        }),
+        p.link ? h("a", { class: "usecase compact", href: p.link }, h("span", { class: "usecase-title" }, p.link_title)) : null,
+      ),
+    ),
+    h(
+      "div",
+      { class: "pack" },
+      h("div", { class: "pack-head" }, h("strong", {}, "Kernel benchmarks"), pill("harness", "info")),
+      h("span", { class: "hint" }, "single kernels, each routed to CPU, GPU or QPU"),
+      cat.kernel_benchmarks.map((u) => h("a", { class: "usecase compact", href: `#/engine/${u.id}` }, h("span", { class: "usecase-title" }, u.title))),
+    ),
+  );
 }
 
 function backendsView(cat) {
   const rows = cat.capabilities.map((c) => {
     const [cls, label] = c.emulated ? ["info", "emulated"] : c.available ? ["ok", c.status] : ["idle", c.status];
-    const details = [
-      ...Object.entries(c.capacity || {}).map(([k, v]) => `${k}: ${fmtValue(v)}`),
-      c.precision,
-      c.latency_model,
-    ].filter(Boolean);
+    const details = [...Object.entries(c.capacity || {}).map(([k, v]) => `${k}: ${fmtValue(v)}`), c.precision, c.latency_model].filter(Boolean);
     return h(
       "tr",
       { class: c.available ? "" : "muted" },
@@ -2428,23 +2794,21 @@ function auditView() {
       ),
     ),
   );
-  return h(
-    "div",
-    { class: "stack", style: "gap:8px" },
+  return section(
+    "Audit log",
     h(
       "div",
       { class: "row" },
-      h("h3", {}, "Audit log"),
       pill(v.ok ? "chain verified" : `chain broken at entry ${v.first_bad}`, v.ok ? "ok" : "bad"),
-      h("span", { class: "hint" }, `${v.entries} entries · append-only, each entry carries the hash of the previous one · results/fabric/audit.jsonl`),
+      h("span", { class: "hint" }, `${v.entries} entries · append-only, each entry carries the hash of the previous one; tamper-evident, not yet signed · results/fabric/audit.jsonl`),
     ),
     rows.length ? table([["#", true], ["Time"], ["Event"], ["Run"], ["Details"]], rows) : h("p", { class: "hint" }, "No entries yet."),
   );
 }
 
-function recentFabricView() {
-  if (!fabric.recent.length) return null;
-  const rows = fabric.recent.slice(0, 8).map((r) =>
+function historyView() {
+  if (!fabric.recent.length) return h("section", { class: "card empty-state" }, h("p", { class: "hint" }, "No runs yet."));
+  const rows = fabric.recent.map((r) =>
     h(
       "tr",
       { class: "clickable", tabindex: "0", onclick: () => openFabricRun(r.id), onkeydown: (e) => e.key === "Enter" && openFabricRun(r.id) },
@@ -2457,21 +2821,16 @@ function recentFabricView() {
       h("td", { class: "num" }, fmtSeconds(r.metrics?.["end-to-end seconds"])),
     ),
   );
-  return h(
-    "div",
-    { class: "stack", style: "gap:8px" },
-    h("h3", {}, "Recent workload runs"),
-    table([["Started"], ["Workload"], ["Mode"], ["Verdict"], ["Precision at k", true], ["Techniques recovered", true], ["End-to-end", true]], rows),
+  return section(
+    "Workload runs",
+    h("p", { class: "hint" }, "Open a run to see its briefing. Every run is recorded under results/fabric/runs/ and in the audit log."),
+    table([["Started"], ["Workload"], ["Mode"], ["Verdict"], ["Precision at k", true], ["Techniques", true], ["End-to-end", true]], rows),
   );
 }
 
 async function refreshEvidence() {
   try {
-    [fabric.audit, fabric.requirements, fabric.recent] = await Promise.all([
-      api("/api/fabric/audit"),
-      api("/api/fabric/requirements"),
-      api("/api/fabric/runs"),
-    ]);
+    [fabric.audit, fabric.requirements, fabric.recent] = await Promise.all([api("/api/fabric/audit"), api("/api/fabric/requirements"), api("/api/fabric/runs")]);
   } catch (_) {
     return;
   }
@@ -2489,60 +2848,47 @@ async function refreshEvidence() {
       ].filter(Boolean),
     );
   }
-  const recent = document.getElementById("fabric-recent");
-  if (recent) recent.replaceChildren(recentFabricView() || "");
+  const history = document.getElementById("fabric-history");
+  if (history) history.replaceChildren(historyView());
 }
 
+/* ---------------------------------------------------------------- page */
 async function renderFabric(id) {
   state.view = "fabric";
   const cat = await api("/api/fabric/catalog");
   fabric.catalog = cat;
-  const w = cat.workloads.find((x) => x.id === id) || cat.workloads[0];
+  fabric.tab = FABRIC_TABS.some(([t]) => t === id) ? id : "analysis";
+  const w = cat.workloads.find((x) => x.id === id) || cat.workloads.find((x) => x.id === fabric.workload) || cat.workloads[0];
   if (fabric.workload !== w.id) {
     fabric.workload = w.id;
     fabric.params = Object.fromEntries(w.params.map((p) => [p.name, p.default]));
     fabric.plan = null;
     fabric.error = "";
   }
-  main.replaceChildren(
-    h(
-      "div",
-      { class: "page-head" },
-      h(
-        "div",
-        {},
-        h("h1", {}, "TSGP Fabric"),
-        h(
-          "p",
-          { class: "lede" },
-          "One platform for hybrid workloads: each workload is described once, split into kernels and planned kernel by kernel across CPU, GPU, HPC and QPU backends. The planner is classical first and may decide not to use quantum; a quantum path is adopted only after passing an acceptance test against the classical baseline. Every run records its evidence.",
-        ),
-      ),
-    ),
-    fabricStrip(cat),
-    section("Workload packs", packsView(cat)),
-    h(
-      "div",
-      { class: "engine-grid", style: "margin-top:20px" },
-      workloadCard(w),
-      h("div", { class: "stack", id: "fabric-plan" }),
-    ),
-    h("div", { id: "fabric-result-holder", class: "stack", style: "margin-top:16px" }),
-    h("div", { id: "fabric-recent", class: "stack", style: "margin-top:24px" }),
-    h(
-      "div",
-      { class: "stack", style: "margin-top:24px" },
-      section("Backend capabilities", backendsView(cat)),
-      section("Deployment posture (strategy section 8)", postureView(cat)),
-    ),
-    h("div", { id: "fabric-evidence", class: "stack", style: "margin-top:24px" }),
-  );
-  renderMode();
-  renderPlanArea();
-  renderResult();
-  pollFabricRun();
-  if (!fabric.plan) planNow();
-  refreshEvidence();
+  let body;
+  if (fabric.tab === "platform") {
+    body = [
+      section("How it works", fabricStrip(cat)),
+      section("Workload packs", packsView(cat)),
+      section("Compute backends", backendsView(cat)),
+      section("Security posture (strategy section 8)", postureView(cat)),
+      h("div", { id: "fabric-evidence", class: "stack" }),
+    ];
+  } else if (fabric.tab === "history") {
+    body = [h("div", { id: "fabric-history", class: "stack" }, h("p", { class: "loading" }, "Loading…"))];
+  } else {
+    body = [h("section", { class: "card scenario", id: "fabric-scenario", "aria-label": "Scenario" }), h("div", { id: "fabric-result-holder", class: "stack" })];
+  }
+  main.replaceChildren(fabricHero(cat, w), fabricTabs(), h("div", { class: "stack fabric-body" }, body));
+  if (fabric.tab === "analysis") {
+    renderScenario();
+    renderResult();
+    pollFabricRun();
+    if (!fabric.plan) planNow();
+    if (!fabric.run && !fabric.latestChecked) loadLatestRun();
+  } else {
+    refreshEvidence();
+  }
 }
 
 /* ------------------------------------------------------------------ router */

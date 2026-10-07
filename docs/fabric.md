@@ -96,7 +96,7 @@ Two campaigns are injected, so detection can be scored against ground truth:
 | entity resolution | graph / AI | CPU | canonical user, host and IP identities; accuracy against the alias truth |
 | behavioural features | linear algebra | CPU | 12 counts per entity and hour (failures, spread, admin tools, remote logons, volume, peers, timing regularity, threat-feed contacts) plus the entity's role |
 | anomaly scoring | graph / AI | CPU, GPU | peer-group rarity (−log10 of the empirical tail probability within users, workstations, servers or IPs) and an autoencoder trained on statistically normal rows only; row score = mean of the two percentiles; entity score = its worst hour |
-| graph correlation | graph / AI | CPU, GPU | entity graph from the events; personalised PageRank from the anomaly scores; rank = spread + 0.2 × propagation |
+| graph correlation | graph / AI | CPU, GPU | entity graph from the events; PageRank lift: personalised PageRank from the anomaly scores divided by PageRank from a uniform start, which removes the bias towards hubs such as shared SaaS addresses; rank = spread + 0.2 × lift |
 | campaign partition | optimisation | CPU; QPU candidate | correlation clustering of the top k entities as a weighted MaxCut (QUBO, weights τ − similarity, τ = 0.2); exact search over all 2^k assignments as the baseline; QAOA through the provider interface in hybrid runs |
 
 **Acceptance criteria**:
@@ -106,30 +106,54 @@ Two campaigns are injected, so detection can be scored against ground truth:
 - campaigns separated ≥ 0.9 (pair accuracy);
 - end-to-end ≤ 120 s.
 
-**Report.** The run produces:
-- two incidents;
-- the ranked entities, each with evidence such as "auth failures (as source host): 40
-  at hour 10 (1 in 10,865 workstation hours)";
-- the techniques found;
-- the hardware requirements.
+**Technique recognition.** Fixed rules run over each flagged entity's own evidence (its
+rarest features in its worst hour). They label the techniques with MITRE ATT&CK
+tactics, and with the technique where the mapping is exact:
 
-The synthetic truth is shown next to each entity, labelled as such.
+| technique | ATT&CK | rule |
+|---|---|---|
+| password spraying | T1110.003, Credential Access (TA0006) | 10 or more failed logons sent from one host across 5 or more accounts in an hour |
+| lateral movement | Lateral Movement (TA0008) | an account logging on to 5 or more hosts with 5 or more admin-tool launches in an hour, or a host receiving a remote logon followed by admin-tool launches |
+| beaconing | Command and Control (TA0011) | connections at machine-regular intervals (regularity 0.9 or more), unless the hour moved 100 MB or more |
+| exfiltration | Exfiltration (TA0010) | 100 MB or more transferred in an hour |
+
+The exercise answer key (which entity belongs to which injected campaign) is never used
+to label anything. It only scores the result.
+
+**Report.** The run produces a briefing:
+- a scenario summary: log lines, malformed lines, entities by type;
+- incidents, titled by their recognised techniques in attack-chain order, each with a
+  timeline. Entities of one kind with the same leading findings in the same hour form
+  one line, so eight lateral-movement targets read as one event;
+- every flagged entity with plain-language evidence, such as "40 failed logons sent
+  from this host (1 in 10,865 workstation hours)", and its recognised techniques;
+- the recognition rules, the techniques found and the hardware requirements.
+
+The synthetic truth is kept apart as the answer key, and the UI shows it only on request.
 
 ### Measured (Apple M3, 8 cores, 8 GB, 2026-10-07; 800 users, 24 h, seed 2026, k = 16)
 
 | mode | verdict | result |
 |---|---|---|
-| classical | accepted | resolution 1.0; precision 0.81 (13 of 16: the two campaigns have 13 entities, so 0.81 is the ceiling at k = 16); 4 of 4 techniques; separation 1.0; 1.5 s end to end |
-| benchmark | accepted | GPU agrees with CPU: anomaly scores and propagation, rank ρ = 1.0, top-20 overlap = 1.0. The planner keeps the CPU: anomaly 256 ms vs 450 ms on the GPU at this size |
-| hybrid | accepted, classical result adopted | emulated QAOA, depth 2, 16 qubits: most likely cut 5.58 vs the optimum 5.67, ⟨C⟩/C* = 0.49, P(optimum) = 0.13, 1.7 s; the exact classical search took 37 ms. Acceptance test: *not passed, lower quality* |
+| classical | accepted | resolution 1.0; precision 0.81 (13 of 16: the two campaigns have 13 entities, so 0.81 is the ceiling at k = 16); 4 of 4 techniques recognised by the rules; separation 1.0; 1.1 s end to end |
+| benchmark | accepted | the GPU gives the same answer (rank ρ = 1.000, top-20 overlap = 1.0). After an untimed warm-up, anomaly scoring takes 157 ms on the CPU and 197 ms on the GPU, graph correlation 12 ms and 22 ms, so the planner keeps the CPU; 2.0 s end to end |
+| hybrid | accepted, classical result adopted | emulated QAOA, depth 2, 16 qubits: most likely cut 5.51 vs the optimum 5.60, ⟨C⟩/C* = 0.49, P(optimum) = 0.13, 1.7 s; the exact classical search took 38 ms. Acceptance test: *not passed, lower quality*; 2.8 s end to end |
 
-Smaller and larger configurations are also accepted:
-- 200 users, seeds 1, 2 and 4;
-- 300 users, seed 3;
-- 1,500 users, seed 5.
+**Robustness.** 57 configurations were tested: 200 to 3,000 users, 12 to 72 h of logs,
+and 30 tuning plus 20 held-out seeds. All 57 are accepted. In every one, all four
+techniques are recognised, both incident titles match their injected campaign, and no
+benign entity gets a technique label.
 
-Precision is between 0.75 and 0.81 at k = 16. The autoencoder gets a minimum of 150
+Before the PageRank lift, raw PageRank was accepted on 24 of 30 tuning and 17 of 20
+held-out configurations. Two failure modes caused this:
+- shared SaaS hubs outranked the lateral-movement targets;
+- the command-and-control address dropped just out of the top 16.
+
+The slowest run (3,000 users) takes 4.1 s. The autoencoder always gets at least 150
 optimiser steps, so small datasets are not undertrained.
+
+All of this is one synthetic generator, so it shows the pipeline is stable across
+scenarios. It does not show detection quality on real logs.
 
 **Hardware requirements** for the partition kernel. Stated model: one ZZ rotation per
 edge and one X rotation per qubit per layer; the budget keeps the expected number of
@@ -158,51 +182,68 @@ be shown against it at a matched budget.
 | RBAC / ABAC, tenant separation | not yet: one local user with a session token |
 | crypto-agile transport and storage | not yet: loopback HTTP; storage unencrypted |
 
+## Live demonstrations
+
+The first view is built for an audience of analysts and decision makers: the briefing
+first, the evidence one click away.
+
+- **On start**, the server probes the machine and runs the planner's micro-benchmarks in
+  the background (about 3 s), so the first page opens with its plan ready.
+- **One compute job at a time.** Measurements and kernel runs share one lock
+  (`engine.core.COMPUTE`), and a cached estimate never touches a device. Metal (the Apple
+  GPU backend) is not thread-safe. Before this lock, changing a setting during a GPU run
+  could crash the server: the merged PR #3 crashed in 3 of 3 stress rounds. With the
+  lock, it survived 3 of 3.
+- **A page from before a server restart** says so and offers a reload. It does not fail
+  with "forbidden".
+- **Print briefing** prints the hero, verdict, incidents and scoring without the
+  controls.
+
 ## Demo script (about 10 minutes)
 
-1. **The platform.** Open TSGP Fabric. Walk the strip from left to right:
-   - packs;
-   - Workload IR;
-   - planner;
-   - runtime;
-   - backends (3 of 7 available);
-   - evidence.
+1. **Open** TSGP Fabric (`alphaqchip ui`). The header shows what runs where:
+   - on this machine;
+   - no outbound network;
+   - local AI models;
+   - every result traceable;
+   - the audit log verified;
+   - the security posture link: 4 met, 3 partial, 2 not yet.
+2. **Scenario.** 800 users, 24 h, *Classical*. The plan line says: 6 steps on the CPU,
+   quantum not used, with the reason. *See the plan* opens the per-step routing table.
+3. **Analyse.** The step tracker runs: read logs, resolve identities, profile behaviour,
+   score anomalies, correlate, group into incidents. Then the briefing appears:
+   - **2 incidents detected**, 5 of 5 checks passed, 1.1 s on this machine.
+   - **Incident 1, password spraying → lateral movement, 10:00 UTC.** WS-ROGUE sends 40
+     failed logons across 41 accounts. The compromised account logs on to 10 hosts with
+     16 admin-tool launches. 8 hosts receive remote logons and admin tools.
+   - **Incident 2, beaconing → exfiltration, 13:00–16:59 UTC.** A threat-feed address
+     receives connections at fixed intervals. The infected workstation beacons. 496 MB
+     goes to an address that is not on the feed.
+4. **Show answer key.** Each line is marked as attacker or *benign: false alarm*: 13 of
+   16 flagged entities are attackers. Point out that the technique labels come from
+   rules (hover a chip) and never from the key.
+5. **+ Quantum test.** The grouping step also runs as emulated QAOA (16 simulated
+   qubits). *Where it ran* says it did not beat the classical method, so the classical
+   result was kept. It also shows what a quantum computer would need at this size: 16
+   logical qubits and 240 two-qubit gates.
+6. **CPU vs GPU.** The GPU gives the same answer, and after a warm-up it is slower at
+   this size. That is why the planner chose the CPU.
+7. **Technical details.** The drawer shows:
+   - the execution plan;
+   - the steps as executed, with output digests;
+   - the quantum path;
+   - the recognition rules;
+   - the hardware requirements;
+   - provenance.
+8. **Platform tab.** It shows:
+   - how it works;
+   - the packs;
+   - the backends (Classiq *not configured*, TSGP QPU *no hardware yet*);
+   - the security posture with the reason for each status;
+   - the audit log;
+   - the hardware-requirements registry.
 
-   Then show the packs: Cyber is active, Materials opens the qubit campaign, Sensors is
-   planned. Kernel benchmarks are the single-kernel routing demos (`docs/engine.md`).
-2. **The workload.** *Threat detection on security telemetry*:
-   - objective, inputs, targets and security constraints;
-   - parameters.
-
-   The plan appears on the right:
-   - three kernels have one implementation;
-   - anomaly scoring and graph correlation are measured on CPU and GPU;
-   - the partition is a quantum candidate, and the planner says *do not use quantum*,
-     with one reason per quantum route.
-3. **Classical run.** Press *Run the classical plan*. You get:
-   - the acceptance tiles;
-   - two incidents, each matching one campaign;
-   - all 4 techniques found;
-   - ranked entities, each with evidence in plain words;
-   - the kernels as executed, estimate vs measured;
-   - hardware requirements and provenance.
-4. **Benchmark run.** Switch to *Benchmark*. Anomaly scoring and propagation also run on
-   the GPU, and the agreement column shows rank ρ = 1 and top-20 overlap = 1. The output
-   digests are the same as in the classical run.
-5. **Hybrid run.** Switch to *Hybrid*. The partition also runs as emulated QAOA through
-   the provider interface. A red banner labels it as emulation. The acceptance line
-   says why the classical result is kept.
-6. **Partners and hardware.** In *Backend capabilities*:
-   - Classiq is *not configured*;
-   - the TSGP QPU has *no hardware yet*.
-
-   Both sit behind the same six provider calls. When they exist, the same workload
-   re-targets without changes to the pack.
-7. **Evidence.** Show:
-   - the deployment posture (met, partial, not yet), including why the audit log is
-     only *partial*;
-   - the audit log (chain verified);
-   - the hardware-requirements registry that the hardware team would query.
+   Use **Run history** to reopen any earlier run.
 
 ## Adding a workload
 

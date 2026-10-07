@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import math
 import time
+from functools import cache
 from typing import Any
 
 import numpy as np
@@ -60,6 +61,7 @@ def solve_torch(a: np.ndarray, b: np.ndarray, device: str) -> np.ndarray:
     return x.cpu().numpy()
 
 
+@cache
 def _fit(device: str | None, dtype: str) -> tuple[float, float]:
     """(a, b) of t = a + b n^3: the slope from timed solves at n = 1024 and 2048, the
     fixed cost from n = 512 (launch and transfer overheads dominate small solves)."""
@@ -69,9 +71,9 @@ def _fit(device: str | None, dtype: str) -> tuple[float, float]:
         if device is None:
             fn = lambda a=a, b=b: solve_numpy(a, b)  # noqa: E731
         else:
-            solve_torch(a, b, device)  # warm-up at this shape
             fn = lambda a=a, b=b: solve_torch(a, b, device)  # noqa: E731
-        times[n] = measured(f"linsolve.{device or 'cpu'}.{dtype}.{n}", fn)
+        key = f"linsolve.{device or 'cpu'}.{dtype}.{n}"
+        times[n] = measured(key, fn, warmup=fn if device is not None else None)
     slope = max((times[2048] - times[1024]) / (2048**3 - 1024**3), 1e-15)
     return max(times[512] - slope * 512**3, 0.0), slope
 

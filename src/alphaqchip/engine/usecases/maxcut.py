@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import math
 import time
+from functools import cache
 from typing import Any
 
 import numpy as np
@@ -197,6 +198,7 @@ def _exact_cost_per_unit() -> float:
     return seconds / ((1 << 13) * max(len(ei), 1))
 
 
+@cache
 def _anneal_model(device: str | None) -> tuple[float, float]:
     """(seconds per step, seconds per step and chain-vertex) from two timed runs."""
     adj = _bench_graph(64)
@@ -207,10 +209,9 @@ def _anneal_model(device: str | None) -> tuple[float, float]:
         else:
             anneal_torch(adj, chains, 4, 0, device)
 
-    if device is not None:
-        run(8)  # warm-up: kernel compilation, device initialisation
     key = device or "cpu"
-    t_small = measured(f"maxcut.anneal.{key}.c8", lambda: run(8))
+    warmup = (lambda: run(8)) if device is not None else None  # kernel compilation
+    t_small = measured(f"maxcut.anneal.{key}.c8", lambda: run(8), warmup=warmup)
     t_large = measured(f"maxcut.anneal.{key}.c512", lambda: run(512))
     steps = 4 * 64
     per_unit = max(t_large - t_small, 1e-9) / (steps * (512 - 8) * 64)

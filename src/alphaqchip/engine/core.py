@@ -13,6 +13,7 @@ Rules (docs/engine.md):
 from __future__ import annotations
 
 import math
+import threading
 import time
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
@@ -223,16 +224,34 @@ def probe() -> Environment:
 _CALIBRATION: dict[str, tuple[float, str]] = {}
 
 
-def measured(key: str, fn: Callable[[], Any], repeats: int = 3) -> float:
-    """Best-of-``repeats`` wall time of ``fn`` in seconds, cached per process."""
-    if key not in _CALIBRATION:
-        best = math.inf
-        for _ in range(repeats):
-            start = time.perf_counter()
-            fn()
-            best = min(best, time.perf_counter() - start)
-        _CALIBRATION[key] = (best, datetime.now(UTC).strftime("%H:%M:%S UTC"))
-    return _CALIBRATION[key][0]
+# One compute job at a time: GPU backends (Metal in particular) are not thread-safe, and
+# concurrent micro-benchmarks would skew each other. Measurements and kernel runs hold it.
+COMPUTE = threading.RLock()
+
+
+def measured(
+    key: str,
+    fn: Callable[[], Any],
+    repeats: int = 3,
+    warmup: Callable[[], Any] | None = None,
+) -> float:
+    """Best-of-``repeats`` wall time of ``fn`` in seconds, cached per process. ``warmup``
+    runs once, untimed, before the first measurement (GPU kernels compile per shape);
+    a cached value is returned without touching any device."""
+    cached = _CALIBRATION.get(key)
+    if cached is not None:
+        return cached[0]
+    with COMPUTE:
+        if key not in _CALIBRATION:
+            if warmup is not None:
+                warmup()
+            best = math.inf
+            for _ in range(repeats):
+                start = time.perf_counter()
+                fn()
+                best = min(best, time.perf_counter() - start)
+            _CALIBRATION[key] = (best, datetime.now(UTC).strftime("%H:%M:%S UTC"))
+        return _CALIBRATION[key][0]
 
 
 def calibrations() -> dict[str, dict[str, Any]]:

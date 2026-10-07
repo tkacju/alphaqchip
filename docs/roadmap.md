@@ -144,6 +144,16 @@ quantity inherits the lowest fidelity of its inputs.
    (P2), a design-partner dataset in place of synthetic telemetry (P1 exit), RBAC and
    signed artifacts, and the Sensors / physics pack.
 
+15. ✅ Demo-ready Fabric view (request 2026-10-07: less data, demo-ready for security
+   services and military). It has a briefing-first Analysis tab: incidents with timelines
+   and ATT&CK chips from transparent rules (never from the answer key), scoring, and
+   *Where it ran*. Technical detail sits in a drawer, with Platform and Run history tabs.
+   Detection is robust across 57 scenarios: the PageRank lift fixes hub bias, and a
+   phantom-host bug in ingest is fixed. A Metal crash under concurrent GPU use, present
+   in the merged PR #3, is fixed with one compute lock and cached warm-ups. The server
+   measures the machine on start. Next: evaluate on an independent labelled dataset
+   before quoting detection numbers externally.
+
 ## Exact next step: NequIP for N + C60
 
 The existing data in `simulation/nequip/training_data` (parent project) must

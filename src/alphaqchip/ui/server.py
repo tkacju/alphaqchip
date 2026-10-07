@@ -39,6 +39,7 @@ import os
 import re
 import secrets
 import shlex
+import threading
 import webbrowser
 from dataclasses import asdict
 from http import HTTPStatus
@@ -123,6 +124,7 @@ class App:
         self.port = 0
         self._options: dict[str, Any] | None = None
         self._environment: Environment | None = None
+        self._probing = threading.Lock()
         self.repo_root = REPO_CONFIG_DIR.parent
 
     # ------------------------------------------------------------ options
@@ -232,9 +234,19 @@ class App:
     # ------------------------------------------------------------ decision engine
     @property
     def environment(self) -> Environment:
-        if self._environment is None:
-            self._environment = probe()
-        return self._environment
+        with self._probing:
+            if self._environment is None:
+                self._environment = probe()
+            return self._environment
+
+    def prewarm(self) -> None:
+        """Probe this machine and run the planner's micro-benchmarks before the first page
+        asks for them (about 3 s on a laptop), so the first view opens with its plan."""
+        try:
+            for workload in WORKLOADS.values():
+                fabric_plan(workload, None, self.environment, "classical")
+        except Exception:  # best effort: the first request measures instead
+            pass
 
     def engine_catalog(self) -> dict[str, Any]:
         return {
@@ -605,6 +617,7 @@ def serve(
     shown = "localhost" if host == "localhost" else host
     url = f"http://{shown}:{app.port}/"
     print(f"AlphaQChip UI on {url} (results: {app.results}); Ctrl+C stops it", flush=True)
+    threading.Thread(target=app.prewarm, name="prewarm", daemon=True).start()
     if open_browser:
         webbrowser.open(url)
     try:

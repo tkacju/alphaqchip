@@ -39,6 +39,7 @@ from alphaqchip.campaign.planner import Representation, Resource
 from alphaqchip.core.redaction import redact_environment
 from alphaqchip.engine.core import (
     AVAILABLE,
+    COMPUTE,
     Environment,
     Evidence,
     Param,
@@ -543,14 +544,16 @@ def execute(
         backend = kp.selected
         start = time.perf_counter()
         try:
-            outputs, metrics = workload.run_kernel(kp.kernel, backend, before, p, env)
+            with COMPUTE:
+                outputs, metrics = workload.run_kernel(kp.kernel, backend, before, p, env)
         except Exception as exc:  # graceful fallback (strategy section 13)
             if kp.fallback is None:
                 raise
             record["fallback reason"] = redact_environment(f"{type(exc).__name__}: {exc}")[:300]
             backend = kp.fallback
             start = time.perf_counter()
-            outputs, metrics = workload.run_kernel(kp.kernel, backend, before, p, env)
+            with COMPUTE:
+                outputs, metrics = workload.run_kernel(kp.kernel, backend, before, p, env)
         record.update(
             backend=backend,
             seconds=time.perf_counter() - start,
@@ -563,15 +566,24 @@ def execute(
             for other in kp.compare:
                 if other == backend:
                     continue
-                t0 = time.perf_counter()
-                alt, _ = workload.run_kernel(kp.kernel, other, before, p, env)
+                with COMPUTE:
+                    # a fair comparison: GPUs compile kernels per shape on first use, so the
+                    # other backend runs once untimed, then timed
+                    workload.run_kernel(kp.kernel, other, before, p, env)
+                    t0 = time.perf_counter()
+                    alt, _ = workload.run_kernel(kp.kernel, other, before, p, env)
+                    seconds = time.perf_counter() - t0
                 others[other] = {
-                    "seconds": time.perf_counter() - t0,
+                    "seconds": seconds,
+                    "timing": "after an untimed warm-up",
                     **workload.agreement(kp.kernel, outputs, alt),
                 }
             record["benchmark"] = others
         if kp.quantum_path:
-            record["quantum"] = _quantum_path(workload, kp, state, p, outputs, record["seconds"])
+            with COMPUTE:
+                record["quantum"] = _quantum_path(
+                    workload, kp, state, p, outputs, record["seconds"]
+                )
         records.append(record)
         if audit:
             audit.append(

@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any, ClassVar
 
 import numpy as np
@@ -120,6 +121,98 @@ FEATURES = (
 )
 TYPES = ("user", "host", "ip")
 ROLES = ("user", "workstation", "server", "ip")  # peer groups (asset inventory roles)
+# briefing language: one sentence per feature (value v) and a short form for groups
+PLAIN = (  # (one, many)
+    ("{v} successful logon by this account", "{v} successful logons by this account"),
+    ("{v} failed logon for this account", "{v} failed logons for this account"),
+    ("logged on to {v} host", "logged on to {v} different hosts"),
+    ("{v} failed logon sent from this host", "{v} failed logons sent from this host"),
+    ("{v} account tried from this host", "{v} different accounts tried from this host"),
+    (
+        "{v} admin-tool launch (PowerShell, PsExec, cmd)",
+        "{v} admin-tool launches (PowerShell, PsExec, cmd)",
+    ),
+    ("{v} network connection", "{v} network connections"),
+    ("{v} transferred", "{v} transferred"),
+    ("{v} network peer", "{v} different network peers"),
+    (
+        "connections at fixed intervals, like a beacon (regularity {v} of 1)",
+        "connections at fixed intervals, like a beacon (regularity {v} of 1)",
+    ),
+    (
+        "{v} contact with an address on the threat feed",
+        "{v} contacts with addresses on the threat feed",
+    ),
+    ("{v} remote logon arriving from another host", "{v} remote logons arriving from other hosts"),
+)
+SHORT = (
+    "successful logons",
+    "failed logons",
+    "logons to many hosts",
+    "failed logons sent",
+    "many accounts tried",
+    "admin-tool launches",
+    "network connections",
+    "data transferred",
+    "many network peers",
+    "beacon-like timing",
+    "threat-feed contacts",
+    "remote logons received",
+)
+ROLE_LABEL = {
+    "user": "account",
+    "workstation": "workstation",
+    "server": "server",
+    "ip": "external address",
+}
+# MITRE ATT&CK: the tactic of each injected technique, and the technique where the mapping
+# is exact (password spraying); the others are named at tactic level only
+TECHNIQUES = {
+    "password spraying": {
+        "tactic": "Credential Access (TA0006)",
+        "technique": "T1110.003",
+        "rule": "10 or more failed logons sent from one host across 5 or more accounts in an hour",
+    },
+    "lateral movement": {
+        "tactic": "Lateral Movement (TA0008)",
+        "technique": "",
+        "rule": "an account logging on to 5 or more hosts with 5 or more admin-tool launches in "
+        "an hour, or a host receiving a remote logon followed by admin-tool launches",
+    },
+    "beaconing": {
+        "tactic": "Command and Control (TA0011)",
+        "technique": "",
+        "rule": "connections at machine-regular intervals (regularity 0.9 or more), unless the "
+        "hour moved 100 MB or more",
+    },
+    "exfiltration": {
+        "tactic": "Exfiltration (TA0010)",
+        "technique": "",
+        "rule": "100 MB or more transferred in an hour",
+    },
+}
+# Technique recognition: transparent rules over a flagged entity's own findings (features
+# rare for its peer group in its worst hour), each with a minimum value, in the style of
+# detection rules. (name, all of these at least, unless any of these at least.) The
+# injected ground truth is never used here: it only scores the result.
+RULES: tuple[tuple[str, dict[str, float], dict[str, float]], ...] = (
+    ("password spraying", {FEATURES[3]: 10, FEATURES[4]: 5}, {}),
+    ("lateral movement", {FEATURES[2]: 5, FEATURES[5]: 5}, {}),
+    ("lateral movement", {FEATURES[11]: 1, FEATURES[5]: 1}, {}),
+    ("beaconing", {FEATURES[9]: 0.9}, {FEATURES[7]: 1e8}),
+    ("exfiltration", {FEATURES[7]: 1e8}, {}),
+)
+
+
+def recognise(found: dict[str, float]) -> list[str]:
+    """The techniques whose rules hold for an entity's findings {feature: value}."""
+    names: list[str] = []
+    for name, need, unless in RULES:
+        holds = all(found.get(f, -math.inf) >= v for f, v in need.items())
+        vetoed = any(found.get(f, -math.inf) >= v for f, v in unless.items())
+        if holds and not vetoed and name not in names:
+            names.append(name)
+    return sorted(names, key=list(TECHNIQUES).index)
 
 
 def role(name: str) -> str:
@@ -292,7 +385,7 @@ def ingest(lines: list[str]) -> tuple[dict[str, Any], dict[str, Any]]:
         cols["kind"].append(KIND[parts[1]])
         cols["user"].append(fields.get("user", ""))
         cols["src"].append(fields.get("src", ""))
-        cols["dst"].append(fields.get("dst", ""))
+        cols["dst"].append(fields.get("dst", "") if parts[1] != "NET" else "")  # NET: an IP
         cols["host"].append(fields.get("host", ""))
         cols["ip"].append(fields.get("dst", "") if parts[1] == "NET" else "")
         cols["bytes"].append(int(fields.get("bytes", 0) or 0))
@@ -521,35 +614,41 @@ def propagate(
     alpha: float = 0.5,
     iterations: int = 30,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Guilt by association: personalised PageRank from the anomalous entities, divided by
+    PageRank from a uniform start (the lift). Raw PageRank favours hubs, so shared SaaS
+    addresses outranked attack hosts; the lift asks how much more an entity is reached
+    from anomalous entities than from anywhere. Both walks run as one two-column product."""
     s = np.maximum(anomaly_score - np.median(anomaly_score), 0.0)
     s = s / s.sum() if s.sum() > 0 else np.full_like(s, 1.0 / len(s))
+    seeds = np.stack([s, np.full_like(s, 1.0 / len(s))], axis=1)  # personalised, uniform
     degree = np.asarray(w.sum(axis=1)).ravel()
     inv = np.where(degree > 0, 1.0 / np.maximum(degree, 1e-12), 0.0)
     if device == "cpu":
         transition = w.multiply(inv[:, None]).tocsr().T.tocsr()
-        r = s.copy()
+        r = seeds.copy()
         for _ in range(iterations):
-            r = alpha * (transition @ r) + (1 - alpha) * s
+            r = alpha * (transition @ r) + (1 - alpha) * seeds
     else:
         import torch
 
         dense = torch.from_numpy((w.multiply(inv[:, None])).T.toarray().astype(np.float32)).to(
             device
         )
-        st = torch.from_numpy(s.astype(np.float32)).to(device)
+        st = torch.from_numpy(seeds.astype(np.float32)).to(device)
         rt = st.clone()
         for _ in range(iterations):
             rt = alpha * (dense @ rt) + (1 - alpha) * st
         r = rt.cpu().numpy().astype(np.float64)
+    lift = r[:, 0] / np.maximum(r[:, 1], 1e-12)
     # anomaly scores are rank percentiles that crowd near 1: spread the top of the scale
-    # (-log10 of the tail), then let graph evidence break near-ties (weight chosen on five
-    # seeds: 0.2 keeps every technique found, 0.5 already loses some)
+    # (-log10 of the tail), then let the lift break near-ties. Weight 0.2: accepted on 30 of
+    # 30 tuning and 20 of 20 held-out synthetic configurations (raw PageRank: 24 and 17)
     spread = -np.log10(np.maximum(1.0 - anomaly_score, 1e-6))
     a = spread / max(float(spread.max()), 1e-12)
-    g = r / max(float(r.max()), 1e-12)
+    g = lift / max(float(lift.max()), 1e-12)
     combined = a + GRAPH_WEIGHT * g
     top = np.argsort(-combined)[:top_k]
-    return {"propagated": r, "combined": combined, "top": top}, {
+    return {"propagated": r[:, 0], "lift": lift, "combined": combined, "top": top}, {
         "edges": int(w.nnz // 2),
         "iterations": iterations,
     }
@@ -613,6 +712,69 @@ def _pair_accuracy(labels: np.ndarray, truth: list[str | None]) -> float:
             total += 1
             correct += (labels[i] == labels[j]) == (truth[i] == truth[j])
     return correct / total if total else float("nan")
+
+
+def _plain(j: int, x: float) -> str:
+    """Feature j with value x as a briefing sentence."""
+    value = f"{x / 1e6:.1f} MB" if j == 7 else f"{x:.2f}" if j == 9 else f"{x:,.0f}"
+    one, many = PLAIN[j]
+    return (one if j not in (7, 9) and round(x) == 1 else many).format(v=value)
+
+
+@lru_cache(maxsize=1)
+def _bench_rows() -> np.ndarray:
+    """The rows the autoencoder estimate is timed on (shape of the real feature matrix)."""
+    rng = np.random.default_rng(0)
+    return rng.standard_normal((8192, len(FEATURES) + len(ROLES))).astype(np.float32)
+
+
+@lru_cache(maxsize=1)
+def _bench_graph() -> tuple[Any, np.ndarray]:
+    """The sparse graph the propagation estimate is timed on."""
+    from scipy.sparse import random as sparse_random
+
+    w = sparse_random(1024, 1024, density=10 / 1024, format="csr", random_state=0)
+    return w + w.T, np.random.default_rng(0).random(1024)
+
+
+def _timeline(members: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """An incident's entities in time order. Entities of one kind that show the same two
+    leading findings in the same hour become one line (eight lateral-movement targets read
+    as one event, not eight)."""
+    buckets: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
+    for e in members:
+        lead = frozenset(f["feature"] for f in e["findings"][:2])
+        buckets.setdefault((e["hour"], e["type"], lead), []).append(e)
+    lines = []
+    for (hour, _kind, lead), group in buckets.items():
+        if len(group) > 1 and lead:
+            ordered = [f["feature"] for f in group[0]["findings"][:2]]
+            text = "; ".join(SHORT[FEATURES.index(f)] for f in ordered)
+        elif group[0]["findings"]:
+            text = "; ".join(f["text"] for f in group[0]["findings"])
+        else:
+            text = "linked to the other entities of this incident"
+        lines.append(
+            {
+                "hour": hour,
+                "kind": group[0]["type"],
+                "role": group[0]["role"],
+                "entities": [g["name"] for g in group],
+                "on threat feed": any(g["on threat feed"] for g in group),
+                "techniques": sorted(
+                    {t for g in group for t in g["techniques"]}, key=list(TECHNIQUES).index
+                ),
+                "text": text,
+                "score": max(g["score"] for g in group),
+            }
+        )
+    chain = list(TECHNIQUES)
+
+    def position(line: dict[str, Any]) -> tuple[Any, ...]:
+        step = min((chain.index(t) for t in line["techniques"]), default=len(chain))
+        return (line["hour"] is None, line["hour"] or 0, step, -line["score"])
+
+    return sorted(lines, key=position)
 
 
 # ------------------------------------------------------------------ workload
@@ -743,28 +905,23 @@ class ThreatDetection(Workload):
     ) -> float | None:
         if kernel == "anomaly" and backend in ("cpu", "gpu"):
             device = "cpu" if backend == "cpu" else str(env.gpu)
-            sample = (
-                np.random.default_rng(0)
-                .standard_normal((8192, len(FEATURES) + len(ROLES)))
-                .astype(np.float32)
-            )
-            ae_train(sample[:1024], 1, p["width"], device, 0)  # warm-up at this shape
+            sample = _bench_rows()
             seconds = measured(
                 f"cyber.ae.{device}.w{p['width']}",
                 lambda: ae_train(sample, 1, p["width"], device, 0),
                 repeats=2,
+                warmup=lambda: ae_train(sample[:1024], 1, p["width"], device, 0),
             )
             return seconds * self._rows(p) / 8192 * p["epochs"]
         if kernel == "graph" and backend in ("cpu", "gpu"):
             n_ent = 2 * p["users"] + 60
             device = "cpu" if backend == "cpu" else str(env.gpu)
-            from scipy.sparse import random as sparse_random
-
-            w = sparse_random(1024, 1024, density=10 / 1024, format="csr", random_state=0)
-            w = w + w.T
-            score = np.random.default_rng(0).random(1024)
-            propagate(w, score, device, 8)  # warm-up
-            seconds = measured(f"cyber.graph.{device}", lambda: propagate(w, score, device, 8))
+            w, score = _bench_graph()
+            seconds = measured(
+                f"cyber.graph.{device}",
+                lambda: propagate(w, score, device, 8),
+                warmup=lambda: propagate(w, score, device, 8),
+            )
             return seconds * (n_ent / 1024 if device == "cpu" else (n_ent / 1024) ** 2)
         if kernel == "partition" and backend == "cpu":
             problem = Qubo(12, *np.triu_indices(12, 1), np.ones(66))
@@ -857,46 +1014,93 @@ class ThreatDetection(Workload):
         truth_of = {e: c for c, members in telemetry.campaigns.items() for e in members}
         truth_all = set(truth_of)
         labels = state.get("labels", np.zeros(len(top), dtype=np.int8))
+        feed = {"ip:" + a for a in telemetry.feed}
         entities = []
         for rank, i in enumerate(top):
             row = int(state["worst_row"][i])
-            evidence = []
+            evidence: list[str] = []
+            findings: list[dict[str, Any]] = []
+            hour: int | None = None
             if row >= 0:
                 rare, raw = state["surprise"][row], state["raw"][row]
                 hour = int(state["row_hour"][row])
+                peer = ROLES[int(state["group"][row])]
                 for j in np.argsort(-rare)[:3]:
                     if rare[j] >= 1.5:  # rarer than 1 in ~30 rows of its peer group
                         shown = f"{raw[j] / 1e6:.1f} MB" if j == 7 else f"{raw[j]:.3g}"
+                        one_in = round(10 ** float(rare[j]))
                         evidence.append(
-                            f"{FEATURES[j]}: {shown} at hour {hour} "
-                            f"(1 in {10 ** rare[j]:,.0f} {ROLES[int(state['group'][row])]} hours)"
+                            f"{FEATURES[j]}: {shown} at hour {hour} (1 in {one_in:,} {peer} hours)"
                         )
+                        findings.append(
+                            {
+                                "feature": FEATURES[j],
+                                "value": float(raw[j]),
+                                "text": _plain(int(j), float(raw[j])),
+                                "hour": hour,
+                                "one in": one_in,
+                                "peer group": peer,
+                            }
+                        )
+            name = names[i]
             entities.append(
                 {
                     "rank": rank + 1,
-                    "entity": names[i],
-                    "type": names[i].split(":", 1)[0],
+                    "entity": name,
+                    "name": name.split(":", 1)[1],
+                    "type": name.split(":", 1)[0],
+                    "role": ROLE_LABEL[role(name)],
+                    "on threat feed": name in feed,
                     "score": float(state["combined"][i]),
                     "cluster": int(labels[rank]),
+                    "hour": hour,
+                    "findings": findings,
+                    "techniques": recognise({f["feature"]: f["value"] for f in findings}),
                     "evidence": evidence,
-                    "ground truth (synthetic)": f"campaign {truth_of[names[i]]}"
-                    if names[i] in truth_of
+                    "ground truth (synthetic)": f"campaign {truth_of[name]}"
+                    if name in truth_of
                     else "benign",
                 }
             )
         top_names = [names[i] for i in top]
         found = {t: (key in top_names) for t, key in telemetry.techniques.items()}
-        clusters = []
+        incidents = []
         for c in (0, 1):
             members = [e for e in entities if e["cluster"] == c]
+            if not members:  # the partition may keep everything together
+                continue
             camp = [truth_of[e["entity"]] for e in members if e["entity"] in truth_of]
-            clusters.append(
+            first: dict[str, dict[str, Any]] = {}  # each technique's earliest evidence
+            for e in sorted(
+                members, key=lambda m: (m["hour"] is None, m["hour"] or 0, -m["score"])
+            ):
+                for t in e["techniques"]:
+                    first.setdefault(t, {"entity": e["name"], "first hour": e["hour"]})
+            # attack-chain order (credential access, lateral movement, command and control,
+            # exfiltration): an entity's evidence is its worst hour, not its first
+            techniques = [
+                {"name": t, **first[t], **TECHNIQUES[t]} for t in TECHNIQUES if t in first
+            ]
+            hours = [e["hour"] for e in members if e["hour"] is not None]
+            incidents.append(
                 {
                     "cluster": c,
+                    "title": " → ".join(t["name"] for t in techniques).capitalize()
+                    or "Correlated suspicious activity",
+                    "techniques": techniques,
+                    "first hour": min(hours) if hours else None,
+                    "last hour": max(hours) if hours else None,
                     "entities": [e["entity"] for e in members],
+                    "timeline": _timeline(members),
                     "matches (synthetic truth)": max(set(camp), key=camp.count) if camp else "none",
                 }
             )
+        incidents.sort(key=lambda x: (x["first hour"] is None, x["first hour"] or 0))
+        number = {x["cluster"]: n + 1 for n, x in enumerate(incidents)}
+        for x in incidents:
+            x["incident"] = number[x["cluster"]]
+        for e in entities:
+            e["incident"] = number.get(e["cluster"])
         pair = _pair_accuracy(labels, [truth_of.get(n) for n in top_names])
         metrics = {
             "entity resolution accuracy": state.get("resolution_accuracy", float("nan")),
@@ -904,8 +1108,26 @@ class ThreatDetection(Workload):
             "techniques recovered": sum(found.values()) / len(found),
             "campaign separation": pair,
         }
+        types = np.asarray(state["types"])
+        summary = {
+            "users": p["users"],
+            "hours": p["hours"],
+            "log lines": len(telemetry.lines),
+            "malformed lines": len(telemetry.lines) - len(state["events"]["ts"]),
+            "entities": len(names),
+            "accounts": int((types == 0).sum()),
+            "hosts": int((types == 1).sum()),
+            "external addresses": int((types == 2).sum()),
+            "injected campaign entities": len(truth_all),
+        }
+        recognised = sorted(
+            {t for e in entities for t in e["techniques"]}, key=list(TECHNIQUES).index
+        )
         return {
-            "incidents": clusters,
+            "summary": summary,
+            "recognised techniques": recognised,
+            "technique rules": {t: v["rule"] for t, v in TECHNIQUES.items()},
+            "incidents": incidents,
             "suspicious entities": entities,
             "techniques": {t: ("found" if ok else "missed") for t, ok in found.items()},
             "metrics": metrics,

@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 
 from alphaqchip.campaign.planner import Representation
-from alphaqchip.engine.core import Environment, RequestError
+from alphaqchip.engine.core import Environment, RequestError, measured
 from alphaqchip.engine.fabric import (
     AuditLog,
     Criterion,
@@ -25,7 +25,16 @@ from alphaqchip.engine.fabric import (
     posture,
 )
 from alphaqchip.engine.packs import PACKS, WORKLOADS
-from alphaqchip.engine.packs.cyber import canonical, generate, surprise
+from alphaqchip.engine.packs.cyber import (
+    SERVERS,
+    TECHNIQUES,
+    _plain,
+    canonical,
+    generate,
+    ingest,
+    resolve,
+    surprise,
+)
 from alphaqchip.engine.providers import (
     PROVIDERS,
     ProviderUnavailableError,
@@ -258,6 +267,65 @@ def test_packs_follow_the_strategy():
     assert next(p for p in PACKS if p["id"] == "sensors")["status"] == "planned"
 
 
+def test_network_destinations_are_addresses_not_hosts():
+    telemetry = generate(120, 12, 4)
+    outputs, _ = ingest(telemetry.lines)
+    names = resolve(outputs["events"], telemetry.alias)[0]["names"]
+    hosts = [n for n in names if n.startswith("host:")]
+    assert len(hosts) == 120 + len(SERVERS) + 1  # workstations, servers, the rogue host
+    assert not any(n[5:].replace(".", "").isdigit() for n in hosts)
+
+
+@pytest.mark.parametrize("seed", [1, 5])
+def test_detection_holds_where_raw_pagerank_failed(seed):
+    """800 users, seeds 1 and 5: raw PageRank let shared SaaS hubs and benign hosts push
+    attack entities out of the top k; the PageRank lift keeps both accepted."""
+    workload = WORKLOADS["cyber.threat_detection"]
+    params = {"users": 800, "seed": seed}
+    out = execute(workload, plan(workload, params, CPU_ONLY, "classical"), CPU_ONLY)
+    assert out["verdict"] == "accepted", out["metrics"]
+
+
+def test_report_reads_as_a_briefing():
+    workload = WORKLOADS["cyber.threat_detection"]
+    params = {"users": 200, "seed": 1}  # k = 16: room for benign entities among the flagged
+    report = execute(workload, plan(workload, params, CPU_ONLY, "classical"), CPU_ONLY)["report"]
+    summary = report["summary"]
+    assert summary["accounts"] == 200 and summary["log lines"] > summary["malformed lines"] > 0
+    incidents = report["incidents"]
+    assert [x["incident"] for x in incidents] == list(range(1, len(incidents) + 1))
+    titled = {x["title"] for x in incidents}
+    assert titled == {"Password spraying → lateral movement", "Beaconing → exfiltration"}
+    for x in incidents:
+        assert x["timeline"] and all(line["text"] for line in x["timeline"])
+        hours = [line["hour"] for line in x["timeline"]]
+        assert hours == sorted(hours)
+        for t in x["techniques"]:
+            assert t["tactic"].endswith(")") and t["entity"]
+    spraying = next(
+        t for x in incidents for t in x["techniques"] if t["name"] == "password spraying"
+    )
+    assert spraying["technique"] == "T1110.003" and spraying["rule"]
+    # techniques come from rules over each entity's own evidence, never from the answer key
+    assert report["recognised techniques"] == list(TECHNIQUES)
+    benign = [e for e in report["suspicious entities"] if e["ground truth (synthetic)"] == "benign"]
+    assert benign and not any(e["techniques"] for e in benign)
+    lateral = next(x for x in incidents if x["title"].startswith("Password"))
+    grouped = [line for line in lateral["timeline"] if len(line["entities"]) > 1]
+    assert grouped, "the lateral-movement targets read as one event"
+    entity = report["suspicious entities"][0]
+    assert entity["incident"] in {1, 2} and entity["findings"][0]["text"]
+
+
+def test_findings_use_singular_and_plural():
+    assert _plain(3, 1.0) == "1 failed logon sent from this host"
+    assert _plain(3, 40.0) == "40 failed logons sent from this host"
+    assert _plain(7, 4.96e8) == "496.0 MB transferred"
+    assert (
+        _plain(9, 0.978) == "connections at fixed intervals, like a beacon (regularity 0.98 of 1)"
+    )
+
+
 # ------------------------------------------------------------------ API
 def test_fabric_api(tmp_path):
     app = App(tmp_path, jobs=JobManager(tmp_path / "ui"), token=TOKEN)
@@ -287,3 +355,17 @@ def test_fabric_api(tmp_path):
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_measurements_warm_up_once_and_cached_reads_touch_no_device():
+    """Estimates run on every plan request: a cached estimate must not run the warm-up or
+    the benchmark again (on Metal, concurrent device use from two threads crashed)."""
+    calls: list[str] = []
+    key = "test.fabric.warm-up-once"
+    first = measured(
+        key, lambda: calls.append("run"), repeats=2, warmup=lambda: calls.append("warm")
+    )
+    again = measured(
+        key, lambda: calls.append("run"), repeats=2, warmup=lambda: calls.append("warm")
+    )
+    assert calls == ["warm", "run", "run"] and first == again
