@@ -99,3 +99,34 @@ def test_parallel_workers_reproduce_the_serial_search() -> None:
         traces.append([(p.genome.key, p.candidate_id, list(p.F)) for p in outcome.points])
     assert traces[0] == traces[1]
     assert len(traces[0]) >= 12
+
+
+def _same(a: object, b: object) -> bool:
+    if isinstance(a, float) and isinstance(b, float) and np.isnan(a) and np.isnan(b):
+        return True
+    return a == b
+
+
+def test_compacting_the_archive_changes_no_result(tmp_path: Path, monkeypatch) -> None:
+    """Archived designs keep their row and the report outputs only (memory): tables, final
+    set and report are those of a run that keeps every evaluation."""
+    overrides = ["search=toy_heterogeneous", "search.population_size=12", "search.generations=3"]
+    compact_store = RunStore(tmp_path, "search", "compact")
+    compact = _runner(overrides, compact_store)
+    outcome = compact.write(compact.run(), plot=False)
+    compacted = [p for p in outcome.points if p.row is not None]
+    assert compacted and all(len(p.evaluation.outputs) < 50 for p in compacted)
+
+    monkeypatch.setattr(SearchRunner, "_compact", lambda self, points: None)
+    full_store = RunStore(tmp_path, "search", "full")
+    full = _runner(overrides, full_store)
+    reference = full.write(full.run(), plot=False)
+
+    assert outcome.report == reference.report
+    for name, key in (("evaluations.parquet", "genome_key"), ("pareto.parquet", "candidate_id")):
+        rows = sorted(read_table(compact_store.path / name), key=lambda r: r[key])
+        expected = sorted(read_table(full_store.path / name), key=lambda r: r[key])
+        assert len(rows) == len(expected) > 0
+        for r, e in zip(rows, expected, strict=True):
+            assert r.keys() == e.keys()
+            assert all(_same(r[k], e[k]) for k in r), name

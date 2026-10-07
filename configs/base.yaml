@@ -9,6 +9,7 @@ defaults:
   - scaling: toy
   - search: toy_room_temperature
   - layout: null                  # layout agent: alphaqchip layout <action> layout=default
+  - campaign: null                # discovery campaigns: alphaqchip campaign run campaign=room_temperature
   - _self_
 
 profile: base

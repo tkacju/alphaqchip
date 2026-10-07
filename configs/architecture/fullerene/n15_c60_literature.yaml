@@ -12,7 +12,7 @@
 # hypothetical), cost and scale-out.
 # Values verified 2026-10-06 from the cited papers (full text).
 defaults:
-  - fullerene/full_15n_c60@_here_
+  - /architecture/fullerene/full_15n_c60@_here_
   - _self_
 
 name: "15N@C60 in crystalline C60, room temperature - literature physics values"
@@ -132,7 +132,8 @@ params:
         basis: ensemble
         fidelity: 6
         reference: "Brown et al., Phys. Rev. Lett. 106, 110504 (2011), arXiv:1011.5157"
-        notes: "15N nuclear coherence measured at 10 K (electron T1 ~ seconds). Taken as the intrinsic nuclear T2 at 300 K (assumption); the dephasing by electron flips at 300 K is added by the pipeline (telegraph model with the electron T1)."
+        notes: "15N nuclear coherence measured at 10 K (electron T1 ~ seconds). Taken as the intrinsic nuclear T2 at 300 K (assumption); the pipeline adds the nuclear T1 rate and the dephasing by electron flips at 300 K (telegraph model with the electron T1)."
+      T2_intrinsic: true   # measured where T1 was much longer than T2
   hyperfine:
     value: 22
     unit: MHz

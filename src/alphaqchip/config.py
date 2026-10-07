@@ -22,6 +22,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from alphaqchip.architectures.base import ArchitectureConfig
+from alphaqchip.campaign.config import CampaignConfig
 from alphaqchip.core.constraints import Constraint
 from alphaqchip.core.enums import OptimizationTarget
 from alphaqchip.core.estimate import Estimate
@@ -196,6 +197,7 @@ class AppConfig(_Cfg):
     slurm: SlurmJobSpec = SlurmJobSpec()
     experiment: ExperimentConfig | None = None
     layout: LayoutConfig | None = None
+    campaign: CampaignConfig | None = None
 
     @field_validator("cost", mode="before")
     @classmethod

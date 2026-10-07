@@ -101,6 +101,19 @@ quantity inherits the lowest fidelity of its inputs.
    sites of heterogeneous cells as separate nodes; co-design with the
    architecture search (layout inside the NSGA-II loop) ⛔.
 
+11. 🟡 Discovery engine (request 2026-10-07): `alphaqchip campaign` screens the
+   room-temperature space (discovery role library with NV- and 15N@C60 sourced
+   physics), selects finalists from constrained Pareto fronts, escalates each by
+   its dossier gaps through a workload planner (representation x resource, QPU
+   slot included) and reports the data needs; SLURM array + campaign + DFT jobs;
+   hyperfine DFT with free-atom calibration ✅ (`docs/discovery.md`). Next: a
+   surrogate pre-screen for 10^5-10^6 designs (GPU), DFT recipes for more spin
+   centres (P@C60, V_Si), CCE presets for more hosts, re-ranking the screen with
+   escalated results (multi-fidelity), automatic job submission behind an explicit
+   switch, and faster proposal validation (lazy parameter serialisation, categorical
+   pre-checks: validation in the main process caps the speed-up of `search.workers`
+   at ~2x) ⛔.
+
 ## Exact next step: NequIP for N + C60
 
 The existing data in `simulation/nequip/training_data` (parent project) must

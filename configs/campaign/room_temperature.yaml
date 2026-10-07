@@ -1,0 +1,17 @@
+# Discovery campaign for the room-temperature logical qubit (docs/discovery.md).
+# Screen: NSGA-II over the discovery role library (toy platforms + NV- and 15N@C60
+# with sourced physics), 128 x 30 = 3,840 designs per run; on a cluster run the
+# array experiment=discovery_screen_array and merge it with
+# campaign.screen.runs=[...]. Escalation: circuit-level QEC, CCE bath limits,
+# layout + verification here; DFT and GPU layout training listed as jobs to submit.
+defaults:
+  - base
+  - _self_
+
+name: room_temperature
+description: Room-temperature logical qubit - screen thousands, escalate the best by need (TOY + real data)
+screen:
+  search: room_temperature_discovery
+select:
+  top_k: 12
+  per_class: 2

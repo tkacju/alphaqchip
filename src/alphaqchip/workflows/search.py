@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import logging
 import multiprocessing
+import sys
 from collections import Counter
 from collections.abc import Sequence
 from concurrent.futures import ProcessPoolExecutor
@@ -135,6 +136,13 @@ class SearchRunner:
         self.store = store
         self.all_objectives = list(self.search.objectives)
         self.objectives = primary(self.all_objectives)  # define the Pareto front
+        # outputs the reports read from archived (compacted) evaluations
+        report_objectives = list(self.all_objectives)
+        for target in self.search.targets:
+            report_objectives += self.search.target_objectives(target)
+        self._report_keys = frozenset(
+            {o.quantity for o in report_objectives} | {"qec.p_eff_over_threshold"}
+        )
         self.pipeline = build_pipeline(cfg.physics, cfg.cost, cfg.scaling)
         self.n_samples = self.search.n_samples or cfg.sampling.n_samples
         self.temperature = cfg.scenario_temperature()
@@ -232,14 +240,34 @@ class SearchRunner:
         return EvaluatedPoint(genome, cand.id, F, ev.total_violation, ev.feasible, generation, ev)
 
     def _ensure_evaluations(self, points: list[EvaluatedPoint]) -> list[EvaluatedPoint]:
-        """Re-evaluate restored points (checkpoints keep summaries only); deterministic."""
-        missing = [p for p in points if p.evaluation is None and p.candidate_id != "invalid"]
+        """Re-evaluate restored or compacted points (checkpoints keep summaries only, the
+        archive keeps rows); deterministic, so the results are those of the first run."""
+
+        def incomplete(p: EvaluatedPoint) -> bool:
+            return (p.evaluation is None or p.row is not None) and p.candidate_id != "invalid"
+
+        missing = [p for p in points if incomplete(p)]
         if missing:
             fresh = {
                 p.genome.key: p for p in self.evaluate_genomes([p.genome for p in missing], -1)
             }
-            points = [fresh.get(p.genome.key, p) if p.evaluation is None else p for p in points]
+            points = [fresh.get(p.genome.key, p) if incomplete(p) else p for p in points]
         return points
+
+    def _compact(self, points: Sequence[EvaluatedPoint]) -> None:
+        """Keep a point's Parquet row and the outputs the reports read; drop the rest.
+
+        An evaluation holds ~400 estimates with provenance (~1 MB); thousands of archived
+        designs would not fit in memory otherwise. Designs that come back into the final
+        population are re-evaluated (deterministically) by ``_ensure_evaluations``.
+        """
+        for p in points:
+            ev = p.evaluation
+            if ev is None or p.row is not None:
+                continue
+            p.row = {sys.intern(k): v for k, v in evaluation_row(ev, self.all_objectives).items()}
+            outputs = {k: v for k, v in ev.outputs.items() if k in self._report_keys}
+            p.evaluation = ev.model_copy(update={"results": [], "outputs": outputs})
 
     # ------------------------------------------------------------ strategies
     def run(self) -> SearchOutcome:
@@ -314,6 +342,8 @@ class SearchRunner:
                 len(archive),
                 sum(p.feasible for p in population),
             )
+            alive = {id(p) for p in population}
+            self._compact([p for p in archive if id(p) not in alive])
             if ckpt_path is not None:
                 save_checkpoint(
                     ckpt_path,
@@ -464,7 +494,7 @@ class SearchRunner:
         final_keys = {p.genome.key: i for i, p in enumerate(outcome.final)}
         rows = []
         for p in outcome.points:
-            if p.evaluation is None:
+            if p.evaluation is None and p.row is None:
                 continue
             extra: dict[str, Any] = {
                 "generation": p.generation,
@@ -474,7 +504,10 @@ class SearchRunner:
             }
             i = final_keys.get(p.genome.key)
             extra["in_final_set"] = i is not None
-            rows.append(evaluation_row(p.evaluation, self.all_objectives, extra))
+            if p.row is not None:
+                rows.append({**p.row, **extra})
+            else:
+                rows.append(evaluation_row(p.evaluation, self.all_objectives, extra))
         outcome.artifacts["evaluations"] = str(store.write_table("evaluations.parquet", rows))
         pareto_rows = []
         for i, p in enumerate(outcome.final):

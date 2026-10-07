@@ -132,8 +132,16 @@ class RunStore:
         return path
 
 
-def read_table(path: str | Path) -> list[dict[str, Any]]:
-    return pq.read_table(path).to_pylist()
+def read_table(path: str | Path, columns: Sequence[str] | None = None) -> list[dict[str, Any]]:
+    """Rows of a Parquet file; ``columns`` (names, or prefixes ending in ".") limits the
+    columns read, for tables with thousands of rows and hundreds of columns."""
+    if columns is None:
+        return pq.read_table(path).to_pylist()
+    names = pq.read_schema(path).names
+    wanted = [
+        n for n in names if any(n == c or (c.endswith(".") and n.startswith(c)) for c in columns)
+    ]
+    return pq.read_table(path, columns=wanted).to_pylist()
 
 
 class ResultsDatabase:

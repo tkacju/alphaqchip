@@ -179,6 +179,12 @@ class CoherenceProperties(_Frozen):
     T1rho: TimeEstimate | None = None
     bath: SpinBathSensitivity | None = None
     temperature_scaling: TemperatureScaling | None = None
+    T2_intrinsic: bool = Field(
+        default=False,
+        description="the T2 values are intrinsic (pure-dephasing) times, measured where T1 was "
+        "much longer: the T1 rate is added at operating conditions, 1/T2 = 1/T2_i + 1/(2 T1), "
+        "and the declared T2 <= 2 T1 check does not apply to them",
+    )
 
 
 # ------------------------------------------------------------------ graph nodes

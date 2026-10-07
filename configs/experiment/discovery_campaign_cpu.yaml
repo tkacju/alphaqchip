@@ -1,0 +1,18 @@
+# @package _global_
+# Discovery campaign (docs/discovery.md): merges the shards of discovery_screen_array
+# (same DISCOVERY_TAG), builds the finalists' dossiers, runs the local resolvers
+# (circuit-level QEC, CCE bath limits, layout + verification) and queues the rest
+# (DFT hyperfine on HPC, layout training on GPU). Needs the PyCCE environment
+# (make install-cce, or ALPHAQCHIP_CCE_PYTHON) for the bath limits.
+experiment:
+  name: discovery_campaign_cpu
+  description: Discovery campaign - merge the screen, dossiers, escalation by need (CPU)
+  status: ready
+slurm:
+  job_name: aqc-discovery-campaign
+  cpus_per_task: 8
+  mem: 32G
+  time: "08:00:00"
+  require_env: [ALPHAQCHIP_DATA, ALPHAQCHIP_SCRATCH, ALPHAQCHIP_RESULTS, DISCOVERY_TAG]
+  command:
+    - 'alphaqchip --profile hpc campaign run campaign=room_temperature "campaign.screen.runs=[$ALPHAQCHIP_RESULTS/runs/*-search-$DISCOVERY_TAG-shard*]" campaign.resources.hpc=true run.name=$DISCOVERY_TAG'

@@ -1,0 +1,17 @@
+# @package _global_
+# 14N hyperfine coupling of N@C60 by DFT (PySCF UKS, cage from mp-667273) for two
+# hybrid functionals, each calibrated on the free atom (docs/discovery.md). Results
+# land in $ALPHAQCHIP_RESULTS/dft, where discovery campaigns pick them up.
+experiment:
+  name: dft_hyperfine_nc60
+  description: N@C60 14N hyperfine by DFT, BHandHLYP and TPSSh, free-atom calibration (CPU node)
+  status: ready
+  notes:
+    - "needs PySCF in the environment (pip install pyscf); BHandHLYP took ~1 h on one laptop core"
+slurm:
+  job_name: aqc-dft-hyperfine
+  cpus_per_task: 16
+  mem: 48G
+  time: "08:00:00"
+  command:
+    - 'for xc in bhandhlyp tpssh; do python scripts/dft_hyperfine.py n_atom --xc "$xc" && python scripts/dft_hyperfine.py n_c60 --xc "$xc" --max-memory 40000; done'

@@ -109,6 +109,11 @@ for candidates already known to be infeasible.
 * `dossier`: the registry of every aspect of an end-to-end evaluation (48 in 11
   layers) and their status for one design, read from the provenance graph,
   with the toy inputs or toy rules behind every gap (`docs/dossier.md`).
+* `campaign` (discovery engine, `docs/discovery.md`): screen (a search or merged
+  runs) -> selection from constrained Pareto fronts with per-class diversity ->
+  dossiers -> `planner` (gaps -> resolvers, each with a representation and a
+  resource: CPU, GPU, HPC, accelerator, external / TSGP QPU, lab) -> local
+  resolvers run, the rest listed with their commands -> report.
 
 ## Performance
 

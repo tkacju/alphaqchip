@@ -1,0 +1,22 @@
+# @package _global_
+# Discovery screen (docs/discovery.md): the room-temperature search over the discovery
+# role library, one seed per array task: 32 x 3,840 = 122,880 design evaluations.
+# A shard takes minutes (~40 ms per design and core); proposal validation is serial,
+# so a shard gains little beyond 2 workers: scale with more shards instead.
+# A tag ties the shards to the campaign that merges them; submit both at once:
+#   export DISCOVERY_TAG=disc$(date +%Y%m%d%H%M)
+#   jid=$(sbatch --parsable discovery_screen_array.sbatch)
+#   sbatch --dependency=afterok:$jid discovery_campaign_cpu.sbatch
+experiment:
+  name: discovery_screen_array
+  description: Discovery screen - room-temperature NSGA-II over 32 seeds (CPU array, TOY + real data)
+  status: ready
+slurm:
+  job_name: aqc-discovery-screen
+  cpus_per_task: 2
+  mem: 4G
+  time: "01:00:00"
+  array: "0-31%16"
+  require_env: [ALPHAQCHIP_DATA, ALPHAQCHIP_SCRATCH, ALPHAQCHIP_RESULTS, DISCOVERY_TAG]
+  command:
+    - 'alphaqchip --profile hpc search search=room_temperature_discovery seed=$((20261007 + SLURM_ARRAY_TASK_ID)) run.name=$DISCOVERY_TAG-shard$SLURM_ARRAY_TASK_ID'
