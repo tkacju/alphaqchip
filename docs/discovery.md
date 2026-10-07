@@ -178,6 +178,10 @@ N@C60 value, 15.8 MHz (about 1.5 x the atom), is the validation target.
   campaign reads only the columns that selection needs from the merged tables.
 - Escalation: 4 real-data finalists in 17 s (64 samples; circuit-level QEC, layout,
   dossiers).
+- Whole chain, one command (`campaign=room_temperature`, 2 workers): 168 s at an
+  890 MB peak. That covers 3,884 evaluations (2,972 unique designs), Pareto
+  selection, and 12 finalists with dossiers, circuit-level QEC, CCE bath limits,
+  layout verification and the workload plan.
 
 ## What the first screens show (TOY + real data)
 
@@ -195,6 +199,11 @@ N@C60 value, 15.8 MHz (about 1.5 x the atom), is the validation target.
   mix):
   - 15N@C60 has a threshold scale of 0.070-0.076: every error rate must shrink ~13-14x;
   - NV- has 0.046-0.047: ~21-22x.
+- In the mixed screen, the 12 finalists use toy platforms (dossier scores ~3 %):
+  their placeholder values are optimistic, so they crowd out the sourced ones.
+  Circuit threshold scales range from 0.027 to 0.20. Conclusions about real
+  platforms come from `campaign=real_data` (or from replacing toy platforms with
+  sourced ones), never from the mixed ranking.
 - Layout crosstalk (TOY decoupling residual 1e-3) raises p_eff / threshold of dense
   N@C60 lattices from ~17 to ~65 on a regular lattice. The best lattice brings the
   electron-memory design back to 23; the nuclear-memory design does not improve.

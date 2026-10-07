@@ -132,8 +132,7 @@ def test_campaign_smoke_end_to_end(tmp_path, capsys):
 
 
 def test_campaign_plan_only(tmp_path, capsys):
-    argv = [
-        "--no-write",
+    argv = [  # with run records: report, summary and one dossier per finalist
         "campaign",
         "plan",
         "campaign=smoke",
@@ -144,6 +143,9 @@ def test_campaign_plan_only(tmp_path, capsys):
     assert main(argv) == 0
     out = capsys.readouterr().out
     assert "plan only" in out and "needs data" in out
+    (run,) = tmp_path.glob("runs/*-campaign-plan-smoke-*")
+    assert (run / "report.md").is_file() and (run / "campaign.json").is_file()
+    assert sorted(p.name for p in (run / "dossiers").iterdir()) == ["01.md", "02.md"]
 
 
 @pytest.mark.parametrize(
@@ -164,3 +166,17 @@ def test_discovery_experiments_render(name, tmp_path):
         path = tmp_path / "job.sh"
         path.write_text(script)
         subprocess.run(["bash", "-n", str(path)], check=True)
+
+
+def test_resolver_failures_never_show_credentials(monkeypatch):
+    from alphaqchip.campaign.run import LocalResolvers
+
+    secret = "test-value-not-a-real-credential-0123"
+    monkeypatch.setenv("ALPHAQCHIP_TEST_API_KEY", secret)
+
+    class Failing(LocalResolvers):
+        def circuit_qec(self, f):
+            raise RuntimeError(f"backend refused {secret}")
+
+    text = Failing.__new__(Failing).run("circuit_qec", None)
+    assert text.startswith("failed: RuntimeError") and secret not in text

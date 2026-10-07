@@ -33,6 +33,7 @@ from alphaqchip.campaign.config import CampaignConfig
 from alphaqchip.campaign.planner import Task, gaps, plan
 from alphaqchip.config import AppConfig, ConfigError, load_architecture, load_config
 from alphaqchip.core.estimate import Estimate
+from alphaqchip.core.redaction import redact_environment
 from alphaqchip.data.store import RunStore, read_table
 from alphaqchip.dossier import AspectResult, assess, score
 from alphaqchip.workflows.evaluate_candidate import build_pipeline
@@ -254,7 +255,7 @@ class LocalResolvers:
         try:
             return str(method(f))
         except Exception as exc:  # one failing design must not stop the campaign
-            return f"failed: {type(exc).__name__}: {exc}"[:200]
+            return redact_environment(f"failed: {type(exc).__name__}: {exc}")[:200]
 
     def circuit_qec(self, f: Finalist) -> str:
         if self._circuit is None:

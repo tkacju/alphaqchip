@@ -131,7 +131,7 @@ ties the shards to the campaign that merges them:
 ```bash
 make install-cce                                   # once: PyCCE environment for the bath limits
 export DISCOVERY_TAG=disc$(date +%Y%m%d%H%M)
-alphaqchip --profile hpc slurm-generate experiment=discovery_screen_array   # 16 x 3,840 designs
+alphaqchip --profile hpc slurm-generate experiment=discovery_screen_array   # 32 x 3,840 designs
 alphaqchip --profile hpc slurm-generate experiment=discovery_campaign_cpu   # merge + escalate
 jid=$(sbatch --parsable "$ALPHAQCHIP_RESULTS/slurm/discovery_screen_array.sbatch")
 sbatch --dependency=afterok:$jid "$ALPHAQCHIP_RESULTS/slurm/discovery_campaign_cpu.sbatch"
