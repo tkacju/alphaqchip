@@ -11,6 +11,11 @@ laptop, a cluster and the UI all produce the same records.
 
 ## Views
 
+**Decision engine** (the first view, `docs/engine.md`) shows the resource strip of this
+machine, a catalogue of use cases (processor design, security services, compute), a
+request form, the decision with its rationale, the full table of routes (status,
+estimate, evidence, reason), the run result and recent runs.
+
 **New campaign (intake)** has five sections and a command preview:
 
 1. **Question**: the preset, the optimisation target and the operating temperature.

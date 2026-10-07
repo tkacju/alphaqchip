@@ -1310,14 +1310,512 @@ async function openDossier(run, row) {
   }
 }
 
+/* ------------------------------------------------------------------ decision engine */
+const DOMAINS = [
+  ["processor", "Processor design", "Quantum hardware R&D: which qubit architecture to build."],
+  ["security", "Security services", "Quantum-safe readiness, key material, threat detection."],
+  ["compute", "Compute", "Optimisation and linear algebra routed to CPU, GPU or QPU."],
+];
+
+const ROUTE_STATUS = {
+  available: ["ok", "available"],
+  "within the campaign": ["info", "inside the campaign"],
+  "needs HPC": ["warn", "needs a cluster"],
+  "needs data": ["data", "needs data"],
+  "not needed": ["idle", "not needed"],
+  "not applicable": ["idle", "not applicable"],
+  "no backend": ["idle", "no backend"],
+  infeasible: ["bad", "infeasible"],
+  refused: ["bad", "refused"],
+  "unavailable here": ["bad", "unavailable here"],
+};
+
+const RUN_STATUS = { running: ["info", "Running"], finished: ["ok", "Finished"], failed: ["bad", "Failed"] };
+
+const HEADLINES = {
+  "compute.maxcut": (r) =>
+    r.expectation !== undefined
+      ? [["⟨C⟩ / C*", fmt(r.ratio)], ["P(optimal cut)", fmt(r.p_optimal)], ["amplitudes simulated", fmt(r.amplitudes)]]
+      : [["cut", fmt(r.cut)], ["approximation ratio", fmt(r.ratio)], ["reference", r.reference]],
+  "compute.linsolve": (r) => [["relative residual", fmt(r["relative residual"])], ["GFLOP/s", fmt(r["GFLOP/s"])], ["device", r.device]],
+  "security.pqc": (r) => [["verdict", r.verdict], ["margin", `${fmt(r["margin (years)"])} years`], ["replace with", r.recommendation]],
+  "security.keys": (r) => [["health tests passed", `${r.passed} of ${r.of}`], ["bits drawn", fmt(r.bits)], ["SHA-256 fingerprint", `${String(r["sha256 fingerprint"]).slice(0, 16)}…`]],
+  "security.anomaly": (r) => [["ROC AUC", fmt(r["ROC AUC"])], ["precision at k", fmt(r["precision at k"])], ["device", r.device]],
+};
+
+const HEADLINE_KEYS = {
+  "compute.maxcut": ["cut", "ratio", "reference", "p_optimal", "amplitudes", "expectation"],
+  "compute.linsolve": ["relative residual", "GFLOP/s", "device"],
+  "security.pqc": ["verdict", "margin (years)", "recommendation"],
+  "security.keys": ["passed", "of", "bits"],
+  "security.anomaly": ["ROC AUC", "precision at k", "device"],
+};
+
+const engine = { catalog: null, selected: null, params: {}, decision: null, error: "", run: null, runPoll: null, decideTimer: null, deciding: false, recent: [] };
+
+function fmtSeconds(s) {
+  if (s === null || s === undefined || !Number.isFinite(s)) return "—";
+  if (s < 1e-3) return "< 1 ms";
+  if (s < 1) return `${Math.round(s * 1e3)} ms`;
+  if (s < 120) return `${s.toFixed(1)} s`;
+  return `${Math.round(s / 60)} min`;
+}
+
+function fmtValue(v) {
+  if (typeof v === "boolean") return v ? "yes" : "no";
+  if (typeof v === "number") return fmt(v, 4);
+  if (Array.isArray(v)) return v.map((x) => (typeof x === "number" ? fmt(x, 3) : String(x))).join(", ");
+  return v === null || v === undefined ? "—" : String(v);
+}
+
+function envStrip(env) {
+  const items = [
+    ["CPU", `${env.cpu_cores} cores`, "ok"],
+    ["GPU", env.gpu ? env.gpu_name || env.gpu : "none found", env.gpu ? "ok" : "idle"],
+    ["HPC", env.hpc ? "SLURM found" : "no cluster here", env.hpc ? "ok" : "idle"],
+    ["Specialized accelerator", "none", "idle"],
+    ["External QPU", env.qpu_backends.length ? env.qpu_backends.join(", ") : "no connector", "idle"],
+    ["TSGP QPU", "no backend yet", "idle"],
+    ["QPU emulator", "classical simulation, ≤ 18 qubits", "info"],
+  ];
+  return h(
+    "div",
+    { class: "env", "aria-label": "Resources on this machine" },
+    items.map(([name, text, cls]) =>
+      h("div", { class: `env-item s-${cls}` }, h("span", { class: "env-name" }, name), h("span", { class: "env-text" }, text)),
+    ),
+  );
+}
+
+function catalogView(cat) {
+  return h(
+    "div",
+    { class: "catalog" },
+    DOMAINS.map(([key, title, text]) =>
+      h(
+        "div",
+        { class: "domain" },
+        h("h3", {}, title),
+        h("p", { class: "hint" }, text),
+        cat.usecases
+          .filter((u) => u.domain === key)
+          .map((u) =>
+            h(
+              "a",
+              { class: `usecase${engine.selected === u.id ? " selected" : ""}`, href: `#/engine/${u.id}` },
+              h("span", { class: "usecase-title" }, u.title),
+              h("span", { class: "usecase-summary" }, u.summary),
+              h(
+                "span",
+                { class: "chips" },
+                h("span", { class: "chip" }, u.representation),
+                u.synthetic_data ? h("span", { class: "chip" }, "synthetic input") : null,
+              ),
+            ),
+          ),
+      ),
+    ),
+  );
+}
+
+function paramField(spec) {
+  const id = `e-${spec.name}`;
+  const value = engine.params[spec.name] ?? spec.default;
+  let input;
+  if (spec.kind === "choice") {
+    input = h(
+      "select",
+      { id, onchange: (e) => setParam(spec.name, e.target.value) },
+      spec.choices.map((c) => h("option", { value: c, selected: c === value }, c)),
+    );
+  } else if (spec.kind === "bool") {
+    input = h(
+      "label",
+      { class: "switch" },
+      h("input", { id, type: "checkbox", checked: Boolean(value), onchange: (e) => setParam(spec.name, e.target.checked) }),
+      "yes",
+    );
+  } else {
+    input = h("input", {
+      id,
+      type: "number",
+      min: spec.minimum,
+      max: spec.maximum,
+      step: spec.kind === "int" ? 1 : "any",
+      value,
+      oninput: (e) => setParam(spec.name, e.target.value === "" ? null : Number(e.target.value)),
+    });
+  }
+  return h(
+    "div",
+    { class: "field" },
+    h("label", { for: id }, spec.label, spec.unit ? ` (${spec.unit})` : ""),
+    input,
+    spec.help ? h("span", { class: "hint" }, spec.help) : null,
+  );
+}
+
+function setParam(name, value) {
+  engine.params[name] = value;
+  clearTimeout(engine.decideTimer);
+  engine.decideTimer = setTimeout(decideNow, 450);
+}
+
+async function decideNow() {
+  const uc = selectedUseCase();
+  if (!uc) return;
+  engine.deciding = true;
+  renderDecisionArea();
+  try {
+    engine.decision = await api("/api/engine/decide", { method: "POST", body: { usecase: uc.id, params: engine.params } });
+    engine.error = "";
+  } catch (e) {
+    engine.decision = null;
+    engine.error = e.message;
+  }
+  engine.deciding = false;
+  renderDecisionArea();
+}
+
+function selectedUseCase() {
+  return engine.catalog?.usecases.find((u) => u.id === engine.selected) || null;
+}
+
+function decisionFlow(uc, d) {
+  const chosen = d.routes.find((r) => r.id === d.chosen);
+  const profile = Object.entries(d.profile).filter(([k]) => k !== "problem");
+  const eligible = d.routes.filter((r) => r.eligible).length;
+  const quantum = d.routes.filter((r) => r.quantum).length;
+  const arrow = () => h("div", { class: "flow-arrow" }, "→");
+  return h(
+    "div",
+    { class: "flow" },
+    flowStep("Request", uc.title, Object.entries(d.params).map(([k, v]) => `${k} = ${fmtValue(v)}`).join(" · ")),
+    arrow(),
+    flowStep("Problem extraction", d.profile.problem || "—", profile.map(([k, v]) => `${k}: ${fmtValue(v)}`).join(" · ")),
+    arrow(),
+    flowStep("Representation", d.representation, "category of the TSGP diagram"),
+    arrow(),
+    flowStep("Workload planner", `${d.routes.length} routes`, `${eligible} eligible · ${quantum} quantum`),
+    arrow(),
+    flowStep("Decision", chosen ? chosen.resource : "refused", chosen ? chosen.method : "no route can serve this request"),
+  );
+}
+
+function routesTable(uc, d) {
+  const rows = d.routes.map((r) => {
+    const [cls, label] = ROUTE_STATUS[r.status] || ["idle", r.status];
+    const isChosen = r.id === d.chosen;
+    const demo = r.emulates && r.status === "available";
+    return h(
+      "tr",
+      { class: isChosen ? "chosen" : r.eligible ? "" : "muted" },
+      h(
+        "td",
+        {},
+        h("span", { class: "res" }, r.resource),
+        r.emulates
+          ? h("span", { class: "chip warn" }, `emulates ${r.emulates}`)
+          : r.quantum
+            ? h("span", { class: "chip" }, "QPU route")
+            : null,
+      ),
+      h("td", {}, h("span", { class: "method" }, r.method), r.citation ? h("span", { class: "sub cite" }, r.citation) : null),
+      h("td", {}, pill(label, cls)),
+      h("td", { class: "num" }, fmtSeconds(r.seconds)),
+      h("td", { class: "num" }, r.quality === null || r.quality === undefined ? "—" : fmt(r.quality)),
+      h(
+        "td",
+        {},
+        h("span", { class: "evidence" }, r.seconds === null && r.quality === null ? "—" : r.evidence),
+        r.note ? h("span", { class: "sub" }, r.note) : null,
+      ),
+      h(
+        "td",
+        {},
+        isChosen ? pill("chosen", "accent") : r.eligible ? pill("eligible", "ok") : h("span", { class: "reason" }, r.reason),
+        demo
+          ? h(
+              "button",
+              { class: "btn small demo-btn", type: "button", onclick: () => startRun(uc, r.id) },
+              "Run as demonstration",
+            )
+          : null,
+      ),
+    );
+  });
+  return h(
+    "div",
+    { class: "table-wrap" },
+    h(
+      "table",
+      { class: "routes" },
+      h(
+        "thead",
+        {},
+        h(
+          "tr",
+          {},
+          h("th", {}, "Resource"),
+          h("th", {}, "Method"),
+          h("th", {}, "Status"),
+          h("th", { class: "num" }, "Est. time"),
+          h("th", { class: "num", title: uc.quality_label }, "Est. quality"),
+          h("th", {}, "Evidence"),
+          h("th", {}, "Decision"),
+        ),
+      ),
+      h("tbody", {}, rows),
+    ),
+  );
+}
+
+function resultView(uc) {
+  const run = engine.run;
+  if (!run || run.usecase !== uc.id) return null;
+  const [cls, label] = RUN_STATUS[run.status] || ["idle", run.status];
+  const route = (run.decision?.routes || []).find((r) => r.id === run.route);
+  const result = run.result || {};
+  const headline = run.status === "finished" && HEADLINES[uc.id] ? HEADLINES[uc.id](result) : [];
+  const skip = new Set(["seconds", ...(run.status === "finished" ? HEADLINE_KEYS[uc.id] || [] : [])]);
+  const details = Object.entries(result).filter(([k]) => !skip.has(k));
+  return h(
+    "div",
+    { class: "card stack", id: "engine-result" },
+    h(
+      "div",
+      { class: "card-head" },
+      h("h2", {}, "Result"),
+      h("span", { class: "row" }, pill(label, cls), h("span", { class: "hint" }, `${run.method} · ${run.resource}`)),
+    ),
+    run.emulated
+      ? h(
+          "div",
+          { class: "banner toy" },
+          h("strong", {}, "Emulation."),
+          h("span", {}, "A classical simulation on this machine's CPU of what a QPU would run. Not a QPU result."),
+        )
+      : null,
+    uc.synthetic_data ? h("div", { class: "banner info" }, h("strong", {}, "Synthetic input."), h("span", {}, "Generated for the demonstration (TOY).")) : null,
+    run.status === "running" ? h("p", { class: "loading" }, "Running…") : null,
+    run.status === "failed" ? errorBanner(run.error || "the run failed") : null,
+    headline.length
+      ? h(
+          "div",
+          { class: "headline" },
+          headline.map(([k, v]) => h("div", { class: "stat" }, h("div", { class: "stat-value small-value" }, fmtValue(v)), h("div", { class: "stat-label" }, k))),
+        )
+      : null,
+    run.status === "finished"
+      ? h(
+          "dl",
+          { class: "kv" },
+          h("dt", {}, "time"),
+          h("dd", {}, `measured ${fmtSeconds(result.seconds)} · estimated ${fmtSeconds(route?.seconds)}`),
+          details.map(([k, v]) =>
+            v && typeof v === "object" && !Array.isArray(v)
+              ? [h("dt", {}, k), h("dd", {}, h("dl", { class: "kv inner" }, Object.entries(v).map(([a, b]) => [h("dt", {}, a), h("dd", {}, fmtValue(b))])))]
+              : [h("dt", {}, k), h("dd", {}, fmtValue(v))],
+          ),
+        )
+      : null,
+    h("p", { class: "hint mono" }, `record: results/engine/runs/${run.id}.json`),
+  );
+}
+
+function recentRunsView() {
+  if (!engine.recent.length) return null;
+  const rows = engine.recent.slice(0, 8).map((r) => {
+    const [cls, label] = RUN_STATUS[r.status] || ["idle", r.status];
+    return h(
+      "tr",
+      {},
+      h("td", {}, when(r.started)),
+      h("td", {}, r.title),
+      h("td", {}, r.method, r.emulated ? h("span", { class: "chip warn" }, "emulated") : null),
+      h("td", {}, r.resource),
+      h("td", {}, pill(label, cls)),
+      h("td", { class: "num" }, fmtSeconds(r.result?.seconds)),
+    );
+  });
+  return h(
+    "div",
+    { class: "stack" },
+    h("h3", {}, "Recent runs"),
+    h(
+      "div",
+      { class: "table-wrap" },
+      h(
+        "table",
+        {},
+        h("thead", {}, h("tr", {}, h("th", {}, "Started"), h("th", {}, "Use case"), h("th", {}, "Route"), h("th", {}, "Resource"), h("th", {}, "Status"), h("th", { class: "num" }, "Measured"))),
+        h("tbody", {}, rows),
+      ),
+    ),
+  );
+}
+
+async function refreshRecent() {
+  try {
+    engine.recent = await api("/api/engine/runs");
+  } catch (_) {
+    engine.recent = [];
+  }
+  const holder = document.getElementById("engine-recent");
+  if (holder) holder.replaceChildren(recentRunsView() || "");
+}
+
+async function startRun(uc, routeId) {
+  if (uc.id === "processor.discovery") {
+    location.hash = `#/new?preset=${encodeURIComponent(engine.params.preset || "real_data")}`;
+    return;
+  }
+  try {
+    engine.run = await api("/api/engine/runs", {
+      method: "POST",
+      body: { usecase: uc.id, params: engine.params, ...(routeId ? { route: routeId } : {}) },
+    });
+  } catch (e) {
+    toast(e.message);
+    return;
+  }
+  renderDecisionArea();
+  document.getElementById("engine-result")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  clearInterval(engine.runPoll);
+  engine.runPoll = setInterval(async () => {
+    try {
+      engine.run = await api(`/api/engine/runs/${engine.run.id}`);
+    } catch (_) {
+      return;
+    }
+    if (engine.run.status !== "running") {
+      clearInterval(engine.runPoll);
+      refreshRecent();
+    }
+    const holder = document.getElementById("engine-result");
+    const next = resultView(uc);
+    if (holder && next) holder.replaceWith(next);
+  }, 600);
+}
+
+function renderDecisionArea() {
+  const area = document.getElementById("engine-decision");
+  const uc = selectedUseCase();
+  if (!area || !uc) return;
+  const d = engine.decision;
+  const busy = engine.run && engine.run.status === "running";
+  const parts = [];
+  if (engine.error) parts.push(errorBanner(engine.error));
+  if (engine.deciding && !d) parts.push(h("p", { class: "loading" }, "Measuring this machine and deciding…"));
+  const explain = document.getElementById("engine-explain");
+  if (explain) {
+    explain.replaceChildren(
+      ...(d && d.usecase === uc.id
+        ? [h("h3", {}, "How the engine decided"), decisionFlow(uc, d), routesTable(uc, d)]
+        : []),
+    );
+  }
+  if (d && d.usecase === uc.id) {
+    const chosen = d.routes.find((r) => r.id === d.chosen);
+    parts.push(
+      h(
+        "div",
+        { class: "card stack" },
+        h(
+          "div",
+          { class: "card-head" },
+          h("h2", {}, "Decision"),
+          engine.deciding ? h("span", { class: "hint" }, "updating…") : h("span", { class: "hint" }, `decided ${when(d.created)}`),
+        ),
+        h("p", {}, d.rationale),
+        h(
+          "div",
+          { class: "row" },
+          h(
+            "button",
+            {
+              class: "btn primary",
+              type: "button",
+              disabled: !chosen || busy,
+              onclick: () => startRun(uc, null),
+            },
+            uc.id === "processor.discovery" ? "Open the campaign intake" : chosen ? `Run on ${chosen.resource}` : "No route to run",
+          ),
+          h("span", { class: "hint" }, "QPU routes run only after beating the classical baseline in an acceptance test; emulated routes are classical simulations."),
+        ),
+      ),
+    );
+  }
+  parts.push(resultView(uc));
+  area.replaceChildren(...parts.filter(Boolean));
+}
+
+async function renderEngine(id) {
+  state.view = "engine";
+  const cat = await (async () => {
+    if (!engine.catalog) engine.catalog = await api("/api/engine/catalog");
+    return engine.catalog;
+  })();
+  const uc = cat.usecases.find((u) => u.id === id) || null;
+  if (uc && engine.selected !== uc.id) {
+    engine.selected = uc.id;
+    engine.params = Object.fromEntries(uc.params.map((p) => [p.name, p.default]));
+    engine.decision = null;
+    engine.error = "";
+  }
+  if (!uc) engine.selected = null;
+  main.replaceChildren(
+    h(
+      "div",
+      { class: "page-head" },
+      h(
+        "div",
+        {},
+        h("h1", {}, "TSGP decision engine"),
+        h(
+          "p",
+          { class: "lede" },
+          "A request is profiled, given a representation and routed to the resource that serves it best, with the evidence behind every estimate. Classical routes run on this machine; QPU routes run only after beating the classical baseline in an acceptance test, and emulated QPU routes are classical simulations shown for demonstration.",
+        ),
+      ),
+    ),
+    envStrip(cat.environment),
+    catalogView(cat),
+    uc
+      ? h(
+          "div",
+          { class: "engine-grid" },
+          h(
+            "div",
+            { class: "card stack" },
+            h("div", {}, h("h2", {}, uc.title), h("p", { class: "hint" }, uc.summary)),
+            h("div", { class: "stack", style: "gap:12px" }, uc.params.map(paramField)),
+            h("p", { class: "hint" }, "Changing a value re-decides; CPU and GPU estimates are measured on this machine."),
+          ),
+          h("div", { class: "stack", id: "engine-decision" }),
+        )
+      : h("div", { class: "card empty" }, "Choose a use case above."),
+    h("div", { id: "engine-explain", class: "stack", style: "margin-top:20px" }),
+    h("div", { id: "engine-recent", class: "stack", style: "margin-top:20px" }),
+  );
+  if (uc) {
+    renderDecisionArea();
+    if (!engine.decision) decideNow();
+  }
+  refreshRecent();
+}
+
 /* ------------------------------------------------------------------ router */
 async function route() {
   closeDrawer();
   closeModal();
   window.scrollTo(0, 0);
-  const [view, id, sub] = location.hash.replace(/^#\/?/, "").split("/");
+  clearInterval(engine.runPoll);
+  const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
+  const [view, id, sub] = path.split("/");
+  const nav = view === "run" ? "campaigns" : view || "engine";
   for (const a of document.querySelectorAll("[data-nav]")) {
-    const active = a.dataset.nav === (view === "run" ? "campaigns" : view || "new");
+    const active = a.dataset.nav === nav;
     a.classList.toggle("active", active);
     if (active) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -1325,7 +1823,14 @@ async function route() {
   try {
     if (view === "run" && id) await renderRun(decodeURIComponent(id), sub || "plan");
     else if (view === "campaigns") await renderCampaigns();
-    else await renderIntake();
+    else if (view === "new") {
+      const preset = new URLSearchParams(query || "").get("preset");
+      if (preset) {
+        const opts = await options(true);
+        if (opts.presets.some((p) => p.name === preset)) state.form = formFor(opts, preset);
+      }
+      await renderIntake(!preset);
+    } else await renderEngine(id ? decodeURIComponent(id) : null);
   } catch (e) {
     main.replaceChildren(errorBanner(e.message));
   }

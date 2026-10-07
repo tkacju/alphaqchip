@@ -114,6 +114,10 @@ for candidates already known to be infeasible.
   dossiers -> `planner` (gaps -> resolvers, each with a representation and a
   resource: CPU, GPU, HPC, accelerator, external / TSGP QPU, lab) -> local
   resolvers run, the rest listed with their commands -> report.
+* `engine` (`docs/engine.md`): the TSGP decision engine. `core` holds routes, the
+  decision rule (classical first; QPU routes need a passed acceptance test; emulated
+  QPU routes are demonstrations), the resource probe and the measurement cache;
+  `usecases` are plugins; `runs` records each decision with its result.
 * `ui` (`docs/ui.md`): a standard-library HTTP server on 127.0.0.1 with one static
   page over campaign records (intake form -> CLI subprocess; workload-plan grid;
   evidence and dossiers); token, Host and Origin checks, strict CSP.

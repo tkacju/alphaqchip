@@ -122,6 +122,15 @@ quantity inherits the lowest fidelity of its inputs.
    needs) on 127.0.0.1. Next, if a platform product follows: accounts, shared
    runs, connectors and an object model (outputs/2026-10-07_quantum-palantir-scope.md).
 
+13. ✅ TSGP decision engine (request 2026-10-07, `docs/engine.md`): requests are
+   profiled, given a representation and routed across CPU, GPU, HPC, accelerator,
+   external and TSGP QPU by measured estimates; QPU routes need a passed acceptance
+   test against the classical baseline, emulated QPU routes are labelled
+   demonstrations. First use cases: processor design, quantum-safe crypto, key
+   material, anomaly detection, MaxCut, linear systems. Next: a real QPU connector
+   behind the same route interface, acceptance tests run automatically on emulators
+   at growing sizes, and job submission for HPC routes behind an explicit switch ⛔.
+
 ## Exact next step: NequIP for N + C60
 
 The existing data in `simulation/nequip/training_data` (parent project) must
