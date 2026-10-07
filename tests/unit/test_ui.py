@@ -302,29 +302,29 @@ def test_engine_api_decides_refuses_and_runs(ui):
     server, *_ = ui
     status, catalog = call(server, "GET", "/api/engine/catalog")
     assert status == 200
-    assert {u["domain"] for u in catalog["usecases"]} == {"processor", "security", "compute"}
+    assert {u["domain"] for u in catalog["usecases"]} == {"processor", "compute"}
     assert "TSGP QPU" in catalog["resources"] and catalog["environment"]["cpu_cores"] >= 1
 
-    body = {"usecase": "security.keys", "params": {"bytes": 512}}
+    body = {"usecase": "compute.maxcut", "params": {"n": 24}}
     status, decision = call(server, "POST", "/api/engine/decide", body)
-    assert status == 200 and decision["chosen"] == "cpu.csprng"
+    assert status == 200 and decision["chosen"] in ("cpu.anneal", "gpu.anneal")
     assert call(server, "POST", "/api/engine/decide", {"usecase": "nope"})[0] == 404
-    bad = {"usecase": "security.keys", "params": {"bytes": 1}}
+    bad = {"usecase": "compute.maxcut", "params": {"n": 1}}
     assert call(server, "POST", "/api/engine/decide", bad)[0] == 400
 
-    refused = {**body, "route": "qpu.emulator"}
+    refused = {**body, "route": "qpu.emulator"}  # 24 vertices: beyond the emulator
     status, error = call(server, "POST", "/api/engine/runs", refused)
-    assert status == 400 and "pseudo-random" in error["error"]
+    assert status == 400 and "emulation stops" in error["error"]
 
     status, run = call(
-        server, "POST", "/api/engine/runs", {"usecase": "security.pqc", "params": {}}
+        server, "POST", "/api/engine/runs", {"usecase": "compute.linsolve", "params": {"n": 128}}
     )
-    assert status == 201 and run["route"] == "cpu.assess"
+    assert status == 201 and run["route"] in ("cpu.lapack", "gpu.torch")
     for _ in range(100):
         record = call(server, "GET", f"/api/engine/runs/{run['id']}")[1]
         if record["status"] != "running":
             break
         time.sleep(0.02)
-    assert record["status"] == "finished" and record["result"]["algorithm"] == "RSA-2048"
+    assert record["status"] == "finished" and record["result"]["relative residual"] < 1e-3
     listing = call(server, "GET", "/api/engine/runs")[1]
     assert listing[0]["id"] == run["id"] and "decision" not in listing[0]

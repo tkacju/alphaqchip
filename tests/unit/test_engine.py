@@ -22,7 +22,6 @@ from alphaqchip.engine.core import (
 )
 from alphaqchip.engine.runs import EngineBusyError, EngineRuns
 from alphaqchip.engine.usecases import USECASES
-from alphaqchip.engine.usecases.keys import block_frequency_test, frequency_test, runs_test
 from alphaqchip.engine.usecases.maxcut import anneal_numpy, cut_values, qaoa_emulate, random_graph
 
 CPU_ONLY = Environment(cpu_cores=4, memory_bytes=8 * 2**30, gpu=None, gpu_name="", hpc=False)
@@ -73,13 +72,13 @@ def test_parameters_are_validated():
     with pytest.raises(RequestError):
         choice.coerce("c")
     with pytest.raises(RequestError, match="unknown parameters"):
-        USECASES["security.pqc"].parse({"algorithm": "AES-128", "shell": "x"})
+        USECASES["compute.linsolve"].parse({"n": 128, "shell": "x"})
 
 
 # ------------------------------------------------------------------ use cases
 def test_every_use_case_decides_with_its_defaults():
     for usecase in USECASES.values():
-        if usecase.id == "security.anomaly":
+        if usecase.id == "compute.anomaly":
             continue  # trains a model to estimate time: tested below
         decision = make_decision(usecase, {}, CPU_ONLY)
         assert decision.chosen is not None, usecase.id
@@ -112,48 +111,6 @@ def test_maxcut_routes_agree_and_the_emulator_is_labelled():
     assert big.chosen == "cpu.anneal" and big.route("cpu.exact").status == "infeasible"
 
 
-def test_keys_refuse_the_emulator_and_never_record_the_bytes():
-    usecase = USECASES["security.keys"]
-    decision = make_decision(usecase, {"bytes": 2048}, CPU_ONLY)
-    assert decision.chosen == "cpu.csprng"
-    assert decision.route("qpu.emulator").status == "refused"
-    with pytest.raises(RequestError):
-        runnable(decision, "qpu.emulator")
-    result = usecase.run(decision.route("cpu.csprng"), decision.params, CPU_ONLY)
-    assert result["passed"] == result["of"] == 3 and len(result["sha256 fingerprint"]) == 64
-    text = json.dumps(result)
-    assert len(text) < 2000  # 2,048 random bytes would not fit: only statistics are kept
-
-    strict = make_decision(usecase, {"bytes": 2048, "quantum_required": True}, CPU_ONLY)
-    assert strict.chosen is None and "requires quantum entropy" in strict.rationale
-
-
-def test_randomness_tests_reject_biased_bits():
-    rng = np.random.default_rng(0)
-    fair = rng.integers(0, 2, 20_000)
-    biased = (rng.random(20_000) < 0.6).astype(int)
-    assert frequency_test(fair) > 0.01 > frequency_test(biased)
-    assert block_frequency_test(fair) > 0.01
-    assert runs_test(np.tile([0, 1], 5000)) < 0.01  # alternating: far too many runs
-
-
-def test_crypto_assessment_applies_mosca_and_cites_sources():
-    usecase = USECASES["security.pqc"]
-    rsa = make_decision(
-        usecase, {"algorithm": "RSA-2048", "shelf_life": 10, "migration": 5, "crqc": 12}, CPU_ONLY
-    )
-    assert rsa.route("qpu.attack").status == "infeasible"
-    result = usecase.run(rsa.route("cpu.assess"), rsa.params, CPU_ONLY)
-    assert result["quantum-vulnerable"] and result["verdict"].startswith("at risk")
-    assert "2505.15917" in result["citation"] and result["margin (years)"] == -3
-    limit = make_decision(usecase, {"shelf_life": 10, "migration": 5, "crqc": 15}, CPU_ONLY)
-    result = usecase.run(limit.route("cpu.assess"), limit.params, CPU_ONLY)
-    assert result["verdict"].startswith("at the limit")  # x + y = z: borderline
-    aes = make_decision(usecase, {"algorithm": "AES-256"}, CPU_ONLY)
-    result = usecase.run(aes.route("cpu.assess"), aes.params, CPU_ONLY)
-    assert not result["quantum-vulnerable"] and "not broken" in result["verdict"]
-
-
 def test_linear_solve_measures_and_metal_has_no_float64():
     usecase = USECASES["compute.linsolve"]
     decision = make_decision(usecase, {"n": 256}, CPU_ONLY)
@@ -170,7 +127,7 @@ def test_linear_solve_measures_and_metal_has_no_float64():
 
 def test_anomaly_detection_finds_injected_anomalies():
     pytest.importorskip("torch")
-    usecase = USECASES["security.anomaly"]
+    usecase = USECASES["compute.anomaly"]
     tiny = make_decision(usecase, {"flows": 4000, "epochs": 3, "width": 64}, CPU_ONLY)
     assert tiny.chosen is None and "misses the target" in tiny.rationale  # 12 steps
     budget = make_decision(usecase, {"flows": 20000, "epochs": 3, "width": 64}, CPU_ONLY)
@@ -183,8 +140,8 @@ def test_anomaly_detection_finds_injected_anomalies():
 
 # ------------------------------------------------------------------ run records
 def test_runs_are_recorded_one_at_a_time(tmp_path):
-    usecase = USECASES["security.pqc"]
-    decision = make_decision(usecase, {}, CPU_ONLY)
+    usecase = USECASES["compute.linsolve"]
+    decision = make_decision(usecase, {"n": 128}, CPU_ONLY)
     runs = EngineRuns(tmp_path)
     run = runs.start(usecase, decision, runnable(decision, None), CPU_ONLY)
     for _ in range(100):
@@ -192,8 +149,8 @@ def test_runs_are_recorded_one_at_a_time(tmp_path):
             break
         time.sleep(0.02)
     record = json.loads((tmp_path / f"{run.id}.json").read_text())
-    assert record["status"] == "finished" and record["decision"]["chosen"] == "cpu.assess"
-    assert record["result"]["algorithm"] == "RSA-2048"
+    assert record["status"] == "finished" and record["decision"]["chosen"] == "cpu.lapack"
+    assert record["result"]["relative residual"] < 1e-4
     assert EngineRuns(tmp_path).get(run.id) is not None  # survives a restart
 
     slow = USECASES["compute.maxcut"]

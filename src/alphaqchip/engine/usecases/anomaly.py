@@ -120,9 +120,9 @@ def scores(model: Any, x: np.ndarray, device: str) -> np.ndarray:
 
 
 class AnomalyDetection(UseCase):
-    id = "security.anomaly"
-    domain = "security"
-    title = "Anomaly detection on network telemetry"
+    id = "compute.anomaly"
+    domain = "compute"
+    title = "Autoencoder anomaly scoring (kernel)"
     summary = (
         "Flag unusual network flows with an unsupervised autoencoder: classical AI, routed "
         "to the CPU or the GPU by measured speed."

@@ -114,10 +114,19 @@ for candidates already known to be infeasible.
   dossiers -> `planner` (gaps -> resolvers, each with a representation and a
   resource: CPU, GPU, HPC, accelerator, external / TSGP QPU, lab) -> local
   resolvers run, the rest listed with their commands -> report.
-* `engine` (`docs/engine.md`): the TSGP decision engine. `core` holds routes, the
-  decision rule (classical first; QPU routes need a passed acceptance test; emulated
-  QPU routes are demonstrations), the resource probe and the measurement cache;
-  `usecases` are plugins; `runs` records each decision with its result.
+* `engine`: TSGP Fabric and its routing core.
+  - `core` (`docs/engine.md`) holds routes, the decision rule (classical first; QPU
+    routes need a passed acceptance test; emulated QPU routes are demonstrations), the
+    resource probe and the measurement cache; `usecases` are single-kernel plugins;
+    `runs` records each decision with its result.
+  - `fabric` (`docs/fabric.md`) holds the Workload IR (`Workload`, `Kernel`,
+    `Criterion`), planner v0 (`plan` -> `ExecutionPlan`), the runtime (`execute`:
+    fallback, benchmark comparisons, the hybrid quantum path), provenance, the
+    hash-chained `AuditLog`, the `Requirements` registry and the deployment posture.
+  - `providers` holds `BackendCapability` and the six-call quantum provider interface:
+    a local QAOA emulator, Classiq (not configured) and the TSGP QPU (no hardware yet).
+  - `packs` holds workload packs; `packs/cyber.py` is threat detection on synthetic
+    security telemetry.
 * `ui` (`docs/ui.md`): a standard-library HTTP server on 127.0.0.1 with one static
   page over campaign records (intake form -> CLI subprocess; workload-plan grid;
   evidence and dossiers); token, Host and Origin checks, strict CSP.

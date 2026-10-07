@@ -123,9 +123,14 @@ def _fmt_seconds(seconds: float | None) -> str:
 
 
 def decide(
-    routes: list[Route], quality_target: float | None, higher_is_better: bool = True
+    routes: list[Route],
+    quality_target: float | None,
+    higher_is_better: bool = True,
+    explain_quantum: bool = True,
 ) -> tuple[str | None, str]:
-    """Mark each route eligible or not (with the reason) and choose one."""
+    """Mark each route eligible or not (with the reason) and choose one. The rationale
+    lists the quantum routes and why each was ruled out unless ``explain_quantum`` is
+    false (callers that explain them their own way)."""
     for r in routes:
         r.eligible = False
         if r.status != AVAILABLE:
@@ -168,7 +173,7 @@ def decide(
         )
         text += "."
     quantum = [r for r in routes if r.quantum]
-    if quantum:
+    if quantum and explain_quantum:
         text += " Quantum routes: " + "; ".join(
             f"{r.method} ({'emulated' if r.emulates else r.resource.value}): {r.reason}"
             for r in quantum
