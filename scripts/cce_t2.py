@@ -24,68 +24,10 @@ from typing import Any
 
 import numpy as np
 
-from alphaqchip.materials.isotopes import isotope, natural_abundances
-from alphaqchip.spin.cce import (
-    CceSpec,
-    CentralSpin,
-    Structure,
-    bath_t2,
-    qubit_states,
-    revival_times,
-)
+from alphaqchip.spin.cce import bath_t2
+from alphaqchip.spin.cce_presets import C13_NATURAL, n_c60_spec, nv_spec
 
 ROOT = Path(__file__).resolve().parents[1]
-STRUCTURES = ROOT / "data" / "examples" / "structures"
-C13_NATURAL = natural_abundances("C")[13]
-GAMMA_13C = isotope("C", 13).gamma_hz_per_t  # 13C revivals set the sampling times
-
-
-def nv_spec(c13: float, seeds: tuple[int, ...], r_bath: float, r_dipole: float) -> CceSpec:
-    diamond = Structure.load(STRUCTURES / "diamond_cod-9008564.json")
-    alpha, beta = qubit_states(1.0, -1.0, 0.0)
-    center = CentralSpin(
-        spin=1.0,
-        g=2.0030,  # Felton et al., PRB 79, 075203 (2009)
-        alpha=alpha,
-        beta=beta,
-        D_hz=2.872e9,  # Felton 2009
-        label="NV- (ms = -1 <-> 0)",
-    )
-    return CceSpec(
-        structure=diamond,
-        center=center,
-        isotopes={"C": {"13C": c13}},
-        field_gauss=(0.0, 0.0, 500.0),
-        times_ms=revival_times(2.0, 200, 0.05, GAMMA_13C),
-        seeds=seeds,
-        r_bath=r_bath,
-        r_dipole=r_dipole,
-        remove=(("C", (0.0, 0.0, 0.0)),),
-        zdir=(1.0, 1.0, 1.0),
-    )
-
-
-def n_c60_spec(c13: float, seeds: tuple[int, ...], r_bath: float, r_dipole: float) -> CceSpec:
-    crystal = Structure.load(STRUCTURES / "c60_mp-667273.json")
-    crystal = crystal.shifted(crystal.molecule_center())  # nitrogen at the cage centre
-    alpha, beta = qubit_states(1.5, 0.5, -0.5)
-    center = CentralSpin(
-        spin=1.5,
-        g=2.00210,  # Stephen et al., arXiv:2601.14321: 2.002 099 09(3) (toluene-d8, 300 K)
-        alpha=alpha,
-        beta=beta,
-        label="N@C60 (S = 3/2, mS = +1/2 <-> -1/2)",
-    )
-    return CceSpec(
-        structure=crystal,
-        center=center,
-        isotopes={"C": {"13C": c13}},
-        field_gauss=(0.0, 0.0, 3500.0),
-        times_ms=revival_times(4.0, 200, 0.35, GAMMA_13C),
-        seeds=seeds,
-        r_bath=r_bath,
-        r_dipole=r_dipole,
-    )
 
 
 PRESETS = {

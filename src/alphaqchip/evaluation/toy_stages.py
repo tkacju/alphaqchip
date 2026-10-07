@@ -176,7 +176,8 @@ class ToyPrefilterStage(MonteCarloEvaluator):
         ratios, ratio_src = [0.0], [DECLARATIONS_KEY]
         for comp in cand.components:
             coh = comp.coherence
-            if coh is None or coh.T1 is None:
+            # intrinsic T2 values exclude T1 relaxation: the spin stage adds it
+            if coh is None or coh.T1 is None or coh.T2_intrinsic:
                 continue
             t1_key = _in(comp, "coherence.T1")
             ctx.sample(t1_key, coh.T1, "s")
@@ -456,6 +457,8 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
                     toy_t2 = True
             if telegraph_src:  # rates add; decoupling cannot refocus the electron flips
                 t2 = 1.0 / (1.0 / t2 + telegraph)
+            if coh.T2_intrinsic:  # relaxation adds to the intrinsic dephasing
+                t2 = 1.0 / (1.0 / t2 + 0.5 / t1)
             t2, capped = enforce_t2_bound(t2, t1)
             if capped.any():
                 ctx.flag(f"{comp.id}: {out_name} capped at 2*T1 in {capped.mean():.0%} of samples")

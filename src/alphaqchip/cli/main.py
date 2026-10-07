@@ -10,6 +10,7 @@ Examples::
     alphaqchip list architectures
     alphaqchip show-config architecture=sic/sic_vsi
     alphaqchip dossier architecture=fullerene/n15_c60_literature physics=circuit
+    alphaqchip campaign run campaign=room_temperature
     alphaqchip layout baselines layout=anisotropic_sic
     alphaqchip layout train layout=anisotropic_sic layout.device=mps
 
@@ -235,6 +236,44 @@ def cmd_dossier(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_campaign(args: argparse.Namespace) -> int:
+    from alphaqchip.campaign.run import run_campaign
+
+    if not any(o.startswith("campaign=") for o in args.overrides):
+        args.overrides = ["campaign=room_temperature", *args.overrides]
+    cfg, raw = load_config(args.overrides, args.profile, args.config_dir)
+    assert cfg.campaign is not None
+    run = RunContext(args, cfg, raw, f"campaign-{args.action}", cfg.campaign.name)
+
+    def progress(message: str) -> None:
+        print(message, file=sys.stderr, flush=True)
+
+    try:
+        outcome = run_campaign(
+            cfg,
+            profile=args.profile,
+            config_dir=args.config_dir,
+            execute=args.action == "run",
+            progress=progress,
+        )
+    except Exception as exc:
+        run.finish(contains_toy=True, summary={}, error=redact_environment(f"{exc}"))
+        raise
+    print(outcome.report)
+    if run.store is not None:
+        from alphaqchip.dossier import render
+
+        run.store.write_text("report.md", outcome.report)
+        run.store.write_json("campaign.json", outcome.summary)
+        for i, f in enumerate(outcome.finalists, start=1):
+            run.store.write_text(
+                f"dossiers/{i:02d}.md", render(f.candidate, f.evaluation, f.dossier)
+            )
+        print(f"\nrun directory: {run.store.path}")
+    run.finish(contains_toy=outcome.contains_toy, summary=outcome.summary)
+    return 0
+
+
 def cmd_layout(args: argparse.Namespace) -> int:
     from alphaqchip.workflows.layout import INTERRUPTED, run_layout
 
@@ -363,6 +402,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     add("search", cmd_search, "run a search / comparison")
     add("dossier", cmd_dossier, "every aspect of one design with its status (sourced ... toy)")
+    p_campaign = sub.add_parser(
+        "campaign", help="discovery campaign: screen, select, escalate by need, report"
+    )
+    p_campaign.add_argument("action", choices=["run", "plan"])
+    p_campaign.add_argument("overrides", nargs="*", help="Hydra overrides key=value")
+    p_campaign.set_defaults(func=cmd_campaign)
     p_layout = sub.add_parser(
         "layout", help="AlphaChip-style layout agent (needs the layout extra: torch)"
     )

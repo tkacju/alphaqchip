@@ -1,0 +1,29 @@
+# Defaults of every campaign configuration (alphaqchip.campaign.config.CampaignConfig);
+# the other files inherit them (`defaults: [base, _self_]`) so every key can be
+# overridden from the command line. Keep in sync with the pydantic defaults.
+name: base
+description: Field defaults of every campaign configuration
+screen:
+  search: room_temperature_discovery
+  overrides: []
+  runs: []
+select:
+  top_k: 12
+  mode: pareto
+  rank_by: out.qec.p_eff_over_threshold
+  ascending: true
+  per_class: 2
+  platforms: []
+  pool: 2000
+escalate:
+  resolvers:
+  - circuit_qec
+  - cce_bath
+  - layout
+  - dft_hyperfine
+  run_local: true
+  n_samples: 256
+resources:
+  gpu: auto
+  hpc: false
+  qpu: false

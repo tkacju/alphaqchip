@@ -1,0 +1,62 @@
+# Discovery search at room temperature: NSGA-II over role assignments of the
+# discovery library (four toy platforms + NV- and 15N@C60 with sourced physics,
+# configs/architecture/heterogeneous/discovery_library.yaml) and the shared knobs.
+# Sized for thousands of designs: 128 x 30 = 3,840 evaluations per run; a SLURM
+# array of seeds (experiment=discovery_screen_array) multiplies that. The campaign
+# (alphaqchip campaign ..., docs/discovery.md) selects the best of the merged runs and
+# escalates each one to the higher-fidelity physics its dossier lacks.
+defaults:
+  - /common/targets@_here_
+  - _self_
+
+name: room_temperature_discovery
+description: NSGA-II over platform roles incl. real-data platforms (NV-, 15N@C60), 300 K
+strategy: nsga2
+workers: 1
+scenario_temperature: 300
+population_size: 128
+generations: 30
+n_samples: 128
+mutation_rate: 0.3
+crossover_rate: 0.9
+keep_samples: false
+space:
+  family_switch_rate: 0.0
+  families:
+    - architecture: heterogeneous/discovery_library
+      variables:
+        - {kind: categorical, path: roles.memory, level: 2,
+           choices: [fullerene.nuclear, fullerene.electron, molecule.nuclear, molecule.electron,
+                     sic.nuclear, sic.electron, diamond.nuclear, diamond.electron,
+                     fullerene_lit.nuclear, fullerene_lit.electron, diamond_lit.nuclear, diamond_lit.electron]}
+        - {kind: categorical, path: roles.processor, level: 2,
+           choices: [fullerene, molecule, sic, diamond, fullerene_lit, diamond_lit]}
+        - {kind: categorical, path: roles.readout, level: 3,
+           choices: [fullerene, molecule, sic, diamond, fullerene_lit, diamond_lit]}
+        - {kind: categorical, path: roles.initialization, level: 3,
+           choices: [fullerene, molecule, sic, diamond, fullerene_lit, diamond_lit]}
+        - {kind: categorical, path: roles.interconnect, level: 9,
+           choices: [fullerene, molecule, sic, diamond, fullerene_lit, diamond_lit]}
+        - {kind: float, path: interface.distance, low: 0.5, high: 8.0, unit: nm, log: true, level: 5}
+        - {kind: float, path: platforms.fullerene.link.distance, low: 0.9, high: 3.0, unit: nm, level: 5}
+        - {kind: float, path: platforms.fullerene_lit.link.distance, low: 1.0, high: 3.0, unit: nm, level: 5,
+           description: "C60 nearest-neighbour distance 1.0 nm (Materials Project mp-667273) is the minimum"}
+        - {kind: float, path: platforms.sic.link.distance, low: 3.0, high: 30.0, unit: nm, log: true, level: 5}
+        - {kind: float, path: platforms.diamond.link.distance, low: 3.0, high: 30.0, unit: nm, log: true, level: 5}
+        - {kind: float, path: platforms.diamond_lit.link.distance, low: 5.0, high: 50.0, unit: nm, log: true, level: 5}
+        - {kind: categorical, path: chip.cells_per_tile, choices: [16, 64, 256, 1024], level: 9}
+        - {kind: categorical, path: chip.io_demultiplexing, choices: [1, 16, 256, 4096], level: 9,
+           description: "requirement exploration: internal lines per external I/O line (on-chip electronics)"}
+      seeds:
+        - {roles.memory: fullerene_lit.nuclear, roles.processor: fullerene_lit, roles.readout: fullerene_lit, roles.initialization: fullerene_lit, roles.interconnect: fullerene_lit}
+        - {roles.memory: fullerene_lit.electron, roles.processor: fullerene_lit, roles.readout: fullerene_lit, roles.initialization: fullerene_lit, roles.interconnect: fullerene_lit}
+        - {roles.memory: diamond_lit.nuclear, roles.processor: diamond_lit, roles.readout: diamond_lit, roles.initialization: diamond_lit, roles.interconnect: diamond_lit}
+        - {roles.memory: diamond_lit.electron, roles.processor: diamond_lit, roles.readout: diamond_lit, roles.initialization: diamond_lit, roles.interconnect: diamond_lit}
+        - {roles.memory: fullerene.nuclear, roles.processor: fullerene, roles.readout: fullerene, roles.initialization: fullerene, roles.interconnect: fullerene}
+        - {roles.memory: molecule.nuclear, roles.processor: molecule, roles.readout: molecule, roles.initialization: molecule, roles.interconnect: molecule}
+        - {roles.memory: sic.nuclear, roles.processor: sic, roles.readout: sic, roles.initialization: sic, roles.interconnect: sic}
+        - {roles.memory: diamond.nuclear, roles.processor: diamond, roles.readout: diamond, roles.initialization: diamond, roles.interconnect: diamond}
+        - {roles.memory: fullerene_lit.nuclear, roles.processor: fullerene_lit, roles.readout: sic, roles.initialization: sic, roles.interconnect: sic,
+           interface.distance: 1.2}
+        - {roles.memory: diamond.nuclear, roles.processor: diamond, roles.readout: fullerene, roles.initialization: diamond, roles.interconnect: diamond,
+           interface.distance: 2.0}

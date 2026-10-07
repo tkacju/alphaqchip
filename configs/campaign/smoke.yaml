@@ -1,0 +1,15 @@
+# Campaign smoke test (CPU, about a minute): tiny screen, three finalists.
+defaults:
+  - base
+  - _self_
+
+name: smoke
+description: Tiny end-to-end discovery campaign (tests, cluster smoke job)
+screen:
+  search: room_temperature_discovery
+  overrides: [search.population_size=12, search.generations=1, search.n_samples=32]
+select:
+  top_k: 3
+  per_class: 1
+escalate:
+  n_samples: 64

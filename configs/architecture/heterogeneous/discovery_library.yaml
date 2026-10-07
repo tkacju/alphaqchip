@@ -1,0 +1,20 @@
+# Role library for discovery: the four platforms of the toy library plus two with
+# SOURCED physics (docs/data_sources.md): NV- in diamond (literature values) and
+# 15N@C60 in crystalline C60 (literature values, CCE bath limit, Orbach T1). A
+# search can therefore assign any cell role to a real-data platform or a toy one;
+# the dossier of every result says how much of it rests on real data.
+defaults:
+  - /architecture/heterogeneous/role_library@_here_
+  - /architecture/diamond/nv_literature@params.platforms.diamond_lit
+  - /architecture/fullerene/n15_c60_literature@params.platforms.fullerene_lit
+  - _self_
+
+name: "Discovery role library: toy platforms + literature NV and 15N@C60"
+description: >-
+  Six platforms that can each serve as quantum memory, processor, readout,
+  initialisation and interconnect: endohedral fullerene, molecular spin, SiC V_Si
+  and diamond NV seeds (toy), plus NV- and 15N@C60 with published room-temperature
+  physics values.
+tags: [heterogeneous, discovery, literature, room_temperature]
+params:
+  temperature: {value: 300, unit: K, exact: true, source: design_choice, notes: "operating temperature"}

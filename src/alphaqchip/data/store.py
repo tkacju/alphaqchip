@@ -87,9 +87,14 @@ class RunStore:
         self.artifacts = [a for a in self.artifacts if a.path != ref.path] + [ref]
         return path
 
-    def write_json(self, name: str, obj: Any, kind: str = "json") -> Path:
+    def _target(self, name: str) -> Path:
+        """Path of artifact ``name`` (may contain sub-directories, created here)."""
         path = self.path / name
         path.parent.mkdir(parents=True, exist_ok=True)
+        return path
+
+    def write_json(self, name: str, obj: Any, kind: str = "json") -> Path:
+        path = self._target(name)
         payload = obj.model_dump(mode="json") if isinstance(obj, BaseModel) else obj
         path.write_text(
             json.dumps(_clean(payload), indent=2, default=_json_default, allow_nan=False)
@@ -97,7 +102,7 @@ class RunStore:
         return self._register(path, kind)
 
     def write_jsonl(self, name: str, items: Sequence[Any], kind: str = "jsonl") -> Path:
-        path = self.path / name
+        path = self._target(name)
         with path.open("w") as fh:
             for item in items:
                 payload = item.model_dump(mode="json") if isinstance(item, BaseModel) else item
@@ -105,17 +110,17 @@ class RunStore:
         return self._register(path, kind)
 
     def write_yaml(self, name: str, obj: Any, kind: str = "yaml") -> Path:
-        path = self.path / name
+        path = self._target(name)
         path.write_text(yaml.safe_dump(_clean(obj), sort_keys=False))
         return self._register(path, kind)
 
     def write_text(self, name: str, text: str, kind: str = "text") -> Path:
-        path = self.path / name
+        path = self._target(name)
         path.write_text(text)
         return self._register(path, kind)
 
     def write_table(self, name: str, rows: Sequence[dict[str, Any]], kind: str = "parquet") -> Path:
-        path = self.path / name
+        path = self._target(name)
         table = pa.Table.from_pylist([_clean(r) for r in rows]) if rows else pa.table({})
         pq.write_table(table, path)
         return self._register(path, kind)
@@ -132,8 +137,16 @@ class RunStore:
         return path
 
 
-def read_table(path: str | Path) -> list[dict[str, Any]]:
-    return pq.read_table(path).to_pylist()
+def read_table(path: str | Path, columns: Sequence[str] | None = None) -> list[dict[str, Any]]:
+    """Rows of a Parquet file; ``columns`` (names, or prefixes ending in ".") limits the
+    columns read, for tables with thousands of rows and hundreds of columns."""
+    if columns is None:
+        return pq.read_table(path).to_pylist()
+    names = pq.read_schema(path).names
+    wanted = [
+        n for n in names if any(n == c or (c.endswith(".") and n.startswith(c)) for c in columns)
+    ]
+    return pq.read_table(path, columns=wanted).to_pylist()
 
 
 class ResultsDatabase:

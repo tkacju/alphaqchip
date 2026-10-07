@@ -35,6 +35,7 @@ class EvaluatedPoint:
     generation: int
     evaluation: Any = None  # CandidateEvaluation, kept in memory only
     reason: str | None = None  # why the genome could not be built (invalid genomes)
+    row: dict[str, Any] | None = None  # Parquet row once the evaluation is compacted (memory)
 
     def to_record(self) -> dict[str, Any]:
         record = {

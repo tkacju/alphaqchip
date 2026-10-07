@@ -170,6 +170,22 @@ def test_fullerene_literature_seed_uses_real_data(pipeline):
     assert not ev_cold.outputs["comp.e.T1"].contains_toy  # Orbach law, measured gap
 
 
+def test_intrinsic_nuclear_t2_is_consistent_with_its_t1(pipeline):
+    # declared 15N T2 (135 ms at 10 K) exceeds 2 T1 (19 ms at 300 K): it is an intrinsic
+    # dephasing time, so the declared-value check must not reject the design
+    cand = build_candidate(load_architecture("fullerene/n15_c60_literature"))
+    nuclear = cand.component("n").coherence
+    assert nuclear.T2_intrinsic
+    assert nuclear.T2_hahn.magnitude("s") > 2 * nuclear.T1.magnitude("s")
+    ev = pipeline.evaluate(cand, n_samples=256, seed=1)
+    assert ev.outputs["consistency.max_T2_over_2T1"].value <= 1.0
+    t1, t2 = ev.outputs["comp.n.T1"].value, ev.outputs["comp.n.T2_hahn"].value
+    limit = ev.outputs["comp.n.T2_hyperfine_limit"].value
+    # rates add: intrinsic + electron flips + nuclear T1 (medians, so loose)
+    expected = 1.0 / (1.0 / 0.135 + 1.0 / limit + 0.5 / t1)
+    assert t2 == pytest.approx(expected, rel=0.1)
+
+
 def test_toy_rules_still_taint(pipeline):
     toy = build_candidate(
         load_architecture("fullerene/full_15n_c60"), temperature=parse_temperature(250)

@@ -122,6 +122,25 @@ policy initialisation and sampling; the checkpoint stores the random states.
 GPU kernels are not bitwise deterministic, so two runs with the same seed can
 differ slightly.
 
+## Discovery campaign (order of jobs)
+
+The discovery engine (`docs/discovery.md`) screens the room-temperature design
+space on a CPU array and escalates the best designs in one follow-up job. A tag
+ties the shards to the campaign that merges them:
+
+```bash
+make install-cce                                   # once: PyCCE environment for the bath limits
+export DISCOVERY_TAG=disc$(date +%Y%m%d%H%M)
+alphaqchip --profile hpc slurm-generate experiment=discovery_screen_array   # 32 x 3,840 designs
+alphaqchip --profile hpc slurm-generate experiment=discovery_campaign_cpu   # merge + escalate
+jid=$(sbatch --parsable "$ALPHAQCHIP_RESULTS/slurm/discovery_screen_array.sbatch")
+sbatch --dependency=afterok:$jid "$ALPHAQCHIP_RESULTS/slurm/discovery_campaign_cpu.sbatch"
+alphaqchip --profile hpc slurm-generate experiment=dft_hyperfine_nc60       # N@C60 hyperfine (PySCF)
+```
+
+The campaign lists the jobs it cannot run itself (DFT, GPU layout training) with
+their commands; it never submits anything.
+
 ## Generating jobs
 
 ```bash
@@ -130,6 +149,9 @@ alphaqchip --profile hpc slurm-generate experiment=toy_search_array   # CPU job 
 alphaqchip --profile hpc slurm-generate experiment=nequip_fullerene   # 1 node, 1 GPU
 alphaqchip --profile hpc slurm-generate experiment=mace_multi_gpu_md  # 1 node, 4 GPUs (template)
 alphaqchip --profile hpc slurm-generate experiment=layout_train_gpu   # 1 GPU, resumable PPO (layout agent)
+alphaqchip --profile hpc slurm-generate experiment=discovery_screen_array  # CPU array: discovery screen
+alphaqchip --profile hpc slurm-generate experiment=discovery_campaign_cpu  # campaign over the shards
+alphaqchip --profile hpc slurm-generate experiment=dft_hyperfine_nc60      # hyperfine DFT (PySCF)
 sbatch "$ALPHAQCHIP_RESULTS/slurm/toy_search_array.sbatch"
 ```
 
