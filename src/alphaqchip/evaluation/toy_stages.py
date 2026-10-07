@@ -228,7 +228,7 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
 
     def exact(self) -> ProducerInfo:
         """Producer for outputs computed with exact relations only."""
-        return ProducerInfo(self.name, self.version, self.fidelity, False)
+        return self.exact_producer()
 
     def _producer(self, toy: bool) -> ProducerInfo:
         return self.producer() if toy else self.exact()
@@ -583,7 +583,13 @@ class ToyCouplingStage(MonteCarloEvaluator):
 
 # =================================================================== gates
 class ToyGateStage(MonteCarloEvaluator):
-    """Durations and errors of every operation (explicit data win over derived values)."""
+    """Durations and errors of every operation (explicit data win over derived values).
+
+    Exact relations (pi-pulse and CZ durations, coherence-limited infidelity, Boltzmann
+    initialisation, Poisson photon-counting readout, independent error composition)
+    do not taint; the TOY rule is the duration factor of hyperfine-selective pulses
+    (``hyperfine_selective_pulse_factor``), which taints that operation.
+    """
 
     name = "toy.gates"
     requires = frozenset({"spin_physics", "couplings"})
@@ -591,6 +597,7 @@ class ToyGateStage(MonteCarloEvaluator):
 
     def __init__(self, settings: ToyPhysicsSettings) -> None:
         self.settings = settings
+        self._toy_rule = False
 
     def run(self, ctx: EvaluationContext) -> None:
         cand = ctx.candidate
@@ -623,9 +630,10 @@ class ToyGateStage(MonteCarloEvaluator):
         return ctx.sample(key, est, unit), [key]
 
     def _operation(self, ctx: EvaluationContext, op: Operation) -> None:
-        prod = self.producer()
+        self._toy_rule = False
         duration, d_src = self._duration(ctx, op)
         error, e_src = self._error(ctx, op, duration)
+        prod = self.producer() if self._toy_rule else self.exact_producer()
         if op.source_operations:
             src_err = [ctx.get(_okey(n, "error")) for n in op.source_operations]
             src_dur = [ctx.get(_okey(n, "duration")) for n in op.source_operations]
@@ -659,6 +667,7 @@ class ToyGateStage(MonteCarloEvaluator):
             coup = ctx.candidate.coupling(op.coupling)
             if coup.mechanism is CouplingMechanism.HYPERFINE:
                 factor = self.settings.hyperfine_selective_pulse_factor
+                self._toy_rule = True  # TOY duration factor
                 return selective_pulse_duration(ctx.get(jkey), factor), [jkey]
             return cz_duration_from_ising(ctx.get(jkey)), [jkey]
         if kind is OperationKind.HERALDED_ENTANGLEMENT and op.coupling is not None:

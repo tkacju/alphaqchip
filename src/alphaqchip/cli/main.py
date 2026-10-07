@@ -9,6 +9,7 @@ Examples::
     alphaqchip --profile hpc search search=toy_room_temperature seed=7
     alphaqchip list architectures
     alphaqchip show-config architecture=sic/sic_vsi
+    alphaqchip dossier architecture=fullerene/n15_c60_literature physics=circuit
     alphaqchip layout baselines layout=anisotropic_sic
     alphaqchip layout train layout=anisotropic_sic layout.device=mps
 
@@ -192,6 +193,48 @@ def cmd_demo(args: argparse.Namespace) -> int:
     return cmd_search(args)
 
 
+def cmd_dossier(args: argparse.Namespace) -> int:
+    from alphaqchip.architectures import build_candidate
+    from alphaqchip.dossier import assess, render, score
+    from alphaqchip.workflows.evaluate_candidate import build_pipeline
+
+    cfg, raw = load_config(args.overrides, args.profile, args.config_dir)
+    run = RunContext(args, cfg, raw, "dossier", cfg.run.name or cfg.architecture.name)
+    pipeline = build_pipeline(cfg.physics, cfg.cost, cfg.scaling)
+    candidate = build_candidate(cfg.architecture, temperature=cfg.scenario_temperature())
+    evaluation = pipeline.evaluate(candidate, n_samples=cfg.sampling.n_samples, seed=cfg.seed)
+    results = assess(candidate, evaluation)
+    text = render(candidate, evaluation, results)
+    print(text)
+    s = score(results)
+    summary = {
+        "candidate_id": candidate.id,
+        "critical": s.critical,
+        "good": s.good,
+        "toy": s.toy,
+        "missing": s.missing,
+        "end_to_end": s.end_to_end,
+    }
+    if run.store is not None:
+        run.store.write_text("dossier.md", text)
+        aspects = [
+            {
+                "id": r.aspect.id,
+                "layer": r.aspect.layer,
+                "critical": r.aspect.critical,
+                "status": r.status.value,
+                "value": r.value,
+                "source": r.source,
+                "keys": r.keys,
+            }
+            for r in results
+        ]
+        run.store.write_json("dossier.json", {**summary, "aspects": aspects})
+        print(f"\nrun directory: {run.store.path}")
+    run.finish(contains_toy=evaluation.contains_toy, summary=summary)
+    return 0
+
+
 def cmd_layout(args: argparse.Namespace) -> int:
     from alphaqchip.workflows.layout import INTERRUPTED, run_layout
 
@@ -319,6 +362,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--scan-distances", default=None, help="comma-separated code distances, e.g. 3,5,7"
     )
     add("search", cmd_search, "run a search / comparison")
+    add("dossier", cmd_dossier, "every aspect of one design with its status (sourced ... toy)")
     p_layout = sub.add_parser(
         "layout", help="AlphaChip-style layout agent (needs the layout extra: torch)"
     )

@@ -106,6 +106,9 @@ for candidates already known to be infeasible.
   back into the pipeline (common random numbers). `workflows.layout` drives
   it (`alphaqchip layout ...`), including designs taken from a search run.
   See `docs/layout_agent.md`.
+* `dossier`: the registry of every aspect of an end-to-end evaluation (48 in 11
+  layers) and their status for one design, read from the provenance graph,
+  with the toy inputs or toy rules behind every gap (`docs/dossier.md`).
 
 ## Performance
 

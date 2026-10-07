@@ -108,6 +108,16 @@ params:
         exponent_source: "CCE-2 (PyCCE 1.1.1): T2 ~ c^-1.29 over 13C = 0.1-1.07 % in C60 mp-667273 (scripts/cce_t2.py n_c60)"
   nuclear:
     coherence:
+      T1:
+        value: 19
+        unit: ms
+        gsd: 3
+        uncertainty_source: "heuristic scaling; 15N differs from 14N in moment and hyperfine"
+        source: heuristic
+        basis: ensemble
+        fidelity: 6
+        reference: "Tyryshkin et al., J. Chem. Phys. (2006), doi:10.1063/1.2204915, arXiv:physics/0603078; Toth et al. 2008"
+        notes: "14N@C60 in CS2 at 190 K: T1n = 50 ms with T1e = 0.32 ms (ratio ~156). Scaled to 300 K with the crystalline T1e = 120 us assuming T1n proportional to T1e (both set by the electron dynamics)."
       reference_temperature:
         value: 300
         unit: K

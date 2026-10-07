@@ -46,11 +46,15 @@ conventions every new evaluator must follow.
 
 Physical constants come from `scipy.constants` (CODATA).
 
-The spin-physics stage taints an output only when it applies a toy rule
-(power-law T1 extrapolation, uncertainty inflation, a spin-bath scaling
-without a computed exponent, the Zeeman approximation of a large ZFS). Outputs
-computed with the exact relations above carry the provenance of their inputs.
-A sourced T1 therefore stays sourced (tested).
+Two stages taint an output only when they apply a toy rule:
+- **Spin physics:** power-law T1 extrapolation, uncertainty inflation, a
+  spin-bath scaling without a computed exponent, and the Zeeman approximation
+  of a large ZFS.
+- **Gates:** the duration factor of hyperfine-selective pulses.
+
+Outputs computed with the exact relations above carry the provenance of their
+inputs, so a sourced T1 stays sourced (tested). The dossier (`docs/dossier.md`)
+reads these provenances back per aspect.
 
 ## Toy rules (placeholders - replace before drawing conclusions)
 

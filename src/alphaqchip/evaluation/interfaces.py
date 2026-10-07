@@ -148,6 +148,11 @@ class MonteCarloEvaluator(ABC):
     def producer(self) -> ProducerInfo:
         return ProducerInfo(self.name, self.version, self.fidelity, self.is_toy)
 
+    def exact_producer(self) -> ProducerInfo:
+        """Producer for outputs that a (toy) stage computes with exact relations only;
+        their taint then comes from the inputs alone."""
+        return ProducerInfo(self.name, self.version, self.fidelity, False)
+
     def estimated_compute_cost(self, candidate: Candidate) -> ComputeCost:
         return NEGLIGIBLE
 

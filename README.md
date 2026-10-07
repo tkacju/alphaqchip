@@ -167,6 +167,7 @@ alphaqchip evaluate architecture=diamond/nv_literature physics=circuit   # circu
 alphaqchip search search.target=logical_qubit          # isolated_qubit | logical_qubit | scalable_architecture
 alphaqchip layout train layout=default layout.device=mps   # layout agent over the seed designs (Apple GPU)
 alphaqchip --profile hpc slurm-generate experiment=layout_train_gpu   # the same on a cluster GPU, resumable
+alphaqchip dossier architecture=fullerene/n15_c60_literature physics=circuit  # every aspect, sourced ... toy
 alphaqchip list architectures | searches | experiments | layouts | builders
 alphaqchip show-config architecture=sic/sic_vsi
 ```
@@ -196,9 +197,10 @@ src/alphaqchip/
                     Edge-GNN + conv policy, PPO + pre-training, baselines, pipeline verification
   agents/           hierarchical design-agent interfaces
   workflows/ data/ hpc/ cli/   evaluate, search, active learning; run records; SLURM; CLI
+  dossier.py        every aspect of a design end to end, with its status from provenance
 tests/              unit + integration (CPU only, ~30 s)
 docs/               architecture, physics contracts, scalability, heterogeneous architectures, circuit-level QEC,
-                    layout agent, data sources, candidate schema, databases, HPC, roadmap, spec review
+                    layout agent, dossier, data sources, candidate schema, databases, HPC, roadmap, spec review
 slurm/ scripts/ notebooks/ data/examples/
 ```
 

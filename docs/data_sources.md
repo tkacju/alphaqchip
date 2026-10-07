@@ -88,6 +88,7 @@ the values come from different samples, solvents and temperatures.
 | Orbach gap in toluene | 60(2) meV | toluene | Morton et al., PRB 76, 085418 (2007) |
 | electron T2 at 10 K | 160 µs; T1 several s | dilute 15N@C60 in C60, 2.5e15 cm⁻³ | Brown 2011 |
 | 15N nuclear T2 | 135 ± 13 ms | 10 K | Brown 2011 |
+| 14N nuclear T1 | 50 ms (electron T1 0.32 ms) | CS2, 190 K | Tyryshkin et al., J. Chem. Phys. (2006), doi:10.1063/1.2204915 |
 | electron→nucleus transfer | 88 % two-way process fidelity (94 % with BB1) | 10 K, process tomography | Brown 2011 |
 | pulses | microwave π 80 ns; rf π 10 µs | X-band | Brown 2011 |
 | thermal stability | nitrogen escapes above ~550 K | crystalline N@C60 | Tóth 2008 |
@@ -97,6 +98,10 @@ the values come from different samples, solvents and temperatures.
 - Rabi frequencies (6.25 MHz, 50 kHz) from the pulse lengths.
 - The electron–nuclear gate error 1 − √0.94 ≈ 0.03 from the BB1 transfer
   fidelity.
+
+**Heuristic.** The 15N nuclear T1 at 300 K is 156 × 120 µs ≈ 19 ms (x/3). It
+assumes T1n ∝ T1e, as measured for 14N at 190 K; 15N differs in moment and
+hyperfine.
 
 **Assumptions** (stated in the seed):
 - The CS2 Orbach gap and the T2/T1 ratio hold in solid C60.
@@ -114,7 +119,6 @@ the values come from different samples, solvents and temperatures.
   demonstrated;
 - the control errors of the single-qubit drives and of the molecule–molecule
   gate;
-- the 15N nuclear T1;
 - manufacturing: deterministic placement of single molecules is
   hypothetical;
 - cost and scale-out.
