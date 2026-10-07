@@ -80,6 +80,7 @@ class Resolver:
     local: bool  # can run in this process
     available: Callable[[], bool] = _always  # here (local) or on the backend (QPU)
     command: str = ""  # how to run it elsewhere (cluster)
+    experiment: str = ""  # SLURM experiment (configs/experiment) that runs it on a cluster
 
     def handles(self, aspect_id: str) -> bool:
         return any(
@@ -120,6 +121,7 @@ RESOLVERS: tuple[Resolver, ...] = (
         local=True,
         available=_module("torch"),
         command="alphaqchip layout train layout=cluster layout.search_run=<run>",
+        experiment="layout_train_gpu",
     ),
     Resolver(
         "dft_hyperfine",
@@ -131,6 +133,7 @@ RESOLVERS: tuple[Resolver, ...] = (
         local=False,
         available=_module("pyscf"),
         command="alphaqchip slurm-generate experiment=dft_hyperfine_nc60",
+        experiment="dft_hyperfine_nc60",
     ),
     Resolver(
         "qpu_chemistry",

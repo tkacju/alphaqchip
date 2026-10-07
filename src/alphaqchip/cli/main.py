@@ -11,6 +11,7 @@ Examples::
     alphaqchip show-config architecture=sic/sic_vsi
     alphaqchip dossier architecture=fullerene/n15_c60_literature physics=circuit
     alphaqchip campaign run campaign=room_temperature
+    alphaqchip ui                     # local web UI on http://127.0.0.1:8765/
     alphaqchip layout baselines layout=anisotropic_sic
     alphaqchip layout train layout=anisotropic_sic layout.device=mps
 
@@ -261,7 +262,7 @@ def cmd_campaign(args: argparse.Namespace) -> int:
         raise
     print(outcome.report)
     if run.store is not None:
-        from alphaqchip.dossier import render
+        from alphaqchip.dossier import render, to_dict
 
         run.store.write_text("report.md", outcome.report)
         run.store.write_json("campaign.json", outcome.summary)
@@ -269,8 +270,23 @@ def cmd_campaign(args: argparse.Namespace) -> int:
             run.store.write_text(
                 f"dossiers/{i:02d}.md", render(f.candidate, f.evaluation, f.dossier)
             )
+            run.store.write_json(f"dossiers/{i:02d}.json", to_dict(f.candidate, f.dossier))
         print(f"\nrun directory: {run.store.path}")
     run.finish(contains_toy=outcome.contains_toy, summary=outcome.summary)
+    return 0
+
+
+def cmd_ui(args: argparse.Namespace) -> int:
+    from alphaqchip.ui.server import serve
+
+    cfg, _ = load_config(args.overrides, args.profile, args.config_dir)
+    serve(
+        Path(cfg.paths.results),
+        port=args.port,
+        open_browser=not args.no_browser,
+        profile=args.profile,
+        config_dir=args.config_dir,
+    )
     return 0
 
 
@@ -408,6 +424,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_campaign.add_argument("action", choices=["run", "plan"])
     p_campaign.add_argument("overrides", nargs="*", help="Hydra overrides key=value")
     p_campaign.set_defaults(func=cmd_campaign)
+    p_ui = add("ui", cmd_ui, "local web UI: campaign intake, workload plan, evidence")
+    p_ui.add_argument("--port", type=int, default=8765, help="port on 127.0.0.1 (0: any free)")
+    p_ui.add_argument("--no-browser", action="store_true", help="do not open a browser")
     p_layout = sub.add_parser(
         "layout", help="AlphaChip-style layout agent (needs the layout extra: torch)"
     )

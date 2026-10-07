@@ -169,7 +169,8 @@ alphaqchip layout train layout=default layout.device=mps   # layout agent over t
 alphaqchip --profile hpc slurm-generate experiment=layout_train_gpu   # the same on a cluster GPU, resumable
 alphaqchip dossier architecture=fullerene/n15_c60_literature physics=circuit  # every aspect, sourced ... toy
 alphaqchip campaign run campaign=room_temperature   # discovery: screen thousands, escalate the best by need
-alphaqchip campaign run campaign=real_data "campaign.screen.runs=[results/runs/*-search-*]"   # real-data platforms only
+alphaqchip campaign run campaign=real_data     # real-data platforms only (NV-, 15N@C60)
+alphaqchip ui                                  # local web UI: intake, workload plan, evidence (docs/ui.md)
 alphaqchip list architectures | searches | experiments | layouts | builders
 alphaqchip show-config architecture=sic/sic_vsi
 ```
@@ -202,9 +203,10 @@ src/alphaqchip/
   dossier.py        every aspect of a design end to end, with its status from provenance
   campaign/         discovery engine: screen -> Pareto selection -> dossier gaps -> workload planner
                     (representation x resource: CPU / GPU / HPC / QPU slot / lab) -> report
+  ui/               local web UI over campaigns (stdlib server on 127.0.0.1, one static page)
 tests/              unit + integration (CPU only, ~30 s)
 docs/               architecture, physics contracts, scalability, heterogeneous architectures, circuit-level QEC,
-                    layout agent, dossier, discovery engine, data sources, candidate schema, databases, HPC,
+                    layout agent, dossier, discovery engine, UI, data sources, candidate schema, databases, HPC,
                     roadmap, spec review
 slurm/ scripts/ notebooks/ data/examples/
 ```
@@ -223,7 +225,8 @@ Apple GPU and CUDA and is ready for GPU-cluster runs (`docs/hpc.md`). The
 discovery engine (`alphaqchip campaign`, `docs/discovery.md`) screens thousands of
 designs (SLURM array), selects finalists from constrained Pareto fronts and
 escalates each one by need: circuit-level QEC, CCE bath limits, layout, hyperfine
-DFT, and the data no computation can supply. See `docs/roadmap.md`.
+DFT, and the data no computation can supply; `alphaqchip ui` puts intake, the
+workload plan and the evidence in the browser (`docs/ui.md`). See `docs/roadmap.md`.
 
 ## Development
 

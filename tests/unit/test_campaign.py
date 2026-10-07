@@ -162,7 +162,23 @@ def test_campaign_plan_only(tmp_path, capsys):
     assert "plan only" in out and "needs data" in out
     (run,) = tmp_path.glob("runs/*-campaign-plan-smoke-*")
     assert (run / "report.md").is_file() and (run / "campaign.json").is_file()
-    assert sorted(p.name for p in (run / "dossiers").iterdir()) == ["01.md", "02.md"]
+    assert sorted(p.name for p in (run / "dossiers").iterdir()) == [
+        "01.json",
+        "01.md",
+        "02.json",
+        "02.md",
+    ]
+    import json
+
+    summary = json.loads((run / "campaign.json").read_text())
+    assert summary["executed"] is False and summary["campaign"]["name"] == "smoke"
+    task = summary["tasks"][0]
+    assert {"title", "representation", "resource", "status", "cost", "outcome"} <= set(task)
+    finalist = summary["finalists"][0]
+    dossier = json.loads((run / finalist["dossier"]).read_text())
+    assert dossier["aspects"] and {"id", "layer", "status"} <= set(dossier["aspects"][0])
+    assert finalist["score"]["critical"] == dossier["score"]["critical"] > 0
+    assert summary["data_needs"] and summary["data_needs"][0]["designs"] >= 1
 
 
 @pytest.mark.parametrize(

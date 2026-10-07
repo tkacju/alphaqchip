@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="aqc-token" content="__AQC_TOKEN__">
+  <title>AlphaQChip Discovery</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/new">
+      <span class="mark" aria-hidden="true">AQ</span>
+      <span class="brand-text">
+        <span class="brand-title">AlphaQChip Discovery</span>
+        <span class="brand-sub">Room-temperature logical qubit: screen, select, escalate by need</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Views">
+      <a href="#/new" data-nav="new">New campaign</a>
+      <a href="#/campaigns" data-nav="campaigns">Campaigns</a>
+    </nav>
+    <a class="job-indicator" id="job-indicator" href="#/campaigns" hidden>
+      <span class="pulse" aria-hidden="true"></span><span id="job-indicator-text">Campaign running</span>
+    </a>
+  </header>
+
+  <main id="main" tabindex="-1"><p class="loading">Loading…</p></main>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="drawer" class="drawer" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <h2 id="drawer-title"></h2>
+      <button class="icon-btn" id="drawer-close" type="button" aria-label="Close panel">×</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <div id="modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title"></h2>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    Local server on this machine · every number is TOY / NOT EXPERIMENTAL DATA unless marked sourced ·
+    nothing is submitted to a cluster
+  </footer>
+</body>
+</html>
