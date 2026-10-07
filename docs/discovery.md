@@ -163,6 +163,27 @@ The campaign therefore reports the molecule calibrated on the free atom
 computed with the same method: A(N@C60) x 10.4509 MHz / A(atom). The measured
 N@C60 value, 15.8 MHz (about 1.5 x the atom), is the validation target.
 
+**Validation result (2026-10-07): not met.**
+
+- Run: UKS BHandHLYP, cc-pCVTZ on N, def2-SVP on the cage (mp-667273), density
+  fitting; 17 min on one laptop core with `--max-memory 2000`.
+- Raw result: 11.90 MHz. The quartet is clean (<S^2> = 3.754).
+- Calibrated result: 11.4 MHz, 28 % below the measured 15.8 MHz.
+- The cage enhancement comes out at x1.09; the measured enhancement is x1.51.
+- Density fitting is not the cause: the free atom gives 10.893 MHz without it and
+  10.890 MHz with it.
+
+The literature attributes the enhancement to compression of the nitrogen orbitals by
+the cage; it grows linearly with pressure and is about 5 % smaller in the larger C70.
+All-electron Gaussian-basis DFT is reported to be insufficient for the contact
+density, while plane-wave PAW and confinement models reach quantitative agreement.
+
+The resolver therefore stays **not validated for endohedral environments**. The
+campaign prints the deviation and keeps measured hyperfines. Next, on a cluster:
+- a larger cage basis (def2-TZVP) and the TPSSh run of `experiment=dft_hyperfine_nc60`;
+- a plane-wave PAW/GIPAW calculation of the contact term;
+- the pressure (cage-radius) dependence as a second check.
+
 ## Measured scale (laptop, 2026-10-07)
 
 - Screen: about 40 ms per design and core (128 Monte Carlo samples; 1,079 designs in

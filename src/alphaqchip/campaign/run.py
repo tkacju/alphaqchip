@@ -352,9 +352,11 @@ def _dft_note(f: Finalist, results: Path) -> str:
             continue
         atom = json.loads(atom_path.read_text())
         a = calibrated_mhz(mol["a_iso_mhz"], atom["a_iso_mhz"])
+        deviation = a / A_14N_C60_MHZ - 1.0
+        verdict = "validated" if abs(deviation) <= 0.1 else "not validated: keep the measured value"
         notes.append(
             f"{mol['method']}: 14N A_iso {mol['a_iso_mhz']:.3g} MHz raw, {a:.3g} MHz calibrated "
-            f"on the free atom (measured {A_14N_C60_MHZ} MHz)"
+            f"on the free atom, {deviation:+.0%} vs measured {A_14N_C60_MHZ} MHz ({verdict})"
         )
     if notes:
         return "; ".join(notes)

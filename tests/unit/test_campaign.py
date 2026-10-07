@@ -197,3 +197,25 @@ def test_resolver_failures_never_show_credentials(monkeypatch):
 
     text = Failing.__new__(Failing).run("circuit_qec", None)
     assert text.startswith("failed: RuntimeError") and secret not in text
+
+
+def test_dft_note_compares_the_calibrated_hyperfine_with_measurement(tmp_path):
+    import json
+
+    from alphaqchip.architectures import build_candidate
+    from alphaqchip.campaign.run import Finalist, _dft_note
+    from alphaqchip.config import load_architecture
+
+    option = "fullerene/n15_c60_literature"
+    f = Finalist("#1", option, {}, None, {}, "")
+    f.candidate = build_candidate(load_architecture(option))
+    assert _dft_note(f, tmp_path).startswith("job: ")  # nothing computed yet
+    dft = tmp_path / "dft"
+    dft.mkdir()
+    method = "UKS TEST"
+    (dft / "n_atom_x.json").write_text(json.dumps({"a_iso_mhz": 10.0, "method": method}))
+    (dft / "n_c60_x.json").write_text(
+        json.dumps({"a_iso_mhz": 11.0, "converged": True, "method": method})
+    )
+    note = _dft_note(f, tmp_path)  # 11 / 10 * 10.4509 = 11.5 MHz, -27 % vs 15.8 MHz
+    assert "11.5 MHz calibrated" in note and "-27%" in note and "not validated" in note
