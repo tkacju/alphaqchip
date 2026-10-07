@@ -11,6 +11,22 @@ laptop, a cluster and the UI all produce the same records.
 
 ## Views
 
+**TSGP Fabric** (the first view, `docs/fabric.md`) shows:
+- the architecture strip (packs, Workload IR, planner, runtime, backends, evidence);
+- the workload packs;
+- a workload with its parameters and mode (classical, hybrid, benchmark);
+- the execution plan, kernel by kernel: backend, fallback, measured estimates, quantum
+  routes with reasons, rationale;
+- the run result: acceptance, incidents, entities with evidence, kernels as executed,
+  the quantum path, hardware requirements, provenance;
+- recent runs, backend capabilities, deployment posture, the audit log and the
+  hardware-requirements registry.
+
+**Kernel benchmarks** (`docs/engine.md`) shows the resource strip of this machine, a
+catalogue of single kernels (processor design, compute), a request form, the decision
+with its rationale, the full table of routes (status, estimate, evidence, reason), the
+run result and recent runs.
+
 **New campaign (intake)** has five sections and a command preview:
 
 1. **Question**: the preset, the optimisation target and the operating temperature.
@@ -92,7 +108,7 @@ The UI serves one local user, but the browser also visits other sites:
 - only one campaign runs at a time, because a large screen can take most of a
   laptop's memory. Cancel stops the campaign and its workers.
 
-Tests: `tests/unit/test_ui.py`.
+Tests: `tests/unit/test_ui.py`, `tests/unit/test_fabric.py`.
 
 ## Files
 

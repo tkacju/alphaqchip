@@ -122,6 +122,28 @@ quantity inherits the lowest fidelity of its inputs.
    needs) on 127.0.0.1. Next, if a platform product follows: accounts, shared
    runs, connectors and an object model (outputs/2026-10-07_quantum-palantir-scope.md).
 
+13. ✅ TSGP decision engine (request 2026-10-07, `docs/engine.md`): requests are
+   profiled, given a representation and routed across CPU, GPU, HPC, accelerator,
+   external and TSGP QPU by measured estimates; QPU routes need a passed acceptance
+   test against the classical baseline, emulated QPU routes are labelled
+   demonstrations. Use cases: processor design, anomaly scoring, MaxCut, linear
+   systems (now the kernel benchmarks of item 14; the quantum-safe crypto and key
+   material use cases were removed on 2026-10-07 as outside the Fabric strategy and are
+   restorable from git history). Next: a real QPU connector behind the same route
+   interface, acceptance tests run automatically on emulators at growing sizes, and job
+   submission for HPC routes behind an explicit switch ⛔.
+
+14. ✅ TSGP Fabric v0 and the Cyber / intelligence pack (request 2026-10-07,
+   `docs/fabric.md`), built from the TSGP Hybrid Compute Fabric developer strategy:
+   Workload IR, planner v0 (classical first; states *do not use quantum*), the six-call
+   provider interface (QPU emulator; Classiq and TSGP QPU stubs), runtime with graceful
+   fallback, benchmark mode (P0 exit met: CPU and GPU agree, digests reproducible),
+   provenance, a hash-chained (tamper-evident, not yet signed) audit log, a
+   hardware-requirements registry (P3) and the section 8 posture. Threat detection on synthetic telemetry is accepted in classical,
+   hybrid and benchmark modes. Next: the Classiq adapter once its artifacts are agreed
+   (P2), a design-partner dataset in place of synthetic telemetry (P1 exit), RBAC and
+   signed artifacts, and the Sensors / physics pack.
+
 ## Exact next step: NequIP for N + C60
 
 The existing data in `simulation/nequip/training_data` (parent project) must

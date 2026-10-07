@@ -19,6 +19,15 @@ Endpoints (all JSON, token required):
   GET  /api/runs/<run>                   one campaign: finalists, workload plan, data needs
   GET  /api/runs/<run>/dossiers/<n>      one finalist's dossier
   POST /api/runs/<run>/tasks/<resolver>/script   write the task's SLURM script (never submitted)
+  GET  /api/engine/catalog               kernel-benchmark use cases and this machine's resources
+  POST /api/engine/decide                routes, estimates and the decision for a request
+  POST /api/engine/runs                  run the chosen route (or an emulated QPU demonstration)
+  GET  /api/engine/runs | /api/engine/runs/<id>
+  GET  /api/fabric/catalog               packs, workloads, backends, posture, audit status
+  POST /api/fabric/plan                  a workload's execution plan (classical, hybrid, benchmark)
+  POST /api/fabric/runs                  run a workload plan; GET /api/fabric/runs[/<id>]
+  GET  /api/fabric/requirements          hardware requirements registry
+  GET  /api/fabric/audit                 audit chain verification and the latest entries
 """
 
 from __future__ import annotations
@@ -45,6 +54,14 @@ from alphaqchip.campaign.planner import RESOLVERS, Representation, Resource
 from alphaqchip.config import REPO_CONFIG_DIR, compose, load_config
 from alphaqchip.core.enums import OptimizationTarget
 from alphaqchip.core.redaction import redact_environment
+from alphaqchip.engine.core import Environment, RequestError, calibrations, make_decision, probe
+from alphaqchip.engine.core import runnable as runnable_route
+from alphaqchip.engine.fabric import MODES, FabricRuns, posture
+from alphaqchip.engine.fabric import plan as fabric_plan
+from alphaqchip.engine.packs import PACKS, WORKLOADS
+from alphaqchip.engine.providers import capabilities
+from alphaqchip.engine.runs import EngineBusyError, EngineRuns
+from alphaqchip.engine.usecases import USECASES
 from alphaqchip.ui import runs
 from alphaqchip.ui.intake import (
     PRESETS,
@@ -101,8 +118,11 @@ class App:
         self.config_dir = config_dir
         self.token = token or secrets.token_urlsafe(24)
         self.jobs = jobs or JobManager(self.results / "ui")
+        self.engine_runs = EngineRuns(self.results / "engine" / "runs")
+        self.fabric_runs = FabricRuns(self.results / "fabric")
         self.port = 0
         self._options: dict[str, Any] | None = None
+        self._environment: Environment | None = None
         self.repo_root = REPO_CONFIG_DIR.parent
 
     # ------------------------------------------------------------ options
@@ -209,6 +229,97 @@ class App:
         data["log"]["lines"] = [redact_environment(line) for line in data["log"]["lines"]]
         return data
 
+    # ------------------------------------------------------------ decision engine
+    @property
+    def environment(self) -> Environment:
+        if self._environment is None:
+            self._environment = probe()
+        return self._environment
+
+    def engine_catalog(self) -> dict[str, Any]:
+        return {
+            "usecases": [u.spec() for u in USECASES.values()],
+            "environment": self.environment.to_dict(),
+            "representations": [r.value for r in Representation],
+            "resources": [r.value for r in Resource],
+            "calibrations": calibrations(),
+        }
+
+    def _usecase(self, body: Any) -> Any:
+        if not isinstance(body, dict):
+            raise HttpError(HTTPStatus.BAD_REQUEST, "body must be an object")
+        usecase = USECASES.get(str(body.get("usecase", "")))
+        if usecase is None:
+            raise HttpError(HTTPStatus.NOT_FOUND, "unknown use case")
+        params = body.get("params") or {}
+        if not isinstance(params, dict):
+            raise HttpError(HTTPStatus.BAD_REQUEST, "params must be an object")
+        return usecase, params
+
+    def engine_decide(self, body: Any) -> dict[str, Any]:
+        usecase, params = self._usecase(body)
+        try:
+            return make_decision(usecase, params, self.environment).to_dict()
+        except RequestError as exc:
+            raise HttpError(HTTPStatus.BAD_REQUEST, str(exc)) from exc
+
+    def engine_run(self, body: Any) -> dict[str, Any]:
+        usecase, params = self._usecase(body)
+        route_id = body.get("route")
+        if route_id is not None and not isinstance(route_id, str):
+            raise HttpError(HTTPStatus.BAD_REQUEST, "route must be a string")
+        try:
+            decision = make_decision(usecase, params, self.environment)
+            route = runnable_route(decision, route_id)
+            run = self.engine_runs.start(usecase, decision, route, self.environment)
+        except RequestError as exc:
+            raise HttpError(HTTPStatus.BAD_REQUEST, str(exc)) from exc
+        except EngineBusyError as exc:
+            raise HttpError(HTTPStatus.CONFLICT, str(exc)) from exc
+        return asdict(run)
+
+    # ------------------------------------------------------------ TSGP Fabric
+    def fabric_catalog(self) -> dict[str, Any]:
+        return {
+            "packs": PACKS,
+            "workloads": [w.spec() for w in WORKLOADS.values()],
+            "kernel_benchmarks": [u.spec() for u in USECASES.values() if u.domain == "compute"],
+            "capabilities": [c.to_dict() for c in capabilities(self.environment)],
+            "posture": posture(self.fabric_runs),
+            "audit": self.fabric_runs.audit.verify(),
+            "requirements": len(self.fabric_runs.requirements.all()),
+            "modes": list(MODES),
+        }
+
+    def _workload(self, body: Any) -> tuple[Any, dict[str, Any], str]:
+        if not isinstance(body, dict):
+            raise HttpError(HTTPStatus.BAD_REQUEST, "body must be an object")
+        workload = WORKLOADS.get(str(body.get("workload", "")))
+        if workload is None:
+            raise HttpError(HTTPStatus.NOT_FOUND, "unknown workload")
+        params = body.get("params") or {}
+        if not isinstance(params, dict):
+            raise HttpError(HTTPStatus.BAD_REQUEST, "params must be an object")
+        return workload, params, str(body.get("mode", "classical"))
+
+    def fabric_plan(self, body: Any) -> dict[str, Any]:
+        workload, params, mode = self._workload(body)
+        try:
+            return fabric_plan(workload, params, self.environment, mode).to_dict()
+        except RequestError as exc:
+            raise HttpError(HTTPStatus.BAD_REQUEST, str(exc)) from exc
+
+    def fabric_run(self, body: Any) -> dict[str, Any]:
+        workload, params, mode = self._workload(body)
+        try:
+            execution_plan = fabric_plan(workload, params, self.environment, mode)
+            run = self.fabric_runs.start(workload, execution_plan, self.environment)
+        except RequestError as exc:
+            raise HttpError(HTTPStatus.BAD_REQUEST, str(exc)) from exc
+        except RuntimeError as exc:
+            raise HttpError(HTTPStatus.CONFLICT, str(exc)) from exc
+        return asdict(run)
+
     # ------------------------------------------------------------ cluster scripts
     def job_script(self, run_id: str, resolver: str) -> dict[str, Any]:
         from alphaqchip.hpc.slurm import render_sbatch
@@ -254,6 +365,18 @@ ROUTES: list[tuple[str, re.Pattern[str], str]] = [
         re.compile(r"^/api/runs/(?P<run>[A-Za-z0-9_-]+)/tasks/(?P<resolver>[a-z_]+)/script$"),
         "script",
     ),
+    ("GET", re.compile(r"^/api/engine/catalog$"), "engine_catalog"),
+    ("POST", re.compile(r"^/api/engine/decide$"), "engine_decide"),
+    ("POST", re.compile(r"^/api/engine/runs$"), "engine_start"),
+    ("GET", re.compile(r"^/api/engine/runs$"), "engine_runs"),
+    ("GET", re.compile(r"^/api/engine/runs/(?P<run>\d{8}T\d{6}Z-[0-9a-f]{6})$"), "engine_run"),
+    ("GET", re.compile(r"^/api/fabric/catalog$"), "fabric_catalog"),
+    ("POST", re.compile(r"^/api/fabric/plan$"), "fabric_plan"),
+    ("POST", re.compile(r"^/api/fabric/runs$"), "fabric_start"),
+    ("GET", re.compile(r"^/api/fabric/runs$"), "fabric_runs"),
+    ("GET", re.compile(r"^/api/fabric/runs/(?P<run>\d{8}T\d{6}Z-[0-9a-f]{6})$"), "fabric_run"),
+    ("GET", re.compile(r"^/api/fabric/requirements$"), "fabric_requirements"),
+    ("GET", re.compile(r"^/api/fabric/audit$"), "fabric_audit"),
 ]
 
 
@@ -399,6 +522,67 @@ class Handler(BaseHTTPRequestHandler):
 
     def _api_script(self, run: str, resolver: str) -> tuple[HTTPStatus, Any]:
         return HTTPStatus.CREATED, self.server.app.job_script(run, resolver)
+
+    def _api_engine_catalog(self) -> tuple[HTTPStatus, Any]:
+        return HTTPStatus.OK, self.server.app.engine_catalog()
+
+    def _api_engine_decide(self) -> tuple[HTTPStatus, Any]:
+        return HTTPStatus.OK, self.server.app.engine_decide(self._body())
+
+    def _api_engine_start(self) -> tuple[HTTPStatus, Any]:
+        return HTTPStatus.CREATED, self.server.app.engine_run(self._body())
+
+    def _api_engine_runs(self) -> tuple[HTTPStatus, Any]:
+        recent = self.server.app.engine_runs.recent()
+        return HTTPStatus.OK, [
+            {k: v for k, v in asdict(r).items() if k != "decision"} for r in recent
+        ]
+
+    def _api_fabric_catalog(self) -> tuple[HTTPStatus, Any]:
+        return HTTPStatus.OK, self.server.app.fabric_catalog()
+
+    def _api_fabric_plan(self) -> tuple[HTTPStatus, Any]:
+        return HTTPStatus.OK, self.server.app.fabric_plan(self._body())
+
+    def _api_fabric_start(self) -> tuple[HTTPStatus, Any]:
+        return HTTPStatus.CREATED, self.server.app.fabric_run(self._body())
+
+    def _api_fabric_runs(self) -> tuple[HTTPStatus, Any]:
+        recent = self.server.app.fabric_runs.recent()
+        return HTTPStatus.OK, [
+            {
+                **{k: v for k, v in asdict(r).items() if k not in ("plan", "result")},
+                "verdict": r.result.get("verdict"),
+                "metrics": r.result.get("metrics", {}),
+            }
+            for r in recent
+        ]
+
+    def _api_fabric_run(self, run: str) -> tuple[HTTPStatus, Any]:
+        found = self.server.app.fabric_runs.get(run)
+        if found is None:
+            raise HttpError(HTTPStatus.NOT_FOUND, f"no workload run {run}")
+        return HTTPStatus.OK, asdict(found)
+
+    def _api_fabric_requirements(self) -> tuple[HTTPStatus, Any]:
+        return HTTPStatus.OK, self.server.app.fabric_runs.requirements.all()
+
+    def _api_fabric_audit(self) -> tuple[HTTPStatus, Any]:
+        audit = self.server.app.fabric_runs.audit
+        entries = []
+        if audit.path.is_file():
+            for line in audit.path.read_text().splitlines()[-20:]:
+                try:
+                    entries.append(json.loads(line))
+                except json.JSONDecodeError:  # a damaged line: verification reports it
+                    entries.append({"event": "unreadable entry"})
+        return HTTPStatus.OK, {"verification": audit.verify(), "latest": entries[::-1]}
+
+    def _api_engine_run(self, run: str) -> tuple[HTTPStatus, Any]:
+        found = self.server.app.engine_runs.get(run)
+        if found is None:
+            raise HttpError(HTTPStatus.NOT_FOUND, f"no engine run {run}")
+        return HTTPStatus.OK, asdict(found)
 
 
 def make_server(app: App, host: str = "127.0.0.1", port: int = 8765) -> UiServer:
