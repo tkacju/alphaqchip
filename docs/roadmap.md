@@ -154,6 +154,17 @@ quantity inherits the lowest fidelity of its inputs.
    measures the machine on start. Next: evaluate on an independent labelled dataset
    before quoting detection numbers externally.
 
+16. 🟡 ¹⁵N@C₆₀ environment study (request 2026-10-08, `docs/nc60_environment.md`).
+   Circuit-level scenarios and requirement sweeps for the real-data platform at ≥ 250 K:
+   - thermoelectric cooling alone moves the gap from 13.9× to 13.1×;
+   - a shallow-NV partner for reset (`fullerene/n15_c60_nv_reset`; sourced inputs, transfer
+     HYPOTHETICAL) halves it, to ~7×;
+   - reaching threshold needs an electron-nuclear gate of ≤ 0.1 % (today 3 %), a reset of
+     ≤ 5 %, a nuclear drive of ≥ 150 kHz and readout ≤ 5 %. Even then the scale is ~0.8 at
+     250 K, because the electron T₁ (Orbach, 32 meV cage mode) dephases the memory.
+   Next: ESR of N@C₆₀:C₆₀ across the 260 K orientational transition; a host that suppresses
+   the Hg(1) relaxation pathway; NV-to-N@C₆₀ transfer at room temperature.
+
 ## Exact next step: NequIP for N + C60
 
 The existing data in `simulation/nequip/training_data` (parent project) must
