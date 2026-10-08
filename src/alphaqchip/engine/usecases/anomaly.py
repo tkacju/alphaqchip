@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import math
 import time
+from functools import lru_cache
 from typing import Any
 
 import numpy as np
@@ -44,6 +45,12 @@ def training_steps(p: dict[str, Any]) -> int:
 def expected_auc(p: dict[str, Any]) -> float:
     budget = training_steps(p) * p["width"]
     return next(auc for floor, auc in AUC_BY_BUDGET if budget >= floor)
+
+
+@lru_cache(maxsize=8)
+def _bench_flows(flows: int, features: int) -> np.ndarray:
+    """The flows an epoch estimate is timed on."""
+    return telemetry(flows, features, 0.01, 0)[0]
 
 
 def telemetry(flows: int, features: int, rate: float, seed: int) -> tuple[np.ndarray, np.ndarray]:
@@ -155,10 +162,14 @@ class AnomalyDetection(UseCase):
     def _epoch_seconds(self, p: dict[str, Any], device: str) -> float:
         """Time of one epoch over all training flows, from a timed epoch over 8,192."""
         sample = 8192
-        x, _ = telemetry(sample, p["features"], 0.01, 0)
-        train(x[:BATCH], 1, p["width"], device, 0)  # warm-up
+        x = _bench_flows(sample, p["features"])
         key = f"anomaly.{device}.f{p['features']}.w{p['width']}"
-        seconds = measured(key, lambda: train(x, 1, p["width"], device, 0), repeats=2)
+        seconds = measured(
+            key,
+            lambda: train(x, 1, p["width"], device, 0),
+            repeats=2,
+            warmup=lambda: train(x[:BATCH], 1, p["width"], device, 0),
+        )
         return seconds * (0.8 * p["flows"]) / sample
 
     def routes(self, p: dict[str, Any], env: Environment) -> list[Route]:

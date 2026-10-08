@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from alphaqchip.core.redaction import redact_environment
-from alphaqchip.engine.core import Decision, Environment, Route, UseCase
+from alphaqchip.engine.core import COMPUTE, Decision, Environment, Route, UseCase
 
 
 class EngineBusyError(RuntimeError):
@@ -116,7 +116,8 @@ class EngineRuns:
     ) -> None:
         start = time.perf_counter()
         try:
-            result = usecase.run(route, decision.params, env)
+            with COMPUTE:
+                result = usecase.run(route, decision.params, env)
             status, error = "finished", ""
         except Exception as exc:  # the run record shows the failure; secrets are redacted
             result, status = {}, "failed"
