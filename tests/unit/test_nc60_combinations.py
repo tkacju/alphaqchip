@@ -13,6 +13,7 @@ from alphaqchip.databases.fullerene_hosts import describe_host, find_cages
 from alphaqchip.device.coupling import dipolar_coupling_ee
 from alphaqchip.spin.cce import Structure
 from alphaqchip.spin.cce_presets import STRUCTURES
+from alphaqchip.spin.hamiltonian import MU_B_OVER_H
 from alphaqchip.strict.inputs import SlotKind, prepare
 from alphaqchip.strict.nc60 import (
     Combination,
@@ -20,6 +21,7 @@ from alphaqchip.strict.nc60 import (
     build,
     coupling_summary,
     default_library,
+    partner_qubits,
     qubit_frequency_hz,
     selectivity_ratio,
 )
@@ -353,3 +355,96 @@ def test_neighbour_flips_add_to_the_idle_error():
     assert with_flips == pytest.approx(1.0 - (1.0 - base) * (1.0 - p_nb), rel=1e-9)
     # a flip probability t_round / 2 T1 times a lattice sum of at most ~1/2 per neighbour
     assert p_nb < 0.5 * 48 * (1.0 - np.exp(-1e-6 / 240e-6))
+
+
+def hbn_carbon(**kw):
+    base = {
+        "design": "mol_proc",
+        "data": "electron",
+        "partner": "c_hbn",
+        "init": "optical",
+        "readout": "direct",
+        "pitch_nm": 3.0,
+        "partner_distance": 2.0,
+        "field_T": 0.35,
+        "temperature_K": 250.0,
+    }
+    return Combination(**{**base, **kw})
+
+
+def test_an_axial_partner_keeps_the_closed_form_qubit():
+    lib = default_library()
+    for name in ("nv", "v_b_hbn", "v_si"):
+        p = lib.partners[name]
+        assert p.zfs_D is not None and p.g_iso is not None
+        (q,) = partner_qubits(p, 0.35)
+        assert q.delta_s == (0.0, 0.0, 1.0)
+        assert q.frequency_hz == pytest.approx(
+            qubit_frequency_hz(p.spin, p.g_iso.value, p.zfs_D.magnitude("Hz"), 0.35)
+        )
+    # the generalised selectivity rule reduces to the axial one
+    for r, a in ((1.0, 3.0), (9.6, 6.0), (2.0, 1.5)):
+        old = 0.0
+        for m in range(-3, 4):
+            for n in range(-3, 4):
+                if m or n:
+                    d2 = (m * m + n * n) * a**2 + r**2
+                    old = max(old, abs(1.0 - 3.0 * r**2 / d2) / d2**1.5)
+        assert selectivity_ratio(r, a) == pytest.approx(old / (2.0 / r**3), rel=1e-12)
+
+
+def test_an_in_plane_defect_axis_is_solved_exactly():
+    lib = default_library()
+    p = lib.partners["c_hbn"]
+    assert p.zfs_D is not None and p.zfs_E is not None and p.g_iso is not None
+    d, e = p.zfs_D.magnitude("Hz"), p.zfs_E.magnitude("Hz")
+    zeeman = p.g_iso.value * MU_B_OVER_H * 3.0
+    qubits = partner_qubits(p, 3.0)
+    assert len(qubits) == 2  # which in-plane axis lies along the normal is not in the data
+    # high field: the field-quantised -1 <-> 0 line moves up by D/2 -+ 3E/2 (first order:
+    # the axial part along the field is -D/2 +- 3E/2)
+    shifts = sorted(q.frequency_hz - zeeman for q in qubits)
+    assert shifts[0] == pytest.approx(d / 2 - 3 * e / 2, rel=0.05)
+    assert shifts[1] == pytest.approx(d / 2 + 3 * e / 2, rel=0.05)
+    for q in qubits:
+        assert abs(q.delta_s[2]) == pytest.approx(1.0, abs=1e-3)
+    # at 50 mT the zero-field splitting mixes the states: <Sz> changes by less than 1
+    low = partner_qubits(p, 0.05)
+    assert all(abs(q.delta_s[2]) < 0.9 for q in low)
+
+
+def test_carbon_defect_partner_follows_its_measured_routes():
+    # in the second hBN layer it couples at ~106 MHz but sits only ~0.95 GHz from N@C60
+    with pytest.raises(CombinationError, match="secular"):
+        build(hbn_carbon(partner_distance=1.0))
+    combo = hbn_carbon()
+    cand = build(combo)
+    summary = coupling_summary(combo)
+    assert summary["detuning_pe_hz"] == pytest.approx(0.946e9, rel=0.01)
+    assert summary["partner_delta_sz"] == pytest.approx(0.995, abs=0.003)
+    init = cand.operation("init_p")
+    assert init.error is None  # spin polarisation of one defect: not reported
+    assert init.duration is not None and init.duration.magnitude("us") == pytest.approx(30.0)
+    # its measured 12 MHz drive puts three 41.7 ns pulses into every swap
+    swap = cand.operation("swap_pe")
+    assert swap.duration is not None
+    j = summary["J_pe_hz"]
+    assert j is not None
+    pulses = 3 * (1 / (2 * 6.25e6)) + 3 * (1 / (2 * 12e6))
+    assert swap.duration.magnitude("s") == pytest.approx(3 / (2 * j) + pulses)
+    with pytest.raises(CombinationError, match="in-plane defect axis"):
+        build(hbn_carbon(design="partner_proc", init="optical", readout="optical"))
+
+
+def test_a_hyperfine_line_shift_detunes_a_g2_partner():
+    combo = hbn_carbon(partner="c_hbn_13c", partner_distance=4.0)
+    build(combo)
+    lib = default_library()
+    g_p = lib.partners["c_hbn_13c"].g_iso.value
+    g_e = lib.molecule.electron.g_iso.value
+    zeeman_gap = (g_p - g_e) * MU_B_OVER_H * 0.35  # ~ -10 MHz
+    expected = min(abs(zeeman_gap + 145e6), abs(zeeman_gap - 145e6))
+    assert coupling_summary(combo)["detuning_pe_hz"] == pytest.approx(expected)
+    # three layers down it couples too strongly for that detuning
+    with pytest.raises(CombinationError, match="secular"):
+        build(hbn_carbon(partner="c_hbn_13c", partner_distance=3.0))

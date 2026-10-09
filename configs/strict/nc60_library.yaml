@@ -7,6 +7,8 @@
 # conditions.transferred_from; the strict evaluation reports it as "transferred".
 # What has not been measured is ABSENT: the strict evaluation then reports an
 # optimistic bound and a requirement for it, never a guess.
+# A dynamically decoupled T2 (T2_DD) is listed only if its sequence (<= ~16 refocusing
+# pulses) could protect the partner's operations; longer sequences stay in the notes.
 # Values verified 2026-10-09 from the cited papers (full text unless noted);
 # see docs/data_sources.md, section "Strict N@C60 combination search".
 
@@ -266,9 +268,117 @@ partners:
     zfs_D: {value: 3.48, unit: GHz, exact: true, source: experiment, basis: ensemble, reference: "Gottscholl et al., Nat. Mater. 19, 540 (2020)", notes: "|D|/h at 300 K (3.6 GHz at 5 K); E/h = 50 MHz"}
     geometry: {kind: layers, layer_spacing: {value: 0.3383, unit: nm, exact: true, source: simulation, reference: "Materials Project mp-604884 (hBN, r2SCAN), c/2", notes: "interlayer spacing; measured hBN: 0.333 nm"}, max_layers: 4}
     T1: {value: 18, unit: us, exact: true, source: experiment, basis: ensemble, reference: "Gottscholl et al., Sci. Adv. 7, eabf3630 (2021), arXiv:2010.12513", notes: "room temperature, ensemble"}
-    T2_hahn: {value: 2, unit: us, exact: true, source: experiment, basis: ensemble, reference: "Gottscholl et al., Sci. Adv. 7, eabf3630 (2021)", notes: "room temperature, ensemble"}
+    T2_hahn: {value: 2, unit: us, exact: true, source: experiment, basis: ensemble, reference: "Gottscholl et al., Sci. Adv. 7, eabf3630 (2021)", notes: "room temperature, ensemble. The most favourable room-temperature value: independent ensembles give 46(3) ns (h11BN) and 62(3) ns (h10BN) at 15 mT (Haykal et al., Nat. Commun. 13, 4347 (2022), who note the weak echo contrast of the us values); 15.1 us is reached only at 50 K, 3.2 T (Murzakhanov et al., Nano Lett. 22, 2718 (2022))"}
     # single V_B- defects have not been isolated: drive control, initialisation
     # (optical pumping fills mS = +-1, Gottscholl 2020) and readout of one spin -> unknown
+
+  c_hbn:
+    label: "carbon-related S = 1 defect in hBN"
+    substrate: "multilayer hBN (MOVPE); defect axis in the layer plane, field along the normal"
+    spin: 1.0
+    g_iso:
+      value: 2.0023
+      std: 0.01
+      uncertainty_source: "g not fitted; precision of the field dependence (to 100 mT)"
+      source: experiment
+      basis: single_system
+      reference: "Stern et al., Nat. Mater. 23, 1379 (2024), arXiv:2306.13025, Eq. 1 and Fig. 1b"
+      notes: "the S = 1 Hamiltonian with the free-electron g reproduces the angle-resolved ODMR of a single defect up to 100 mT; the S = 1 lines of carbon defects disperse with g = 2 (Gao et al., Nature 643, 943 (2025))"
+    zfs_D: {value: 1.971, unit: GHz, std: 0.025, source: experiment, basis: single_system, reference: "Stern et al., Nat. Mater. 23, 1379 (2024), arXiv:2306.13025, Fig. 1d", notes: "distribution over > 25 single defects, room temperature (one defect: 1.960(10) GHz)"}
+    zfs_E: {value: 62, unit: MHz, std: 10, source: experiment, basis: single_system, reference: "Stern et al., Nat. Mater. 23, 1379 (2024), Fig. 1e", notes: "distribution over > 25 single defects"}
+    zfs_axis: in_plane
+    geometry: {kind: layers, layer_spacing: {value: 0.3383, unit: nm, exact: true, source: simulation, reference: "Materials Project mp-604884 (hBN, r2SCAN), c/2", notes: "interlayer spacing; measured hBN: 0.333 nm"}, max_layers: 4}
+    T1:
+      value: 35
+      unit: us
+      source: experiment
+      basis: single_system
+      reference: "Stern et al., Nat. Mater. 23, 1379 (2024), arXiv:2306.13025, Fig. 1f and Supplementary 3.2"
+      notes: "single defects, room temperature: 35-200 us across defects; the lowest value is used because the coherence data below come from another defect"
+      conditions: {transferred_from: "zero magnetic field"}
+    T2_hahn:
+      value: 228
+      unit: ns
+      std: 11
+      source: experiment
+      basis: single_system
+      reference: "Stern et al., Nat. Mater. 23, 1379 (2024), arXiv:2306.13025, Fig. 3a"
+      notes: "spin echo (one refocusing pulse), single defect, room temperature; T2* = 106(12) ns"
+      conditions: {transferred_from: "zero magnetic field, where the E splitting gives a clock transition (with a field along the defect axis the ODMR broadens and Rabi oscillations dephase faster)"}
+    T2_DD:
+      value: 1.08
+      unit: us
+      std: 0.04
+      source: experiment
+      basis: single_system
+      reference: "Stern et al., Nat. Mater. 23, 1379 (2024), arXiv:2306.13025, Fig. 3b"
+      notes: "ten refocusing pulses, single defect, room temperature"
+      conditions: {transferred_from: "zero magnetic field (clock transition)"}
+    drive_rabi: {value: 12, unit: MHz, exact: true, source: experiment, basis: single_system, reference: "Stern et al., Nat. Mater. 23, 1379 (2024), Fig. 2a", notes: "Rabi frequency of the coherence measurements (moderate drive)"}
+    drive_error: {value: 0.04, std: 0.02, source: derived, basis: single_system, reference: "Stern et al., Nat. Mater. 23, 1379 (2024), Fig. 2", notes: "1 - pi-pulse fidelity 0.96(2) at 12 MHz Rabi frequency"}
+    init:
+      optical:
+        label: "532 nm optical pumping (metastable singlet)"
+        # spin polarisation of one defect: not reported -> unknown error
+        duration: {value: 30, unit: us, exact: true, source: experiment, basis: single_system, reference: "Stern et al., Nat. Mater. 23, 1379 (2024), Supplementary 3.1, Fig. S17", notes: "most defects need 30-100 us of 100 uW 532 nm light to initialise fully (80 us for the calibrated defect); the shortest is used"}
+    readout:
+      optical:
+        label: "spin-dependent fluorescence"
+        # single-shot error: not reported (ODMR contrast up to ~30 %, ~1e4 photons/s) -> unknown
+        duration: {value: 20, unit: us, exact: true, source: experiment, basis: single_system, reference: "Stern et al., Nat. Mater. 23, 1379 (2024), Supplementary 3.1, Fig. S18", notes: "optimal readout window 20-40 us; the shortest is used"}
+
+  c_hbn_13c:
+    label: "carbon-related S = 1/2 defect with a 13C nucleus in hBN"
+    substrate: "13C-implanted hBN flake (2.5 keV 13CO2, 1e12 cm-2, annealed 1000 C)"
+    spin: 0.5
+    g_iso:
+      value: 2.0
+      std: 0.01
+      uncertainty_source: "quoted as g = 2 without digits"
+      source: experiment
+      basis: single_system
+      reference: "Gao et al., Nature 643, 943 (2025), arXiv:2409.01601, Fig. 1"
+      notes: "the lines of these defects disperse with a g factor of 2 (stated for the S = 1 side lines of the same defects)"
+      conditions: {transferred_from: "S = 1 side lines of the same defect family"}
+    line_shift:
+      value: 145
+      unit: MHz
+      std: 5
+      source: derived
+      basis: single_system
+      reference: "Gao et al., arXiv:2509.23170 (2025, preprint): two lines ~290 MHz apart at 73.5 mT"
+      notes: "|A|/2 of the strongly coupled 13C; Gao et al., Nature 643, 943 (2025): 130 MHz (group II) and 300 MHz (group III) splittings"
+    geometry: {kind: layers, layer_spacing: {value: 0.3383, unit: nm, exact: true, source: simulation, reference: "Materials Project mp-604884 (hBN, r2SCAN), c/2", notes: "interlayer spacing; measured hBN: 0.333 nm"}, max_layers: 8}
+    T1:
+      value: 144
+      unit: us
+      source: experiment
+      basis: single_system
+      reference: "Gao et al., Nature 643, 943 (2025), arXiv:2409.01601, Supplementary Fig. S15"
+      notes: "electron T1, room temperature (an electron-T1-limited decay of ~130 us in arXiv:2509.23170)"
+      conditions: {transferred_from: "field not stated in the main text (the ODMR data were taken at 62.5-71.5 mT)"}
+    T2_hahn:
+      value: 148
+      unit: ns
+      std: 8
+      source: experiment
+      basis: single_system
+      reference: "Gao et al., arXiv:2509.23170 (2025, preprint)"
+      notes: "Hahn echo of the electron coupled to a 13C (~290 MHz), room temperature"
+      conditions: {transferred_from: "73.5 mT"}
+    # T2_DD: 38(10) us with CPMG-1024 (same source) is NOT used: 1024 refocusing pulses
+    # cannot fit into a ~0.4 us swap, so it does not describe decoherence during gates
+    drive_error: {value: 0.038, source: derived, basis: single_system, reference: "Gao et al., Nature 643, 943 (2025), Methods", notes: "1 - electron pi-gate fidelity 96.2 %"}
+    init:
+      optical:
+        label: "optical pumping (laser pulse)"
+        # electron polarisation: not reported -> unknown error
+        duration: {value: 10, unit: us, exact: true, source: experiment, basis: single_system, reference: "Gao et al., Nature 643, 943 (2025), Fig. 3c", notes: "re-initialisation laser pulse"}
+    readout:
+      optical:
+        label: "spin-dependent fluorescence, one pulse"
+        error: {value: 0.44, source: derived, basis: single_system, reference: "Gao et al., Nature 643, 943 (2025), Methods", notes: "single-shot error (1 - eta)/2 with the readout efficiency eta = 1/sigma_R = 0.12 of one 5 us readout pulse (2 W microwave)"}
+        duration: {value: 5, unit: us, exact: true, source: experiment, basis: single_system, reference: "Gao et al., Nature 643, 943 (2025), Fig. 3c"}
 
   pentacene:
     label: "photoexcited pentacene triplet in p-terphenyl"

@@ -6,6 +6,8 @@ python scripts/nc60_combination_search.py              # NSGA-II, strict evaluat
 python scripts/nc60_host_sweep.py                      # leading designs in every screened host
 python scripts/nc60_references.py                      # each partner alone, for comparison
 python scripts/nc60_what_if.py                         # one improvement at a time
+python scripts/nc60_class_grid.py --partners c_hbn c_hbn_13c --out results/nc60_frontier_grid
+python scripts/nc60_partner_targets.py                 # what a partner material must reach
 ```
 
 **Question** (2026-10-09): which combination of materials around ¹⁵N@C₆₀ comes closest to the
@@ -29,8 +31,10 @@ enters any number reported here; `tests/unit/test_strict.py` enforces this.
   - *partner_proc*: the partner is the processor; N@C₆₀ is its memory.
   - The partner alone is evaluated apart, as a reference.
 - **Data carrier**: the ¹⁵N nucleus or the N@C₆₀ electron.
-- **Partner**: NV⁻ (diamond), V_Si⁻ (4H-SiC), V_B⁻ (hBN). The pentacene triplet is a data gap:
-  its g factor is not in the cited sources.
+- **Partner**: NV⁻ (diamond), V_Si⁻ (4H-SiC), V_B⁻ (hBN); since the second round also the
+  carbon-related hBN defects `c_hbn` (S = 1, axis in the layer plane; Stern et al. 2024) and
+  `c_hbn_13c` (S = 1/2 with a strongly coupled ¹³C; Gao et al. 2025). The pentacene triplet is a
+  data gap: its g factor is not in the cited sources.
 - **Routes**: the partner's measured initialisation and readout (NV: steady-state or real-time
   charge initialisation; spin-to-charge or ¹³C-repetitive readout), its unmeasured `native`
   routes, thermal reset, or direct readout of the molecule.
@@ -63,6 +67,13 @@ enters any number reported here; `tests/unit/test_strict.py` enforces this.
      - NV with ¹⁴N in mI = ±1: 4.28 MHz.
    - With data in the ¹⁵N nucleus the nuclear states hold the data, so no fixed detuning
      exists.
+5. **Partner qubit** (exact). An S = 1 partner's qubit is its two lowest levels, from the
+   spin Hamiltonian D (S_z² − 2/3) + E (S_x² − S_y²) + g μ_B B·S in the field along the normal.
+   Its couplings scale with the change of its ⟨S⟩ between those levels (1 for an axis along
+   the field; 0.995 for the in-plane `c_hbn` axis at 0.35 T), and the selectivity rule takes
+   the worst in-plane orientation. Which of an in-plane defect's x and y axes lies along the
+   normal is not in the data: the one with the smaller partner–molecule detuning is used. A
+   strongly coupled nucleus shifts the partner line by |A|/2 (`c_hbn_13c`: 145 MHz).
 
 **Objectives** (NSGA-II, population 48, 40 generations):
 - the bound;
@@ -152,6 +163,40 @@ sets the floor.
    gradients of several mT/nm, or alternating species.
 4. **The N@C₆₀ electron T₁ in solid hosts at 250–300 K** (the Orbach floor). One ESR
    measurement replaces the transferred CS₂ values.
+
+## Second round: frontier partner materials (2026-10-09)
+
+**Question.** Do partner materials reported in 2022–2026 change the verdict?
+
+**New partners** (single spins, room temperature; `docs/data_sources.md`):
+- `c_hbn`: carbon-related S = 1 defect in hBN (Stern et al. 2024). D/h = 1.97 GHz, axis in the
+  layer plane; T₁ = 35–200 µs; Hahn T₂ = 228 ns; initialisation 30–100 µs.
+- `c_hbn_13c`: carbon-related S = 1/2 defect with a ¹³C (Gao et al. 2025). T₁ = 144 µs; Hahn
+  T₂ = 148 ns; initialisation pulse 10 µs; 145 MHz line shift.
+
+**Answer: no.** Every class with these partners is ruled out
+(`scripts/nc60_class_grid.py --partners c_hbn c_hbn_13c`). Bound in the two leading cell
+designs (`scripts/nc60_partner_targets.py`):
+
+| partner | measured detuning, 3 nm pitch | gradient, 1.5 nm pitch |
+|---|---|---|
+| V_B⁻, T₂ = 2 µs (library) | 0.66 | 1.40 |
+| V_B⁻, T₂ = 62 ns (Haykal 2022, measured) | 0.31 | 0.37 |
+| `c_hbn` as measured | 0.09 | 0.10 |
+| `c_hbn`, initialisation 0.1 µs (target) | 0.44 (Hahn T₂ only: 0.29) | 0.45 (0.34) |
+| `c_hbn_13c` as measured / initialisation 0.1 µs (target) | 0.10 / 0.31 (2 nm away) | not buildable |
+
+**Partner target map** (V_B⁻'s spin Hamiltonian and geometry with target T₁, Hahn T₂ and
+initialisation time). Threshold needs all of:
+- T₁ ≥ 50–100 µs;
+- T₂ ≥ 2–5 µs (≥ 1–2 µs with a gradient);
+- initialisation ≲ 0.1–0.2 µs. With 1 µs the best point is 0.67; with 10 µs, ≤ 0.22.
+
+**Caveats.**
+- The swap's average infidelity is charged to the reset as a flip probability. For a fresh
+  partner, most dephasing does not flip the reset outcome, so the T₂ requirement is likely
+  over-stated. To be modelled next.
+- DD coherence enters only for sequences that fit in a gate (≤ ~16 pulses).
 
 ## Limits of this study
 

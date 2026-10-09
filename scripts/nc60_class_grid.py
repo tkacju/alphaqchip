@@ -9,6 +9,7 @@ class then gets its requirement. Writes results/nc60_class_grid/{grid.jsonl,
 best.json, grid.md}.
 
     python scripts/nc60_class_grid.py --workers 5
+    python scripts/nc60_class_grid.py --partners c_hbn c_hbn_13c --out results/nc60_frontier_grid
 """
 
 from __future__ import annotations
@@ -44,10 +45,14 @@ def distances(kind: str, lo: float, hi: float, layers: int) -> list[float]:
     return [lo, (lo + hi) / 2.0, hi]
 
 
-def classes(lib: Any) -> list[dict[str, Any]]:
+def classes(lib: Any, only: list[str] | None = None) -> list[dict[str, Any]]:
     out = []
     for design in NC60_DESIGNS:
+        if only and design == "molecule":
+            continue
         partners = [None] if design == "molecule" else evaluable_partners(lib)
+        if only:
+            partners = [p for p in partners if p in only]
         for partner, data, detune in itertools.product(
             partners, ("nucleus", "electron"), ("hyperfine", "gradient")
         ):
@@ -99,11 +104,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, default=ROOT / "results" / "nc60_class_grid")
     parser.add_argument("--workers", type=int, default=5)
+    parser.add_argument(
+        "--partners", nargs="*", default=None, help="only these partners (default: all classes)"
+    )
     args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     lib = library_for(SearchSettings())
     jobs: dict[str, dict[str, Any]] = {}
-    for cls in classes(lib):
+    for cls in classes(lib, args.partners):
         geo = lib.partners[cls["partner"]].geometry if cls["partner"] else None
         dists = (
             [None] if geo is None else distances(geo.kind, geo.min_nm, geo.max_nm, geo.max_layers)
@@ -126,7 +134,7 @@ def main(argv: list[str] | None = None) -> int:
                         break  # invalid for another reason: recorded with that reason
             assert chosen is not None
             jobs[chosen.model_dump_json()] = chosen.model_dump(mode="json")
-    print(f"{len(jobs)} grid points over {len(classes(lib))} classes", flush=True)
+    print(f"{len(jobs)} grid points over {len(classes(lib, args.partners))} classes", flush=True)
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         rows = list(pool.map(_bound, jobs.values(), chunksize=4))
     with (args.out / "grid.jsonl").open("w") as fh:
