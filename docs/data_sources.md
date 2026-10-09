@@ -150,6 +150,26 @@ hyperfine.
   2. a non-thermal initialisation;
   3. any single-molecule spin readout.
 
+## 15N@C60 with an NV partner for reset (`fullerene/n15_c60_nv_reset`)
+
+This config tests the non-thermal initialisation lever. It is the literature platform on a
+diamond substrate, with its electron reset by spin transfer from a shallow NV centre. Study
+and results: `docs/nc60_environment.md`.
+
+| input | value | status |
+|---|---|---|
+| NV optical spin polarisation at 300 K | ~80 %, µs time scale | sourced: Healey et al., arXiv:2101.12325 (2021) |
+| NV–N@C60 geometry | NV 3–8 nm deep, N@C60 ~5.6 nm away, coupling ~0.29 MHz | sourced at 4.7 K: Pinto et al., Nat. Commun. 11, 6405 (2020). Their 300 K measurement resolved no N@C60 signal |
+| shallow-NV coherence | T2 < 10 µs (Hahn, few nm); T2 = 190(10) µs under CPMG-16 at 9 nm; surface-noise correlation 5(3) µs | sourced: Myers et al., PRL 113, 027602 (2014) |
+| reset error | 0.12 (bounds 0.05–0.24): (1 − P_NV)/2 = 0.10 plus ~2 % transfer loss | HEURISTIC, derived; the transfer is not demonstrated at room temperature |
+| reset duration | 3 µs: NV repolarisation plus a 1.7 µs flip-flop at 0.29 MHz | HEURISTIC, derived |
+
+Measured environment values gathered for the same study, not yet in any config:
+- toluene host: Orbach gap 60(2) meV, T1 ≈ 70–80 µs near 300 K (Morton et al., PRB 76,
+  085418 (2007));
+- solid N@C60:C60: T2 is concentration-limited, 20 µs at 100 ppm (Toth et al. 2008);
+- the CS2 Orbach prefactor A = 51.5 µs (Morton et al. 2006).
+
 ## Computed from database structures: bath-limited T2 (CCE)
 
 `scripts/cce_t2.py` computes the Hahn-echo T2 that the nuclear-spin bath alone

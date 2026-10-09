@@ -1,0 +1,49 @@
+# 15N@C60 on diamond with a shallow NV centre as its initialisation partner: the
+# "addendum" studied in docs/plans/2026-10-08_nc60-environment-engineering.md (parent
+# project). Everything else is the literature platform fullerene/n15_c60_literature.
+#
+# Sourced inputs:
+# * the NV electron spin polarises optically to ~80 % on a microsecond time scale at
+#   room temperature (Healey et al., arXiv:2101.12325 (2021), introduction);
+# * a single N@C60 sits ~5.6 nm from a shallow NV (3-8 nm deep) with a dipolar coupling
+#   of ~0.29 MHz (Pinto et al., Nat. Commun. 11, 6405 (2020)) - shown at 4.7 K; at 300 K
+#   that experiment resolved no N@C60 signal;
+# * few-nm deep NVs keep T2 < 10 us at room temperature (Myers et al., PRL 113, 027602
+#   (2014)).
+# Not demonstrated (HYPOTHETICAL): polarisation transfer from an NV to N@C60 at room
+# temperature. The error and duration below are derived from the sourced inputs and
+# marked heuristic, so the dossier cannot count them as sourced.
+defaults:
+  - /architecture/fullerene/n15_c60_literature@_here_
+  - _self_
+
+name: "15N@C60 on diamond, NV-partner reset - literature inputs, transfer hypothetical"
+description: >-
+  The literature 15N@C60 platform with its electron reset by spin transfer from a
+  shallow NV centre in the diamond substrate: optical NV polarisation (~80 %) handed
+  over by a dipolar flip-flop at ~0.29 MHz (Hartmann-Hahn or a pulsed scheme), limited
+  by the shallow NV's coherence. Replaces thermal initialisation (0.16 % polarisation at
+  300 K).
+tags: [literature, room_temperature, fullerene, endohedral, hybrid_partner, hypothetical]
+params:
+  environment: "15N@C60 film on diamond with shallow NV centres (Pinto et al. 2020 geometry); N@C60 coherence assumed equal to crystalline C60"
+  initialization:
+    mechanism: spin_transfer
+    duration:
+      value: 3
+      unit: us
+      gsd: 2
+      uncertainty_source: "optical NV repolarisation (~1 us) plus one flip-flop at 0.29 MHz (1/(2J) = 1.7 us); factor 2 for the transfer protocol"
+      source: heuristic
+      basis: not_applicable
+      reference: "derived from Healey et al., arXiv:2101.12325 (2021) and Pinto et al., Nat. Commun. 11, 6405 (2020)"
+      notes: "HYPOTHETICAL: no NV-to-N@C60 polarisation transfer has been shown at room temperature"
+    error:
+      value: 0.12
+      gsd: 1.5
+      uncertainty_source: "NV polarisation 80 % gives (1 - P)/2 = 0.10; transfer loss 1 - exp(-1.7 us / 100 us) = 0.02 with the NV decoupled during the transfer; combined 1 - 0.90 x 0.98 = 0.12. Bounds: 0.24 with the bare Hahn-echo T2 (< 10 us), 0.05 with 92 % NV polarisation"
+      source: heuristic
+      basis: not_applicable
+      reference: "derived from Healey et al. (2021), Pinto et al. (2020), Myers et al., PRL 113, 027602 (2014): T2 = 190(10) us under CPMG-16 for a 9 nm deep NV (T1 = 300 us); surface noise correlation time 5(3) us, so a driven transfer decouples it"
+      notes: "HYPOTHETICAL. The NV polarisation, not the depth, dominates: for depths up to ~10 nm the 1/r^3 slower transfer still loses <= 5 %. S = 3/2: polarising one Delta m_S transition is what the qubit model counts; a full m_S = -3/2 preparation needs a transfer per transition"
+    demonstration: hypothetical
