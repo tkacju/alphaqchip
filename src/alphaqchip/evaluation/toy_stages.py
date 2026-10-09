@@ -19,6 +19,7 @@ toy data files taint outputs regardless of the stage.
 from __future__ import annotations
 
 from collections.abc import Sequence
+from typing import Any
 
 import numpy as np
 import numpy.typing as npt
@@ -238,6 +239,20 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
         field = ctx.sample(
             "conditions.magnetic_field", ctx.candidate.conditions.magnetic_field, "T"
         )
+        if self.settings.electron_telegraph_dephasing:
+            # electron spins can dephase each other: every T1 first, then every T2
+            for comp in ctx.candidate.components:
+                if comp.spin is not None:
+                    self._zeeman(ctx, comp, field)
+            states = {
+                comp.id: self._coherence_t1(ctx, comp)
+                for comp in ctx.candidate.components
+                if comp.coherence is not None
+            }
+            for comp in ctx.candidate.components:
+                if comp.id in states:
+                    self._coherence_t2(ctx, comp, states[comp.id])
+            return
         deferred = []  # nuclei whose hyperfine partner's T1 is not known yet
         for comp in ctx.candidate.components:
             if comp.spin is not None:
@@ -255,8 +270,24 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
     def _hyperfine_partners(
         self, ctx: EvaluationContext, comp: Component
     ) -> list[tuple[Coupling, str]]:
-        """Electron spins coupled to nuclear spin ``comp`` by a hyperfine coupling."""
+        """Electron spins whose flips dephase ``comp``: hyperfine-coupled electrons of a
+        nuclear spin and, with ``electron_telegraph_dephasing``, electrons coupled to an
+        electron spin inside the cell with a given strength."""
         cand = ctx.candidate
+        if comp.dof is DegreeOfFreedom.ELECTRON_SPIN and self.settings.electron_telegraph_dephasing:
+            found = []
+            for coup in cand.couplings:
+                if (
+                    coup.intercell
+                    or coup.strength is None
+                    or comp.id not in (coup.source, coup.target)
+                ):
+                    continue
+                other = coup.target if coup.source == comp.id else coup.source
+                partner = cand.component(other)
+                if partner.dof is DegreeOfFreedom.ELECTRON_SPIN and partner.coherence is not None:
+                    found.append((coup, other))
+            return found
         if (
             not self.settings.hyperfine_telegraph_dephasing
             or comp.dof is not DegreeOfFreedom.NUCLEAR_SPIN
@@ -290,14 +321,16 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
             rate = rate + hyperfine_telegraph_rate(hyperfine, ctx.get(t1_key, "s"))
             src += [a_key, t1_key]
         if src and np.all(rate > 0):
+            is_electron = comp.dof is DegreeOfFreedom.ELECTRON_SPIN
             ctx.put(
-                _ckey(comp.id, "T2_hyperfine_limit"),
+                _ckey(comp.id, "T2_partner_flip_limit" if is_electron else "T2_hyperfine_limit"),
                 1.0 / rate,
                 "s",
                 sources=src,
                 producer=self.exact(),
                 notes="Kubo-Anderson telegraph model: electron flips at 1/(2 T1) shift the "
-                "nuclear frequency by +-pi A",
+                + ("electron" if is_electron else "nuclear")
+                + " frequency by +-pi times the coupling",
             )
             ctx.flag(
                 f"{comp.id}: T2 includes dephasing by electron spin flips through the hyperfine "
@@ -361,8 +394,12 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
         )
 
     def _coherence(self, ctx: EvaluationContext, comp: Component) -> None:
+        self._coherence_t2(ctx, comp, self._coherence_t1(ctx, comp))
+
+    def _coherence_t1(self, ctx: EvaluationContext, comp: Component) -> tuple[Any, ...]:
+        """T1 at the operating temperature; returns what the T2 part needs."""
         coh, s = comp.coherence, self.settings
-        toy_t1 = toy_t2 = False
+        toy_t1 = False
         assert coh is not None
         stage_key = _ckey(comp.id, "stage_temperature")
         t_stage = ctx.get(stage_key, "K")
@@ -425,6 +462,16 @@ class ToySpinPhysicsStage(MonteCarloEvaluator):
             sources=[*t1_src, *extra_src],
             producer=self._producer(toy_t1),
         )
+        return t1, t1_ref, extrapolate, inflation, extra_src
+
+    def _coherence_t2(
+        self, ctx: EvaluationContext, comp: Component, state: tuple[Any, ...]
+    ) -> None:
+        """T2 values at the operating temperature from the T1 part's ``state``."""
+        t1, t1_ref, extrapolate, inflation, extra_src = state
+        coh, s = comp.coherence, self.settings
+        toy_t2 = False
+        assert coh is not None
 
         bath_factor, bath_src = np.ones(ctx.n_samples), []
         if coh.bath is not None:
@@ -755,6 +802,26 @@ class ToyGateStage(MonteCarloEvaluator):
 
 
 # ============================================================== cell noise
+#: How a strict evaluation labels the cell-noise composition (see ToyPhysicsSettings.strict).
+MODEL_ASSUMPTION = (
+    "model assumption: errors along a cell sequence are independent, "
+    "p = 1 - prod(1 - p_i); durations add; QEC round = reset + 2 x 1q + 4 x 2q + measurement"
+)
+
+
+#: Neighbour flips (ToyPhysicsSettings.neighbour_flip_dephasing): each identical spin in
+#: another cell of a square lattice (pitch a, field along the normal) flips during a round
+#: with probability q = 1 - exp(-t_round / 2 T1); a flip at a uniform random time shifts
+#: the data spin by J(r) = J_nn (a / r)^3 for the rest of the round. Error per round:
+#: q * sum_r <sin^2(pi J(r) t_round u / 2)>_u, counted as independent dephasing (the
+#: correlated part - one flip, many dephased neighbours - is not in the circuit model).
+NEIGHBOUR_FLIPS = (
+    "model assumption: dephasing by random flips (rate 1/2T1) of the identical spins of "
+    "neighbouring cells, square-lattice dipolar sum, counted as independent per-qubit error"
+)
+NEIGHBOUR_SHELLS = 6
+
+
 class ToyCellNoiseStage(MonteCarloEvaluator):
     """Compose cell sequences into a per-round circuit noise model (TOY composition rule)."""
 
@@ -775,6 +842,9 @@ class ToyCellNoiseStage(MonteCarloEvaluator):
 
     def run(self, ctx: EvaluationContext) -> None:
         cand, prod, cell = ctx.candidate, self.producer(), ctx.candidate.cell
+        # strict mode: the composition below is a stated model assumption, not a TOY rule
+        model = self.exact_producer() if self.settings.strict else prod
+        note = MODEL_ASSUMPTION if self.settings.strict else None
         prims = {
             "1q": cell.single_qubit_gate,
             "2q": cell.two_qubit_gate,
@@ -784,11 +854,16 @@ class ToyCellNoiseStage(MonteCarloEvaluator):
         p, t = {}, {}
         for label, names in prims.items():
             p[label], t[label], src = self._sequence(ctx, names)
-            ctx.put(f"noise.p_{label}", p[label], "", sources=src, producer=prod)
-            ctx.put(f"noise.t_{label}", t[label], "s", sources=src, producer=prod)
+            ctx.put(f"noise.p_{label}", p[label], "", sources=src, producer=model, notes=note)
+            ctx.put(f"noise.t_{label}", t[label], "s", sources=src, producer=model, notes=note)
         t_round = t["reset"] + 2.0 * t["1q"] + 4.0 * t["2q"] + t["meas"]
         ctx.put(
-            "noise.t_round", t_round, "s", sources=[f"noise.t_{k}" for k in prims], producer=prod
+            "noise.t_round",
+            t_round,
+            "s",
+            sources=[f"noise.t_{k}" for k in prims],
+            producer=model,
+            notes=note,
         )
 
         data = cell.data_component
@@ -805,7 +880,20 @@ class ToyCellNoiseStage(MonteCarloEvaluator):
                 f"data component {data}: no idle-error model; idle error set to zero (optimistic)"
             )
             p_idle, idle_src = np.zeros(ctx.n_samples), [DECLARATIONS_KEY]
-        ctx.put("noise.p_idle", p_idle, "", sources=idle_src, producer=prod)
+        if self.settings.neighbour_flip_dephasing:
+            p_nb, nb_src = self._neighbour_flips(ctx, t_round)
+            if nb_src:
+                p_idle = compose_errors([p_idle, p_nb])
+                idle_src = [*idle_src, *nb_src]
+                ctx.put(
+                    "noise.p_idle_neighbour_flips",
+                    p_nb,
+                    "",
+                    sources=nb_src,
+                    producer=self.exact_producer(),
+                    notes=NEIGHBOUR_FLIPS,
+                )
+        ctx.put("noise.p_idle", p_idle, "", sources=idle_src, producer=model, notes=note)
 
         leak_keys = [
             _okey(n, "leakage") for n in cell.two_qubit_gate if ctx.has(_okey(n, "leakage"))
@@ -817,7 +905,14 @@ class ToyCellNoiseStage(MonteCarloEvaluator):
         )
         if leak_keys and float(np.max(p_leak)) > 0:
             ctx.flag("leakage folded into depolarising noise (no leakage-reduction model)")
-        ctx.put("noise.p_leak", p_leak, "", sources=leak_keys or [DECLARATIONS_KEY], producer=prod)
+        ctx.put(
+            "noise.p_leak",
+            p_leak,
+            "",
+            sources=leak_keys or [DECLARATIONS_KEY],
+            producer=model,
+            notes=note,
+        )
 
         weights_num, weights_den, er_src = np.zeros(ctx.n_samples), np.zeros(ctx.n_samples), []
         for n in cell.two_qubit_gate:
@@ -834,7 +929,8 @@ class ToyCellNoiseStage(MonteCarloEvaluator):
             erasure,
             "",
             sources=er_src or [DECLARATIONS_KEY],
-            producer=prod,
+            producer=model,
+            notes=note,
         )
 
         extras = {}
@@ -850,14 +946,16 @@ class ToyCellNoiseStage(MonteCarloEvaluator):
             extras["crosstalk"][0],
             "",
             sources=extras["crosstalk"][1],
-            producer=prod,
+            producer=model,
+            notes=note,
         )
         ctx.put(
             "noise.p_correlated",
             extras["correlated_error"][0],
             "",
             sources=extras["correlated_error"][1],
-            producer=prod,
+            producer=model,
+            notes=note,
         )
 
         p2_total = compose_errors([p["2q"], extras["crosstalk"][0]])
@@ -922,6 +1020,43 @@ class ToyCellNoiseStage(MonteCarloEvaluator):
         if np.isnan(p_eff).any():
             ctx.flag("effective error rate undefined in some samples (missing operation data)")
         self._metrics(ctx)
+
+    def _neighbour_flips(
+        self, ctx: EvaluationContext, t_round: FloatArray
+    ) -> tuple[FloatArray, list[str]]:
+        """Per-round dephasing of the data spin by random flips of the identical spins in
+        the other cells (see NEIGHBOUR_FLIPS). Needs the data spin's intercell dipolar
+        coupling to its own kind (nearest-neighbour strength) and its T1."""
+        cand = ctx.candidate
+        data = cand.cell.data_component
+        if cand.component(data).dof is not DegreeOfFreedom.ELECTRON_SPIN:
+            return np.zeros(ctx.n_samples), []
+        links = [
+            c
+            for c in cand.couplings
+            if c.intercell
+            and c.source == data
+            and c.target == data
+            and c.mechanism is CouplingMechanism.MAGNETIC_DIPOLAR
+        ]
+        jkey, t1key = (f"coupling.{links[0].id}.strength", _ckey(data, "T1")) if links else ("", "")
+        if not links or not ctx.has(jkey) or not ctx.has(t1key):
+            return np.zeros(ctx.n_samples), []
+        j = np.abs(ctx.get(jkey, "Hz"))
+        flip = 1.0 - np.exp(-t_round / (2.0 * ctx.get(t1key, "s")))
+        total = np.zeros(ctx.n_samples)
+        for m in range(-NEIGHBOUR_SHELLS, NEIGHBOUR_SHELLS + 1):
+            for n in range(-NEIGHBOUR_SHELLS, NEIGHBOUR_SHELLS + 1):
+                if m == 0 and n == 0:
+                    continue
+                x = np.pi * j * t_round / (m * m + n * n) ** 1.5
+                total = total + 0.5 * (1.0 - np.sinc(x / np.pi))  # <sin^2(x u / 2)> over u
+        p = np.clip(flip * total, 0.0, 0.5)
+        ctx.flag(
+            f"data component {data}: idle error includes dephasing by spin flips in neighbouring "
+            "cells (telegraph, square-lattice sum)"
+        )
+        return p, [jkey, t1key, "noise.t_round"]
 
     def _metrics(self, ctx: EvaluationContext) -> None:
         cell, prod = ctx.candidate.cell, self.producer()

@@ -20,7 +20,13 @@ from alphaqchip.device.readout import (
     poisson_threshold_readout,
     repetitive_readout_error,
 )
-from alphaqchip.materials.isotopes import ISOTOPES, elements, isotope, natural_abundances
+from alphaqchip.materials.isotopes import (
+    ISOTOPES,
+    SPIN_BEARING_ONLY,
+    elements,
+    isotope,
+    natural_abundances,
+)
 from alphaqchip.spin.coherence import enforce_t2_bound, t2_bath_scaled
 from alphaqchip.spin.noise import (
     idle_process_infidelity,
@@ -104,7 +110,11 @@ def test_carnot_and_placement_yield() -> None:
 
 def test_isotope_table() -> None:
     for element in elements():
-        assert sum(natural_abundances(element).values()) == pytest.approx(1.0, abs=2e-5)
+        total = sum(natural_abundances(element).values())
+        if element in SPIN_BEARING_ONLY:
+            assert 0.0 < total < 1.0
+        else:
+            assert total == pytest.approx(1.0, abs=2e-5)
     assert isotope("H", 1).gamma_hz_per_t == pytest.approx(PROTON_GAMMA_HZ_PER_T, rel=1e-4)
     assert isotope("N", 15).spin == 0.5 and isotope("N", 15).gamma_hz_per_t < 0
     assert isotope("N", 14).spin == 1.0

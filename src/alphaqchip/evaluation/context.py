@@ -55,6 +55,7 @@ class EvaluationContext:
     n_samples: int
     rng: np.random.Generator
     unknown_gsd: float | None = None
+    nominal: bool = False  # every input at its stated value (no sampling of uncertainty)
     inputs: dict[str, Quantity] = field(default_factory=dict)
     outputs: dict[str, Quantity] = field(default_factory=dict)
     flags: list[str] = field(default_factory=list)
@@ -77,7 +78,9 @@ class EvaluationContext:
     def sample(self, key: str, estimate: Estimate, unit: str) -> FloatArray:
         """Sample an input estimate once (cached by key) and return it in ``unit``."""
         if key not in self.inputs:
-            if isinstance(estimate.uncertainty, UnknownUncertainty):
+            if self.nominal:
+                draws = np.full(self.n_samples, estimate.value)
+            elif isinstance(estimate.uncertainty, UnknownUncertainty):
                 if self.unknown_gsd is None:
                     self.flag(
                         f"{key}: uncertainty unknown, treated as exact (no sampling policy set)"

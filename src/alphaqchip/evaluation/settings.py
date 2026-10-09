@@ -87,7 +87,25 @@ class ToyPhysicsSettings(_Settings):
         description="Add the dephasing of nuclear spins by random flips of their hyperfine-"
         "coupled electron (Kubo-Anderson telegraph model, electron flips at 1/(2 T1)).",
     )
+    electron_telegraph_dephasing: bool = Field(
+        default=False,
+        description="Add the dephasing of an electron spin by random flips (at 1/(2 T1)) of "
+        "another electron spin coupled to it inside the cell with a given coupling strength "
+        "(telegraph model, as for nuclei and their hyperfine-coupled electron).",
+    )
+    neighbour_flip_dephasing: bool = Field(
+        default=False,
+        description="Add to the data qubit's idle error per round the dephasing by random "
+        "spin flips (at 1/(2 T1)) of the identical spins of neighbouring cells, coupled by the "
+        "cell lattice's dipolar couplings (square lattice, field along its normal).",
+    )
     zfs_warning_ratio: float = Field(default=0.1, gt=0)
+    strict: bool = Field(
+        default=False,
+        description="Strict (placeholder-free) evaluation, alphaqchip.strict: the cell-noise "
+        "composition (independent errors, standard round schedule) is a stated model "
+        "assumption rather than a TOY rule; every other TOY rule still taints its outputs.",
+    )
     metrics: tuple[str, ...] = tuple(COHERENCE_METRICS)
     early_stop: bool = False
     qec: ToyQECSettings = ToyQECSettings()

@@ -165,6 +165,25 @@ quantity inherits the lowest fidelity of its inputs.
    Next: ESR of N@C₆₀:C₆₀ across the 260 K orientational transition; a host that suppresses
    the Hg(1) relaxation pathway; NV-to-N@C₆₀ transfer at room temperature.
 
+17. 🟡 Strict evaluation and the ¹⁵N@C₆₀ material-combination search (request 2026-10-09,
+   `docs/strict_mode.md`, `docs/nc60_combinations.md`).
+   - `alphaqchip.strict`: a placeholder-free evaluation mode. Unknown inputs become explicit
+     bounds or requirements, and an audit plus tests enforce that no TOY or heuristic value
+     reaches a reported number.
+   - Real-data library for N@C₆₀, NV⁻, V_Si⁻, V_B⁻ and pentacene
+     (`configs/strict/nc60_library.yaml`).
+   - Database screen of 1,521 COD and MP structures: 137 pristine C₆₀ host compounds, with CCE
+     bath limits for 24.
+   - NSGA-II (1,908 combinations) plus a grid over 84 design classes.
+   - New physics in strict mode: partner-flip and neighbour-flip dephasing, secular-coupling
+     and selectivity rules, partner re-pumping.
+   - **Result.** On measured data no combination reaches threshold at ≥ 250 K. The only region
+     above threshold needs a ~6 mT/nm field gradient, sub-µs V_B⁻ initialisation and N@C₆₀
+     readout, and every unknown ≤ 0.2 %.
+   - Next: measure the N@C₆₀ electron T₁ in solid hosts at 250–300 K; isolate single V_B⁻ (or
+     another polarisable spin) with long T₁ near a surface; a detuning scheme for identical
+     molecules.
+
 ## Exact next step: NequIP for N + C60
 
 The existing data in `simulation/nequip/training_data` (parent project) must

@@ -36,11 +36,21 @@ class SourceType(StrEnum):
     DERIVED = "derived"  # computed by the pipeline from other estimates
     PHYSICAL_CONSTANT = "physical_constant"  # CODATA / nuclear data tables
     DESIGN_CHOICE = "design_choice"  # a decision (e.g. spacing chosen by the optimizer)
+    # strict evaluation (alphaqchip.strict): explicit values standing in for an unknown
+    BOUND = "bound"  # optimistic limit (error 0, duration 0, unlimited coherence)
+    REQUIREMENT = "requirement"  # the value the unknown must reach (a target, not a finding)
 
 
 #: Source types that describe definitions or decisions rather than knowledge of
 #: the physical system. They never lower the fidelity of a derived quantity.
-NEUTRAL_SOURCES = frozenset({SourceType.PHYSICAL_CONSTANT, SourceType.DESIGN_CHOICE})
+NEUTRAL_SOURCES = frozenset(
+    {
+        SourceType.PHYSICAL_CONSTANT,
+        SourceType.DESIGN_CHOICE,
+        SourceType.BOUND,
+        SourceType.REQUIREMENT,
+    }
+)
 
 
 class MeasurementBasis(StrEnum):

@@ -1,0 +1,4300 @@
+{
+ "description": "N@C60 host screen of COD and Materials Project structures (scripts/nc60_host_screen.py, 2026-10-09): verdict counts over all structures and the pristine, metal-free C60 host compounds (one structure per compound) with structure-derived descriptors and, where computed, the CCE nuclear-bath limit of the N@C60 electron T2.",
+ "structures_examined": 1521,
+ "verdicts": {
+  "no C60 cage": 911,
+  "derivatised cage": 321,
+  "pristine C60 host": 164,
+  "endohedral cage": 13,
+  "metal present": 90,
+  "fulleride": 22
+ },
+ "screened_compounds": [
+  {
+   "provider": "cod",
+   "entry_id": "9011073",
+   "formula": "C240",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.083342699720163,
+   "coformer": {},
+   "nearest_spin_angstrom": {
+    "C": 3.611864052037396
+   },
+   "gamma2_r6": 0.03320661337878976,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/9011073.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1107/S0108767393012607",
+    "title": "Disorder and the molecular packing of C60 buckminsterfullerene: a direct electron-crystallographic analysis Sample: room T",
+    "year": "1994",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 1.66022699018329,
+    "r_bath": 40.0,
+    "r_dipole": 8.0,
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "mp",
+   "entry_id": "mp-28709",
+   "formula": "C15S4",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.689110885291646,
+   "coformer": {
+    "S": 32
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5506142750434573,
+    "S": 6.970784986294815
+   },
+   "gamma2_r6": 0.03708590232033018,
+   "meta": {
+    "url": "https://optimade.materialsproject.org/v1/structures/mp-28709",
+    "retrieved": "2026-10-09",
+    "partial_occupancy": false,
+    "level_of_theory": "DFT, GGA/GGA+U and r2SCAN relaxations (Materials Project)"
+   }
+  },
+  {
+   "provider": "mp",
+   "entry_id": "mp-1197923",
+   "formula": "C61O2",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.924281,
+   "coformer": {
+    "C": 2,
+    "O": 4
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.546609516878583,
+    "O": 6.360719978113564
+   },
+   "gamma2_r6": 0.03818882430385549,
+   "meta": {
+    "url": "https://optimade.materialsproject.org/v1/structures/mp-1197923",
+    "retrieved": "2026-10-09",
+    "partial_occupancy": false,
+    "level_of_theory": "DFT, GGA/GGA+U and r2SCAN relaxations (Materials Project)"
+   },
+   "cce": {
+    "T2_bath_ms": 1.7717163120476258,
+    "r_bath": 40.0,
+    "r_dipole": 8.0,
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7110762",
+   "formula": "C492S24",
+   "cages_per_cell": 8,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.768644318434527,
+   "coformer": {
+    "C": 12,
+    "S": 24
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5092235932422473,
+    "S": 6.582189635281617
+   },
+   "gamma2_r6": 0.03940925171405618,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7110762.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/a908147j",
+    "title": "2C60\u00b73CS2: orientational ordering accompanies the reversible phase transition at 168 K",
+    "year": "2000",
+    "celltemp": "90",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "2102071",
+   "formula": "C504N24S36",
+   "cages_per_cell": 8,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.976494662944248,
+   "coformer": {
+    "C": 24,
+    "N": 24,
+    "S": 36
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.512626395245483,
+    "N": 6.248025775684274,
+    "S": 6.825690466778734
+   },
+   "gamma2_r6": 0.04041070869627266,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/2102071.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1107/S0108768199016560",
+    "title": "Novel infinite three-dimensional network of neutral fullerene molecules in (C~60~)~8~(twin-TDAS)~6~",
+    "year": "2000",
+    "celltemp": "100",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 1.3694076474819359,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "2103200",
+   "formula": "C212",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.076816573204056,
+   "coformer": {
+    "C": 92
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4689604163143577
+   },
+   "gamma2_r6": 0.041846353577973554,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/2103200.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1107/S0108768101017128",
+    "title": "Some 60 new space-group corrections",
+    "year": "2002",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1552792",
+   "formula": "C136Cl16",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.888734024383501,
+   "coformer": {
+    "C": 16,
+    "Cl": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.539145906260031,
+    "Cl": 6.537621122152344
+   },
+   "gamma2_r6": 0.04324826592018213,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1552792.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acs.jpca.8b08740",
+    "title": "Single-Crystal X-ray Diffraction Studies of Solvated Crystals of C<sub>60</sub> Reveal the Intermolecular Interactions between the Component Molecules.",
+    "year": "2018",
+    "celltemp": "90",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1506566",
+   "formula": "C276Cl36N4",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.017086219346536,
+   "coformer": {
+    "C": 36,
+    "Cl": 36,
+    "N": 4
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5328074927039217,
+    "Cl": 6.469841345422399,
+    "N": 7.145724828589428
+   },
+   "gamma2_r6": 0.04354908583595498,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1506566.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/ol050557p",
+    "title": "Interaction of fullerenes with the concave surfaces of perchloroazatriquinacene.",
+    "year": "2005",
+    "celltemp": "90",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.7163779391433122,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4511935",
+   "formula": "C492I16S24",
+   "cages_per_cell": 8,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.820735175588771,
+   "coformer": {
+    "C": 12,
+    "I": 16,
+    "S": 24
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5304961792646017,
+    "I": 6.684715128618627,
+    "S": 6.706746397065487
+   },
+   "gamma2_r6": 0.0442723186191747,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4511935.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg500817w",
+    "title": "Incorporation of the Similarly Sized Molecules, Diiodine and Carbon Disulfide, into Cocrystals Formed with the Fullerenes, C60or C70",
+    "year": "2014",
+    "celltemp": "90",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1552787",
+   "formula": "C68Cl16",
+   "cages_per_cell": 1,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.093,
+   "coformer": {
+    "C": 8,
+    "Cl": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.532647471523188,
+    "Cl": 6.528764259905358
+   },
+   "gamma2_r6": 0.04460480336941791,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1552787.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acs.jpca.8b08740",
+    "title": "Single-Crystal X-ray Diffraction Studies of Solvated Crystals of C<sub>60</sub> Reveal the Intermolecular Interactions between the Component Molecules.",
+    "year": "2018",
+    "celltemp": "110",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1552786",
+   "formula": "C76Cl32",
+   "cages_per_cell": 1,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.081499999999998,
+   "coformer": {
+    "C": 16,
+    "Cl": 32
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5285198522694188,
+    "Cl": 6.532588347950433
+   },
+   "gamma2_r6": 0.05145989319474736,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1552786.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acs.jpca.8b08740",
+    "title": "Single-Crystal X-ray Diffraction Studies of Solvated Crystals of C<sub>60</sub> Reveal the Intermolecular Interactions between the Component Molecules.",
+    "year": "2018",
+    "celltemp": "180",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4503918",
+   "formula": "C276Br12Cl24N4",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.052208044368824,
+   "coformer": {
+    "Br": 12,
+    "C": 36,
+    "Cl": 24,
+    "N": 4
+   },
+   "nearest_spin_angstrom": {
+    "Br": 6.594471709942519,
+    "C": 3.512504478653826,
+    "Cl": 6.4841630704489965,
+    "N": 7.338809638166183
+   },
+   "gamma2_r6": 0.05327354515270834,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4503918.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg060438w",
+    "title": "Ordered Crystals of Fullerenes Produced by Cocrystallization with Halogenated Azatriquinacenes",
+    "year": "2007",
+    "celltemp": "90",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.5124963437381483,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1540768",
+   "formula": "C60I18",
+   "cages_per_cell": 1,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.962,
+   "coformer": {
+    "I": 18
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.53952890083021,
+    "I": 7.08128843402585
+   },
+   "gamma2_r6": 0.08327135445835303,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1540768.cif",
+    "retrieved": "2026-10-09",
+    "title": "Structures of C60 intercalation compounds",
+    "year": "1992",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7232189",
+   "formula": "C248H8Br16Cl24",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.993963904268009,
+   "coformer": {
+    "Br": 16,
+    "C": 8,
+    "Cl": 24,
+    "H": 8
+   },
+   "nearest_spin_angstrom": {
+    "Br": 6.511605975201339,
+    "C": 3.4920542102821126,
+    "Cl": 6.548381426267102,
+    "H": 6.817064146540563
+   },
+   "gamma2_r6": 0.18848485542763083,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7232189.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C8CE02150C",
+    "title": "Ordered and disordered solvates of C60 and CBrCl2H",
+    "year": "2019",
+    "celltemp": "295",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1549189",
+   "formula": "C124H8Br8Cl8",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.915299999999998,
+   "coformer": {
+    "Br": 8,
+    "C": 4,
+    "Cl": 8,
+    "H": 8
+   },
+   "nearest_spin_angstrom": {
+    "Br": 6.769819689110074,
+    "C": 3.4977056733786145,
+    "Cl": 6.936784221339925,
+    "H": 6.133379018565049
+   },
+   "gamma2_r6": 0.3740844602569019,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1549189.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C8CE00271A",
+    "title": "An order\u2012disorder phase transition in the van der Waals based solvate of C60 and CClBrH2",
+    "year": "2018",
+    "celltemp": "303",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4348124",
+   "formula": "C3888H144B4Cl4N24S24",
+   "cages_per_cell": 22,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.770154516054493,
+   "coformer": {
+    "B": 4,
+    "C": 1026,
+    "Cl": 4,
+    "H": 144,
+    "N": 24,
+    "S": 24
+   },
+   "nearest_spin_angstrom": {
+    "B": 7.373362095657668,
+    "C": 3.409794449460407,
+    "Cl": 6.414243227505045,
+    "H": 6.0114350334055535,
+    "N": 6.744048055022481,
+    "S": 6.961900159411777
+   },
+   "gamma2_r6": 0.3819426010544326,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4348124.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acs.inorgchem.6b00992",
+    "title": "Tuning Up an Electronic Structure of the Subphthalocyanine Derivatives toward Electron-Transfer Process in Noncovalent Complexes with C<sub>60</sub> and C<sub>70</sub> Fullerenes: Experimental and Theoretical Studies.",
+    "year": "2016",
+    "celltemp": "123",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7103805",
+   "formula": "C496H16Br24",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.718253018932002,
+   "coformer": {
+    "Br": 24,
+    "C": 16,
+    "H": 16
+   },
+   "nearest_spin_angstrom": {
+    "Br": 6.650373614071684,
+    "C": 3.2381361583199824,
+    "H": 6.082864271660387
+   },
+   "gamma2_r6": 0.40919164698620397,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7103805.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/b303478j",
+    "title": "Characterisation of a new 1:1 (C60)(CHBr3) intercalation complex",
+    "year": "2003",
+    "celltemp": "150",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7111061",
+   "formula": "C280H32I12S32",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.9271,
+   "coformer": {
+    "C": 40,
+    "H": 32,
+    "I": 12,
+    "S": 32
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5324085929588707,
+    "H": 6.085527696514247,
+    "I": 7.156552514568197,
+    "S": 6.701540529141519
+   },
+   "gamma2_r6": 0.4510770893549476,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7111061.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/b005541g",
+    "title": "Synthesis and crystal structure of a C60 complex with a bis(ethylenedithio)tetrathiafulvalene radical cation salt: (BEDT-TTF\u00b7I3)C60",
+    "year": "2000",
+    "celltemp": "90",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1552788",
+   "formula": "C384H20Cl4",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.832362021732495,
+   "coformer": {
+    "C": 24,
+    "Cl": 4,
+    "H": 20
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5223544499523793,
+    "Cl": 6.774769573260857,
+    "H": 5.682002945679086
+   },
+   "gamma2_r6": 0.46368336708635116,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1552788.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acs.jpca.8b08740",
+    "title": "Single-Crystal X-ray Diffraction Studies of Solvated Crystals of C<sub>60</sub> Reveal the Intermolecular Interactions between the Component Molecules.",
+    "year": "2018",
+    "celltemp": "90",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4348123",
+   "formula": "C144H16Cl8",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.902630718792825,
+   "coformer": {
+    "C": 24,
+    "Cl": 8,
+    "H": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.529054413773792,
+    "Cl": 6.585642306989776,
+    "H": 6.011021048468881
+   },
+   "gamma2_r6": 0.5527948018196711,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4348123.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acs.inorgchem.6b00992",
+    "title": "Tuning Up an Electronic Structure of the Subphthalocyanine Derivatives toward Electron-Transfer Process in Noncovalent Complexes with C<sub>60</sub> and C<sub>70</sub> Fullerenes: Experimental and Theoretical Studies.",
+    "year": "2016",
+    "celltemp": "123",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.017814917828883486,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4517251",
+   "formula": "C288H28Cl2O8P2",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.792470670469912,
+   "coformer": {
+    "C": 48,
+    "Cl": 2,
+    "H": 28,
+    "O": 8,
+    "P": 2
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4522200844408415,
+    "Cl": 6.67801487352287,
+    "H": 5.809286110087497,
+    "O": 7.036890167850447,
+    "P": 7.652706169386148
+   },
+   "gamma2_r6": 0.5951719688453027,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4517251.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acs.cgd.9b00954",
+    "title": "Putting Fullerenes in Their Place: Cocrystallizing C60 and C70 with Phosphangulene Chalcogenides",
+    "year": "2019",
+    "celltemp": "105",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4517248",
+   "formula": "C158H18O6P2S6",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.200108500939946,
+   "coformer": {
+    "C": 38,
+    "H": 18,
+    "O": 6,
+    "P": 2,
+    "S": 6
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5281050568378585,
+    "H": 5.798004242936117,
+    "O": 6.248388610535851,
+    "P": 7.683926380966834,
+    "S": 6.814393443628261
+   },
+   "gamma2_r6": 0.6184519699430633,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4517248.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acs.cgd.9b00954",
+    "title": "Putting Fullerenes in Their Place: Cocrystallizing C60 and C70 with Phosphangulene Chalcogenides",
+    "year": "2019",
+    "celltemp": "100",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.018831408242377876,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7226282",
+   "formula": "C75H12S8",
+   "cages_per_cell": 1,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.9766,
+   "coformer": {
+    "C": 15,
+    "H": 12,
+    "S": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5260063444639367,
+    "H": 6.192851930046271,
+    "S": 6.635795496584913
+   },
+   "gamma2_r6": 0.6854428617270217,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7226282.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C6RA18945H",
+    "title": "Aryl-Fused Tetrathianaphthalene (TTN): Synthesis, Structures, Properties, and Cocrystals with Fullerenes",
+    "year": "2016",
+    "celltemp": "110",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4027582",
+   "formula": "C312H44I4N8",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.854265384086217,
+   "coformer": {
+    "C": 72,
+    "H": 44,
+    "I": 4,
+    "N": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4980993665039066,
+    "H": 6.255206422449883,
+    "I": 6.871698173419435,
+    "N": 6.427062503669256
+   },
+   "gamma2_r6": 0.6912881595731761,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4027582.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/jo301306y",
+    "title": "Dihydroazulene-Buckminsterfullerene Conjugates",
+    "year": "2012",
+    "celltemp": "150",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7226283",
+   "formula": "C296H48S24",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.7837,
+   "coformer": {
+    "C": 56,
+    "H": 48,
+    "S": 24
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5356331676986033,
+    "H": 6.056634953204629,
+    "S": 6.692808865728581
+   },
+   "gamma2_r6": 0.6971585292367167,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7226283.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C6RA18945H",
+    "title": "Aryl-Fused Tetrathianaphthalene (TTN): Synthesis, Structures, Properties, and Cocrystals with Fullerenes",
+    "year": "2016",
+    "celltemp": "110",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.006929281146348273,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1552793",
+   "formula": "C508H32Cl8",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.929957841803759,
+   "coformer": {
+    "C": 28,
+    "Cl": 8,
+    "H": 32
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.527202384678488,
+    "Cl": 6.8443044443095244,
+    "H": 5.892779755544839
+   },
+   "gamma2_r6": 0.7128464002329593,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1552793.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acs.jpca.8b08740",
+    "title": "Single-Crystal X-ray Diffraction Studies of Solvated Crystals of C<sub>60</sub> Reveal the Intermolecular Interactions between the Component Molecules.",
+    "year": "2018",
+    "celltemp": "90",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7117104",
+   "formula": "C656H72F40O16",
+   "cages_per_cell": 8,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.649153954171918,
+   "coformer": {
+    "C": 176,
+    "F": 40,
+    "H": 72,
+    "O": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4894247094138926,
+    "F": 6.363051250736923,
+    "H": 6.120470899366312,
+    "O": 6.343809537272567
+   },
+   "gamma2_r6": 0.75915614273417,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7117104.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C5cc00771B",
+    "title": "Non-covalent composites of antiaromatic isophlorin-fullerene",
+    "year": "2015",
+    "celltemp": "100",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7107747",
+   "formula": "C1044H40",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 10.01981594539279,
+   "coformer": {
+    "C": 84,
+    "H": 40
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4478388840721657,
+    "H": 5.9995477793214915
+   },
+   "gamma2_r6": 0.7866125349066304,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7107747.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/c2cc30652b",
+    "title": "'Corannulene and its pentaalkylated derivative form stable solid-state complexes with pristine C60-fullerene'",
+    "year": "2012",
+    "celltemp": "163",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "2243608",
+   "formula": "C278H28S6",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 10.0139,
+   "coformer": {
+    "C": 38,
+    "H": 28,
+    "S": 6
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4876017839146014,
+    "H": 6.181972409052816,
+    "S": 6.747263518145072
+   },
+   "gamma2_r6": 0.7913554478277124,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/2243608.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1107/S2056989019013161",
+    "title": "Crystal structures of two charge\u2012transfer complexes of benzo[1,2-<i>c</i>:3,4-<i>c</i>':5,6-<i>c</i>'']trithiophene (<i>D</i>~3<i>h~</i>-BTT)",
+    "year": "2019",
+    "celltemp": "150",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4517249",
+   "formula": "C1896H124O52P12",
+   "cages_per_cell": 8,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.9671569897794,
+   "coformer": {
+    "C": 220,
+    "H": 124,
+    "O": 52,
+    "P": 12
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4571371514997433,
+    "H": 6.039673589727663,
+    "O": 6.498579238027644,
+    "P": 7.668651438034369
+   },
+   "gamma2_r6": 0.7993902025796711,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4517249.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acs.cgd.9b00954",
+    "title": "Putting Fullerenes in Their Place: Cocrystallizing C60 and C70 with Phosphangulene Chalcogenides",
+    "year": "2019",
+    "celltemp": "150",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4122677",
+   "formula": "C912H336O64P16",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 16.170830415055985,
+   "coformer": {
+    "C": 672,
+    "H": 336,
+    "O": 64,
+    "P": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.52186710665056,
+    "H": 6.669868470884789,
+    "O": 6.883991217804258,
+    "P": 7.565249607657322
+   },
+   "gamma2_r6": 0.8068706235558302,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4122677.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/ja507913u",
+    "title": "Phosphorus-Containing Chiral Molecule for Fullerene Recognition Based on Concave/Convex Interaction.",
+    "year": "2014",
+    "celltemp": "120",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.011990387410385156,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7132947",
+   "formula": "C612H188Cl16N36O24",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 13.0791,
+   "coformer": {
+    "C": 372,
+    "Cl": 16,
+    "H": 188,
+    "N": 36,
+    "O": 24
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.469266517266994,
+    "Cl": 7.069384684054839,
+    "H": 5.870099501113217,
+    "N": 6.691600925809483,
+    "O": 7.966977030397242
+   },
+   "gamma2_r6": 0.8098458483012899,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7132947.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/d4cc00928b",
+    "title": "A calix[3]carbazole-based cavitand: synthesis, structure and its complexation with fullerenes.",
+    "year": "2024",
+    "celltemp": "169.98",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7233855",
+   "formula": "C95H28O4S10",
+   "cages_per_cell": 1,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.282999999999998,
+   "coformer": {
+    "C": 35,
+    "H": 28,
+    "O": 4,
+    "S": 10
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5234365977233213,
+    "H": 6.115856108242438,
+    "O": 6.762029021131911,
+    "S": 6.559722776924364
+   },
+   "gamma2_r6": 0.8374599661643148,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7233855.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C4TC01362J",
+    "title": "Inclusion complexes of fullerenes with flexible tetrathiafulvalene derivatives bearing four aryls through sulfur bridges",
+    "year": "2014",
+    "celltemp": "113",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.0070001427272430175,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4505134",
+   "formula": "C2112H320Cl16N32O8Zn8",
+   "cages_per_cell": 28,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.87697364319815,
+   "coformer": {
+    "C": 432,
+    "Cl": 16,
+    "H": 320,
+    "N": 32,
+    "O": 8,
+    "Zn": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4627318920998302,
+    "Cl": 6.5358237897917375,
+    "H": 5.924526210141911,
+    "N": 6.463812847504593,
+    "O": 8.634428533500271,
+    "Zn": 6.484696760323673
+   },
+   "gamma2_r6": 0.8412106188189254,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4505134.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg050095m",
+    "title": "[60]Fullerene Complexes with Supramolecular Zinc Tetraphenylporphyrin Assemblies: Synthesis, Crystal Structures, and Optical Properties",
+    "year": "2005",
+    "celltemp": "90",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7117521",
+   "formula": "C924H348Cl36O48P16S16",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 16.303847003661676,
+   "coformer": {
+    "C": 684,
+    "Cl": 36,
+    "H": 348,
+    "O": 48,
+    "P": 16,
+    "S": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4774305828527905,
+    "Cl": 9.906411302216632,
+    "H": 6.172601561609458,
+    "O": 6.8987742433179156,
+    "P": 7.559065171089513,
+    "S": 9.261820157342967
+   },
+   "gamma2_r6": 0.863533798258054,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7117521.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C5cc04194E",
+    "title": "Tuning the depth of bowl-shaped phosphine hosts: capsule and pseudo-cage architectures in host-guest complexes with C60 fullerene",
+    "year": "2015",
+    "celltemp": "120",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7110615",
+   "formula": "C158H26N2",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.036973176834735,
+   "coformer": {
+    "C": 38,
+    "H": 26,
+    "N": 2
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.3959560011998025,
+    "H": 6.07971317545934,
+    "N": 7.879471894266373
+   },
+   "gamma2_r6": 0.8689463180723098,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7110615.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/a904457d",
+    "title": "Solid state organisation of C60 by inclusion crystallisation with triptycenes\u2020",
+    "year": "1999",
+    "celltemp": "150",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.01870109636894712,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1576505",
+   "formula": "C928H284N4O16",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.756899999999998,
+   "coformer": {
+    "C": 448,
+    "H": 284,
+    "N": 4,
+    "O": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4682523517948187,
+    "H": 6.239717229806932,
+    "N": 9.25879646172306,
+    "O": 10.421324214222066
+   },
+   "gamma2_r6": 0.8861071155639899,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1576505.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/d5sc05305f",
+    "title": "Diketo[<i>n</i>]CPPs as chiral and shape-adaptive fullerene hosts and precursors to DBP[<i>n</i>]CPPs.",
+    "year": "2026",
+    "celltemp": "150",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7226286",
+   "formula": "C312H64O16S16",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.036960359092783,
+   "coformer": {
+    "C": 72,
+    "H": 64,
+    "O": 16,
+    "S": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5304721084240565,
+    "H": 6.180003183312027,
+    "O": 6.649930920269342,
+    "S": 6.651333520767749
+   },
+   "gamma2_r6": 0.9071970860466897,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7226286.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C6RA18945H",
+    "title": "Aryl-Fused Tetrathianaphthalene (TTN): Synthesis, Structures, Properties, and Cocrystals with Fullerenes",
+    "year": "2016",
+    "celltemp": "110",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7233856",
+   "formula": "C94H28S8",
+   "cages_per_cell": 1,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.346,
+   "coformer": {
+    "C": 34,
+    "H": 28,
+    "S": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5129266130680215,
+    "H": 6.130322219136174,
+    "S": 6.690527172503213
+   },
+   "gamma2_r6": 0.9131277052129972,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7233856.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C4TC01362J",
+    "title": "Inclusion complexes of fullerenes with flexible tetrathiafulvalene derivatives bearing four aryls through sulfur bridges",
+    "year": "2014",
+    "celltemp": "113",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.008816596239775019,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7112215",
+   "formula": "C608H80S32",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.857931086532961,
+   "coformer": {
+    "C": 128,
+    "H": 80,
+    "S": 32
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5050451336788893,
+    "H": 5.937970801333505,
+    "S": 6.568474146046307
+   },
+   "gamma2_r6": 0.9141539449411638,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7112215.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C4CC00741G",
+    "title": "Supramolecular association behavior of a strong C60 receptor with conjugated pentacene and tetrathiafulvalene moieties in solution and in the solid state",
+    "year": "2014",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7116583",
+   "formula": "C486H144S12",
+   "cages_per_cell": 3,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.07692317049334,
+   "coformer": {
+    "C": 306,
+    "H": 144,
+    "S": 12
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5303420854558203,
+    "H": 5.818358032257005,
+    "S": 6.686981554337085
+   },
+   "gamma2_r6": 0.9224117674144222,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7116583.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C4cc09883H",
+    "title": "A facile synthesis of trinaphtho[3.3.3]propellane and its pi-extension and the formation of a two-dimensional honeycomb molecular assembly",
+    "year": "2015",
+    "celltemp": "110",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7216577",
+   "formula": "C512H72",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.8028,
+   "coformer": {
+    "C": 104,
+    "H": 72
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5093336149786594,
+    "H": 6.119643267137809
+   },
+   "gamma2_r6": 0.970767880754844,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7216577.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/b209875j",
+    "title": "Molecular complexes of fullerene C60 with aromatic hydrocarbons containing flexible phenyl substituents",
+    "year": "2002",
+    "celltemp": "90",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4121359",
+   "formula": "C1888H912N192O232S64Zn48",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 22.224499999999978,
+   "coformer": {
+    "C": 1408,
+    "H": 912,
+    "N": 192,
+    "O": 232,
+    "S": 64,
+    "Zn": 48
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.400603863578692,
+    "H": 5.9631582643542105,
+    "N": 6.49697070919469,
+    "O": 7.038423117253055,
+    "S": 7.94940400494841,
+    "Zn": 6.681197967034652
+   },
+   "gamma2_r6": 0.9726321969699805,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4121359.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/ja4110446",
+    "title": "A C60-Templated Tetrameric Porphyrin Barrel Complex via Zinc-Mediated Self-Assembly Utilizing Labile Capping Ligands",
+    "year": "2013",
+    "celltemp": "93",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1540373",
+   "formula": "C1008H288O16",
+   "cages_per_cell": 8,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.801736881420375,
+   "coformer": {
+    "C": 528,
+    "H": 288,
+    "O": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5185028053117064,
+    "H": 5.8853703043006345,
+    "O": 6.720128282096897
+   },
+   "gamma2_r6": 0.9735038448570394,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1540373.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acs.orglett.5b02666",
+    "title": "Bis-corannulene Receptors for Fullerenes Based on Kl\u00e4rner's Tethers: Reaching the Affinity Limits.",
+    "year": "2015",
+    "celltemp": "90",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.01129549318898324,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7220297",
+   "formula": "C424H104B4Cl12N24O4",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.886331061654554,
+   "coformer": {
+    "B": 4,
+    "C": 184,
+    "Cl": 12,
+    "H": 104,
+    "N": 24,
+    "O": 4
+   },
+   "nearest_spin_angstrom": {
+    "B": 7.471026532731302,
+    "C": 3.4862466304954687,
+    "Cl": 6.71232382002981,
+    "H": 6.002847619059737,
+    "N": 6.638439703233287,
+    "O": 8.896133696492301
+   },
+   "gamma2_r6": 0.9835763129753256,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7220297.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C5CE00754B",
+    "title": "Coordination complex of boron subphthalocyanine (BSubPc) with fluorenone pinacolate: effective \u03c0\u2012\u03c0 interaction of concave BSubPc macrocycle with fullerene C60",
+    "year": "2015",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4517253",
+   "formula": "C172H38O6P2S2",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.859430937120486,
+   "coformer": {
+    "C": 52,
+    "H": 38,
+    "O": 6,
+    "P": 2,
+    "S": 2
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.52611437092109,
+    "H": 6.00128732344368,
+    "O": 6.268611193791876,
+    "P": 7.746944172266418,
+    "S": 6.91810318056519
+   },
+   "gamma2_r6": 0.9850791319521324,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4517253.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acs.cgd.9b00954",
+    "title": "Putting Fullerenes in Their Place: Cocrystallizing C60 and C70 with Phosphangulene Chalcogenides",
+    "year": "2019",
+    "celltemp": "100",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4509879",
+   "formula": "C616H76Cl8",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.8317,
+   "coformer": {
+    "C": 136,
+    "Cl": 8,
+    "H": 76
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4934225676548656,
+    "Cl": 6.653394015809315,
+    "H": 6.0196363322983855
+   },
+   "gamma2_r6": 1.0027298243452694,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4509879.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg401616j",
+    "title": "Bowl-Shaped Polyarenes as Concave\u2012Convex Shape Complementary Hosts for C60- and C70-Fullerenes",
+    "year": "2014",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7106780",
+   "formula": "C900H396N180",
+   "cages_per_cell": 6,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 15.116999999999999,
+   "coformer": {
+    "C": 540,
+    "H": 396,
+    "N": 180
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.530376828182597,
+    "H": 6.24066596496706,
+    "N": 6.472581064202058
+   },
+   "gamma2_r6": 1.0177473172206604,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7106780.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/c1cc11514f",
+    "title": "Synthesis of 1,3,5-alternate azacalix[3]pyridine[3]pyrimidine and its complexation with fullerenes via multiple p/p and CH/p interactions",
+    "year": "2011",
+    "celltemp": "173",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.008765773798882128,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4029257",
+   "formula": "C428H280N36O8S4",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 14.794,
+   "coformer": {
+    "C": 308,
+    "H": 280,
+    "N": 36,
+    "O": 8,
+    "S": 4
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4779802491310243,
+    "H": 6.341469753105522,
+    "N": 6.509629934758889,
+    "O": 11.520468930108803,
+    "S": 7.595523046974063
+   },
+   "gamma2_r6": 1.0209381907970332,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4029257.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/jo500034f",
+    "title": "Phenothiazine-bridged cyclic porphyrin dimers as high-affinity hosts for fullerenes and linear array of c60 in self-assembled porphyrin nanotube.",
+    "year": "2014",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7216578",
+   "formula": "C480H72",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.861907192884795,
+   "coformer": {
+    "C": 96,
+    "H": 72
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4309091195526045,
+    "H": 5.9954201495785036
+   },
+   "gamma2_r6": 1.0243908429303346,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7216578.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/b209875j",
+    "title": "Molecular complexes of fullerene C60 with aromatic hydrocarbons containing flexible phenyl substituents",
+    "year": "2002",
+    "celltemp": "110",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4029292",
+   "formula": "C414H234N90",
+   "cages_per_cell": 3,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 15.209999999999997,
+   "coformer": {
+    "C": 234,
+    "H": 234,
+    "N": 90
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.531026184520611,
+    "H": 6.243440987608346,
+    "N": 6.505163310924019
+   },
+   "gamma2_r6": 1.0247192090157622,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4029292.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/jo5003714",
+    "title": "Synthesis, Structure, and Fullerene-Complexing Property of Azacalix[6]aromatics.",
+    "year": "2014",
+    "celltemp": "173",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7117520",
+   "formula": "C432H126O18P6",
+   "cages_per_cell": 3,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 13.003082801141163,
+   "coformer": {
+    "C": 252,
+    "H": 126,
+    "O": 18,
+    "P": 6
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5440496702298354,
+    "H": 6.29956942733252,
+    "O": 7.243879997358298,
+    "P": 7.889705849999996
+   },
+   "gamma2_r6": 1.0321909648691903,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7117520.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C5cc04194E",
+    "title": "Tuning the depth of bowl-shaped phosphine hosts: capsule and pseudo-cage architectures in host-guest complexes with C60 fullerene",
+    "year": "2015",
+    "celltemp": "120",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.010642780265857266,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4119180",
+   "formula": "C188H44S8",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.015785054103338,
+   "coformer": {
+    "C": 68,
+    "H": 44,
+    "S": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4992845904104475,
+    "H": 5.931325840153134,
+    "S": 6.618276031337418
+   },
+   "gamma2_r6": 1.033510311637711,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4119180.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/ja310098k",
+    "title": "Fullerene/Sulfur-Bridged Annulene Cocrystals: Two-Dimensional Segregated Heterojunctions with Ambipolar Transport Properties and Photoresponsivity",
+    "year": "2013",
+    "celltemp": "113",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1552790",
+   "formula": "C272H36",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.966862895634902,
+   "coformer": {
+    "C": 36,
+    "H": 36
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.521253751159312,
+    "H": 5.999826592907436
+   },
+   "gamma2_r6": 1.0522212091880196,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1552790.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acs.jpca.8b08740",
+    "title": "Single-Crystal X-ray Diffraction Studies of Solvated Crystals of C<sub>60</sub> Reveal the Intermolecular Interactions between the Component Molecules.",
+    "year": "2018",
+    "celltemp": "90",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1515076",
+   "formula": "C360H120",
+   "cages_per_cell": 3,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 12.64357344291233,
+   "coformer": {
+    "C": 180,
+    "H": 120
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.514305778998807,
+    "H": 5.91307026009217
+   },
+   "gamma2_r6": 1.08400042711264,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1515076.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/c2sc20719b",
+    "title": "Gram-scale synthesis and crystal structures of [8]- and [10]CPP, and the solid-state structure of C60@[10]CPP",
+    "year": "2012",
+    "celltemp": "100",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.012838150588098509,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1575897",
+   "formula": "C1968H1040N32",
+   "cages_per_cell": 16,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.928228797389027,
+   "coformer": {
+    "C": 1008,
+    "H": 1040,
+    "N": 32
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4745875844236522,
+    "H": 6.1360316734177855,
+    "N": 7.268833952302241
+   },
+   "gamma2_r6": 1.0874837708472191,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1575897.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/D5SC06636K",
+    "title": "Supercycloalkanes: dihydropyrazine-embedded macrocycles with flexible conformations resembling cycloalkanes",
+    "year": "2025",
+    "celltemp": "223",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4505770",
+   "formula": "C1816H544O80",
+   "cages_per_cell": 20,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.895429847299884,
+   "coformer": {
+    "C": 616,
+    "H": 544,
+    "O": 80
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.560743610443495,
+    "H": 5.940141847203101,
+    "O": 6.92039825556313
+   },
+   "gamma2_r6": 1.1299766631442223,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4505770.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg0155494",
+    "title": "Supramolecular Organization of C60into Linear Columns of Five-Fold, Z-Shaped Strands",
+    "year": "2002",
+    "celltemp": "173",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "2202456",
+   "formula": "C140H28S8",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.852143230916809,
+   "coformer": {
+    "C": 20,
+    "H": 28,
+    "S": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5242522198044917,
+    "H": 6.055720822113204,
+    "S": 6.702601285528894
+   },
+   "gamma2_r6": 1.1366076796104911,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/2202456.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1107/S1600536803026321",
+    "title": "C~60~ thiophene disolvate",
+    "year": "2003",
+    "celltemp": "120",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7055314",
+   "formula": "C556H72P4",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 10.053483385147926,
+   "coformer": {
+    "C": 76,
+    "H": 72,
+    "P": 4
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4936455321851225,
+    "H": 5.8723085186384765,
+    "P": 7.692501451759674
+   },
+   "gamma2_r6": 1.15796155959291,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7055314.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C5NJ02886H",
+    "title": "Effective magnetic coupling with strong spin frustration in (Ph3MeP+)(C60\u2022\uf02d) and reversible C60\u2022\uf02d dimerization in (Ph3MeP+)(C60\u2022\uf02d)\uf0d7C6H5CN . Effect of solvent on structure and properties",
+    "year": "2016",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7117107",
+   "formula": "C424H104F40O16",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.729299999999999,
+   "coformer": {
+    "C": 184,
+    "F": 40,
+    "H": 104,
+    "O": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.524808613382076,
+    "F": 6.237635963149172,
+    "H": 6.085462975929526,
+    "O": 6.43579018518903
+   },
+   "gamma2_r6": 1.1676003254704268,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7117107.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C5cc00771B",
+    "title": "Non-covalent composites of antiaromatic isophlorin-fullerene",
+    "year": "2015",
+    "celltemp": "100",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.00881214534365476,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4029288",
+   "formula": "C564H228N60",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 12.788431554041694,
+   "coformer": {
+    "C": 324,
+    "H": 228,
+    "N": 60
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.511377540633341,
+    "H": 6.0986604236696795,
+    "N": 6.475735593577049
+   },
+   "gamma2_r6": 1.1994703716185766,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4029288.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/jo5003714",
+    "title": "Synthesis, Structure, and Fullerene-Complexing Property of Azacalix[6]aromatics.",
+    "year": "2014",
+    "celltemp": "173",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4029284",
+   "formula": "C954H252N54",
+   "cages_per_cell": 12,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.110499999999995,
+   "coformer": {
+    "C": 234,
+    "H": 252,
+    "N": 54
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5373584845957016,
+    "H": 5.88728188201167,
+    "N": 6.5515828345927165
+   },
+   "gamma2_r6": 1.2253995451262432,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4029284.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/jo5003714",
+    "title": "Synthesis, Structure, and Fullerene-Complexing Property of Azacalix[6]aromatics.",
+    "year": "2014",
+    "celltemp": "173",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.010855205557955612,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4505131",
+   "formula": "C406H216N24Zn4",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.933731867798494,
+   "coformer": {
+    "C": 286,
+    "H": 216,
+    "N": 24,
+    "Zn": 4
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.480441764820646,
+    "H": 6.185809466863075,
+    "N": 6.447556342110973,
+    "Zn": 6.5023224721471085
+   },
+   "gamma2_r6": 1.2360282019416196,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4505131.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg050095m",
+    "title": "[60]Fullerene Complexes with Supramolecular Zinc Tetraphenylporphyrin Assemblies: Synthesis, Crystal Structures, and Optical Properties",
+    "year": "2005",
+    "celltemp": "90",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7055316",
+   "formula": "C292H46N2P2",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.884285206665881,
+   "coformer": {
+    "C": 52,
+    "H": 46,
+    "N": 2,
+    "P": 2
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4821824152996026,
+    "H": 5.987092404724902,
+    "N": 6.877435129110996,
+    "P": 7.802838025896161
+   },
+   "gamma2_r6": 1.2438814546264423,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7055316.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C5NJ02886H",
+    "title": "Effective magnetic coupling with strong spin frustration in (Ph3MeP+)(C60\u2022\uf02d) and reversible C60\u2022\uf02d dimerization in (Ph3MeP+)(C60\u2022\uf02d)\uf0d7C6H5CN . Effect of solvent on structure and properties",
+    "year": "2016",
+    "celltemp": "250.1",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7130106",
+   "formula": "C136H46N2",
+   "cages_per_cell": 1,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 11.115,
+   "coformer": {
+    "C": 76,
+    "H": 46,
+    "N": 2
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.530605394774962,
+    "H": 6.102475054453489,
+    "N": 6.9398899271537235
+   },
+   "gamma2_r6": 1.252814129682202,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7130106.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/D2CC01908F",
+    "title": "Stereoelectronically-induced allosteric binding: shape complementarity promotes positive cooperativity in fullerene/buckybowl complexes",
+    "year": "2022",
+    "celltemp": "123",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.008548821268152405,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7120547",
+   "formula": "C504H268Cl12N12O24S104",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.704040213701816,
+   "coformer": {
+    "C": 264,
+    "Cl": 12,
+    "H": 268,
+    "N": 12,
+    "O": 24,
+    "S": 104
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4783762361200528,
+    "Cl": 6.873656679584807,
+    "H": 5.974963404456439,
+    "N": 7.497538001791678,
+    "O": 6.634136535513374,
+    "S": 5.596810745951889
+   },
+   "gamma2_r6": 1.2709970360522356,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7120547.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C7CC03775A",
+    "title": "Ionic manipulation of the charge-transfer characteristics and photo-dynamics in a complex of an electronically-tuned monopyrrolo-tetrathiafulvalene cage confining [60]fullerene",
+    "year": "2017",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7117105",
+   "formula": "C324H112F40O20",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 12.213102289662585,
+   "coformer": {
+    "C": 202,
+    "F": 40,
+    "H": 112,
+    "O": 20
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4024181709679406,
+    "F": 6.3499147726359455,
+    "H": 6.047314563562235,
+    "O": 6.387444454154538
+   },
+   "gamma2_r6": 1.2762087168989809,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7117105.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C5cc00771B",
+    "title": "Non-covalent composites of antiaromatic isophlorin-fullerene",
+    "year": "2015",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4517252",
+   "formula": "C584H228O48P12",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.302230249903541,
+   "coformer": {
+    "C": 344,
+    "H": 228,
+    "O": 48,
+    "P": 12
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.51967958540559,
+    "H": 5.975253581738546,
+    "O": 6.560837400766867,
+    "P": 7.671586934073737
+   },
+   "gamma2_r6": 1.2820810536015295,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4517252.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acs.cgd.9b00954",
+    "title": "Putting Fullerenes in Their Place: Cocrystallizing C60 and C70 with Phosphangulene Chalcogenides",
+    "year": "2019",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4505132",
+   "formula": "C984H384N40Zn8",
+   "cages_per_cell": 8,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 13.230999999999998,
+   "coformer": {
+    "C": 504,
+    "H": 384,
+    "N": 40,
+    "Zn": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4898589555109365,
+    "H": 6.231970804727489,
+    "N": 6.4697003214185465,
+    "Zn": 6.564814758374878
+   },
+   "gamma2_r6": 1.2885147751926886,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4505132.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg050095m",
+    "title": "[60]Fullerene Complexes with Supramolecular Zinc Tetraphenylporphyrin Assemblies: Synthesis, Crystal Structures, and Optical Properties",
+    "year": "2005",
+    "celltemp": "90",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4503087",
+   "formula": "C232H168Cl8N24S16Zn4",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.920102804514944,
+   "coformer": {
+    "C": 112,
+    "Cl": 8,
+    "H": 168,
+    "N": 24,
+    "S": 16,
+    "Zn": 4
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5347279166466716,
+    "Cl": 9.877141702149164,
+    "H": 6.040668927340032,
+    "N": 7.022442935939992,
+    "S": 6.620335660026593,
+    "Zn": 6.968694853908237
+   },
+   "gamma2_r6": 1.296823812449947,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4503087.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg0702481",
+    "title": "Supramolecular Approach to the Synthesis of [60]Fullerene\u2212Metal Dithiocarbamate Complexes, {(MII(R2dtc)2)x\u00b7L}\u00b7C60(M = Zn, Cd, Hg, Fe, and Mn;x= 1 and 2). The Study of Magnetic Properties and Photoconductivity",
+    "year": "2008",
+    "celltemp": "95",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7110614",
+   "formula": "C232H96",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.9958,
+   "coformer": {
+    "C": 112,
+    "H": 96
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4892832918383774,
+    "H": 6.037992417084229
+   },
+   "gamma2_r6": 1.3093120092372577,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7110614.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/a904457d",
+    "title": "Solid state organisation of C60 by inclusion crystallisation with triptycenes\u2020",
+    "year": "1999",
+    "celltemp": "150",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.007139271228823864,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7115228",
+   "formula": "C224H90O8Si8",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.875188343656658,
+   "coformer": {
+    "C": 104,
+    "H": 90,
+    "O": 8,
+    "Si": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5205466073434746,
+    "H": 5.863623712978315,
+    "O": 7.330673122269854,
+    "Si": 7.591199031245565
+   },
+   "gamma2_r6": 1.3173868965269955,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7115228.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/a901719d",
+    "title": "Octaphenylcyclotetrasiloxane confinement of C60 into double columnar arrays",
+    "year": "1999",
+    "celltemp": "123",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1548251",
+   "formula": "C230H94Cl4N2",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.982048085972169,
+   "coformer": {
+    "C": 110,
+    "Cl": 4,
+    "H": 94,
+    "N": 2
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4118515483464216,
+    "Cl": 6.765166690376005,
+    "H": 6.221902720579556,
+    "N": 6.969182140958337
+   },
+   "gamma2_r6": 1.3340541514347426,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1548251.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1038/ncomms9215",
+    "title": "Nitrogen-embedded buckybowl and its assembly with C60",
+    "year": "2015",
+    "celltemp": "103",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4503086",
+   "formula": "C228H168Cl4N12S16Zn4",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.872720031607294,
+   "coformer": {
+    "C": 108,
+    "Cl": 4,
+    "H": 168,
+    "N": 12,
+    "S": 16,
+    "Zn": 4
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5325155563715396,
+    "Cl": 11.499640354046791,
+    "H": 6.1396211597531964,
+    "N": 7.0803779949244205,
+    "S": 6.668142760057689,
+    "Zn": 6.970699119999997
+   },
+   "gamma2_r6": 1.340139716191299,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4503086.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg0702481",
+    "title": "Supramolecular Approach to the Synthesis of [60]Fullerene\u2212Metal Dithiocarbamate Complexes, {(MII(R2dtc)2)x\u00b7L}\u00b7C60(M = Zn, Cd, Hg, Fe, and Mn;x= 1 and 2). The Study of Magnetic Properties and Photoconductivity",
+    "year": "2008",
+    "celltemp": "90",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7209521",
+   "formula": "C896H280Br12N32",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 12.716683639753864,
+   "coformer": {
+    "Br": 12,
+    "C": 416,
+    "H": 280,
+    "N": 32
+   },
+   "nearest_spin_angstrom": {
+    "Br": 6.758675345290528,
+    "C": 3.509765528140475,
+    "H": 5.737212252246114,
+    "N": 6.494780134564807
+   },
+   "gamma2_r6": 1.352070312656337,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7209521.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/c2ce26618k",
+    "title": "Highly deformed phthalocyanine as a suitable scaffold for pristine fullerenes",
+    "year": "2013",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4504585",
+   "formula": "C656H224F80N16",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 12.392899999999997,
+   "coformer": {
+    "C": 368,
+    "F": 80,
+    "H": 224,
+    "N": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5231134625149756,
+    "F": 6.354533382365873,
+    "H": 6.4633395583411275,
+    "N": 6.489005256552505
+   },
+   "gamma2_r6": 1.3614754864233025,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4504585.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg050352n",
+    "title": "Tapes, Sheets, and Prisms. Identification of the Weak C\u2212F Interactions that Steer Fullerene\u2212Porphyrin Cocrystallization",
+    "year": "2006",
+    "celltemp": "87",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7124740",
+   "formula": "C330H146Cl16N6O30",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 11.153770600156657,
+   "coformer": {
+    "C": 210,
+    "Cl": 16,
+    "H": 146,
+    "N": 6,
+    "O": 30
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.519783995622317,
+    "Cl": 6.808902034968257,
+    "H": 6.005571580756908,
+    "N": 7.156122343149899,
+    "O": 6.498663287374541
+   },
+   "gamma2_r6": 1.364924586113174,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7124740.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/c6cc04310k",
+    "title": "Alignment of paired molecules of C60 within a hexagonal platform networked through hydrogen-bonds.",
+    "year": "2016",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4316518",
+   "formula": "C512H192N16",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 12.091498652607928,
+   "coformer": {
+    "C": 272,
+    "H": 192,
+    "N": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.508019249969603,
+    "H": 6.142014609239507,
+    "N": 6.479477554548926
+   },
+   "gamma2_r6": 1.3679561291505595,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4316518.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/ic101030h",
+    "title": "Porphyrin-Fullerene, C60, Cocrystallates: Influence of C60 on the Porphyrin Ring Conformation",
+    "year": "2010",
+    "celltemp": "173",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7124741",
+   "formula": "C598H132Cl30O24",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 13.092092355269685,
+   "coformer": {
+    "C": 238,
+    "Cl": 30,
+    "H": 132,
+    "O": 24
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4183670748159205,
+    "Cl": 6.8527874790400665,
+    "H": 5.807202619699921,
+    "O": 6.321240613418087
+   },
+   "gamma2_r6": 1.375650891692956,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7124741.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/c6cc04310k",
+    "title": "Alignment of paired molecules of C60 within a hexagonal platform networked through hydrogen-bonds.",
+    "year": "2016",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7104940",
+   "formula": "C254H104O6",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.699499999999997,
+   "coformer": {
+    "C": 134,
+    "H": 104,
+    "O": 6
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4588951360829325,
+    "H": 6.144055987056496,
+    "O": 7.643474781682107
+   },
+   "gamma2_r6": 1.4141112656012225,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7104940.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/b909881j",
+    "title": "Inclusion of C60 into the hexagonal columnar space formed by intra- and intermolecular CH...pi interactions.",
+    "year": "2009",
+    "celltemp": "120",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1565978",
+   "formula": "C428H272Cl8O8",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 13.551999999999992,
+   "coformer": {
+    "C": 308,
+    "Cl": 8,
+    "H": 272,
+    "O": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4363884852670386,
+    "Cl": 10.591287781385608,
+    "H": 6.311141479372166,
+    "O": 9.71571803233826
+   },
+   "gamma2_r6": 1.4174026344170598,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1565978.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/D1SC06553J",
+    "title": "Synthesis, aromatization and cavitates of an oxanorbornene-fused dibenzo[de,qr]tetracene nanobox",
+    "year": "2022",
+    "celltemp": "162",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.005398725383463825,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7117102",
+   "formula": "C656H224F80O16",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 12.180899999999998,
+   "coformer": {
+    "C": 368,
+    "F": 80,
+    "H": 224,
+    "O": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5234410180393443,
+    "F": 6.264551425038757,
+    "H": 6.343453727292342,
+    "O": 6.412601596298842
+   },
+   "gamma2_r6": 1.4285932725027255,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7117102.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C5cc00771B",
+    "title": "Non-covalent composites of antiaromatic isophlorin-fullerene",
+    "year": "2015",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7053148",
+   "formula": "C776H88N12",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 10.015489819594384,
+   "coformer": {
+    "C": 56,
+    "H": 88,
+    "N": 12
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4554890945064414,
+    "H": 5.706549212114103,
+    "N": 6.807394800204152
+   },
+   "gamma2_r6": 1.451627661221726,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7053148.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/c3nj00189j",
+    "title": "Structure and magnetic properties of the ionic fullerene salt (TMP+)\u00b7(C60\u02d9\u2212)\u00b7C6H5CN containing layers of monomeric C60\u02d9\u2212 radical anions",
+    "year": "2013",
+    "celltemp": "119.9",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1529290",
+   "formula": "C648H480Cl72O48P16",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 15.25885679289318,
+   "coformer": {
+    "C": 408,
+    "Cl": 72,
+    "H": 480,
+    "O": 48,
+    "P": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4041298280059897,
+    "Cl": 6.8680757414744065,
+    "H": 6.213669015453314,
+    "O": 6.608358667602712,
+    "P": 7.336513844430277
+   },
+   "gamma2_r6": 1.4679274242520655,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1529290.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C5SC02224J",
+    "title": "Twofold fused concave hosts containing two phosphorus atoms: modules for the sandwich-type encapsulation of fullerenes in variable cavities",
+    "year": "2015",
+    "celltemp": "120",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4505133",
+   "formula": "C444H200N34Zn4",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.948574688526737,
+   "coformer": {
+    "C": 300,
+    "H": 200,
+    "N": 34,
+    "Zn": 4
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4524689552969585,
+    "H": 5.977192852514207,
+    "N": 6.422249874214821,
+    "Zn": 6.526773516529393
+   },
+   "gamma2_r6": 1.4827066785970233,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4505133.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg050095m",
+    "title": "[60]Fullerene Complexes with Supramolecular Zinc Tetraphenylporphyrin Assemblies: Synthesis, Crystal Structures, and Optical Properties",
+    "year": "2005",
+    "celltemp": "110",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7114456",
+   "formula": "C2084H908O80",
+   "cages_per_cell": 8,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 14.229743295994105,
+   "coformer": {
+    "C": 1124,
+    "H": 908,
+    "O": 80
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.43979600466542,
+    "H": 6.145995208019622,
+    "O": 7.152365718967412
+   },
+   "gamma2_r6": 1.5073662129905807,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7114456.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/b203688f",
+    "title": "Inter-digitation approach to encapsulation of C60: [C60 \u2282 (p-phenylcalix[5]arene)2]",
+    "year": "2002",
+    "celltemp": "150",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "2102164",
+   "formula": "C594H72O18",
+   "cages_per_cell": 3,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 10.413052471671184,
+   "coformer": {
+    "C": 54,
+    "H": 72,
+    "O": 18
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5236390926841983,
+    "H": 6.185707976066709,
+    "O": 7.056960409663915
+   },
+   "gamma2_r6": 1.513601294542322,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/2102164.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1107/S0108768100007564",
+    "title": "Orientational disorder as a function of temperature in the clathrate structure of hydroquinone and C~60~",
+    "year": "2000",
+    "celltemp": "293",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7230850",
+   "formula": "C252H90Cl6",
+   "cages_per_cell": 1,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 11.11,
+   "coformer": {
+    "C": 132,
+    "Cl": 6,
+    "H": 90
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.402353729211009,
+    "Cl": 7.164271948857726,
+    "H": 6.010304884293215
+   },
+   "gamma2_r6": 1.5392239537823942,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7230850.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C8RA03601B",
+    "title": "1,3-Phenylene-bridged naphthalene wheels synthesized by one-pot Suzuki\u2012Miyaura coupling and the complex of the hexamer with C60",
+    "year": "2018",
+    "celltemp": "90",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4123419",
+   "formula": "C364H252F48N12O4P8",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.714252625679011,
+   "coformer": {
+    "C": 244,
+    "F": 48,
+    "H": 252,
+    "N": 12,
+    "O": 4,
+    "P": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5071440881489417,
+    "F": 6.550685852482405,
+    "H": 6.227299763224948,
+    "N": 7.634749784101205,
+    "O": 9.899652245370266,
+    "P": 7.713707413625929
+   },
+   "gamma2_r6": 1.5519095098820455,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4123419.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/ja512959g",
+    "title": "Semiconducting single crystals comprising segregated arrays of complexes of c60.",
+    "year": "2015",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4122225",
+   "formula": "C664H232F2N10S32",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 13.358528726006853,
+   "coformer": {
+    "C": 184,
+    "F": 2,
+    "H": 232,
+    "N": 10,
+    "S": 32
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4841755426891683,
+    "F": 6.409324719666677,
+    "H": 6.210439362967059,
+    "N": 7.419046816239342,
+    "S": 6.947237001806013
+   },
+   "gamma2_r6": 1.5613179021475365,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4122225.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/ja504077f",
+    "title": "Ion-Regulated Allosteric Binding of Fullerenes (C60 and C70) by Tetrathiafulvalene-Calix[4]pyrroles.",
+    "year": "2014",
+    "celltemp": "233",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1545748",
+   "formula": "C1144H672",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 15.296499999999998,
+   "coformer": {
+    "C": 664,
+    "H": 672
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.501991966735689,
+    "H": 5.932115279102914
+   },
+   "gamma2_r6": 1.5843718079843219,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1545748.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acs.orglett.7b00899",
+    "title": "Entropy-Driven Ball-in-Bowl Assembly of Fullerene and Geodesic Phenylene Bowl",
+    "year": "2017",
+    "celltemp": "95",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7202889",
+   "formula": "C1324H212N24S32",
+   "cages_per_cell": 8,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.755941627135524,
+   "coformer": {
+    "C": 124,
+    "H": 212,
+    "N": 24,
+    "S": 32
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.3821515330401333,
+    "H": 5.974857189090237,
+    "N": 6.391021162093103,
+    "S": 6.702324719027606
+   },
+   "gamma2_r6": 1.592549675556516,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7202889.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/b704371f",
+    "title": "Dimerization of C60\u02d9\u2012 in multi-component ionic complexes with bis(ethylenedithio)tetrathiafulvalene: (cation+)2\u00b7ET\u00b7(C60\u02d9\u2012)2",
+    "year": "2007",
+    "celltemp": "295",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7200305",
+   "formula": "C750H54I10N12",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 11.065126530342972,
+   "coformer": {
+    "C": 30,
+    "H": 54,
+    "I": 10,
+    "N": 12
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4840607479081607,
+    "H": 6.301948261858571,
+    "I": 7.101218801902438,
+    "N": 6.782668318825829
+   },
+   "gamma2_r6": 1.6332772217973228,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7200305.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/b812803k",
+    "title": "Ionic fullerene complex (DMI+)3\u00b7(C60\u02d9\u2212)\u00b7(I\u2212)2 with 2H-hexagonal fullerene packing and 3-D DMI\u00b1I\u2212 network",
+    "year": "2009",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7201510",
+   "formula": "C328H102Cl18N10Zn2",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 10.044811853169326,
+   "coformer": {
+    "C": 88,
+    "Cl": 18,
+    "H": 102,
+    "N": 10,
+    "Zn": 2
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.485688564795858,
+    "Cl": 6.5099601061040335,
+    "H": 5.841979132516708,
+    "N": 6.544277136404245,
+    "Zn": 6.596208316688931
+   },
+   "gamma2_r6": 1.6380429312519194,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7201510.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/b708100f",
+    "title": "Neutral and ionic complexes of C60 with (ZnOEP)2\u00b7BPy coordination dimers",
+    "year": "2008",
+    "celltemp": "110",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "2105065",
+   "formula": "C660H60",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.9555,
+   "coformer": {
+    "C": 60,
+    "H": 60
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4904001765265114,
+    "H": 5.925452282503642
+   },
+   "gamma2_r6": 1.6399360062715245,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/2105065.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1107/S0108768111046593",
+    "title": "An order\u2012disorder phase transition in the structure of C~60~\u00b74benzene",
+    "year": "2012",
+    "celltemp": "157",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7216579",
+   "formula": "C120H46Cl2",
+   "cages_per_cell": 1,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.089,
+   "coformer": {
+    "C": 60,
+    "Cl": 2,
+    "H": 46
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.528662416639588,
+    "Cl": 6.588719426032759,
+    "H": 6.052141733724902
+   },
+   "gamma2_r6": 1.6462924557341783,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7216579.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/b209875j",
+    "title": "Molecular complexes of fullerene C60 with aromatic hydrocarbons containing flexible phenyl substituents",
+    "year": "2002",
+    "celltemp": "110",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1529289",
+   "formula": "C1216H768O96P32",
+   "cages_per_cell": 8,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 13.481146714124403,
+   "coformer": {
+    "C": 736,
+    "H": 768,
+    "O": 96,
+    "P": 32
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.399506010920565,
+    "H": 6.269540730954849,
+    "O": 6.998511930909556,
+    "P": 7.2724068382538585
+   },
+   "gamma2_r6": 1.6485830125896115,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1529289.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C5SC02224J",
+    "title": "Twofold fused concave hosts containing two phosphorus atoms: modules for the sandwich-type encapsulation of fullerenes in variable cavities",
+    "year": "2015",
+    "celltemp": "120",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.005363406506893478,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4517284",
+   "formula": "C404H172N8O16",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.04564352275705,
+   "coformer": {
+    "C": 164,
+    "H": 172,
+    "N": 8,
+    "O": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4177834175304387,
+    "H": 5.916293978577153,
+    "N": 6.463836266199203,
+    "O": 6.65062541771148
+   },
+   "gamma2_r6": 1.6637893074687977,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4517284.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acsami.9b18784",
+    "title": "One-dimensional Fullerene/Porphyrin Cocrystals: Near-infrared Light Sensing Through Component Interactions.",
+    "year": "2019",
+    "celltemp": "113",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4504500",
+   "formula": "C924H108F60N12",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 12.404702773699281,
+   "coformer": {
+    "C": 204,
+    "F": 60,
+    "H": 108,
+    "N": 12
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4678345420784344,
+    "F": 6.440261562185454,
+    "H": 6.275764342761484,
+    "N": 6.5259646527878985
+   },
+   "gamma2_r6": 1.669952329498114,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4504500.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg050225r",
+    "title": "Fluorinated Tetraphenylporphyrins as Cocrystallizing Agents for C60and C70",
+    "year": "2006",
+    "celltemp": "91",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4505135",
+   "formula": "C488H220Cl4N24Zn4",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.014702459660233,
+   "coformer": {
+    "C": 248,
+    "Cl": 4,
+    "H": 220,
+    "N": 24,
+    "Zn": 4
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5231347906031036,
+    "Cl": 6.543248613540339,
+    "H": 5.992281733644898,
+    "N": 6.518406845765647,
+    "Zn": 6.605350995776343
+   },
+   "gamma2_r6": 1.6864882702480088,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4505135.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg050095m",
+    "title": "[60]Fullerene Complexes with Supramolecular Zinc Tetraphenylporphyrin Assemblies: Synthesis, Crystal Structures, and Optical Properties",
+    "year": "2005",
+    "celltemp": "90",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4511175",
+   "formula": "C254H136O12",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.065129299039342,
+   "coformer": {
+    "C": 134,
+    "H": 136,
+    "O": 12
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5134402963738633,
+    "H": 5.967350805271469,
+    "O": 6.861356082488189
+   },
+   "gamma2_r6": 1.7010629520049558,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4511175.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg800746k",
+    "title": "Fullerene Inclusion Based on Horning-Crown Macrocycles",
+    "year": "2009",
+    "celltemp": "150",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4509184",
+   "formula": "C336H104Cl8N8Zn2",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 10.043857654109612,
+   "coformer": {
+    "C": 96,
+    "Cl": 8,
+    "H": 104,
+    "N": 8,
+    "Zn": 2
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.501097999027409,
+    "Cl": 6.558377007271943,
+    "H": 5.944076893481055,
+    "N": 6.428406880494804,
+    "Zn": 6.411851039697389
+   },
+   "gamma2_r6": 1.703135919409487,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4509184.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg8010184",
+    "title": "Design of Molecular and Ionic Complexes of Fullerene C60with Metal(II) Octaethylporphyrins, MIIOEP (M = Zn, Co, Fe, and Mn) Containing Coordination M\u2212N(ligand) and M\u2212C(C60\u2212) Bonds",
+    "year": "2009",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7122981",
+   "formula": "C1056H576",
+   "cages_per_cell": 8,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 11.507964058016421,
+   "coformer": {
+    "C": 576,
+    "H": 576
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5125172015739854,
+    "H": 5.981067161793492
+   },
+   "gamma2_r6": 1.7353134766030573,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7122981.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C8CC09911A",
+    "title": "Heating Activated Isomeric All-hydrocarbon Molecular Receptors for Fullerene Separation",
+    "year": "2019",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4333177",
+   "formula": "C1052H260Cl20N20Zn4",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 10.222981333426533,
+   "coformer": {
+    "C": 332,
+    "Cl": 20,
+    "H": 260,
+    "N": 20,
+    "Zn": 4
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4378714065834566,
+    "Cl": 6.715471597198929,
+    "H": 6.060217978948895,
+    "N": 6.488854719636326,
+    "Zn": 6.62607987462748
+   },
+   "gamma2_r6": 1.7517772737695254,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4333177.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/ic061628z",
+    "title": "Ionic and neutral C60 complexes with coordination assemblies of metal tetraphenylporphyrins, MIITPP2.DMP (M=Mn, Zn). Coexistence of (C60-)2 dimers bonded by one and two single bonds in the same compound.",
+    "year": "2007",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4509187",
+   "formula": "C1432H300Cl16N24S4Zn4",
+   "cages_per_cell": 6,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 10.124301464658132,
+   "coformer": {
+    "C": 232,
+    "Cl": 16,
+    "H": 300,
+    "N": 24,
+    "S": 4,
+    "Zn": 4
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4995047819996246,
+    "Cl": 7.590388656026027,
+    "H": 6.198668578642211,
+    "N": 6.506568008696488,
+    "S": 7.500157120356813,
+    "Zn": 6.606907043425402
+   },
+   "gamma2_r6": 1.7744754391886555,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4509187.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg8010184",
+    "title": "Design of Molecular and Ionic Complexes of Fullerene C60with Metal(II) Octaethylporphyrins, MIIOEP (M = Zn, Co, Fe, and Mn) Containing Coordination M\u2212N(ligand) and M\u2212C(C60\u2212) Bonds",
+    "year": "2009",
+    "celltemp": "120",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4504583",
+   "formula": "C320H24F80N16",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 12.261199999999999,
+   "coformer": {
+    "C": 176,
+    "F": 80,
+    "H": 24,
+    "N": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.512786594404684,
+    "F": 5.961738340206939,
+    "H": 6.163438399484381,
+    "N": 6.07583493354508
+   },
+   "gamma2_r6": 1.7805297949363585,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4504583.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg050352n",
+    "title": "Tapes, Sheets, and Prisms. Identification of the Weak C\u2212F Interactions that Steer Fullerene\u2212Porphyrin Cocrystallization",
+    "year": "2006",
+    "celltemp": "356",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4122224",
+   "formula": "C640H608Cl4N20S96",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 13.556741896200146,
+   "coformer": {
+    "C": 400,
+    "Cl": 4,
+    "H": 608,
+    "N": 20,
+    "S": 96
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.492297472634451,
+    "Cl": 8.94990234680374,
+    "H": 5.97708536035105,
+    "N": 7.0952359571216865,
+    "S": 6.750721370028547
+   },
+   "gamma2_r6": 1.7819073112940351,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4122224.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/ja504077f",
+    "title": "Ion-Regulated Allosteric Binding of Fullerenes (C60 and C70) by Tetrathiafulvalene-Calix[4]pyrroles.",
+    "year": "2014",
+    "celltemp": "100",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7108387",
+   "formula": "C1176H496Si32",
+   "cages_per_cell": 8,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.944538901345078,
+   "coformer": {
+    "C": 456,
+    "H": 496,
+    "Si": 32
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4855791647115457,
+    "H": 6.135302168412463,
+    "Si": 7.657873934495404
+   },
+   "gamma2_r6": 1.7855350949262738,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7108387.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/c2cc34472f",
+    "title": "Co-crystals of tetrabenzoquadrannulene and C60: application of the sphere in a cone model",
+    "year": "2012",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7227267",
+   "formula": "C1560H1376N48O48Zn8",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 17.74500561982245,
+   "coformer": {
+    "C": 1320,
+    "H": 1376,
+    "N": 48,
+    "O": 48,
+    "Zn": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5137796079348442,
+    "H": 6.260622736190517,
+    "N": 6.680498515447189,
+    "O": 8.268334243037973,
+    "Zn": 6.622454748333334
+   },
+   "gamma2_r6": 1.8071822185883788,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7227267.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C6CE02341J",
+    "title": "Solid-state Inclusion of C60 and C70 in a Co-polymer Induced by Metal-Ligand Coordination of a Zn-Porphyrin Cage with a bis-pyridyl Perylene Derivative",
+    "year": "2016",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7107748",
+   "formula": "C712H248Cl24",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 10.105742488000407,
+   "coformer": {
+    "C": 232,
+    "Cl": 24,
+    "H": 248
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.327264351660132,
+    "Cl": 6.366575921016608,
+    "H": 6.041871003229686
+   },
+   "gamma2_r6": 1.831047420384432,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7107748.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/c2cc30652b",
+    "title": "'Corannulene and its pentaalkylated derivative form stable solid-state complexes with pristine C60-fullerene'",
+    "year": "2012",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4029282",
+   "formula": "C522H378N90",
+   "cages_per_cell": 3,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 15.318999999999999,
+   "coformer": {
+    "C": 342,
+    "H": 378,
+    "N": 90
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.536954825761853,
+    "H": 6.146874252156609,
+    "N": 6.4992796279540395
+   },
+   "gamma2_r6": 1.834711347729694,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4029282.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/jo5003714",
+    "title": "Synthesis, Structure, and Fullerene-Complexing Property of Azacalix[6]aromatics.",
+    "year": "2014",
+    "celltemp": "173",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7063191",
+   "formula": "C504H176Cl8N8",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.051793302932463,
+   "coformer": {
+    "C": 384,
+    "Cl": 8,
+    "H": 176,
+    "N": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.524821569556322,
+    "Cl": 6.7520123017009475,
+    "H": 5.877462199484275,
+    "N": 6.9158228672832776
+   },
+   "gamma2_r6": 1.847709437964548,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7063191.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/D4NJ01402B",
+    "title": "Monomers and dimers of fullerenes in the radical anion salts with dyes, (astrophloxine+)2(C60\u02d9\u2212)2 and (astrophloxine+)2(C70\u2212)2: suppression of the C60\u02d9\u2212 dimerization by \u03c0-stacking",
+    "year": "2024",
+    "celltemp": "103",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7214265",
+   "formula": "C1638H1170Cl72N108O162Zn36",
+   "cages_per_cell": 3,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 22.545,
+   "coformer": {
+    "C": 1458,
+    "Cl": 72,
+    "H": 1170,
+    "N": 108,
+    "O": 162,
+    "Zn": 36
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5032733769658573,
+    "Cl": 10.140417279798598,
+    "H": 6.183547620110932,
+    "N": 10.073633925410089,
+    "O": 6.6087473400443235,
+    "Zn": 11.612764704451779
+   },
+   "gamma2_r6": 1.8667380683624555,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7214265.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/c3ce42012d",
+    "title": "Metallohexacycles containing 4\u2032-aryl-4,2\u2032:6\u2032,4\u2032\u2032-terpyridines: conformational preferences and fullerene capture",
+    "year": "2014",
+    "celltemp": "123",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4315317",
+   "formula": "C1440H416Cl64N40Zn8",
+   "cages_per_cell": 8,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.984276689193932,
+   "coformer": {
+    "C": 480,
+    "Cl": 64,
+    "H": 416,
+    "N": 40,
+    "Zn": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4537295217788038,
+    "Cl": 6.696068886463925,
+    "H": 5.723873475144718,
+    "N": 7.109671963165867,
+    "Zn": 9.364095384667232
+   },
+   "gamma2_r6": 1.8722431967714555,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4315317.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/ic100061e",
+    "title": "Magnetic and Structural Transitions at Dimerization of C60. -in Ionic Fullerene Complexes with Metalloporphyrins: {(TMP+)2.MIITPP}.(C60-)2.(C6H4Cl2)2.(C6H5CN)2 (M = Zn and Mn)",
+    "year": "2010",
+    "celltemp": "250",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4116470",
+   "formula": "C532H356Cl12N32Zn8",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 13.143389814099608,
+   "coformer": {
+    "C": 292,
+    "Cl": 12,
+    "H": 356,
+    "N": 32,
+    "Zn": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.484383656813793,
+    "Cl": 7.254690593112548,
+    "H": 6.001121662780257,
+    "N": 6.443635935177078,
+    "Zn": 6.383281749322383
+   },
+   "gamma2_r6": 1.9197259400836697,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4116470.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/ja990618c",
+    "title": "Interaction of Curved and Flat Molecular Surfaces. The Structures of Crystalline Compounds Composed of Fullerene (C60, C60O, C70, and C120O) and Metal Octaethylporphyrin Units",
+    "year": "1999",
+    "celltemp": "156",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.0061583144102772165,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4511176",
+   "formula": "C514H272O24",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 10.04724844082981,
+   "coformer": {
+    "C": 274,
+    "H": 272,
+    "O": 24
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.457582706089941,
+    "H": 6.009796445647079,
+    "O": 6.511043390340086
+   },
+   "gamma2_r6": 1.9426510902853804,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4511176.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg800746k",
+    "title": "Fullerene Inclusion Based on Horning-Crown Macrocycles",
+    "year": "2009",
+    "celltemp": "150",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1529288",
+   "formula": "C632H456O48P16",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 12.801238265021102,
+   "coformer": {
+    "C": 392,
+    "H": 456,
+    "O": 48,
+    "P": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4745358452174675,
+    "H": 5.9039562601272255,
+    "O": 6.964739039038481,
+    "P": 7.325756713763852
+   },
+   "gamma2_r6": 1.9441649084511377,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1529288.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C5SC02224J",
+    "title": "Twofold fused concave hosts containing two phosphorus atoms: modules for the sandwich-type encapsulation of fullerenes in variable cavities",
+    "year": "2015",
+    "celltemp": "120",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7056268",
+   "formula": "C768H272Cl56N8",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 10.022592990794728,
+   "coformer": {
+    "C": 288,
+    "Cl": 56,
+    "H": 272,
+    "N": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5295550044035067,
+    "Cl": 6.02904515448507,
+    "H": 5.895144050885124,
+    "N": 7.669235997044078
+   },
+   "gamma2_r6": 1.9838495113810954,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7056268.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C7NJ01096F",
+    "title": "Fullerene C60 dianion salt, (Me4N+)2(C602\u2212)\u00b7(TPC)2\u00b72C6H4Cl2, where TPC is triptycene, obtained by a multicomponent approach",
+    "year": "2017",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7119442",
+   "formula": "C1680H720N16O48S16",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 12.036249999999976,
+   "coformer": {
+    "C": 720,
+    "H": 720,
+    "N": 16,
+    "O": 48,
+    "S": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.452029743437566,
+    "H": 5.962617708013745,
+    "N": 11.39597185495121,
+    "O": 10.378580995437812,
+    "S": 10.687493476522647
+   },
+   "gamma2_r6": 2.0206855482781676,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7119442.cif",
+    "retrieved": "2026-10-09",
+    "title": "Photoinduced electron transfer in porous organic salt crystals impregnated with fullerenes",
+    "year": "2016",
+    "celltemp": "153",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4517250",
+   "formula": "C248H100O16P4",
+   "cages_per_cell": 2,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.046599999999998,
+   "coformer": {
+    "C": 128,
+    "H": 100,
+    "O": 16,
+    "P": 4
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5263213564632405,
+    "H": 6.081080960217659,
+    "O": 6.25024515001786,
+    "P": 7.258080946579647
+   },
+   "gamma2_r6": 2.043435538589531,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4517250.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acs.cgd.9b00954",
+    "title": "Putting Fullerenes in Their Place: Cocrystallizing C60 and C70 with Phosphangulene Chalcogenides",
+    "year": "2019",
+    "celltemp": "150",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4129295",
+   "formula": "C692H612S32",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 12.881598332918296,
+   "coformer": {
+    "C": 452,
+    "H": 612,
+    "S": 32
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.510634636031346,
+    "H": 5.998409607918574,
+    "S": 6.755754681027436
+   },
+   "gamma2_r6": 2.206566551607968,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4129295.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/jacs.5b00291",
+    "title": "Synthesis, structures, and photophysical properties of \u03c0-expanded oligothiophene 8-mers and their Saturn-like C\u2086\u2080 complexes.",
+    "year": "2015",
+    "celltemp": "108",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4129296",
+   "formula": "C516H432S24",
+   "cages_per_cell": 3,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 12.42032145181461,
+   "coformer": {
+    "C": 336,
+    "H": 432,
+    "S": 24
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4927493591428265,
+    "H": 5.949356134860895,
+    "S": 6.801010806114604
+   },
+   "gamma2_r6": 2.207521606048622,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4129296.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/jacs.5b00291",
+    "title": "Synthesis, structures, and photophysical properties of \u03c0-expanded oligothiophene 8-mers and their Saturn-like C\u2086\u2080 complexes.",
+    "year": "2015",
+    "celltemp": "108",
+    "partial_occupancy": false
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7211284",
+   "formula": "C632H200Cl32N16",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 10.01660647350189,
+   "coformer": {
+    "C": 152,
+    "Cl": 32,
+    "H": 200,
+    "N": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.478790834017052,
+    "Cl": 6.67508623511914,
+    "H": 5.696441572591666,
+    "N": 7.534791365012898
+   },
+   "gamma2_r6": 2.243180332297866,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7211284.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/c3cp44359k",
+    "title": "Experimental observation of C60 LUMO splitting in the C60(2-) dianions due to the Jahn-Teller effect. Comparison with the C60(\u02d9-) radical anions.",
+    "year": "2013",
+    "celltemp": "90",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1541522",
+   "formula": "C60H36N12Zn",
+   "cages_per_cell": 1,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 10.015,
+   "coformer": {
+    "H": 36,
+    "N": 12,
+    "Zn": 1
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.540462837084323,
+    "H": 5.933218297523113,
+    "N": 6.530168195360945,
+    "Zn": 8.253837828934103
+   },
+   "gamma2_r6": 2.3423710037209404,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1541522.cif",
+    "retrieved": "2026-10-09",
+    "title": "Synthese und Einkristallstrukturanalyse von (M (N H3)6) C60 * 6(N H3) (M = Co(2+), Zn(2+))",
+    "year": "2001",
+    "partial_occupancy": false
+   },
+   "cce": {
+    "T2_bath_ms": 0.0040870117953244935,
+    "r_bath": 25.0,
+    "r_dipole": 6.0,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "method": "CCE-2 (PyCCE 1.1.1), Hahn echo, N at the cage centre, S = 3/2 mS = +1/2 <-> -1/2, 0.35 T; natural isotopes of every element with isotope data"
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7013269",
+   "formula": "C316H216N24",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 13.626999999999999,
+   "coformer": {
+    "C": 172,
+    "H": 216,
+    "N": 24
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4298447053596344,
+    "H": 6.103790328905727,
+    "N": 7.369821799908271
+   },
+   "gamma2_r6": 2.446587328173314,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7013269.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/b306074h",
+    "title": "Ionic multi-component complexes containing TDAE?+ and C60?? radical ions and neutral D1 molecules: D1?TDAE?C60",
+    "year": "2003",
+    "celltemp": "110",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1517990",
+   "formula": "C2128H1292Cl108",
+   "cages_per_cell": 8,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 15.386706332299747,
+   "coformer": {
+    "C": 1168,
+    "Cl": 108,
+    "H": 1292
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4688595897346555,
+    "Cl": 9.183892878526944,
+    "H": 5.379827167026787
+   },
+   "gamma2_r6": 2.4822884334033457,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1517990.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/C4SC02812K",
+    "title": "Molecular recognition in curved \u03c0-systems: effects of \u03c0-lengthening of tubular molecules on thermodynamics and structures",
+    "year": "2015",
+    "celltemp": "95",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7200304",
+   "formula": "C268H90I10N12",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 11.011503261472598,
+   "coformer": {
+    "C": 30,
+    "H": 90,
+    "I": 10,
+    "N": 12
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.491397056956817,
+    "H": 6.144185112121421,
+    "I": 7.06662284606553,
+    "N": 6.764853423633982
+   },
+   "gamma2_r6": 2.5105449189081566,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7200304.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/b812803k",
+    "title": "Ionic fullerene complex (DMI+)3\u00b7(C60\u02d9\u2212)\u00b7(I\u2212)2 with 2H-hexagonal fullerene packing and 3-D DMI\u00b1I\u2212 network",
+    "year": "2009",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4511669",
+   "formula": "C628H576S8",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 13.110707452093074,
+   "coformer": {
+    "C": 388,
+    "H": 576,
+    "S": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5189242181442504,
+    "H": 6.040829833840278,
+    "S": 6.5741619239165034
+   },
+   "gamma2_r6": 2.5214530906711348,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4511669.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg500603c",
+    "title": "Cocrystallization of C60or C70with the Bowl-Shaped Hydrocarbon Hexakis[(E)-3,3-dimethyl-1-butenyl]benzene To Form Chains of Clamshell Assemblies",
+    "year": "2014",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "1571057",
+   "formula": "C674H430O24S16",
+   "cages_per_cell": 4,
+   "disordered_cage": false,
+   "cage_spacing_angstrom": 9.79882190709253,
+   "coformer": {
+    "C": 434,
+    "H": 430,
+    "O": 24,
+    "S": 16
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.3829677114065686,
+    "H": 5.737875177187492,
+    "O": 7.300019101506344,
+    "S": 7.153776222309974
+   },
+   "gamma2_r6": 2.548387819450343,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/1571057.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/d3sc05074b",
+    "title": "From \u03c0-conjugated macrocycles to heterocycloarenes based on benzo[2,1-<i>b</i>:3,4-<i>b</i>']dithiophene (BDTh): size- and geometry-dependent host-guest properties.",
+    "year": "2024",
+    "celltemp": "173",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7211283",
+   "formula": "C576H176Cl8N4P8",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 11.9324,
+   "coformer": {
+    "C": 216,
+    "Cl": 8,
+    "H": 176,
+    "N": 4,
+    "P": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.480078150515319,
+    "Cl": 7.06808646831823,
+    "H": 5.799479422802972,
+    "N": 9.805460722254088,
+    "P": 8.248705707412503
+   },
+   "gamma2_r6": 2.5495700306778284,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7211283.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/c3cp44359k",
+    "title": "Experimental observation of C60 LUMO splitting in the C60(2-) dianions due to the Jahn-Teller effect. Comparison with the C60(\u02d9-) radical anions.",
+    "year": "2013",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7232022",
+   "formula": "C821H240P8",
+   "cages_per_cell": 6,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 10.01805059225971,
+   "coformer": {
+    "C": 104,
+    "H": 240,
+    "P": 8
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.3828239230401054,
+    "H": 5.736031988429992,
+    "P": 7.579298278167338
+   },
+   "gamma2_r6": 2.6672212717179447,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7232022.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/c8cp07017b",
+    "title": "Fullerene and endometallofullerene Kagome lattices with symmetry-forced spin frustration.",
+    "year": "2019",
+    "celltemp": "50",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4509185",
+   "formula": "C748H324Cl16N28Zn4",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.95645331455038,
+   "coformer": {
+    "C": 268,
+    "Cl": 16,
+    "H": 324,
+    "N": 28,
+    "Zn": 4
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.5022139839895847,
+    "Cl": 6.642965859312379,
+    "H": 5.8041113330737915,
+    "N": 6.479255934511087,
+    "Zn": 6.605765577194979
+   },
+   "gamma2_r6": 2.6949409879178923,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4509185.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg8010184",
+    "title": "Design of Molecular and Ionic Complexes of Fullerene C60with Metal(II) Octaethylporphyrins, MIIOEP (M = Zn, Co, Fe, and Mn) Containing Coordination M\u2212N(ligand) and M\u2212C(C60\u2212) Bonds",
+    "year": "2009",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7201511",
+   "formula": "C852H496Cl16N52Zn4",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 10.607499999999993,
+   "coformer": {
+    "C": 372,
+    "Cl": 16,
+    "H": 496,
+    "N": 52,
+    "Zn": 4
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4614558584895203,
+    "Cl": 7.683829125723471,
+    "H": 6.298804459360871,
+    "N": 6.515219603735964,
+    "Zn": 6.477113774999992
+   },
+   "gamma2_r6": 2.830370234228228,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7201511.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/b708100f",
+    "title": "Neutral and ionic complexes of C60 with (ZnOEP)2\u00b7BPy coordination dimers",
+    "year": "2008",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4509186",
+   "formula": "C728H332Cl8N28Zn4",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 10.577196570323512,
+   "coformer": {
+    "C": 248,
+    "Cl": 8,
+    "H": 332,
+    "N": 28,
+    "Zn": 4
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.442823439180272,
+    "Cl": 6.722381966186478,
+    "H": 5.581779243870108,
+    "N": 6.509695020528846,
+    "Zn": 6.445040707027407
+   },
+   "gamma2_r6": 2.8618091467951956,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4509186.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg8010184",
+    "title": "Design of Molecular and Ionic Complexes of Fullerene C60with Metal(II) Octaethylporphyrins, MIIOEP (M = Zn, Co, Fe, and Mn) Containing Coordination M\u2212N(ligand) and M\u2212C(C60\u2212) Bonds",
+    "year": "2009",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "7238903",
+   "formula": "C1348H336N4",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 9.809428121842831,
+   "coformer": {
+    "C": 148,
+    "H": 336,
+    "N": 4
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.4009715498234168,
+    "H": 6.071767835735802,
+    "N": 7.7502074920439945
+   },
+   "gamma2_r6": 3.1794405540381394,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/7238903.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1039/c3ra22787a",
+    "title": "Structure and spectral properties of fullerene \u2012 tetraoctylammonium bromide composition in neutral and ionic states: experimental data and theoretical analysis",
+    "year": "2013",
+    "celltemp": "250",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4504586",
+   "formula": "C774H276F120N12",
+   "cages_per_cell": 2,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 12.44443199036173,
+   "coformer": {
+    "C": 414,
+    "F": 120,
+    "H": 276,
+    "N": 12
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.3703808396500663,
+    "F": 6.190552741170499,
+    "H": 6.197804369356243,
+    "N": 6.538772624883047
+   },
+   "gamma2_r6": 3.215164381692845,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4504586.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/cg050352n",
+    "title": "Tapes, Sheets, and Prisms. Identification of the Weak C\u2212F Interactions that Steer Fullerene\u2212Porphyrin Cocrystallization",
+    "year": "2006",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  },
+  {
+   "provider": "cod",
+   "entry_id": "4038951",
+   "formula": "C9160H400N96S48",
+   "cages_per_cell": 4,
+   "disordered_cage": true,
+   "cage_spacing_angstrom": 13.366793038159875,
+   "coformer": {
+    "C": 520,
+    "H": 400,
+    "N": 96,
+    "S": 48
+   },
+   "nearest_spin_angstrom": {
+    "C": 3.3676021535802505,
+    "H": 6.463551286658394,
+    "N": 6.770372644128751,
+    "S": 6.993933780550808
+   },
+   "gamma2_r6": 3.9973712716068994,
+   "meta": {
+    "url": "https://www.crystallography.net/cod/4038951.cif",
+    "retrieved": "2026-10-09",
+    "doi": "10.1021/acs.joc.6b02778",
+    "title": "Molecular Organization of 2,1,3-Benzothiadiazoles in the Solid State.",
+    "year": "2017",
+    "celltemp": "100",
+    "partial_occupancy": true
+   }
+  }
+ ]
+}
