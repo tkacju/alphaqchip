@@ -198,6 +198,48 @@ initialisation time). Threshold needs all of:
   over-stated. To be modelled next.
 - DD coherence enters only for sequences that fit in a gate (≤ ~16 pulses).
 
+## Third round: a partner database and screen (2026-10-09)
+
+```bash
+python scripts/nc60_partner_targets.py --distance       # how far the partner may sit
+python scripts/partner_screen.py                       # 20 room-temperature spins vs the spec
+python scripts/nc60_partner_targets.py --conditional    # leading candidates near the molecule
+python scripts/nc60_partner_targets.py --near-surface   # the near-surface SiC divacancy
+```
+
+**Spec.** From the target map and the distance sweep:
+- C1 T₁ ≥ 50 µs (18 µs with a gradient);
+- C2 Hahn T₂ ≥ 2 µs (1 µs);
+- C3 initialisation ≤ 2 % in ≤ 0.2 µs;
+- C4 within 2.7 nm of the molecule with coherence intact (a strong partner stays above
+  threshold up to 2.7 nm, not beyond 3.4 nm);
+- C5 detuning ≥ 10 J.
+
+**Screen** (`alphaqchip.strict.partner_screen`; unknowns never count as passes).
+
+| rank | candidate | passes | blocks |
+|---|---|---|---|
+| 1–2 | V_Si⁻ and divacancy PL6 in 4H-SiC (bulk) | C1, C2, C5 | C4 (measured only deep); C3 unknown |
+| 3 | NV⁻ | C1, C2, C5 | C3 (19 % in 2 µs); C4 |
+| 7 | near-surface PL6 (alkene-terminated SiC, Li et al. 2025) | C1 (85 µs), C5 | C4 ×0.74 (1 nm passivation); C2 unknown (T₂* = 1 µs only); C3 unknown |
+| – | molecular radicals | C4 | C5 (g ≈ 2 like N@C₆₀), plus T₂ or T₁ |
+| – | photoexcited triplets | C2, C4 (C1 does not apply) | C3 (pentacene 24 %) |
+
+**Strict bounds.**
+- *Conditional* (bulk values assumed near the surface, initialisation not measured):
+  - divacancy at 1–1.5 nm depth: 1.29–1.30 (2.26 with a gradient);
+  - V_Si⁻ at 2 nm: 1.20;
+  - with 1 µs of initialisation: ≤ 0.59.
+- *Near-surface PL6, as measured:* 0.31.
+  - with the deep echo T₂ (23 µs): 0.48;
+  - with a 0.3 nm passivation layer: 0.45;
+  - both: 0.92.
+- *Pentacene* (permanent-partner model): 0.25–0.32.
+
+**Host nuclear baths** (`alphaqchip.spin.bath_scaling`, Kanai et al. 2022): diamond 0.99 ms,
+4H-SiC 1.14 ms, ZnO 1.7 ms, C₆₀ 2.1 ms. The nuclear bath does not limit these hosts at room
+temperature. hBN is outside the law's dilute range.
+
 ## Limits of this study
 
 - **The cell designs are fixed** (four), as are the abstraction "one qubit per cell" and the

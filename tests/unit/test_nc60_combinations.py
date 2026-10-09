@@ -448,3 +448,23 @@ def test_a_hyperfine_line_shift_detunes_a_g2_partner():
     # three layers down it couples too strongly for that detuning
     with pytest.raises(CombinationError, match="secular"):
         build(hbn_carbon(partner="c_hbn_13c", partner_distance=3.0))
+
+
+def test_a_passivation_layer_moves_the_molecule_away_and_t2_star_stands_in():
+    from alphaqchip.strict.nc60 import partner_distance_nm
+
+    lib = default_library()
+    combo = hbn_carbon(partner="vv_sic_alkene", init="native", pitch_nm=6.0, partner_distance=2.0)
+    host = lib.hosts["c60_crystal"]
+    standoff = host.cage_spacing.magnitude("nm") - lib.molecule.cage_radius.magnitude("nm")
+    # 2 nm deep + 1 nm C12 alkene chain + the C60 standoff (Li et al., Nat. Mater. 2025)
+    assert partner_distance_nm(combo, lib) == pytest.approx(2.0 + 1.0 + standoff)
+    cand = build(combo)
+    coherence = cand.component("p").coherence
+    assert coherence is not None
+    assert coherence.T2_hahn is None  # only a Ramsey T2* was measured
+    assert coherence.T2_star is not None
+    assert coherence.T2_star.magnitude("us") == pytest.approx(1.0)
+    # the depth is fixed to the measured 2 nm
+    with pytest.raises(CombinationError, match="outside"):
+        build(hbn_carbon(partner="vv_sic_alkene", init="native", partner_distance=1.0))

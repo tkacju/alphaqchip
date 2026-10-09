@@ -380,6 +380,47 @@ partners:
         error: {value: 0.44, source: derived, basis: single_system, reference: "Gao et al., Nature 643, 943 (2025), Methods", notes: "single-shot error (1 - eta)/2 with the readout efficiency eta = 1/sigma_R = 0.12 of one 5 us readout pulse (2 W microwave)"}
         duration: {value: 5, unit: us, exact: true, source: experiment, basis: single_system, reference: "Gao et al., Nature 643, 943 (2025), Fig. 3c"}
 
+  vv_sic_alkene:
+    label: "near-surface divacancy (PL6) in alkene-terminated 4H-SiC"
+    substrate: "4H-SiC (0001), 4 deg off-axis; 1-alkene (C12) passivation; axis along c"
+    spin: 1.0
+    g_iso:
+      value: 2.00
+      std: 0.01
+      source: derived
+      basis: single_system
+      reference: "Li et al., Natl. Sci. Rev. 9, nwab122 (2022)"
+      notes: "from the measured 2.80 MHz/G Zeeman slope of a single PL6"
+      conditions: {transferred_from: "deep (implanted 30 keV) PL6 centre"}
+    zfs_D: {value: 1.336, unit: GHz, exact: true, source: experiment, basis: single_system, reference: "Li et al., Nat. Mater. 24, 1913 (2025)", notes: "zero-field splitting of the divacancy qubit used there"}
+    geometry:
+      kind: depth
+      min_nm: 2.0
+      max_nm: 2.0
+      surface_layer:
+        value: 1.0
+        unit: nm
+        source: simulation
+        reference: "Li et al., Nat. Mater. 24, 1913 (2025)"
+        notes: "the 1-alkene (C12) carbon chain is about 10 A long; the molecule sits on top of it"
+    T1:
+      value: 85
+      unit: us
+      source: experiment
+      basis: single_system
+      reference: "Li et al., Nat. Mater. 24, 1913 (2025), Fig. 4g"
+      notes: "single PL6 centres ~2 nm below the alkene-terminated surface, room temperature, 180 G (one centre 86.05 us); 3.91 us under an oxide surface"
+    T2_star:
+      value: 1.0
+      unit: us
+      source: experiment
+      basis: single_system
+      reference: "Li et al., Nat. Mater. 24, 1913 (2025), Fig. 4h"
+      notes: "Ramsey, ~2 nm deep PL6, room temperature, 180 G (proton spins of the alkene chains shorten it); no echo T2 reported"
+    # depth from implantation at 1 keV (central depth 2 nm, Supplementary Note 10); ODMR
+    # contrast ~0.1 (0.21 for deep PL6); optical pumping at 914 nm polarises ms = 0 (degree and
+    # time not quantified) -> initialisation, readout and drive are unknown
+
   pentacene:
     label: "photoexcited pentacene triplet in p-terphenyl"
     substrate: "co-crystal (hypothetical geometry)"

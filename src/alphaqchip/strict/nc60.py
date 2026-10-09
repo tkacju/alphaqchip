@@ -173,6 +173,11 @@ class GeometryData(_Lib):
     max_nm: float = 0.0
     layer_spacing: Estimate | None = None
     max_layers: int = 1
+    surface_layer: Estimate | None = Field(
+        default=None,
+        description="passivating layer between the substrate surface and the molecule (depth "
+        "geometry): the molecule sits on top of it, this much further from the partner",
+    )
 
 
 class PartnerData(_Lib):
@@ -197,6 +202,9 @@ class PartnerData(_Lib):
     T1: Estimate | None = None
     T2_hahn: Estimate | None = None
     T2_DD: Estimate | None = None
+    T2_star: Estimate | None = Field(
+        default=None, description="Ramsey T2* (used for gates only when no echo T2 is measured)"
+    )
     bulk_T2_hahn: Estimate | None = None
     coupler_detuning: Estimate | None = None
     drive_rabi: Estimate | None = None
@@ -314,7 +322,10 @@ def partner_distance_nm(combo: Combination, lib: Library) -> float:
         return molecule_standoff_nm(lib, host) + k * geo.layer_spacing.magnitude("nm")
     if not geo.min_nm <= x <= geo.max_nm:
         raise CombinationError(f"{geo.kind} {x:g} nm outside [{geo.min_nm:g}, {geo.max_nm:g}]")
-    return x + molecule_standoff_nm(lib, host) if geo.kind == "depth" else x
+    if geo.kind == "depth":
+        layer = 0.0 if geo.surface_layer is None else geo.surface_layer.magnitude("nm")
+        return x + layer + molecule_standoff_nm(lib, host)
+    return x
 
 
 def selectivity_ratio(
@@ -568,25 +579,28 @@ def _nucleus(lib: Library) -> Component:
 def _partner(lib: Library, combo: Combination, role: ComponentRole) -> Component:
     assert combo.partner is not None
     p = lib.partners[combo.partner]
-    t1, t2_hahn, t2_dd = p.T1, p.T2_hahn, p.T2_DD
+    t1, t2_hahn, t2_dd, t2_star = p.T1, p.T2_hahn, p.T2_DD, p.T2_star
     if combo.design == "partner" and p.bulk_T2_hahn is not None:
         t2_hahn, t2_dd = p.bulk_T2_hahn, None  # deep (bulk) defect, no molecule above it
     elif combo.design != "partner" and p.shallow_coherence_min_depth_nm is not None:
         depth = combo.partner_distance or 0.0
         if depth < p.shallow_coherence_min_depth_nm - 1e-9:
-            t1 = t2_hahn = t2_dd = None  # shallower than any measurement: unknown
+            t1 = t2_hahn = t2_dd = t2_star = None  # shallower than any measurement: unknown
         elif depth > p.shallow_coherence_min_depth_nm + 0.5:
             where = (
                 f"measured {p.shallow_coherence_min_depth_nm:g} nm below the surface, "
                 f"used {depth:.1f} nm below it (less surface noise)"
             )
             t2_hahn, t2_dd = with_transfer(t2_hahn, where), with_transfer(t2_dd, where)
+            t2_star = with_transfer(t2_star, where)
     if abs(combo.temperature_K - 300.0) > 3.0:
         note = f"measured at room temperature, used at {combo.temperature_K:.0f} K"
-        t1, t2_hahn, t2_dd = (with_transfer(x, note) for x in (t1, t2_hahn, t2_dd))
+        t1, t2_hahn, t2_dd, t2_star = (
+            with_transfer(x, note) for x in (t1, t2_hahn, t2_dd, t2_star)
+        )
     coherence = None
-    if any(x is not None for x in (t1, t2_hahn, t2_dd)):
-        coherence = CoherenceProperties(T1=t1, T2_hahn=t2_hahn, T2_DD=t2_dd)
+    if any(x is not None for x in (t1, t2_hahn, t2_dd, t2_star)):
+        coherence = CoherenceProperties(T1=t1, T2_hahn=t2_hahn, T2_DD=t2_dd, T2_star=t2_star)
     return Component(
         id="p",
         role=role,
@@ -604,6 +618,7 @@ _SUBSTRATES = {
     "v_b_hbn": ("hBN", {"B": 1.0, "N": 1.0}),
     "c_hbn": ("hBN", {"B": 1.0, "N": 1.0}),
     "c_hbn_13c": ("hBN", {"B": 1.0, "N": 1.0}),
+    "vv_sic_alkene": ("4H-SiC", {"Si": 1.0, "C": 1.0}),
 }
 
 
