@@ -1,0 +1,293 @@
+# Real-data library for the strict N@C60 combination search (alphaqchip.strict.nc60).
+#
+# Every number carries its source: a measurement (experiment, with reference and
+# conditions), a value derived from measurements (derived, with the derivation),
+# a database or simulation result (simulation) or a physical constant.
+# A value measured under other conditions than it is used in names them in
+# conditions.transferred_from; the strict evaluation reports it as "transferred".
+# What has not been measured is ABSENT: the strict evaluation then reports an
+# optimistic bound and a requirement for it, never a guess.
+# Values verified 2026-10-09 from the cited papers (full text unless noted);
+# see docs/data_sources.md, section "Strict N@C60 combination search".
+
+molecule:
+  label: "15N@C60"
+  endohedral: {element: N, mass_number: 15}        # spin and gamma: isotope table (IUPAC)
+  cage_radius:
+    value: 0.3529
+    unit: nm
+    exact: true
+    source: simulation
+    reference: "Materials Project mp-667273 (C60 crystal), mean centre-carbon distance (alphaqchip.databases.fullerene_hosts)"
+    notes: "measured C60 cage radius 0.355 nm"
+  electron:
+    spin: 1.5
+    g_iso:
+      value: 2.0020991
+      std: 0.00006
+      source: experiment
+      basis: ensemble
+      reference: "Stephen et al., High-Resolution Electron Paramagnetic Resonance, arXiv:2601.14321, Table 1"
+      notes: "N@C60 in toluene-d8, 300 K; solid state 2.002 04(4) (Wittmann 2018, cited there)"
+    max_operating_temperature:
+      value: 550
+      unit: K
+      gsd: 1.1
+      source: experiment
+      basis: ensemble
+      reference: "Toth et al., Phys. Rev. B 77, 214409 (2008), arXiv:0801.4783"
+      notes: "crystalline N@C60: the ESR signal decays sharply above ~550 K (nitrogen escapes)"
+  hyperfine:
+    value: 22
+    unit: MHz
+    std: 0.5
+    source: experiment
+    basis: ensemble
+    reference: "Brown et al., Phys. Rev. Lett. 106, 110504 (2011), arXiv:1011.5157"
+    notes: "isotropic 15N hyperfine coupling of the S = 3/2 electron"
+  electron_rabi:
+    value: 6.25
+    unit: MHz
+    std: 0.3
+    source: derived
+    basis: ensemble
+    reference: "Brown et al., Phys. Rev. Lett. 106, 110504 (2011): 80 ns microwave pi pulse"
+    notes: "Rabi frequency 1 / (2 x 80 ns)"
+  electron_control_error:
+    value: 7.0e-4
+    source: experiment
+    basis: ensemble
+    reference: "Morton et al., Phys. Rev. Lett. 95, 200501 (2005), arXiv:quant-ph/0502119"
+    notes: "BB1 composite pi pulses: rotation-angle error at most 0.01 pi, fidelity > 0.9993 (an upper bound on the error, limited by the spectrometer)"
+    conditions: {transferred_from: "N@C60 (14N) in CS2, 190 K, ensemble, X band"}
+  nuclear_rabi:
+    value: 50
+    unit: kHz
+    std: 3
+    source: derived
+    basis: ensemble
+    reference: "Brown et al., Phys. Rev. Lett. 106, 110504 (2011): 10 us rf pi pulse"
+    notes: "Rabi frequency 1 / (2 x 10 us)"
+  # nuclear (rf) control error: not measured -> unknown
+  selective_pulse_duration:
+    value: 80
+    unit: ns
+    exact: true
+    source: derived
+    basis: ensemble
+    reference: "Brown et al., Phys. Rev. Lett. 106, 110504 (2011)"
+    notes: "electron-nuclear CNOT = microwave pi pulse selective on one 15N hyperfine line (lines 22 MHz apart), 80 ns"
+  # selective-pulse control error (off-resonant excitation, pulse errors): not measured alone -> unknown
+  transfer_duration:
+    value: 10.08
+    unit: us
+    exact: true
+    source: derived
+    basis: ensemble
+    reference: "Brown et al., Phys. Rev. Lett. 106, 110504 (2011)"
+    notes: "electron -> nucleus state transfer: selective microwave pi pulse (80 ns) + selective rf pi pulse (10 us)"
+  transfer_control_error:
+    value: 0.03
+    gsd: 1.5
+    uncertainty_source: "two-way process fidelity 88 % with plain, 94 % with BB1 pulses"
+    source: derived
+    basis: ensemble
+    reference: "Brown et al., Phys. Rev. Lett. 106, 110504 (2011)"
+    notes: "one-way transfer error 1 - sqrt(0.94) from the two-way process fidelity (BB1, process tomography)"
+    conditions: {transferred_from: "dilute 15N@C60 in C60 powder, 10 K, ensemble (electron T1 ~ s)"}
+  coupler_detuning:
+    value: 22
+    unit: MHz
+    std: 0.5
+    source: derived
+    basis: ensemble
+    reference: "Brown et al., Phys. Rev. Lett. 106, 110504 (2011): 15N hyperfine 22 MHz"
+    notes: "frequency difference of neighbouring N@C60 electrons whose 15N spins are held in opposite states (mI = +1/2, -1/2): the only measured detuning between identical molecules"
+  # single-molecule spin readout of N@C60: never demonstrated -> unknown
+  # nuclear T1 and intrinsic nuclear T2 at room temperature: not measured -> unknown
+  #   (the dephasing of the 15N by electron flips is computed: telegraph model)
+
+hosts:
+  # Electron coherence of N@C60 in its host at the reference temperature.
+  c60_crystal:
+    label: "crystalline C60 (Materials Project mp-667273)"
+    reference_temperature: {value: 300, unit: K, exact: true, source: experiment, reference: "Toth et al., Phys. Rev. B 77, 214409 (2008)", notes: "temperature of the T1 measurement"}
+    T1:
+      value: 120
+      unit: us
+      gsd: 1.3
+      uncertainty_source: "single value reported, no error bar in the text"
+      source: experiment
+      basis: ensemble
+      reference: "Toth et al., Phys. Rev. B 77, 214409 (2008), arXiv:0801.4783, Table 1"
+      notes: "crystalline N@C60 (C60 matrix), 300 K, ESR"
+    T2_hahn:
+      value: 80
+      unit: us
+      gsd: 1.5
+      source: experiment
+      basis: ensemble
+      reference: "Zhang et al., Chem. Phys. Lett. (2006), doi:10.1016/j.cplett.2006.10.116; Morton et al., J. Chem. Phys. 124, 014508 (2006)"
+      notes: "Hahn echo, room temperature; T2 ~ (2/3) T1 over 160-300 K"
+      conditions: {transferred_from: "pristine N@C60 in CS2 solution (solid-state values are concentration-limited, Toth 2008)"}
+    orbach_gap:
+      value: 32
+      unit: meV
+      std: 1
+      source: experiment
+      basis: ensemble
+      reference: "Morton et al., J. Chem. Phys. 124, 014508 (2006), doi:10.1063/1.2147262"
+      notes: "Orbach fit of T1, 160-300 K, matching the C60 Hg(1) mode (34 meV)"
+      conditions: {transferred_from: "N@C60 in CS2 solution"}
+    cage_spacing:
+      value: 1.008
+      unit: nm
+      std: 0.01
+      source: simulation
+      reference: "Materials Project mp-667273 (fcc C60, a = 10.08 A primitive)"
+      notes: "nearest C60 centre distance (measured fcc C60: 1.00 nm)"
+    T2_bath_limit:
+      value: 1.72
+      unit: ms
+      gsd: 1.3
+      source: simulation
+      reference: "CCE-2 (PyCCE 1.1.1) on mp-667273, natural 13C, 0.35 T (scripts/cce_t2.py n_c60)"
+      notes: "Hahn-echo T2 allowed by the 13C bath alone"
+
+partners:
+  nv:
+    label: "NV- in diamond"
+    substrate: "diamond (111), NV axis normal to the surface"
+    spin: 1.0
+    g_iso: {value: 2.0030, std: 0.0002, source: experiment, basis: ensemble, reference: "Felton et al., Phys. Rev. B 79, 075203 (2009)", notes: "trace of g_par = 2.0029(2), g_perp = 2.0031(2)"}
+    zfs_D: {value: 2.872, unit: GHz, std: 0.002, source: experiment, basis: ensemble, reference: "Felton et al., Phys. Rev. B 79, 075203 (2009)"}
+    geometry: {kind: depth, min_nm: 3.0, max_nm: 25.0}
+    # coherence of a shallow NV: measured at 9 nm depth; deeper NVs see less surface
+    # noise, so the 9 nm values are used (transferred) at depth >= 9 nm; shallower: unknown
+    shallow_coherence_min_depth_nm: 9.0
+    T2_DD:
+      value: 190
+      unit: us
+      std: 10
+      source: experiment
+      basis: single_system
+      reference: "Myers et al., Phys. Rev. Lett. 113, 027602 (2014)"
+      notes: "CPMG-16, single NV 9 nm below the surface, room temperature"
+    T1:
+      value: 6.0
+      unit: ms
+      gsd: 1.2
+      source: experiment
+      basis: ensemble
+      reference: "Jarmola et al., Phys. Rev. Lett. 108, 197601 (2012)"
+      notes: "300 K, [NV] <= 0.3 ppm"
+      conditions: {transferred_from: "bulk diamond ensemble (shallow NVs within ~5 nm relax up to 30x faster, Rosskopf 2014)"}
+    bulk_T2_hahn:
+      value: 0.65
+      unit: ms
+      std: 0.05
+      source: experiment
+      basis: single_system
+      reference: "Mizuochi et al., Phys. Rev. B 80, 041201(R) (2009)"
+      notes: "single NV, natural 13C, ~20 C"
+    coupler_detuning: {value: 4.28, unit: MHz, std: 0.14, source: derived, basis: ensemble, reference: "Felton et al., Phys. Rev. B 79, 075203 (2009): 14N A_par = -2.14(7) MHz", notes: "frequency difference of neighbouring NVs whose 14N spins are held in mI = +1 and -1 (2 |A_par|)"}
+    drive_rabi: {value: 10, unit: MHz, exact: true, source: experiment, basis: single_system, reference: "Rong et al., Nat. Commun. 6, 8748 (2015)", notes: "Rabi frequency of the composite-pulse gates"}
+    drive_error: {value: 4.8e-5, source: experiment, basis: single_system, reference: "Rong et al., Nat. Commun. 6, 8748 (2015)", notes: "single-qubit gate fidelity 0.999952, room temperature"}
+    init:
+      ssi:
+        label: "green optical pumping (steady state)"
+        error:
+          value: 0.191
+          source: derived
+          basis: single_system
+          reference: "Hopper et al., Phys. Rev. Applied 13, 024016 (2020), arXiv:1907.08741"
+          notes: "error = (1 - P_NV-)/2 + P_NV- (1 - P_spin) with P_NV- = 0.753 (steady state) and spin purity 0.91; NV0 leaves the target unpolarised"
+          conditions: {transferred_from: "single NV in bulk electronics-grade diamond, 11.5 mT, room temperature (shallow NVs have a lower NV- population)"}
+        duration: {value: 2.0, unit: us, exact: true, source: experiment, basis: single_system, reference: "Hopper et al., Phys. Rev. Applied 13, 024016 (2020)", notes: "2 us of 532 nm illumination"}
+      rti:
+        label: "real-time charge initialisation"
+        error:
+          value: 0.063
+          source: derived
+          basis: single_system
+          reference: "Hopper et al., Phys. Rev. Applied 13, 024016 (2020), arXiv:1907.08741"
+          notes: "error = (1 - P_NV-)/2 + P_NV- (1 - P_spin) with P_NV- = 0.994 (two-photon threshold) and spin purity 0.94"
+          conditions: {transferred_from: "single NV in bulk electronics-grade diamond, 11.5 mT, room temperature"}
+        duration: {value: 7.0, unit: ms, exact: true, source: experiment, basis: single_system, reference: "Hopper et al., Phys. Rev. Applied 13, 024016 (2020)", notes: "tau_I = 7 ms for the 99.4 % charge fidelity"}
+    readout:
+      scc:
+        label: "spin-to-charge conversion"
+        error:
+          value: 0.319
+          source: derived
+          basis: single_system
+          reference: "Shields et al., Phys. Rev. Lett. 114, 136402 (2015), arXiv:1410.0370"
+          notes: "single-shot error (1 - 1/sigma_R)/2 of a binary readout with readout noise sigma_R = 2.76(9) x the spin-projection limit"
+          conditions: {transferred_from: "single NV in a diamond nanobeam, room temperature"}
+        duration: {value: 0.5, unit: ms, exact: true, source: experiment, basis: single_system, reference: "Shields et al., Phys. Rev. Lett. 114, 136402 (2015)", notes: "charge readout of 500 us in the optimised sequence"}
+      repetitive_13c:
+        label: "repetitive readout of a 13C memory (single shot)"
+        error: {value: 0.04, std: 0.012, source: experiment, basis: single_system, reference: "Dreau et al., Phys. Rev. Lett. 110, 060502 (2013)", notes: "13C nuclear spin, ambient conditions", conditions: {transferred_from: "1610 G along the NV axis"}}
+        duration: {value: 120, unit: ms, exact: true, source: experiment, basis: single_system, reference: "Dreau et al., Phys. Rev. Lett. 110, 060502 (2013)"}
+
+  v_si:
+    label: "V_Si- (V2) in 4H-SiC"
+    substrate: "4H-SiC (0001), defect axis along c, normal to the surface"
+    spin: 1.5
+    g_iso: {value: 2.0028, exact: true, source: literature, reference: "Widmann et al., Nat. Mater. 14, 164 (2015), arXiv:1407.0180", notes: "Lande g of the V2 (TV2a) ground state as quoted there"}
+    zfs_D: {value: 35, unit: MHz, exact: true, source: literature, reference: "Widmann et al., Nat. Mater. 14, 164 (2015)", notes: "D = 35 MHz for TV2a (ZFS 2D = 70 MHz)"}
+    geometry: {kind: depth, min_nm: 3.0, max_nm: 25.0}
+    T1:
+      value: 500
+      unit: us
+      exact: true
+      source: experiment
+      basis: single_system
+      reference: "Widmann et al., Nat. Mater. 14, 164 (2015)"
+      notes: "single V2, room temperature"
+      conditions: {transferred_from: "bulk high-purity 4H-SiC, electron irradiated"}
+    T2_hahn:
+      value: 160
+      unit: us
+      exact: true
+      source: experiment
+      basis: single_system
+      reference: "Widmann et al., Nat. Mater. 14, 164 (2015)"
+      notes: "lower bound (echo revival at 160 us, 270 G), room temperature"
+      conditions: {transferred_from: "bulk high-purity 4H-SiC, natural isotopes"}
+    # drive strength and control error, initialisation and single-shot readout of a
+    # single V2 at room temperature: not quantified -> unknown
+
+  v_b_hbn:
+    label: "V_B- in hBN"
+    substrate: "hBN flake, B along c (normal to the layers)"
+    spin: 1.0
+    g_iso: {value: 2.000, exact: true, source: experiment, basis: ensemble, reference: "Gottscholl et al., Nat. Mater. 19, 540 (2020), arXiv:1906.03774", notes: "nearly isotropic Lande factor"}
+    zfs_D: {value: 3.48, unit: GHz, exact: true, source: experiment, basis: ensemble, reference: "Gottscholl et al., Nat. Mater. 19, 540 (2020)", notes: "|D|/h at 300 K (3.6 GHz at 5 K); E/h = 50 MHz"}
+    geometry: {kind: layers, layer_spacing: {value: 0.3383, unit: nm, exact: true, source: simulation, reference: "Materials Project mp-604884 (hBN, r2SCAN), c/2", notes: "interlayer spacing; measured hBN: 0.333 nm"}, max_layers: 4}
+    T1: {value: 18, unit: us, exact: true, source: experiment, basis: ensemble, reference: "Gottscholl et al., Sci. Adv. 7, eabf3630 (2021), arXiv:2010.12513", notes: "room temperature, ensemble"}
+    T2_hahn: {value: 2, unit: us, exact: true, source: experiment, basis: ensemble, reference: "Gottscholl et al., Sci. Adv. 7, eabf3630 (2021)", notes: "room temperature, ensemble"}
+    # single V_B- defects have not been isolated: drive control, initialisation
+    # (optical pumping fills mS = +-1, Gottscholl 2020) and readout of one spin -> unknown
+
+  pentacene:
+    label: "photoexcited pentacene triplet in p-terphenyl"
+    substrate: "co-crystal (hypothetical geometry)"
+    spin: 1.0
+    zfs_D: {value: 1.392, unit: GHz, exact: true, source: experiment, basis: ensemble, reference: "Singh et al., Phys. Rev. Research 7, 013192 (2025), arXiv:2402.13898", notes: "D ~ 1392 MHz, E ~ -53 MHz, room temperature"}
+    geometry: {kind: distance, min_nm: 1.0, max_nm: 3.0}
+    T1: {value: 22.9, unit: us, std: 0.4, source: experiment, basis: ensemble, reference: "Singh et al., Phys. Rev. Research 7, 013192 (2025)", notes: "inversion recovery, room temperature"}
+    T2_hahn: {value: 2.7, unit: us, std: 0.1, source: experiment, basis: ensemble, reference: "Singh et al., Phys. Rev. Research 7, 013192 (2025)"}
+    T2_DD: {value: 18.4, unit: us, std: 0.5, source: experiment, basis: ensemble, reference: "Singh et al., Phys. Rev. Research 7, 013192 (2025)", notes: "CPMG, 148 ns pulse spacing"}
+    drive_rabi: {value: 12.9, unit: MHz, exact: true, source: experiment, basis: ensemble, reference: "Singh et al., Phys. Rev. Research 7, 013192 (2025)"}
+    init:
+      isc:
+        label: "photoexcitation and intersystem crossing"
+        error:
+          value: 0.24
+          source: simulation
+          reference: "Singh et al., Phys. Rev. Research 7, 013192 (2025)"
+          notes: "1 - N_x with the simulated sublevel population N_x ~ 0.76 80 ns after the pulse; the triplet is assumed formed (ISC yield 62.5 % per excitation)"
+    # g factor of the triplet (organic, close to 2.0023): not in these sources -> the
+    # free-electron value is used by the pipeline and flagged; single-molecule readout
+    # at room temperature: not demonstrated -> unknown

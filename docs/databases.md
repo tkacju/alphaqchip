@@ -85,6 +85,39 @@ data (`read -rs MP_API_KEY && export MP_API_KEY`).
 
 The 2 % heuristic uncertainty on DFT densities covers these differences.
 
+## C60 host crystals (2026-10-09)
+
+`scripts/nc60_host_screen.py` searches the databases for crystals that could host N@C60:
+
+- **COD.** Its text search (`fullerene`, `C60`, `fullerite`, `buckminsterfullerene`) returns
+  the entries. The CIF files are downloaded and symmetry-expanded with ASE, because the COD
+  OPTIMADE endpoint is too slow for about 1200 large structures.
+- **Materials Project.** Structures with at least 60 sites that contain carbon, fetched over
+  OPTIMADE.
+
+`alphaqchip.databases.fullerene_hosts` finds the C60 cages in each periodic structure:
+- clusters of bonded carbon atoms, located with a k-d tree over periodic images;
+- at least 60 atoms on a 3.55 ± 0.35 Å sphere around a robust centre;
+- no atom between the cage sphere and a bonded substituent, which separates C60 from C70, C76
+  and fused cages.
+
+It then classifies each structure:
+- pristine;
+- derivatised (an atom bonded to the cage);
+- endohedral;
+- fulleride (alkali or alkaline-earth present: C60 anions carry spin);
+- metal present (the spin state cannot be read from the structure).
+
+Each pristine, metal-free host is described:
+- the nearest cage-cage spacing;
+- the nuclear spins near a cage, from the isotope table;
+- partial occupancy (disorder);
+- optionally the nuclear-bath limit of the N@C60 T2 by CCE, with N at a cage centre.
+
+Minimum images in skewed cells (e.g. the 60° primitive cell of fcc C60) need the 27
+neighbouring images: rounding fractional coordinates alone picks wrong images beyond about
+half the cell width.
+
 ## Rules
 
 1. **Provenance is automatic.** Values built from a record carry provider,

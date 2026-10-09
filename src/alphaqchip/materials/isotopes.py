@@ -6,7 +6,10 @@ nomenclature. Nuclear spin properties and conventions for chemical shifts
 (gamma in 1e7 rad s^-1 T^-1, bare-nucleus values).
 
 Natural abundances: IUPAC representative isotopic compositions as tabulated in
-M. Berglund and M. E. Wieser, Pure Appl. Chem. 83, 397-410 (2011).
+M. Berglund and M. E. Wieser, Pure Appl. Chem. 83, 397-410 (2011). For B, F, S,
+Cl, Br, I, Fe, Co, Ni, Cu and Zn (added for the nuclear-spin baths of fullerene
+co-crystals) only the isotopes with a nuclear spin are listed, with spin, gamma and
+abundance from Harris et al. (2001), Tables 1 and 2 (verified 2026-10-09).
 
 Values are quoted to the precision needed for spin-Hamiltonian bookkeeping.
 Verify against the primary tables before any precision use. Only isotopes used
@@ -62,9 +65,29 @@ _TABLE: tuple[NuclearIsotope, ...] = (
     NuclearIsotope("Si", 29, 0.5, -5.3190, 0.04685),
     NuclearIsotope("Si", 30, 0.0, 0.0, 0.03092),
     NuclearIsotope("P", 31, 0.5, 10.8394, 1.0),
+    # spin-bearing isotopes only (Harris et al. 2001, Tables 1 and 2)
+    NuclearIsotope("B", 10, 3.0, 2.8746786, 0.199),
+    NuclearIsotope("B", 11, 1.5, 8.5847044, 0.801),
+    NuclearIsotope("F", 19, 0.5, 25.18148, 1.0),
+    NuclearIsotope("S", 33, 1.5, 2.055685, 0.0076),
+    NuclearIsotope("Cl", 35, 1.5, 2.624198, 0.7578),
+    NuclearIsotope("Cl", 37, 1.5, 2.184368, 0.2422),
+    NuclearIsotope("Br", 79, 1.5, 6.725616, 0.5069),
+    NuclearIsotope("Br", 81, 1.5, 7.249776, 0.4931),
+    NuclearIsotope("I", 127, 2.5, 5.389573, 1.0),
+    NuclearIsotope("Fe", 57, 0.5, 0.8680624, 0.02119),
+    NuclearIsotope("Co", 59, 3.5, 6.332, 1.0),
+    NuclearIsotope("Ni", 61, 1.5, -2.3948, 0.011399),
+    NuclearIsotope("Cu", 63, 1.5, 7.1117890, 0.6917),
+    NuclearIsotope("Cu", 65, 1.5, 7.60435, 0.3083),
+    NuclearIsotope("Zn", 67, 2.5, 1.676688, 0.0410),
 )
 
 ISOTOPES: dict[tuple[str, int], NuclearIsotope] = {(i.symbol, i.mass_number): i for i in _TABLE}
+
+#: Elements listed with their spin-bearing isotopes only (the spinless ones are omitted, so
+#: their abundances do not sum to 1); enough for nuclear-spin baths, not for masses.
+SPIN_BEARING_ONLY = frozenset({"S", "Fe", "Ni", "Zn"})
 
 _LABEL = re.compile(r"^(?P<mass>\d+)(?P<symbol>[A-Z][a-z]?)$")
 

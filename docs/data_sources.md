@@ -170,6 +170,42 @@ Measured environment values gathered for the same study, not yet in any config:
 - solid N@C60:C60: T2 is concentration-limited, 20 µs at 100 ppm (Toth et al. 2008);
 - the CS2 Orbach prefactor A = 51.5 µs (Morton et al. 2006).
 
+## Strict N@C60 combination search (`configs/strict/nc60_library.yaml`)
+
+Values verified 2026-10-09 for the placeholder-free search (`docs/nc60_combinations.md`,
+`docs/strict_mode.md`). Values measured under other conditions than they are used in carry
+`conditions.transferred_from`; the strict evaluation lists them. What has not been measured is
+**absent** from the library and becomes a bound or a requirement.
+
+| quantity | value | conditions | source |
+|---|---|---|---|
+| N@C60 electron single-qubit rotation error | ≤ 7×10⁻⁴ (BB1, fidelity > 0.9993, spectrometer-limited) | 14N@C60 in CS₂, 190 K, ensemble, X band | Morton et al., PRL 95, 200501 (2005), full text |
+| N@C60 cage radius | 0.3529 nm | centre-carbon distance in mp-667273 (measured C60: 0.355 nm) | Materials Project mp-667273 (computed here) |
+| N@C60 detuning of neighbours with opposite ¹⁵N states | 22 MHz | ¹⁵N hyperfine | Brown et al., PRL 106, 110504 (2011) |
+| NV⁻ charge state, steady state (532 nm) | P(NV⁻) = 0.753(4) | single NV, bulk diamond, 11.5 mT, room temperature | Hopper et al., PR Applied 13, 024016 (2020), full text |
+| NV⁻ charge state, real-time initialisation | 0.986(2) (one-photon threshold), 0.994(1) (two-photon, τ_I = 7 ms) | same | Hopper 2020 |
+| NV⁻ spin purity after optical pumping | 0.91 (steady state), 0.94 (real-time) | same | Hopper 2020 |
+| NV initialisation error, derived | 0.191 (2 µs), 0.063 (7 ms) | error = (1 − P_NV⁻)/2 + P_NV⁻ (1 − P_spin): NV⁰ leaves the target unpolarised | derived from Hopper 2020 |
+| NV single-NV Hahn T₂ (this sample) | 800 µs | bulk, room temperature | Hopper 2020 |
+| NV spin-to-charge readout noise | σ_R = 2.76(9) × the spin-projection limit; conventional readout 10.6 (nanobeam), ~20 (bulk) | single NV in a nanobeam, room temperature; charge readout 500 µs; spin polarisation 92(1) % | Shields et al., PRL 114, 136402 (2015), full text |
+| NV single-shot error from σ_R, derived | 0.319 | error = (1 − 1/σ_R)/2 for a binary readout | derived from Shields 2015 |
+| NV ¹⁴N hyperfine (neighbour detuning) | A∥ = −2.14(7) MHz; neighbours in mI = ±1: 4.28 MHz | | Felton et al., PRB 79, 075203 (2009) |
+| V_Si⁻ (V2, 4H-SiC): spin, g, D | S = 3/2, g = 2.0028, D = 35 MHz | single defects, room temperature | Widmann et al., Nat. Mater. 14, 164 (2015), full text |
+| V_Si⁻ T₁, T₂ | T₁ = 500 µs; T₂ ≥ 160 µs (echo revival, lower bound) | single defect, 270 G, high-purity SiC, natural isotopes, room temperature | Widmann 2015 |
+| V_B⁻ (hBN): spin, g, D, E | S = 1, g = 2.000, \|D\|/h = 3.48 GHz (300 K; 3.6 GHz at 5 K), E/h = 50 MHz, D < 0 | ensemble, single crystal | Gottscholl et al., Nat. Mater. 19, 540 (2020), full text |
+| V_B⁻ T₁, T₂ | 18 µs, 2 µs | ensemble, room temperature | Gottscholl et al., Sci. Adv. 7, eabf3630 (2021), abstract |
+| hBN interlayer spacing | 0.3383 nm | r²SCAN (measured 0.333 nm) | Materials Project mp-604884 |
+| pentacene triplet (p-terphenyl), room temperature | D = 1392 MHz, E = −53 MHz; T₁ = 22.9(4) µs; T₂ = 2.7(1) µs (Hahn), 18.4(5) µs (CPMG); Rabi 12.9 MHz; N_x ≈ 0.76 (simulated) | ensemble, ~0.1 % doping | Singh et al., Phys. Rev. Research 7, 013192 (2025), arXiv:2402.13898, full text |
+| nuclear isotopes B, F, S, Cl, Br, I, Fe, Co, Ni, Cu, Zn | spin, γ, abundance | | Harris et al., Pure Appl. Chem. 73, 1795 (2001), Tables 1–2 (in `alphaqchip.materials.isotopes`) |
+
+Not available in the cited sources, so absent from the library:
+- single-molecule readout of N@C₆₀ (never demonstrated);
+- rf control error and room-temperature nuclear T₁ and T₂ of ¹⁵N@C₆₀;
+- initialisation and single-shot readout of a single V_Si⁻ or V_B⁻ at room temperature
+  (V_B⁻: optical pumping fills mS = ±1, Gottscholl 2020);
+- the pentacene triplet's g factor (designs with pentacene are reported as a data gap);
+- any field gradient that would detune neighbouring identical spins.
+
 ## Computed from database structures: bath-limited T2 (CCE)
 
 `scripts/cce_t2.py` computes the Hahn-echo T2 that the nuclear-spin bath alone

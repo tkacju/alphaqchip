@@ -551,9 +551,11 @@ class AspectResult:
 
 
 def _classify(est: Estimate, is_output: bool) -> Status:
+    src = est.provenance.source_type
+    if src in (SourceType.BOUND, SourceType.REQUIREMENT):
+        return Status.MISSING  # a strict evaluation's stand-in for an unknown value
     if est.contains_toy:
         return Status.TOY
-    src = est.provenance.source_type
     if src in (SourceType.EXPERIMENT, SourceType.LITERATURE, SourceType.PHYSICAL_CONSTANT):
         return Status.SOURCED
     if src is SourceType.DESIGN_CHOICE:
@@ -567,10 +569,11 @@ def _classify(est: Estimate, is_output: bool) -> Status:
 
 _RANK = {
     Status.TOY: 0,
-    Status.HEURISTIC: 1,
-    Status.COMPUTED: 2,
-    Status.DESIGN: 3,
-    Status.SOURCED: 4,
+    Status.MISSING: 1,  # inputs only: a strict evaluation's bound or requirement value
+    Status.HEURISTIC: 2,
+    Status.COMPUTED: 3,
+    Status.DESIGN: 4,
+    Status.SOURCED: 5,
 }
 
 
@@ -639,7 +642,8 @@ def leaf_status(
         status = Status.COMPUTED
         for source in est.provenance.derived_from:
             leaf = leaf_status(source, evaluation, inputs, memo)
-            if leaf in (Status.TOY, Status.HEURISTIC) and _RANK[leaf] < _RANK[status]:
+            weak = (Status.TOY, Status.MISSING, Status.HEURISTIC)
+            if leaf in weak and _RANK[leaf] < _RANK[status]:
                 status = leaf
     memo[key] = status
     return status
@@ -691,6 +695,8 @@ def assess(candidate: Any, evaluation: Any) -> list[AspectResult]:
             if origins:
                 more = f" (+{len(origins) - 3} more)" if len(origins) > 3 else ""
                 source = "toy: " + ", ".join(origins[:3]) + more
+        elif is_output and worst is Status.MISSING:
+            source = "computed; rests on a bound or requirement for an unknown input"
         elif is_output and worst is Status.HEURISTIC:
             source = "computed; rests on a heuristic input"
         elif is_output:

@@ -1,0 +1,178 @@
+# ¹⁵N@C₆₀ material combinations from real data only
+
+```bash
+python scripts/nc60_host_screen.py --cce 30            # database screen: C60 host crystals (COD, MP)
+python scripts/nc60_combination_search.py              # NSGA-II, strict evaluation, verification
+python scripts/nc60_host_sweep.py                      # leading designs in every screened host
+python scripts/nc60_references.py                      # each partner alone, for comparison
+python scripts/nc60_what_if.py                         # one improvement at a time
+```
+
+**Question** (2026-10-09): which combination of materials around ¹⁵N@C₆₀ comes closest to the
+error-correction threshold at ≥ 250 K? Use the databases and as many iterations as needed, and
+no placeholder values.
+
+## Method
+
+**Evaluation.** Every combination is built from the real-data library
+(`configs/strict/nc60_library.yaml`, sources in `docs/data_sources.md`). It is evaluated by the
+strict evaluation (`docs/strict_mode.md`): circuit-level surface code (Stim + PyMatching),
+every unknown replaced by an explicit bound or requirement. No TOY or heuristic value
+enters any number reported here; `tests/unit/test_strict.py` enforces this.
+
+**Search space** (`alphaqchip.strict.nc60`, `alphaqchip.strict.search`):
+
+- **Cell design.**
+  - *molecule*: N@C₆₀ only, thermal reset.
+  - *mol_proc*: the N@C₆₀ electron is the processor; a partner initialises and/or reads it
+    through a swap.
+  - *partner_proc*: the partner is the processor; N@C₆₀ is its memory.
+  - The partner alone is evaluated apart, as a reference.
+- **Data carrier**: the ¹⁵N nucleus or the N@C₆₀ electron.
+- **Partner**: NV⁻ (diamond), V_Si⁻ (4H-SiC), V_B⁻ (hBN). The pentacene triplet is a data gap:
+  its g factor is not in the cited sources.
+- **Routes**: the partner's measured initialisation and readout (NV: steady-state or real-time
+  charge initialisation; spin-to-charge or ¹³C-repetitive readout), its unmeasured `native`
+  routes, thermal reset, or direct readout of the molecule.
+- **Geometry**:
+  - cell pitch 1–40 nm;
+  - partner depth 3–25 nm (defects), hBN layer 0–3, or co-crystal distance;
+  - molecules sit on the substrate at their van der Waals standoff (cage spacing − cage
+    radius, from the database structure).
+- **Operating point**: field 0.05–1 T, temperature 250–300 K.
+- **Detuning of identical neighbours** (see "Physics rules"):
+  - `hyperfine`: measured;
+  - `gradient`: a field gradient, not in the data; counted as an unknown and reported with
+    the size it needs.
+
+**Physics rules** (exact relations and design rules, no fitted values):
+
+1. **Swap.** Three CNOTs, i.e. three CZs at 1/(2J) of the secular dipolar coupling plus three π
+   pulses on each spin. Both spins decohere over the whole swap; the measured pulse errors
+   compose into it.
+2. **Electron-nuclear gates.** The selective microwave π pulse (80 ns) and the microwave + rf
+   transfer (10.08 µs, 3 % error measured at 10 K) of Brown et al. (2011).
+3. **Selectivity (design rule, factor 10).** A partner couples to every other molecule at most
+   1/10 as strongly as to its own (secular dipolar couplings to three neighbour shells).
+4. **Secular CZ (design rule, factor 10).**
+   - *Unlike spins.* A partner and its molecule must be detuned by ≥ 10 J. Their qubit
+     frequencies come from the measured g and zero-field splittings at the chosen field.
+   - *Identical spins in neighbouring cells* need the same. The only measured detuning is the
+     hyperfine:
+     - ¹⁵N@C₆₀ with neighbours held in opposite nuclear states: 22 MHz;
+     - NV with ¹⁴N in mI = ±1: 4.28 MHz.
+   - With data in the ¹⁵N nucleus the nuclear states hold the data, so no fixed detuning
+     exists.
+
+**Objectives** (NSGA-II, population 48, 40 generations):
+- the bound;
+- the requirement;
+- data coverage (dossier);
+- the number of unknowns.
+
+The Pareto set is verified with 1000 logical errors per fit point and three Stim seeds.
+
+## Result
+
+**Scope (2026-10-09).**
+- NSGA-II: 1,908 combinations, 903 evaluable.
+- Systematic grid over 84 design classes: 5,200 points, 1,780 evaluable.
+- Partner-alone references: 168 grid points.
+- The leading designs re-evaluated in 24 database hosts with a computed nuclear bath.
+- Pareto set verified with three Stim seeds at 1000 logical errors per point.
+
+**Answer.** On measured data, no combination of ¹⁵N@C₆₀ with these materials reaches the
+surface-code threshold at 250–300 K. The test is the optimistic bound: every never-measured
+operation is set to perfect.
+
+| best of each kind (verified or grid at 500 errors) | bound | what limits it |
+|---|---|---|
+| N@C₆₀ processor (data in its electron), hBN V_B⁻ initialiser one layer below, direct molecule readout, 3 nm pitch, measured (¹⁵N) detuning | 0.63–0.66 | V_B⁻'s 18 µs T₁ dephases the molecule through their 106 MHz coupling; swap decoherence (V_B⁻ T₂ 2 µs); flips of neighbouring molecules |
+| same with a V_Si⁻ partner 3 nm deep, 4 nm pitch | 0.61–0.63 | geometry: a ≥ 3 nm deep partner forces ≥ 4 nm pitch, slow molecule-molecule CZ (J ≈ 0.8 MHz); neighbour flips |
+| N@C₆₀ alone, thermal reset | ≤ 0.34 | thermal polarisation at 9.8 GHz and 300 K is 0.16 %: reset is a coin flip |
+| any NV design (all measured routes) | ≤ 0.28 | room-temperature readout (32 % in 0.5 ms, or 4 % in 120 ms) and initialisation (19 % in 2 µs, or 6 % in 7 ms) |
+| data in the ¹⁵N nucleus (any partner) | ≤ 0.57 | e→n transfer (3 % at 10 K, plus 10 µs of room-temperature decoherence); no fixed detuning between neighbours |
+
+**The only region above threshold** needs a field gradient, which is not in the data:
+- the design: N@C₆₀ processor with data in its electron, V_B⁻ two layers below (1.33 nm),
+  direct readout, 1.34–1.5 nm pitch, 250 K;
+- the gradient detunes neighbouring molecules by 10 J and must be ~6 mT/nm. Micromagnets in
+  silicon spin-qubit devices give ~0.18 mT/nm (Co, inferred from qubit frequencies); > 1 mT/nm
+  is reported for Fe (field-mapped). Neither value is in the library.
+- **Bound 1.27** (1.18–1.36 over three Stim seeds; 1.18 at 500 errors in the grid). Every
+  unknown error together must be ≤ 0.13–0.20 %.
+- Each unknown alone, everything else perfect:
+
+| unknown | requirement |
+|---|---|
+| N@C₆₀ single-molecule readout | ≤ 10 % error, ≤ 0.1 µs |
+| V_B⁻ initialisation (one defect) | ≤ 2 % error, ≤ 0.14 µs |
+| V_B⁻ π pulse | ≤ 1.4 % error, ≤ 25 ns |
+| molecule-molecule CZ control | ≤ 0.21 % |
+| crosstalk per round | ≤ 2.2 % |
+| swap control | ≤ 4.4 % |
+
+**What one improvement does** (best measured-detuning design, values labelled as requirements;
+`scripts/nc60_what_if.py`):
+
+| change | hBN V_B⁻ design (0.63) | V_Si⁻ design (0.63) |
+|---|---|---|
+| N@C₆₀ microwave drive 2× / 4× faster | 0.72 / 0.71 | 0.66 / 0.66 |
+| partner T₁ and T₂ 3× longer | **1.06** (unknowns ≤ 0.05 %) | 0.63 |
+| partner T₁ and T₂ 10× longer | **1.33** (unknowns ≤ 0.16 %) | 0.65 |
+| N@C₆₀ T₂ 2× longer | 0.70 | 0.78 |
+
+**References: each partner alone** (`scripts/nc60_references.py`):
+- NV⁻: 0.11, limited by its measured readout and initialisation.
+- V_B⁻: 0.19, limited by its 18 µs T₁.
+- V_Si⁻: **11.2**, with a gradient and its own unmeasured single-spin initialisation and
+  readout.
+
+At room temperature N@C₆₀ is the weak link in every role. Its electron T₁ (~120–170 µs, Orbach)
+sets the floor.
+
+**Hosts** (`scripts/nc60_host_sweep.py`, 24 database hosts):
+- The leading designs score the same, within Stim noise, in every host without protons near
+  the cage: C₆₀ polymorphs, C₆₀ with O, S, Cl, Br or N co-formers. Their CCE bath limits are
+  0.5–2.0 ms, against a T₁-limited ~100 µs.
+- Protonated co-crystals are 5–8× worse: bath T₂ 4–19 µs, and their larger cage spacing breaks
+  the geometry.
+- CCE convergence: 25 vs 30 Å bath radius changes T₂ by < 1 %.
+
+## What would change the verdict
+
+1. **A partner spin with a long T₁ that sits ~1 nm from the molecule and can be optically
+   polarised and read.**
+   - V_B⁻ needs ≥ 3× its room-temperature coherence; its T₁ is phonon-limited.
+   - A photoexcited triplet that decays to a spinless singlet after use avoids partner-flip
+     dephasing altogether. Pentacene is not evaluable yet: its g factor is missing from the
+     cited sources.
+2. **Single-molecule N@C₆₀ readout** in ≲ 0.1–1 µs. Never demonstrated at any temperature.
+3. **A detuning scheme for identical neighbouring molecules** beyond the 22 MHz hyperfine:
+   gradients of several mT/nm, or alternating species.
+4. **The N@C₆₀ electron T₁ in solid hosts at 250–300 K** (the Orbach floor). One ESR
+   measurement replaces the transferred CS₂ values.
+
+## Limits of this study
+
+- **The cell designs are fixed** (four), as are the abstraction "one qubit per cell" and the
+  design rules (selectivity and secular factor 10).
+- **The design-rule factor moves the gap, not the verdict.** For the best measured-detuning
+  designs, re-optimised over pitch and partner distance:
+
+  | factor | hBN V_B⁻ design | V_Si⁻ design |
+  |---|---|---|
+  | 5 | 0.95 | 0.88 |
+  | 10 | 0.57–0.66 | 0.61 |
+  | 20 | 0.32 | 0.38 |
+
+  A smaller factor tolerates larger residual couplings. The bound counts those as zero.
+- **Neighbour flips are counted as independent errors.** One flip dephasing several neighbours
+  is a correlated error, which the circuit model lacks, so this is optimistic.
+- **Crosstalk of always-on couplings** (refocusable in principle) is an unknown slot, not
+  computed.
+- **Transferred values carry the largest uncertainty.** They are listed per result: N@C₆₀ T₂
+  from CS₂; V_B⁻ and pentacene coherence from ensembles; NV values from bulk; the 10 K transfer
+  error.
+- **Photostability of N@C₆₀** under the partners' lasers is not modelled (Morton 2007 saw
+  signal loss in toluene under light).

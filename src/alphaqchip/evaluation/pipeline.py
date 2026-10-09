@@ -99,6 +99,7 @@ class Pipeline:
         feasibility_probability: float | None = None,
         constraint_sets: Mapping[str, Sequence[Constraint]] | None = None,
         common_random_numbers: str | None = None,
+        nominal: bool = False,
     ) -> CandidateEvaluation:
         """Run all stages and summarise.
 
@@ -109,11 +110,15 @@ class Pipeline:
         ``common_random_numbers`` (a physics hash) seeds the draws instead of the
         candidate's own hash, so a modified candidate is compared with its original
         on the same random numbers (e.g. a layout's effect, ``alphaqchip.layout.verify``).
+        ``nominal`` evaluates every input at its stated value instead of sampling its
+        uncertainty (deterministic; used by the strict evaluation, :mod:`alphaqchip.strict`).
         """
         start = time.perf_counter()
         physics_hash = candidate.physics_hash()
         stream = common_random_numbers or physics_hash
-        ctx = EvaluationContext(candidate, n_samples, rng_for(stream, seed), unknown_gsd)
+        ctx = EvaluationContext(
+            candidate, n_samples, rng_for(stream, seed), unknown_gsd, nominal=nominal
+        )
         results: list[EvaluationResult] = []
         stopped = False
         hard = [c for c in constraints if c.severity is ConstraintSeverity.HARD]
