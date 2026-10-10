@@ -77,8 +77,9 @@ MODEL_ASSUMPTIONS = (
     "electron, electrons by a partner spin coupled inside the cell",
     "point-dipole couplings between spins",
     NEIGHBOUR_FLIPS,
-    "rotated surface-code memory, Stim circuit noise (one depolarising channel after every "
-    "Clifford, flips before measurement and after reset, depolarising idle noise on data), "
+    "rotated surface-code memory in the X and Z bases (the lower threshold counts), Stim "
+    "circuit noise (one depolarising channel after every Clifford, flips before measurement "
+    "and after reset, idle noise on data with its Pauli split from T1, T2 and spin flips), "
     "PyMatching decoder; leakage counted as depolarising noise",
 )
 
@@ -95,8 +96,9 @@ def strict_physics(
         "electron_telegraph_dephasing": True,
         "neighbour_flip_dephasing": True,
     }
-    if circuit is not None:
-        update["circuit_qec"] = circuit
+    circuit = circuit or base.circuit_qec
+    # a qubit must keep X and Z information: the lower of the two memory thresholds counts
+    update["circuit_qec"] = circuit.model_copy(update={"bases": ("z", "x")})
     return base.model_copy(update=update)
 
 

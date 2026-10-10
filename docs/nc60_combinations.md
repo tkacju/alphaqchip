@@ -240,6 +240,32 @@ python scripts/nc60_partner_targets.py --near-surface   # the near-surface SiC d
 4H-SiC 1.14 ms, ZnO 1.7 ms, C₆₀ 2.1 ms. The nuclear bath does not limit these hosts at room
 temperature. hBN is outside the law's dilute range.
 
+## Verification and corrections (2026-10-10)
+
+The five best results of the third round were verified step by step
+(`scripts/verify_best_results.py`; report `outputs/2026-10-10_verification-best-results.md`
+in the project folder).
+- **Arithmetic: correct.** An independent re-implementation agrees with every pipeline value to
+  ≤ 1×10⁻¹³, and an independent Stim build reproduces the crossings.
+- **Model: three errors, all optimistic, now fixed:**
+  - the secular rule checked only the partner's qubit line, so V_Si⁻'s resonant
+    +1/2 ↔ −1/2 line went unnoticed;
+  - flips of neighbouring cells' partners were missing;
+  - idle noise was depolarising and simulated in a Z-basis memory only.
+
+| design | before | after |
+|---|---|---|
+| first-round best, V_B⁻ layer 1, measured detuning | 0.66 | 0.17 |
+| first-round gradient design, V_B⁻ | 1.27–1.40 | 0.43 |
+| V_Si⁻ designs (first round 0.61–0.63, third round 1.20–1.28) | – | invalid |
+| near-surface PL6, as measured | 0.31 | 0.25 |
+| near-surface PL6, echo T₂ 23 µs + 0.3 nm (what-ifs) | 0.92 | 0.57 |
+| divacancy at 1 nm (what-if), measured detuning | 1.30 | 0.86 |
+| divacancy at 1 nm (what-if), gradient | 2.21 | 1.43 (unknowns ≤ 0.24 %) |
+
+The grids, target maps and distance sweeps above were computed before the fixes. Their values
+are optimistic, by factors of 1.5–4 for V_B⁻ partners.
+
 ## Limits of this study
 
 - **The cell designs are fixed** (four), as are the abstraction "one qubit per cell" and the

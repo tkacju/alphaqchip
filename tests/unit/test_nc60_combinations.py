@@ -414,13 +414,14 @@ def test_an_in_plane_defect_axis_is_solved_exactly():
 
 
 def test_carbon_defect_partner_follows_its_measured_routes():
-    # in the second hBN layer it couples at ~106 MHz but sits only ~0.95 GHz from N@C60
+    # in the second hBN layer it couples at ~106 MHz but sits only ~0.84-0.95 GHz from N@C60
     with pytest.raises(CombinationError, match="secular"):
         build(hbn_carbon(partner_distance=1.0))
     combo = hbn_carbon()
     cand = build(combo)
     summary = coupling_summary(combo)
-    assert summary["detuning_pe_hz"] == pytest.approx(0.946e9, rel=0.01)
+    # the qubit line is 0.946 GHz away; its transition to the third level, 0.839 GHz
+    assert summary["detuning_pe_hz"] == pytest.approx(0.839e9, rel=0.01)
     assert summary["partner_delta_sz"] == pytest.approx(0.995, abs=0.003)
     init = cand.operation("init_p")
     assert init.error is None  # spin polarisation of one defect: not reported
@@ -468,3 +469,26 @@ def test_a_passivation_layer_moves_the_molecule_away_and_t2_star_stands_in():
     # the depth is fixed to the measured 2 nm
     with pytest.raises(CombinationError, match="outside"):
         build(hbn_carbon(partner="vv_sic_alkene", init="native", partner_distance=1.0))
+
+
+def test_every_partner_transition_must_stay_off_resonance():
+    """V_Si (S = 3/2): its +1/2 <-> -1/2 line sits at the free-electron Zeeman frequency,
+    3.4 MHz from N@C60 at 0.35 T: a flip-flop through it is resonant, so V_Si is no partner
+    within a few nm (it was accepted before only the qubit line was checked)."""
+    v_si = {
+        "design": "mol_proc",
+        "data": "electron",
+        "partner": "v_si",
+        "init": "native",
+        "readout": "direct",
+        "field_T": 0.35,
+        "temperature_K": 250.0,
+    }
+    with pytest.raises(CombinationError, match="secular"):
+        build(Combination(pitch_nm=4.0, partner_distance=3.0, **v_si))
+    summary = coupling_summary(Combination(pitch_nm=16.0, partner_distance=9.0, **v_si))
+    assert summary["detuning_pe_hz"] == pytest.approx(3.43e6, rel=0.01)
+    # S = 1 partners: the 0 <-> +1 line is as far away as the qubit line
+    lib = default_library()
+    (q,) = partner_qubits(lib.partners["nv"], 0.35)
+    assert q.other_hz and min(abs(f - q.frequency_hz) for f in q.other_hz) > 5e9

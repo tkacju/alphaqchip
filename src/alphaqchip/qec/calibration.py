@@ -80,9 +80,13 @@ class CircuitCalibration:
 
 
 def simulate(
-    noise: CircuitNoiseModel, scale: float, distance: int, settings: CalibrationSettings
+    noise: CircuitNoiseModel,
+    scale: float,
+    distance: int,
+    settings: CalibrationSettings,
+    basis: str = "z",
 ) -> SimulatedPoint:
-    circuit = build_memory_circuit(noise.scaled(scale), distance)
+    circuit = build_memory_circuit(noise.scaled(scale), distance, basis=basis)  # type: ignore[arg-type]
     errors, shots = sample_logical_errors(
         circuit,
         max_shots=settings.max_shots,
@@ -123,14 +127,16 @@ def calibrate(
     settings: CalibrationSettings | None = None,
     *,
     start_scale: float = 1.0,
+    basis: str = "z",
 ) -> CircuitCalibration:
-    """Calibrate the surface-code law for this noise mix (see the module docstring)."""
+    """Calibrate the surface-code law for this noise mix (see the module docstring), in a
+    Z-basis (default) or X-basis memory."""
     settings = settings or CalibrationSettings()
-    key = _cache_key(noise, p_eff, settings, start_scale)
+    key = (*_cache_key(noise, p_eff, settings, start_scale), basis, noise.idle_pauli)
     if key in _CACHE:
         _CACHE.move_to_end(key)
         return _CACHE[key]
-    result = _calibrate(noise, p_eff, settings, start_scale)
+    result = _calibrate(noise, p_eff, settings, start_scale, basis)
     _CACHE[key] = result
     if len(_CACHE) > _CACHE_SIZE:
         _CACHE.popitem(last=False)
@@ -152,6 +158,7 @@ def _calibrate(
     p_eff: float,
     settings: CalibrationSettings,
     start_scale: float,
+    basis: str = "z",
 ) -> CircuitCalibration:
     d_small, d_large = settings.distances
     notes: list[str] = []
@@ -159,7 +166,7 @@ def _calibrate(
 
     def run(scale: float, distance: int) -> SimulatedPoint:
         if (scale, distance) not in points:
-            points[(scale, distance)] = simulate(noise, scale, distance, settings)
+            points[(scale, distance)] = simulate(noise, scale, distance, settings, basis)
         return points[(scale, distance)]
 
     # 1. bracket the crossing of p_L(d_small) and p_L(d_large)
@@ -232,7 +239,10 @@ def _calibrate(
 
 
 def median_noise_model(
-    rates: dict[str, np.ndarray], t_round_s: float, provenance: object = None
+    rates: dict[str, np.ndarray],
+    t_round_s: float,
+    provenance: object = None,
+    idle_pauli: tuple[float, float, float] | None = None,
 ) -> CircuitNoiseModel:
     """Median per-operation error rates (Monte Carlo arrays) as one circuit noise model."""
 
@@ -250,4 +260,5 @@ def median_noise_model(
         p_leak=med("p_leak"),
         erasure_fraction_2q=med("erasure_fraction_2q"),
         t_round_s=t_round_s,
+        idle_pauli=idle_pauli,
     )
