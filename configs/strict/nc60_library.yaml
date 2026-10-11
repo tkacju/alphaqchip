@@ -39,6 +39,34 @@ molecule:
       basis: ensemble
       reference: "Toth et al., Phys. Rev. B 77, 214409 (2008), arXiv:0801.4783"
       notes: "crystalline N@C60: the ESR signal decays sharply above ~550 K (nitrogen escapes)"
+    static_zfs:
+      value: 0.0
+      unit: MHz
+      exact: true
+      source: experiment
+      basis: ensemble
+      reference: "Morton et al., J. Chem. Phys. 124, 014508 (2006), arXiv:cond-mat/0510610; Toth et al., Phys. Rev. B 77, 214409 (2008), arXiv:0801.4783"
+      notes: "the three Delta mS = 1 transitions of the S = 3/2 electron are degenerate (split only by the second-order hyperfine shift A^2/2nu, ~25 kHz for 15N at 0.35 T; Morton 2006); crystalline N@C60: zero-field splitting small, resolved only in spin echo (Toth 2008). Static values measured in other environments (N@C60O ~6.7 MHz, buckycatcher complex 14.8 MHz) belong to other molecules or hosts"
+      conditions: {transferred_from: "N@C60 in CS2 solution (160-300 K) and crystalline N@C60:C60"}
+    relaxation:
+      inner_T2_over_T1:
+        value: 0.6667
+        gsd: 1.1
+        uncertainty_source: "read as 'approximately 2/3' from the text and Figs. 2-3"
+        source: experiment
+        basis: ensemble
+        reference: "Morton et al., J. Chem. Phys. 124, 014508 (2006), arXiv:cond-mat/0510610"
+        notes: "T2 of the central (+1/2 <-> -1/2) coherence ~ (2/3) T1 over 160-300 K (Orbach regime)"
+        conditions: {transferred_from: "N@C60 in CS2 solution"}
+      outer_over_inner_T2:
+        value: 0.6667
+        gsd: 1.1
+        uncertainty_source: "read as 'about 2/3' from the text and Fig. 3"
+        source: experiment
+        basis: ensemble
+        reference: "Morton et al., J. Chem. Phys. 124, 014508 (2006), arXiv:cond-mat/0510610"
+        notes: "T2 of the outer (+-3/2 <-> +-1/2) coherences ~ (2/3) of the central one, MI = -1 line"
+        conditions: {transferred_from: "N@C60 in CS2 solution"}
   hyperfine:
     value: 22
     unit: MHz

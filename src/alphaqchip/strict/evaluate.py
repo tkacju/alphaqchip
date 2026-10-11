@@ -28,7 +28,7 @@ from __future__ import annotations
 import math
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from alphaqchip.core.models import Candidate
 from alphaqchip.dossier import assess, score, toy_origins
@@ -57,6 +57,9 @@ from alphaqchip.strict.inputs import (
     prepare,
     substitute,
 )
+
+if TYPE_CHECKING:
+    from alphaqchip.strict.device_screens import DeviceScreenReport
 
 THRESHOLD_KEY = "qec.circuit.threshold_scale"
 STRICT_STAGES = (
@@ -157,6 +160,8 @@ class StrictResult:
     leaves: dict[str, str] = field(default_factory=dict)  # input path -> status
     flags: tuple[str, ...] = ()
     points: tuple[Point, ...] = ()
+    #: device-level screens (:mod:`alphaqchip.strict.device_screens`), when they were run
+    device: DeviceScreenReport | None = None
 
     @property
     def evaluable(self) -> bool:
@@ -189,6 +194,30 @@ class StrictResult:
             return "reaches threshold; the unknown errors do not limit it"
         return f"reaches threshold if every unknown error is <= {self.requirement:.2g}"
 
+    @property
+    def candidate_status(self) -> str:
+        """Threshold candidate only if the bound reaches threshold and the device screens pass:
+        'candidate', 'conditional' (screens pass only if unmeasured quantities reach their
+        requirements), 'fails device screens', 'below threshold', 'not evaluable' or
+        'not screened'."""
+        if not self.evaluable:
+            return "not evaluable"
+        assert self.bound is not None
+        if self.bound < 1.0:
+            return "below threshold"
+        if self.device is None:
+            return "not screened"
+        if not self.device.passed:
+            return "fails device screens"
+        return "conditional" if self.device.requirements else "candidate"
+
+    @property
+    def full_verdict(self) -> str:
+        """The strict verdict and, when screened, the device verdict."""
+        if self.device is None:
+            return self.verdict
+        return f"{self.verdict}; {self.device.verdict}"
+
     def to_dict(self) -> dict[str, Any]:
         def num(x: float | None) -> float | str | None:
             if x is None:
@@ -200,6 +229,8 @@ class StrictResult:
             "candidate_id": self.candidate_id,
             "control": self.control,
             "verdict": self.verdict,
+            "candidate_status": self.candidate_status,
+            "device": None if self.device is None else self.device.to_dict(),
             "bound": num(self.bound),
             "requirement": num(self.requirement),
             "requirement_scale": num(self.requirement_scale),
@@ -406,14 +437,22 @@ def solve_requirement(
     return best[0], best[1], points
 
 
+DeviceHook = Callable[[Candidate, CandidateEvaluation, StrictResult], "DeviceScreenReport"]
+
+
 def evaluate_strict(
     candidate: Candidate,
     settings: StrictSettings | None = None,
     *,
     requirement: bool = True,
     pipeline: Pipeline | None = None,
+    device: DeviceHook | None = None,
 ) -> StrictResult:
-    """Bound, requirement and data coverage of one design (see the module docstring)."""
+    """Bound, requirement and data coverage of one design (see the module docstring).
+
+    ``device``: device-level screens run on the bound evaluation and the strict result
+    (:func:`alphaqchip.strict.device_screens.nc60_hook`); their report goes to
+    :attr:`StrictResult.device`."""
     settings = settings or StrictSettings()
     prepared = prepare(
         candidate,
@@ -449,20 +488,21 @@ def evaluate_strict(
             "points": (bound_point,),
         }
     )
-    if violations or bound_point.threshold_scale is None:
-        return result
-    bound = bound_point.threshold_scale
-    if not requirement or bound < 1.0 or not result.error_slots:
-        return result
-    eps, scale, points = solve_requirement(run, bound, settings)
-    return StrictResult(
-        **{
-            **result.__dict__,
-            "requirement": eps,
-            "requirement_scale": scale,
-            "points": (bound_point, *points),
-        }
-    )
+    if not (violations or bound_point.threshold_scale is None):
+        bound = bound_point.threshold_scale
+        if requirement and bound >= 1.0 and result.error_slots:
+            eps, scale, points = solve_requirement(run, bound, settings)
+            result = StrictResult(
+                **{
+                    **result.__dict__,
+                    "requirement": eps,
+                    "requirement_scale": scale,
+                    "points": (bound_point, *points),
+                }
+            )
+    if device is not None and not violations:
+        result = StrictResult(**{**result.__dict__, "device": device(cand, evaluation, result)})
+    return result
 
 
 def single_requirements(
