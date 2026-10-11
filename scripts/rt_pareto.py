@@ -96,10 +96,64 @@ def non_dominated(points: list[dict[str, Any]], keys: list[str]) -> list[int]:
     return idx
 
 
+def pareto_front(pts: list[dict[str, Any]], keys: list[str]) -> list[dict[str, Any]]:
+    """Non-dominated designs among the feasible ones. Hard constraint: the memory is not
+    saturated (some information survives the rounds measured); a saturated design cannot pass
+    C2 at any baseline, however favourable its break-even ratio looks."""
+    feas = [p for p in pts if not p["saturated"]]
+    return [feas[i] for i in non_dominated(feas, keys)]
+
+
+def markdown(out: dict[str, Any]) -> str:
+    lines = [
+        "# Pareto front: NV architecture A (five-qubit code)",
+        "",
+        "Hard constraints: round time < 1 s, memory not saturated. Objectives (all minimised): "
+        "eps_round (95 % upper), eps_round / B2 (weakest), round time, undemonstrated "
+        "assumptions, |T - 300 K|.",
+        "",
+        "| A (kHz) | readout | init | T (K) | eps_round (upper) | eps/B2 | t_round (ms) | "
+        "assumptions |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for p in sorted(out["pareto_front"], key=lambda p: p["eps_round_upper"]):
+        lines.append(
+            f"| {p['A_kHz']:g} | {p['readout']} | {p['init']} | {p['T_K']:.0f} | "
+            f"{p['eps_round_upper']:.4f} | {p['break_even_ratio']:.2f} | "
+            f"{p['round_time_s'] * 1e3:.1f} | {p['assumptions']} |"
+        )
+    rb = out["c2_robustness_best_bound"]
+    pts = out["points"]
+    lines += [
+        "",
+        f"Grid points: {len(pts)}; saturated (infeasible): {sum(p['saturated'] for p in pts)}.",
+        f"P(pass C2) of the best bound design (A = {rb['design']['A_kHz']:g} kHz, 295 K) under "
+        f"resampled T1 and gamma/Omega: {rb['p_pass_C2']:.2f} ({rb['samples']} samples).",
+        f"Designs with eps_round (upper) below the weakest B2 (F = 0.82): "
+        f"{sum(p['break_even_ratio'] < 1 for p in pts)} of {len(pts)}; below the central B2 "
+        f"(F = 0.87): {out['n_below_central_B2']}.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def finish(out: dict[str, Any]) -> None:
+    out["pareto_front"] = pareto_front(out["points"], out["objectives"])
+    out["n_below_central_B2"] = sum(
+        p["eps_round_upper"] < baseline_illuminated(p["round_time_s"], 0.87) for p in out["points"]
+    )
+    (OUT / "pareto.json").write_text(json.dumps(out, indent=1, default=float))
+    (OUT / "pareto.md").write_text(markdown(out))
+    print(markdown(out))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--from-json", action="store_true", help="rebuild the front and table only")
     args = ap.parse_args()
+    if args.from_json:
+        finish(json.loads((OUT / "pareto.json").read_text()))
+        return
     train, test = (60_000, 30_000) if args.quick else (300_000, 100_000)
     _, pm, pp = init_populations(50e6)
     pts: list[dict[str, Any]] = []
@@ -150,7 +204,6 @@ def main() -> None:
             flush=True,
         )
     keys = ["eps_round_upper", "break_even_ratio", "round_time_s", "assumptions", "temp_distance_K"]
-    front = [pts[i] for i in non_dominated(pts, keys)]
     # robustness of the best bound design for C2
     best = min(
         (
@@ -183,7 +236,6 @@ def main() -> None:
         "seed": SEED,
         "shots": {"train": train, "test": test},
         "points": pts,
-        "pareto_front": front,
         "objectives": keys,
         "c2_robustness_best_bound": {
             "design": best,
@@ -192,28 +244,7 @@ def main() -> None:
         },
         "p_pass_C4_any_design": float(np.mean([p["break_even_ratio"] < 1 for p in pts])),
     }
-    (OUT / "pareto.json").write_text(json.dumps(out, indent=1, default=float))
-    lines = [
-        "# Pareto front: NV architecture A (five-qubit code)",
-        "",
-        "| A (kHz) | readout | init | T (K) | eps_round (upper) | eps/B2 | t_round (ms) | "
-        "assumptions |",
-        "|---|---|---|---|---|---|---|---|",
-    ]
-    for p in sorted(front, key=lambda p: p["eps_round_upper"]):
-        lines.append(
-            f"| {p['A_kHz']:g} | {p['readout']} | {p['init']} | {p['T_K']:.0f} | "
-            f"{p['eps_round_upper']:.4f} | "
-            f"{p['break_even_ratio']:.1f} | {p['round_time_s'] * 1e3:.1f} | {p['assumptions']} |"
-        )
-    lines += [
-        "",
-        f"P(pass C2) of the best bound design under resampled T1, gamma/Omega: "
-        f"{out['c2_robustness_best_bound']['p_pass_C2']:.2f}",
-        f"Fraction of all grid designs reaching break-even (C4): {out['p_pass_C4_any_design']:.2f}",
-    ]
-    (OUT / "pareto.md").write_text("\n".join(lines) + "\n")
-    print("\n".join(lines))
+    finish(out)
 
 
 if __name__ == "__main__":

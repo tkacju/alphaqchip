@@ -51,6 +51,7 @@ def fig_coherence() -> None:
     x = 0
     ticks, labels = [], []
     for p in plats:
+        start = x
         for q, v, ok, rid in [(q, v, ok, rid) for pp, q, v, ok, rid in rows if pp == p]:
             ax.bar(
                 x,
@@ -70,10 +71,11 @@ def fig_coherence() -> None:
                 va="bottom",
             )
             x += 1
-        ticks.append(x - 0.5)
+        ticks.append(0.5 * (start + x - 1))
         labels.append(p)
         x += 1
     ax.set_yscale("log")
+    ax.set_ylim(top=100)
     ax.set_ylabel("time (s), 250-300 K records")
     ax.set_xticks(ticks, labels, rotation=0, fontsize=8)
     for q, c in colors.items():
@@ -138,6 +140,8 @@ def fig_leakage(val: dict, nv: dict) -> None:
     axs[1].set_xscale("log")
     axs[1].set_yscale("log")
     axs[1].set_xlabel("data coupling A (kHz)")
+    axs[1].set_xticks([2, 5, 10, 20, 50], ["2", "5", "10", "20", "50"])
+    axs[1].minorticks_off()
     axs[1].set_ylabel("data Z per stabilizer (dark period)")
     axs[1].legend(fontsize=7)
     axs[1].set_title("Leakage-driven data errors")
@@ -181,6 +185,7 @@ def fig_readout() -> None:
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlabel("data coupling A_par (kHz)")
+    ax.set_xticks([1, 3, 10, 30, 100], ["1", "3", "10", "30", "100"])
     ax.set_ylabel("data Z per syndrome readout")
     ax.set_title(
         "Readout back-action (exact optical-cycle model)\n"
@@ -223,7 +228,8 @@ def fig_logical(nv: dict) -> None:
                 e.append(r["eps_round"])
                 b2.append(r["baselines"]["B2_best_weakest"])
                 b1.append(r["baselines"]["B1_dark"])
-        ax.plot(a, e, "o-", label=f"{code} (bound)")
+        tag = " (bound)" if code == "five_qubit" else " (bound; diagnostic, Z errors only)"
+        ax.plot(a, e, "o-", label=code + tag)
     ax.plot(a, b2, "k--", label="best physical memory (B2, weakest)")
     ax.plot(a, b1, "k:", label="13C in the dark (B1)")
     ax.axhline(0.05, color="r", lw=0.8, label="gate C2 limit 0.05")
@@ -231,6 +237,8 @@ def fig_logical(nv: dict) -> None:
     ax.set_yscale("log")
     ax.set_xlabel("data coupling A (kHz)")
     ax.set_ylabel("logical error per round")
+    ax.set_xticks([2, 5, 10, 20, 50], ["2", "5", "10", "20", "50"])
+    ax.minorticks_off()
     ax.legend(fontsize=7)
     ax.set_title("NV star register, bound set")
     ax = axs[0, 1]
