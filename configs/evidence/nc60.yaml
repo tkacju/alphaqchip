@@ -1,0 +1,145 @@
+# Evidence: N@C60 and derivatives near room temperature (alphaqchip.evidence).
+records:
+  - id: nc60.T1.crystal.300K
+    platform: nc60
+    system: "N@C60 in crystalline C60"
+    quantity: T1
+    value: 120
+    unit: us
+    temperature_K: 300
+    host: "crystalline C60 (N@C60:C60)"
+    method: "ESR"
+    basis: ensemble
+    reference: "Toth et al., Phys. Rev. B 77, 214409 (2008)"
+    doi: "10.1103/PhysRevB.77.214409"
+    arxiv: "0801.4783"
+    provenance: measured
+    verified_from: library
+    validity: "single value, no error bar"
+  - id: nc60.T2_hahn.cs2.300K
+    platform: nc60
+    system: "pristine N@C60 in CS2 solution"
+    quantity: T2_hahn
+    value: 80
+    unit: us
+    temperature_K: 300
+    host: "CS2 solution"
+    method: "Hahn echo"
+    basis: ensemble
+    reference: "Morton et al., J. Chem. Phys. 124, 014508 (2006)"
+    doi: "10.1063/1.2147262"
+    arxiv: "cond-mat/0510610"
+    provenance: measured
+    verified_from: library
+    validity: "solution; T2 ~ (2/3) T1 over 160-300 K; solid-state values are concentration-limited"
+  - id: nc60.degenerate_lines
+    platform: nc60
+    system: "N@C60 (S = 3/2), CS2 solution and crystalline C60"
+    quantity: zfs_D
+    value: 0.0
+    unit: MHz
+    temperature_K: 300
+    method: "ESR / ESEEM: the three Delta mS = 1 lines are degenerate (second-order hyperfine only)"
+    basis: ensemble
+    reference: "Morton et al., J. Chem. Phys. 124, 014508 (2006); Toth et al., Phys. Rev. B 77, 214409 (2008)"
+    doi: "10.1063/1.2147262"
+    provenance: measured
+    verified_from: full_text
+    validity: "pristine N@C60 in rotating or cubic environments; the crystal splitting is 'small, seen only in spin echo'"
+  - id: nc60.coherence_ratios
+    platform: nc60
+    system: "N@C60 in CS2"
+    quantity: T2_inner_over_T1
+    value: 0.667
+    unit: ""
+    temperature_K: 300
+    method: "inversion recovery and ESEEM-resolved inner/outer coherences"
+    basis: ensemble
+    reference: "Morton et al., J. Chem. Phys. 124, 014508 (2006)"
+    doi: "10.1063/1.2147262"
+    arxiv: "cond-mat/0510610"
+    provenance: measured
+    verified_from: full_text
+    validity: "Orbach regime 160-300 K; T2,outer ~ (2/3) T2,inner"
+  - id: nc60.15N.hyperfine
+    platform: nc60
+    system: "15N@C60"
+    quantity: hyperfine_A_iso
+    value: 22
+    unit: MHz
+    uncertainty: 0.5
+    isotope: "15N"
+    method: "ESR"
+    basis: ensemble
+    reference: "Brown et al., Phys. Rev. Lett. 106, 110504 (2011)"
+    doi: "10.1103/PhysRevLett.106.110504"
+    arxiv: "1011.5157"
+    provenance: measured
+    verified_from: library
+    validity: "isotropic"
+  - id: nc60.cocrystal.addressable
+    platform: nc60_derivative
+    system: "14N@C60 in the cocrystal PdF20TPP.C60/N@C60.8Benzene (ENF-PdTPP)"
+    quantity: T2_hahn
+    value: 5.47
+    unit: us
+    temperature_K: 250
+    host: "cocrystal with a Pd porphyrin"
+    method: "pulsed EPR (sequence not verified from the full text)"
+    basis: ensemble
+    reference: "Xiong et al., J. Phys. Chem. Lett. 16, 7710 (2025)"
+    doi: "10.1021/acs.jpclett.5c01611"
+    provenance: measured
+    verified_from: abstract
+    validity: "'distinct transition addressability in the frequency domain' (a static splitting, value not in the abstract); three-level superposition and a C-phase gate ('23.5 MHz') at 250 K"
+  - id: nc60.c9h8o.T2.rt
+    platform: nc60_derivative
+    system: "N@C60-C9H8O (S = 3/2), made by single-step gas-phase ion implantation"
+    quantity: T2
+    value: 38
+    unit: us
+    temperature_K: 295
+    method: "not verified (full text behind a bot check; the abstract says '~38 us' room-temperature coherence)"
+    basis: ensemble
+    reference: "Chen et al., ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits"
+    doi: "10.26434/chemrxiv.15006604/v1"
+    provenance: measured
+    verified_from: abstract
+    validity: "preprint, not peer reviewed; T2 type (Hahn / DD), sample form, field, ZFS and T1 unknown until the PDF is read"
+  - id: nc60.c9h8o.qudit_control
+    platform: nc60_derivative
+    system: "N@C60-C9H8O"
+    quantity: coherent_control
+    temperature_K: 295
+    method: "full coherent control over the four-level electron spin manifold; spin-cat states for AC sensing (4e-8 T/Hz^1/2)"
+    basis: ensemble
+    reference: "Chen et al., ChemRxiv (2026)"
+    doi: "10.26434/chemrxiv.15006604/v1"
+    provenance: measured
+    verified_from: abstract
+    validity: "implies resolved Delta mS = 1 lines (a static splitting) in this derivative; its value is not available"
+  - id: nc60.buckycatcher.zfs
+    platform: nc60_derivative
+    system: "N@C60 in the buckycatcher complex C60H28"
+    quantity: zfs_D
+    value: 14.8
+    unit: MHz
+    method: "continuous-wave EPR"
+    basis: ensemble
+    reference: "Yang et al., Phys. Lett. A 376, 1748 (2012)"
+    doi: "10.1016/j.physleta.2012.04.014"
+    provenance: measured
+    verified_from: abstract
+    validity: "'about 14.8 MHz'; temperature and coherence at room temperature not verified"
+  - id: nc60.single_molecule_readout
+    platform: nc60
+    system: "single N@C60 molecule"
+    quantity: readout_fidelity
+    unit: ""
+    temperature_K: 295
+    method: "none demonstrated at room temperature"
+    basis: single
+    reference: "no source (absence of evidence recorded deliberately); NV-based detection of single N@C60 reported at 4.7 K (Pinto et al. 2020)"
+    provenance: unknown
+    verified_from: secondary
+    validity: "no single-molecule spin readout of N@C60 at room temperature"
