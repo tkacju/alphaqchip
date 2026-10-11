@@ -178,10 +178,16 @@ def sample_memory(
     tailored: bool = False,
     idle_on_measure: bool = False,
     batch: int = 1024,
+    leakage_reduction: bool = True,
 ) -> dict[str, Any]:
     """Logical errors of a memory with independent (``mode='independent'``) or correlated
     (``'correlated'``) flips; ``'check'`` runs the independent channel through the chunked
-    simulation (it must agree with ``'independent'``)."""
+    simulation (it must agree with ``'independent'``).
+
+    ``leakage_reduction``: True (default, as the strict screens) returns a leaked molecule in a
+    random state after the round it leaked in (an ideal reduction step each round); False
+    leaves it leaked for the rest of the memory, where it scrambles its qubit every round
+    (fully depolarising): no leakage reduction at all."""
     import pymatching
     import stim
 
@@ -271,13 +277,18 @@ def sample_memory(
     t_index = np.array(targets)
     t_pos = {q: k for k, q in enumerate(targets)}
     z_rate = []
+    leaked_fraction = []
     while done < shots:
         nb = min(batch, shots - done)
         sim = stim.FlipSimulator(batch_size=nb, num_qubits=n_q, seed=int(rng.integers(2**31)))
+        leaked = np.zeros((nb, n_t), dtype=bool)
         for k, chunk in enumerate(chunks):
             if k > 0 and mode == "correlated":
                 xc = np.zeros((nb, n_t), dtype=np.int64)
                 zc = np.zeros((nb, n_t), dtype=np.int64)
+                if not leakage_reduction and leaked.any():  # leaked: scrambled every round
+                    xc += (leaked & (rng.random((nb, n_t)) < 0.5)).astype(np.int64)
+                    zc += (leaked & (rng.random((nb, n_t)) < 0.5)).astype(np.int64)
                 for q, kick, kind in mol_cats:
                     s_idx, b_idx = np.nonzero(rng.random((n_sites, nb)) < q)
                     if not s_idx.size:
@@ -290,9 +301,11 @@ def sample_memory(
                         if kind == "flip":  # X or Y on the flipped molecule
                             xc[bb, col] += 1
                             zc[bb, col] += rng.random() < 0.5
-                        else:  # leaked, returned in a random state: I, X, Y, Z with 1/4 each
+                        elif leakage_reduction:  # leaked, returned in a random state
                             xc[bb, col] += rng.random() < 0.5
                             zc[bb, col] += rng.random() < 0.5
+                        else:  # leaked for good
+                            leaked[bb, col] = True
                 for q, kick in par_cats:
                     s_idx, b_idx = np.nonzero(rng.random((n_sites, nb)) < q)
                     if s_idx.size:
@@ -314,12 +327,15 @@ def sample_memory(
         det = sim.get_detector_flips().T
         obs = sim.get_observable_flips().T
         errors += int(np.sum(np.any(matching.decode_batch(det) != obs, axis=1)))
+        leaked_fraction.append(float(np.mean(leaked[:, : len(data)])))
         done += nb
     return {
         **out,
         "errors": errors,
         "p_round": per_round(errors / shots, d),
         "z_from_events": float(np.mean(z_rate)) if z_rate else None,
+        "leaked_data_fraction_at_end": float(np.mean(leaked_fraction)) if leaked_fraction else 0.0,
+        "leakage_reduction": leakage_reduction,
     }
 
 

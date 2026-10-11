@@ -697,3 +697,30 @@ records:
     provenance: measured
     verified_from: full_text
     validity: "limited by the 14N relaxation time (tens of ms) at 0.528 T"
+  # ------------------------------------------------ architecture C (photonic links)
+  - id: nv.remote_entanglement.lowT
+    platform: nv_diamond
+    system: "two NV- centres in separate diamonds, 3 m apart, heralded by two-photon interference of ZPL photons"
+    quantity: entanglement_fidelity
+    value: 0.73
+    uncertainty: 0.04
+    host: "diamond with microfabricated solid-immersion lenses and Stark-tuning electrodes"
+    method: "Barrett-Kok two-round protocol on the spin-selective Ey transition; lower bound 0.69 +- 0.05 (psi-)"
+    basis: single
+    reference: "Bernien et al., Nature 497, 86 (2013)"
+    doi: "10.1038/nature12016"
+    arxiv: "1212.6136"
+    provenance: measured
+    verified_from: full_text
+    validity: "'two independent low-temperature confocal microscope setups': cryogenic only; success probability ~1e-7 per attempt, one event per 10 minutes; only ~3 % of the emission is in the ZPL; two-photon interference visibility 0.80 +- 0.05; the text names phonon-mediated excited-state mixing as a reason to go colder"
+  - id: nv.remote_entanglement.rt
+    platform: nv_diamond
+    system: "photonic spin-spin entanglement of NV- centres at room temperature"
+    quantity: entanglement_fidelity
+    temperature_K: 295
+    method: "none demonstrated: the protocols use spin-selective resonant optical transitions and indistinguishable ZPL photons, demonstrated only in low-temperature set-ups"
+    basis: single
+    reference: "no source (absence recorded deliberately); see nv.remote_entanglement.lowT"
+    provenance: unknown
+    verified_from: secondary
+    validity: "architecture C at 300 K has no demonstrated entangling link"
