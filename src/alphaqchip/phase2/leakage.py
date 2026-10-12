@@ -38,6 +38,8 @@ class LeakageParams:
     p_lru: float = 0.0  # per round, removal by an LRU (0: none, 1: ideal)
     stationary_start: bool = True
     reset_clears: bool = False  # resets return leaked qubits (optical NV/SiC reset: True)
+    p_leak_round: float = 0.0  # per qubit per round, leakage created outside the CZs (e.g. by
+    # a leakage-repair operation acting on a non-leaked qubit); Phase III
 
 
 def leaky_memory(n: NoiseParams, lk: LeakageParams, d: int, rounds: int, shots: int,
@@ -55,7 +57,7 @@ def leaky_memory(n: NoiseParams, lk: LeakageParams, d: int, rounds: int, shots: 
     leaked_fraction = []
     # stationary leaked fraction per qubit: in-rate ~ (2q gates per round) p_leak
     gates_per_round = 4.0
-    r_in = gates_per_round * lk.p_leak_2q
+    r_in = gates_per_round * lk.p_leak_2q + lk.p_leak_round
     r_out = lk.p_seep + lk.p_lru
     f_stat = r_in / (r_in + r_out) if (r_in + r_out) > 0 else 0.0
     while done < shots:
@@ -84,6 +86,8 @@ def leaky_memory(n: NoiseParams, lk: LeakageParams, d: int, rounds: int, shots: 
                         sim.broadcast_pauli_errors(pauli=p, mask=back & (rng.random((nq, b))
                                                                          < 0.5))
                     leaked &= ~back
+                if lk.p_leak_round > 0:
+                    leaked |= rng.random((nq, b)) < lk.p_leak_round
                 leaked_fraction.append(float(leaked.mean()))
                 sim.do(stim.CircuitInstruction(name, inst.targets_copy(), inst.gate_args_copy()))
                 continue
