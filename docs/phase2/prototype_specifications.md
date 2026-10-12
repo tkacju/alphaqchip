@@ -84,7 +84,8 @@ The round takes 2.76 ms (100x) or 24.4 ms (10x).
   1. back-action variance on the data reduced >= 10x (phase-flip) or ~100x ([[5,1,3]]);
   2. initialisation leakage into +1 <= 1e-3;
   3. spin-1 decoupling of +1 sojourns;
-  4. >= 10x collection.
+  4. about 10x collection. At 100x the round is shorter and the matched-time memory stronger,
+     so the same 0.1x back-action gives a margin of only 0.99.
 
   None is demonstrated at room temperature in this configuration.
 
