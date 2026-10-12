@@ -63,8 +63,10 @@ def _neighbour_pairs(coords: dict[int, list[float]], qubits: list[int]) -> list[
             if float(np.linalg.norm(pts[a] - pts[b])) <= dmin * 1.01]
 
 
-def _rebuild(circ: Any, n: NoiseParams, hadamard_frame: bool) -> Any:
-    """Insert the channels. ``hadamard_frame``: map lab-frame Z to X (repetition code)."""
+def _rebuild(circ: Any, n: NoiseParams, hadamard_frame: bool, marker: bool = False) -> Any:
+    """Insert the channels. ``hadamard_frame``: map lab-frame Z to X (repetition code).
+    ``marker``: keep a DEPOLARIZE1(0) on the data qubits at each round start (a no-op that
+    lets instruction-level simulators find the round boundaries)."""
     import stim
 
     coords = circ.get_final_qubit_coordinates()
@@ -80,6 +82,8 @@ def _rebuild(circ: Any, n: NoiseParams, hadamard_frame: bool) -> Any:
                 continue
             if inst.name == "DEPOLARIZE1" and inst.gate_args_copy()[0] < 1e-6:  # round marker
                 data = [t.value for t in inst.targets_copy()]
+                if marker:
+                    out.append("DEPOLARIZE1", data, 0.0)
                 px, pz = zx(n.data_x, n.data_z)
                 if px > 0:
                     out.append("X_ERROR", data, px)  # independent X and Z (Y = both, 2nd order)
@@ -113,7 +117,7 @@ def _rebuild(circ: Any, n: NoiseParams, hadamard_frame: bool) -> Any:
     return build(circ)
 
 
-def surface_memory(d: int, rounds: int, n: NoiseParams) -> Any:
+def surface_memory(d: int, rounds: int, n: NoiseParams, marker: bool = False) -> Any:
     import stim
 
     circ = stim.Circuit.generated("surface_code:rotated_memory_x", distance=d, rounds=rounds,
@@ -121,7 +125,7 @@ def surface_memory(d: int, rounds: int, n: NoiseParams) -> Any:
                                   before_round_data_depolarization=1e-9,
                                   before_measure_flip_probability=n.p_meas,
                                   after_reset_flip_probability=n.p_init)
-    return _rebuild(circ, n, hadamard_frame=False)
+    return _rebuild(circ, n, hadamard_frame=False, marker=marker)
 
 
 def repetition_memory(d: int, rounds: int, n: NoiseParams) -> Any:

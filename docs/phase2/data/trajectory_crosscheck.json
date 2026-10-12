@@ -1,0 +1,92 @@
+[
+ {
+  "case": "3.5 nm, sigma 0 (coherent gate errors only)",
+  "rounds": 1,
+  "trajectories": 0.0003333333333333333,
+  "trajectories_sd": 0.0003333333333333333,
+  "twirled_stim": 0.001255,
+  "leak_2q": 0.0013550800594104295,
+  "leak_1q": 8.055450724242519e-07
+ },
+ {
+  "case": "3.5 nm, sigma 0 (coherent gate errors only)",
+  "rounds": 3,
+  "trajectories": 0.016,
+  "trajectories_sd": 0.0023094010767585028,
+  "twirled_stim": 0.010245,
+  "leak_2q": 0.0013550800594104295,
+  "leak_1q": 8.055450724242519e-07
+ },
+ {
+  "case": "4.3 nm, sigma 0",
+  "rounds": 1,
+  "trajectories": 0.0003333333333333333,
+  "trajectories_sd": 0.0003333333333333333,
+  "twirled_stim": 0.000265,
+  "leak_2q": 0.0008487061965107845,
+  "leak_1q": 8.055450724242519e-07
+ },
+ {
+  "case": "4.3 nm, sigma 0",
+  "rounds": 3,
+  "trajectories": 0.0016666666666666668,
+  "trajectories_sd": 0.00074535599249993,
+  "twirled_stim": 0.0020075,
+  "leak_2q": 0.0008487061965107845,
+  "leak_1q": 8.055450724242519e-07
+ },
+ {
+  "case": "4.3 nm, sigma 150 kHz, no idle",
+  "rounds": 1,
+  "trajectories": 0.017333333333333333,
+  "trajectories_sd": 0.002403700850309326,
+  "twirled_stim": 0.006665,
+  "leak_2q": 0.0007840844059583533,
+  "leak_1q": 7.981828739445085e-07
+ },
+ {
+  "case": "4.3 nm, sigma 150 kHz, no idle",
+  "rounds": 3,
+  "trajectories": 0.07933333333333334,
+  "trajectories_sd": 0.005142416206847172,
+  "twirled_stim": 0.032825,
+  "leak_2q": 0.0007840844059583533,
+  "leak_1q": 7.981828739445085e-07
+ },
+ {
+  "case": "4.3 nm, sigma 150 kHz",
+  "rounds": 1,
+  "trajectories": 0.013333333333333334,
+  "trajectories_sd": 0.0021081851067789197,
+  "twirled_stim": 0.006715,
+  "leak_2q": 0.0007840844059583533,
+  "leak_1q": 7.981828739445085e-07
+ },
+ {
+  "case": "4.3 nm, sigma 150 kHz",
+  "rounds": 3,
+  "trajectories": 0.062,
+  "trajectories_sd": 0.0045460605656619515,
+  "twirled_stim": 0.0327775,
+  "leak_2q": 0.0007840844059583533,
+  "leak_1q": 7.981828739445085e-07
+ },
+ {
+  "case": "3.5 nm, sigma 60 kHz",
+  "rounds": 1,
+  "trajectories": 0.0026666666666666666,
+  "trajectories_sd": 0.0009428090415820634,
+  "twirled_stim": 0.002215,
+  "leak_2q": 0.001361411375664588,
+  "leak_1q": 8.043516632905146e-07
+ },
+ {
+  "case": "3.5 nm, sigma 60 kHz",
+  "rounds": 3,
+  "trajectories": 0.038,
+  "trajectories_sd": 0.003559026084010437,
+  "twirled_stim": 0.01513,
+  "leak_2q": 0.001361411375664588,
+  "leak_1q": 8.043516632905146e-07
+ }
+]
