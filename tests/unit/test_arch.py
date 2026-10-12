@@ -216,3 +216,16 @@ def test_qec_noise_insertion_reproduces_the_calibration() -> None:
     r = memory_point("surface", 3, n, max_shots=60_000, target_errors=300)
     assert r["per_round"] == pytest.approx(4.26e-3, rel=0.2)  # surface_code_calibration.json
     assert pytest.approx(0.011) == P_THRESHOLD
+
+
+def test_search_counts_every_unmeasured_item() -> None:
+    """Regression: the evidence gap omitted single-molecule NV readout for the non-resonant
+    and QND routes at <= 10 K, and the 15N synthesis for 15N classes."""
+    from alphaqchip.arch.search import Genome, hypotheses
+
+    g = Genome(family="B islands 2D", t_k=5.0, species="C9H8O_deuterated", r_nm=4.5,
+               classes="15N +-1/2", delta_hz=22.25e6, route="non-resonant NV DEER",
+               nv_t2=20e-6, storage=True, b0=0.15, b1=6e-3, tracking=1.0)
+    h = hypotheses(g)
+    assert any("single-shot NV-DEER readout" in x for x in h)
+    assert any("15N-labelled" in x for x in h)

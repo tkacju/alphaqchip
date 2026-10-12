@@ -157,15 +157,15 @@ def _enhancement(b0: float) -> float:
 # ----------------------------------------------------------------------- hard rules
 def hypotheses(g: Genome) -> list[str]:
     h = list(SPECIES_CONDITIONS[g.species])
+    # every route reads one molecule through an NV by DEER: not demonstrated (Pinto 2020 is
+    # detection at 4.7 K, not single-shot readout)
+    h.append("single-shot NV-DEER readout of one molecule (M4)")
     if g.route == "resonant NV":
-        h += ["single-shot NV-DEER readout of one molecule (M4)",
-              "low-strain shallow NV with resonant readout"]
-    elif g.route == "non-resonant NV DEER" and g.t_k > 10:
-        h.append(f"N@C60 photostable under NV illumination at {g.t_k:.0f} K")
+        h.append("low-strain shallow NV with resonant readout")
     elif g.route == "nuclear QND via NV":
-        h += ["molecular 14N T1 long enough for QND readout"]
-        if g.t_k > 10:
-            h.append(f"N@C60 photostable under NV illumination at {g.t_k:.0f} K")
+        h.append("molecular 14N T1 long enough for QND readout")
+    if g.route != "resonant NV" and g.t_k > 10:
+        h.append(f"N@C60 photostable under NV illumination at {g.t_k:.0f} K")
     if g.family != "A uniform array":
         h.append(f"shallow NV T2 >= {g.nv_t2 * 1e6:.3g} us next to molecules")
     if g.classes == "mixed isotopes":
@@ -173,6 +173,8 @@ def hypotheses(g: Genome) -> list[str]:
               "14N molecules prepared in m_I = 0"]
     elif g.classes == "14N m_I 0/+1":
         h.append("14N molecules prepared in a chosen m_I")
+    elif g.classes == "15N +-1/2":
+        h.append("15N-labelled derivative (A = 22.25 MHz, declared transfer)")
     elif g.classes == "gradient":
         h.append(f"nanomagnet gradient giving {g.delta_hz / 1e6:.0f} MHz between neighbours")
     if g.storage:

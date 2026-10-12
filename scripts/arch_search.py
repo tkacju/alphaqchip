@@ -41,14 +41,22 @@ def main() -> None:
              "Hard-rule rejections in the coarse stage:", ""]
     lines += [f"- {n} x {k}" for k, n in sorted(res["coarse_rejections"].items(),
                                                 key=lambda kv: -kv[1])[:12]]
-    lines += ["", "## Ceiling per temperature track (best median Lambda found, any design)", "",
-              "| T (K) | best median Lambda | P10 | P(>2) | family | species | route | storage | "
-              "limited by / hard rules |", "|---|---|---|---|---|---|---|---|---|"]
+    lines += ["", "## Best design found per temperature track", "",
+              "Two independent searches: a single-objective GA per temperature (maximise the "
+              "median Lambda) and the multi-objective front below. Neither proves a global "
+              "optimum; the larger of the two is the best found.", "",
+              "| T (K) | per-T search: median Lambda (P10) | best on the front: median (P10) | "
+              "family | species | route | storage | limited by / hard rules |",
+              "|---|---|---|---|---|---|---|---|"]
     for c in ceilings:
         b = c["best"]
-        g = b["genome"]
-        why = "; ".join(b["hard"]) if b["hard"] else b["limiting"]
-        lines.append(f"| {c['T_K']:.0f} | {b['median']:.3g} | {b['p10']:.3g} | {b['p_gt2']:.2f} | "
+        on_front = [r for r in rob if r["genome"]["t_k"] == c["T_K"]]
+        bf = max(on_front, key=lambda r: r["median"]) if on_front else None
+        top = bf if bf is not None and bf["median"] > b["median"] else b
+        g = top["genome"]
+        why = "; ".join(top["hard"]) if top["hard"] else top["limiting"]
+        front_txt = f"{bf['median']:.3g} ({bf['p10']:.3g})" if bf is not None else "none feasible"
+        lines.append(f"| {c['T_K']:.0f} | {b['median']:.3g} ({b['p10']:.3g}) | {front_txt} | "
                      f"{g['family']} | {g['species']} | {g['route']} | "
                      f"{'yes' if g['storage'] else 'no'} | {why} |")
     lines += ["", f"## Pareto front (feasible: median Lambda >= {s.LAMBDA_MIN:g}; "
