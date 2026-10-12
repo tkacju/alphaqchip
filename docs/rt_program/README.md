@@ -18,6 +18,7 @@ everything from the repository root with `PYTHONPATH=src` and the project venv.
 | — | Phase 0 audit (R1–R5 reproduced, optimistic approximations quantified) | `results/baseline_2026-10-11/phase0_audit.json` | `python scripts/rt_phase0_audit.py` |
 | — | Phase 3 ab initio (Fermi contact, basis convergence) | `results/rt_program/ab_initio.json`, `docs/rt_program/ab_initio.md` | `python scripts/rt_ab_initio.py` |
 | — | architectures A/B/C | `docs/rt_program/architectures.md` | — |
+| — | N@C₆₀–C₉H₈O full preprint (2026-10-12): evidence, spectra benchmark, orientation, screens, T2 requirement, qudit code | `docs/rt_program/c9h8o_update.md`, `results/rt_program/c9h8o_update.json` | `PYTHONPATH=src:scripts python scripts/rt_c9h8o_update.py` |
 | — | plots | `results/rt_program/figures/*.png` | `python scripts/rt_figures.py` |
 
 **Gate.** `configs/verification/gate_v1.yaml` was committed (2969254) before any platform was

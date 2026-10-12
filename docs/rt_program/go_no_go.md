@@ -50,7 +50,8 @@ experiment that tests it.
 | gate times and crosstalk | computed (exact DD propagators, point-dipole couplings) | realistic register; ideal in the bound |
 | PL6 readout, register, photophysics | unknown | bound only |
 | N@C₆₀ single-molecule readout | unknown | — |
-| derivative D', T1 and T2 (C₉H₈O, cocrystal) | abstract only, not usable | requirement D' ≥ 10.8–12.4 MHz from the screens |
+| N@C₆₀–C₉H₈O: D = 17.17 MHz, T1 174–273 µs, Hahn T2 7.63 µs, CPMG 38.2 µs | measured (full-text preprint, 2026-10-12; ensemble powder) | `c9h8o_update.md`: level structure fail → requirement (aligned only); strict bound 1.43 → 0.61 |
+| cocrystal and buckycatcher derivatives | abstract only, not usable | — |
 
 ## What would change the verdict
 
@@ -60,8 +61,9 @@ experiment that tests it.
   - a nuclear single-shot readout ≥ 99 % in ≤ 2 ms (M4).
 
   Even all three together leave the bound set short of break-even unless T1 ≥ ~180 ms.
-- **N@C₆₀ derivatives:**
-  - the ChemRxiv PDF and SI (D', T1 and T2 type for C₉H₈O);
+- **N@C₆₀ derivatives** (the C₉H₈O full text is now in; see `c9h8o_update.md`):
+  - a Hahn T2 ≥ ~15–20 µs in the device host (measured 7.63 µs);
+  - orientation control within ~30° of B₀ (13 % of a powder qualifies);
   - a single-molecule spin readout at 300 K;
   - a 2D frequency plan that passes the screen.
 - **PL6:** a room-temperature single-shot readout and a nuclear register with measured

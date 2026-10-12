@@ -84,11 +84,11 @@ def test_point_dipole_magnitude_and_sign() -> None:
 
 
 def test_evidence_refuses_abstract_only_values_as_parameters() -> None:
-    rec = DB.by_id("nc60.c9h8o.T2.rt")
+    rec = DB.by_id("nc60.buckycatcher.zfs")
     assert rec.verified_from == "abstract"
     assert not rec.usable_as_parameter
     with pytest.raises(ValueError, match="not usable"):
-        DB.parameter("nc60.c9h8o.T2.rt")
+        DB.parameter("nc60.buckycatcher.zfs")
     assert DB.parameter("nv.14N.A_par", "MHz") == pytest.approx(-2.14)
 
 
@@ -101,3 +101,30 @@ def test_evidence_records_are_complete() -> None:
             assert r.unit in ("s", "ms", "us", "ns")
             assert r.temperature_K is not None
     assert math.isclose(len({r.id for r in DB.records}), len(DB.records))
+
+
+def test_nc60_c9h8o_spectra_match_the_preprint() -> None:
+    """Chen et al. ChemRxiv 2026 (full text): with their fitted g, 14N A, D and E, the model gives
+    their room-temperature ENDOR lines (6.8, 9.0, 22.8, 24.9 MHz for mS = +1/2, -1/2, +3/2,
+    -3/2) and a satellite span of the perpendicular powder peaks close to the 22 G they report."""
+    d = DB.parameter("nc60.c9h8o.zfs_D", "MHz") * 1e6
+    e = DB.parameter("nc60.c9h8o.zfs_E", "MHz") * 1e6
+    a = DB.parameter("nc60.c9h8o.14N.hyperfine", "MHz") * 1e6
+    g = DB.parameter("nc60.c9h8o.g")
+    mol = nc60_register(nitrogen="14N", static_zfs_hz=d, hyperfine_hz=a, g_e=g, db=DB, zfs_e_hz=e)
+    endor = sorted(
+        {
+            round(f / 1e6, 1)
+            for f, _, _, _ in mol.transitions((0, 0, 0.3441), drive_spin=1, axis="y")
+            if 1e6 < f < 40e6
+        }
+    )
+    for target in (6.8, 9.0, 22.8, 24.9):
+        assert min(abs(x - target) for x in endor) <= 0.15
+    # field perpendicular to the ZFS axis, along x (drive along y). With E = 0.39 MHz the span
+    # is 22.7 G along x and 24.4 G along y; the paper's powder peaks are 22 G apart.
+    lines = mol.transitions((0.3427, 0.0, 0.0), drive_spin=0, axis="y", min_relative_intensity=0.05)
+    freqs = sorted(f for f, _, _, _ in lines if 9.4e9 < f < 9.8e9)
+    span_hz = freqs[-1] - freqs[0]
+    span_g = span_hz / (g * 13.996245e9) * 1e4
+    assert span_g == pytest.approx(22.0, abs=1.5)

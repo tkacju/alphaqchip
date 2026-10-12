@@ -143,6 +143,7 @@ def nc60_register(
     hyperfine_hz: float | None = None,
     g_e: float = 2.0021,
     db: EvidenceDB | None = None,
+    zfs_e_hz: float = 0.0,
 ) -> SpinSystem:
     """N@C₆₀ electron (S = 3/2) with an axial static splitting along z and the isotropic
     nitrogen hyperfine. Default: the measured degenerate lines (D' = 0) and the ¹⁵N hyperfine
@@ -156,7 +157,7 @@ def nc60_register(
             raise ValueError("only the 15N hyperfine is in the evidence database")
         hyperfine_hz = db.parameter("nc60.15N.hyperfine", "MHz") * 1e6
     spins = [
-        Spin("e", 1.5, "electron", g=np.eye(3) * g_e, zfs_D_hz=static_zfs_hz),
+        Spin("e", 1.5, "electron", g=np.eye(3) * g_e, zfs_D_hz=static_zfs_hz, zfs_E_hz=zfs_e_hz),
         Spin("N", SPIN_N[nitrogen], "nucleus", gamma_hz_per_t=GAMMA_N[nitrogen]),
     ]
     return SpinSystem(spins, [Interaction(0, 1, np.eye(3) * hyperfine_hz, "hyperfine")])

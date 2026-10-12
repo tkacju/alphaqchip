@@ -1,6 +1,6 @@
 # AlphaQChip evidence database: room-temperature program
 
-64 records, 52 usable as simulator parameters (measured/transferred/computed and verified from the full text or the 2026-10-09 library). Abstract-only and unknown records are kept to document what is missing; they never enter a simulation.
+73 records, 61 usable as simulator parameters (measured/transferred/computed and verified from the full text or the 2026-10-09 library). Abstract-only and unknown records are kept to document what is missing; they never enter a simulation.
 
 ## nc60 (6 records, 5 usable)
 
@@ -13,14 +13,23 @@
 | nc60.15N.hyperfine | hyperfine_A_iso | 22 MHz ± 0.5 |  |  | ensemble | ESR | measured | library | yes | Brown et al., Phys. Rev. Lett. 106, 110504 (2011), doi:10.1103/PhysRevLett.106.110504, arXiv:1011.5157 |
 | nc60.single_molecule_readout | readout_fidelity |  | 295.0 |  | single | none demonstrated at room temperature | unknown | secondary | no | no source (absence of evidence recorded deliberately); NV-based detection of single N@C60 reported at 4.7 K (Pinto et al. 2020) |
 
-## nc60_derivative (4 records, 0 usable)
+## nc60_derivative (13 records, 9 usable)
 
 | id | quantity | value | T (K) | B (T) | basis | method | provenance | verified | usable | reference |
 |---|---|---|---|---|---|---|---|---|---|---|
 | nc60.cocrystal.addressable | T2_hahn | 5.47 us | 250.0 |  | ensemble | pulsed EPR (sequence not verified from the full text) | measured | abstract | no | Xiong et al., J. Phys. Chem. Lett. 16, 7710 (2025), doi:10.1021/acs.jpclett.5c01611 |
-| nc60.c9h8o.T2.rt | T2 | 38 us | 295.0 |  | ensemble | not verified (full text behind a bot check; the abstract says '~38 us' room-temperature co | measured | abstract | no | Chen et al., ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits, doi:10.26434/chemrxiv.15006604/v1 |
-| nc60.c9h8o.qudit_control | coherent_control |  | 295.0 |  | ensemble | full coherent control over the four-level electron spin manifold; spin-cat states for AC s | measured | abstract | no | Chen et al., ChemRxiv (2026), doi:10.26434/chemrxiv.15006604/v1 |
 | nc60.buckycatcher.zfs | zfs_D | 14.8 MHz |  |  | ensemble | continuous-wave EPR | measured | abstract | no | Yang et al., Phys. Lett. A 376, 1748 (2012), doi:10.1016/j.physleta.2012.04.014 |
+| nc60.c9h8o.zfs_D | zfs_D | 17.17 MHz | 295.0 |  | ensemble | field-swept echo-detected EPR spectrum + EasySpin fit; sign D > 0 from room-temperature EN | measured | full_text | yes | Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits, doi:10.26434/chemrxiv.15006604/v1 |
+| nc60.c9h8o.zfs_E | zfs_E | 0.39 MHz | 295.0 |  | ensemble | spectral fit (as nc60.c9h8o.zfs_D) | measured | full_text | yes | Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits, doi:10.26434/chemrxiv.15006604/v1 |
+| nc60.c9h8o.14N.hyperfine | hyperfine_A_iso | 15.86 MHz | 295.0 |  | ensemble | EPR spectrum (three 14N lines) and ENDOR at 3441 and 3463 G: 6.8, 9.0, 22.8, 24.9 MHz for  | measured | full_text | yes | Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits, doi:10.26434/chemrxiv.15006604/v1 |
+| nc60.c9h8o.g | g | 2.00165 | 295.0 |  | ensemble | EPR | measured | full_text | yes | Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits, doi:10.26434/chemrxiv.15006604/v1 |
+| nc60.c9h8o.T1.rt | T1 | 174 us | 295.0 |  | ensemble | inversion recovery, biexponential fit, slow component; four single-quantum transitions | measured | full_text | yes | Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits, doi:10.26434/chemrxiv.15006604/v1 |
+| nc60.c9h8o.T2_hahn.rt | T2_hahn | 7.63 us | 295.0 |  | ensemble | Hahn echo decay, single exponential | measured | full_text | yes | Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits, doi:10.26434/chemrxiv.15006604/v1 |
+| nc60.c9h8o.T2_dd.rt | T2_dd | 38.2 us | 295.0 |  | ensemble | CPMG dynamical decoupling, T2 ~ n^0.62 with the number of refocusing pulses | measured | full_text | yes | Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits, doi:10.26434/chemrxiv.15006604/v1 |
+| nc60.c9h8o.T2_double_quantum.rt | T2_multiquantum | 3.68 us | 295.0 |  | ensemble | double-quantum coherence, envelope decay (2D FFT of phase interferograms) | measured | full_text | yes | Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits, doi:10.26434/chemrxiv.15006604/v1 |
+| nc60.c9h8o.T2_triple_quantum.rt | T2_multiquantum | 2.27 us | 295.0 |  | ensemble | spin cat state (/-3/2> + /+3/2>)/sqrt2 (Delta mS = 3), envelope decay of the phase interfe | measured | full_text | yes | Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits, doi:10.26434/chemrxiv.15006604/v1 |
+| nc60.c9h8o.qudit_control | coherent_control |  | 295.0 |  | ensemble | multi-frequency AWG pulses (Gaussian, 0-200 MHz IF on 9.5 GHz LO): four-level nutation, tr | measured | full_text | no | Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits, doi:10.26434/chemrxiv.15006604/v1 |
+| nc60.c9h8o.readout | readout_fidelity |  | 295.0 |  | ensemble | inductive pulsed EPR (X band, 9.6 GHz) on a spin ensemble; no single-molecule or single-sh | unknown | full_text | no | Chen et al., ChemRxiv (2026) (absence recorded deliberately), doi:10.26434/chemrxiv.15006604/v1 |
 
 ## nv_diamond (44 records, 40 usable)
 

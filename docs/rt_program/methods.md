@@ -34,6 +34,7 @@ unit tests in `tests/unit/test_rt_nv.py` and `test_registers.py`.
 | 10 | PL6 lines | D ± γB | `divacancy_register` | exact (test) |
 | 11 | point-dipole tensor | analytic | `point_dipole_tensor` | magnitude, sign, trace 0 (test) |
 | 12 | noiseless memories | — | Stim / FlipSimulator | 0 logical errors ([[5,1,3]], surface d = 3) |
+| 14 | N@C₆₀–C₉H₈O ENDOR lines and satellite span | Chen et al. 2026 preprint: 6.8, 9.0, 22.8, 24.9 MHz; 22 G | `nc60_register` with the paper's g, A, D, E | 6.8, 9.0, 22.7, 24.9 MHz; 22.7 G (24.4 G along the other in-plane axis) (test) |
 | 13 | first-resonance CROT time | weak-coupling limit π/(4A⊥) | exact propagators | 0.78–0.80/A⊥ at 0.05–0.16 T; up to 1.28/A⊥ at 0.62 T |
 
 **What the benchmarks mean for the results:**

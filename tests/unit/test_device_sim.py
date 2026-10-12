@@ -155,3 +155,15 @@ def test_ideal_full_space_operation() -> None:
     cl = ds.Cluster((ds.Site(0.5), ds.Site(0.5)))
     u = ds.run(cl, [ds.Ideal(ds.SWAP)])
     assert np.allclose(u, ds.SWAP)
+
+
+def test_relaxation_with_t2_far_below_t1_stays_physical() -> None:
+    """N@C60-C9H8O at room temperature: T2 = 7.63 us, T1 = 174 us (ratio 0.044). The rank-1
+    fraction is a fraction (<= 1); the missing coherence is pure S_z dephasing."""
+    from alphaqchip.spin.device_sim import NC60Relaxation
+
+    r = NC60Relaxation(t1=174e-6, f_rank1=1.0, inner_ratio=7.63 / 174.0)
+    assert r.max_rank1 == 1.0
+    assert r.gamma2 >= 0.0 and r.gamma_phi > 0.0 and r.gamma0 > 0.0
+    assert len(r.operators()) >= 5
+    assert NC60Relaxation(t1=1.0).max_rank1 == pytest.approx(0.2)

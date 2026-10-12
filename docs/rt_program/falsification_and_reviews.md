@@ -50,7 +50,8 @@ and 200k test shots per point).
 | 4 | room-temperature nuclear single-shot readout takes 20–120 ms for 83–96 % | measured (Dréau 2013) | M4: ≥ 99 % in ≤ 2 ms |
 | 5 | NV architecture A cannot reach break-even at 300 K even in the bound set; it needs T1 ≥ ~180 ms | computed | a measured repeated-stabilizer memory beating the best physical memory at 300 K |
 | 6 | the logical error grows with distance on one register | computed (bound: 0.24 → 0.50) | — (the architecture cannot host larger codes) |
-| 7 | PL6 and N@C₆₀ are insufficient evidence for C1/C2 | evidence base | a demonstrated room-temperature single-shot readout (or a single-molecule readout) |
+| 7 | PL6 and N@C₆₀ are insufficient evidence for C1/C2 | evidence base (the C₉H₈O full text confirms: ensemble inductive EPR, thermal initialisation) | a demonstrated room-temperature single-shot readout (or a single-molecule readout) |
+| 8 | N@C₆₀–C₉H₈O's measured Hahn T2 (7.63 µs) puts the best N@C₆₀ design below threshold (bound 0.61); ≥ ~15–20 µs is needed | computed from preprint data | a Hahn T2 ≥ 20 µs of the derivative in a solid host at room temperature |
 
 **A successful simulation is not proof of a functioning chip, and a failed simulation is not
 proof that no chip can work.** Claims 1–4 are the testable physics. Claim 5 follows from them
