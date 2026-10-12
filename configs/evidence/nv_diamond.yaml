@@ -771,3 +771,16 @@ records:
     provenance: measured
     verified_from: full_text
     validity: "cryogenic, low strain"
+  # ----------------- Phase II (2026-10-12): protected nuclear-pair storage (abstract-level only)
+  - id: nv.memory.protected_pair.reiserer
+    platform: nv_diamond
+    system: "single NV- network node with five addressable 13C; a qubit stored in a decoherence-protected subspace of two 13C"
+    quantity: protected_storage
+    method: "nuclear storage during repeated remote-entangling attempts, each followed by an electron-spin reset"
+    basis: single
+    reference: "Reiserer, Kalb, Blok, van Bemmelen, Taminiau, Hanson, Twitchen, Markham, Phys. Rev. X 6, 021040 (2016)"
+    doi: "10.1103/PhysRevX.6.021040"
+    arxiv: "1603.01602"
+    provenance: measured
+    verified_from: abstract
+    validity: "abstract-level: single-13C storage fidelity is limited by dephasing during the electron-spin reset after failed attempts; the two-spin protected subspace keeps coherence for over 1000 repetitions. Cryogenic network node (operating temperature not verified from the full text); room-temperature behaviour under repetitive readout untested. The mechanism Phase II identifies as the 300 K bottleneck (prototype_specifications.md, P-B)"

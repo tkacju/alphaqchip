@@ -353,3 +353,37 @@ records:
     provenance: measured
     verified_from: full_text
     validity: "one NV with surface molecules at 4.7 K; shallow-NV coherence varies widely between NVs and surface treatments"
+  # ----------------- Phase II (2026-10-12): photostability (abstract-level only)
+  - id: nc60.photostability.cw532
+    platform: nc60
+    system: "N@C60 ensembles under 532 nm illumination"
+    quantity: photostability
+    method: "ESR signal vs optical exposure: high-power CW 532 nm vs pulsed 532 nm"
+    basis: ensemble
+    reference: "Eckardt, Wieczorek, Harneit, Carbon 95, 601 (2015)"
+    doi: "10.1016/j.carbon.2015.08.073"
+    provenance: measured
+    verified_from: abstract
+    validity: "abstract-level: complete decay of the N@C60 spin signal within minutes under high-power CW 532 nm; significantly lower decay with pulsed 532 nm; whether wavelength, pulsing, intensity or temperature dominates is left open; mechanism proposed: radical formation (adiabatic photoreaction) or thermally assisted fast dephasing"
+  - id: nc60.photostability.pyrrolidine
+    platform: nc60_derivative
+    system: "N@C60 pyrrolidine derivatives"
+    quantity: photostability
+    method: "photolysis of exohedrally functionalised N@C60"
+    basis: ensemble
+    reference: "Liu, Khlobystov, Ardavan, Briggs, Porfyrakis, Chem. Phys. Lett. 508, 187 (2011)"
+    doi: "10.1016/j.cplett.2011.04.039"
+    provenance: measured
+    verified_from: abstract
+    validity: "abstract-level: a pyrrolidine adduct significantly lowers the photolytic stability of N@C60; a peripheral pyrenyl group has a negligible effect; mechanism proposed: C-C bond dissociation and inversion of the endohedral N. Relevant to C9H8O-type adducts (untested)"
+  - id: nc60.photostability.solvents
+    platform: nc60
+    system: "N@C60 in five solvents under 254 and 365 nm"
+    quantity: photostability
+    method: "CW ESR after UV exposure"
+    basis: ensemble
+    reference: "Farrington, Hingston, Briggs, Sambrook, Porfyrakis, ECS Trans. 35, 113 (2011)"
+    doi: "10.1149/1.3655517"
+    provenance: measured
+    verified_from: abstract
+    validity: "abstract-level: decomposition rate strongly solvent dependent; CS2 and cis/trans-decalin most suitable; not principally due to the C60 triplet - N interaction"
