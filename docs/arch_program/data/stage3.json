@@ -1,0 +1,1602 @@
+{
+ "scenarios": {
+  "baseline": {
+   "surface": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.0007122607655502393,
+     "p1": 0.00044770334928229664,
+     "data_z": 0.005202797635800732,
+     "data_x": 0.0003029411764705882,
+     "data_depol": 0.0002,
+     "p_meas": 0.005,
+     "p_init": 0.005,
+     "p_zz": 0.0001,
+     "label": "5 K island baseline"
+    },
+    "points": [
+     {
+      "code": "surface",
+      "d": 3,
+      "rounds": 3,
+      "errors": 727,
+      "shots": 15360,
+      "per_round": 0.016302687794593207,
+      "per_round_matched": 0.016302687794593207,
+      "per_round_ci": [
+       0.015149106833207138,
+       0.01754282864049861
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 5,
+      "rounds": 5,
+      "errors": 635,
+      "shots": 64512,
+      "per_round": 0.001984313612154953,
+      "per_round_matched": 0.001984313612154953,
+      "per_round_ci": [
+       0.0018354169587102565,
+       0.0021452650777976645
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 7,
+      "rounds": 7,
+      "errors": 660,
+      "shots": 130048,
+      "per_round": 0.0007281808029810377,
+      "per_round_matched": 0.0007281808029810377,
+      "per_round_ci": [
+       0.0006746089424388146,
+       0.0007860037077238591
+      ],
+      "unprotected_added": 0.0
+     }
+    ],
+    "Lambda": [
+     8.215781867710206,
+     2.725028734665264
+    ]
+   },
+   "repetition": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.0007122607655502393,
+     "p1": 0.00044770334928229664,
+     "data_z": 0.005202797635800732,
+     "data_x": 0.0003029411764705882,
+     "data_depol": 0.0002,
+     "p_meas": 0.005,
+     "p_init": 0.005,
+     "p_zz": 0.0001,
+     "label": "5 K island baseline"
+    },
+    "points": [
+     {
+      "code": "repetition",
+      "d": 3,
+      "rounds": 3,
+      "errors": 795,
+      "shots": 31744,
+      "per_round": 0.009400250095759368,
+      "per_round_matched": 0.008491426566347604,
+      "per_round_ci": [
+       0.00882748487990578,
+       0.01001409885295437
+      ],
+      "unprotected_added": 0.0009088235294117645
+     },
+     {
+      "code": "repetition",
+      "d": 5,
+      "rounds": 5,
+      "errors": 193,
+      "shots": 600000,
+      "per_round": 0.001579055777190553,
+      "per_round_matched": 6.4349894837612e-05,
+      "per_round_ci": [
+       0.001570594121926084,
+       0.001588798458947239
+      ],
+      "unprotected_added": 0.001514705882352941
+     },
+     {
+      "code": "repetition",
+      "d": 7,
+      "rounds": 7,
+      "errors": 24,
+      "shots": 600000,
+      "per_round": 0.0021263027169364443,
+      "per_round_matched": 5.714481642327129e-06,
+      "per_round_ci": [
+       0.0021244284784731823,
+       0.0021290916735033014
+      ],
+      "unprotected_added": 0.002120588235294117
+     },
+     {
+      "code": "repetition",
+      "d": 9,
+      "rounds": 9,
+      "errors": 2,
+      "shots": 600000,
+      "per_round": 0.0027268409597030665,
+      "per_round_matched": 3.7037146777274543e-07,
+      "per_round_ci": [
+       0.002726572155159165,
+       0.0027278211748371275
+      ],
+      "unprotected_added": 0.0027264705882352937
+     }
+    ],
+    "Lambda": [
+     5.953082995259508,
+     0.7426298074178453,
+     0.7797677783041602
+    ]
+   }
+  },
+  "T2n = 1 s": {
+   "surface": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.0007122607655502393,
+     "p1": 0.00044770334928229664,
+     "data_z": 0.004275797635800731,
+     "data_x": 0.0003029411764705882,
+     "data_depol": 0.0002,
+     "p_meas": 0.005,
+     "p_init": 0.005,
+     "p_zz": 0.0001,
+     "label": "nitrogen T2 1 s"
+    },
+    "points": [
+     {
+      "code": "surface",
+      "d": 3,
+      "rounds": 3,
+      "errors": 703,
+      "shots": 15360,
+      "per_round": 0.015746793253150593,
+      "per_round_matched": 0.015746793253150593,
+      "per_round_ci": [
+       0.0146147827192315,
+       0.016965237585519155
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 5,
+      "rounds": 5,
+      "errors": 543,
+      "shots": 64512,
+      "per_round": 0.001694859044282071,
+      "per_round_matched": 0.001694859044282071,
+      "per_round_ci": [
+       0.0015578247483615248,
+       0.0018439265349741163
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 7,
+      "rounds": 7,
+      "errors": 556,
+      "shots": 130048,
+      "per_round": 0.0006130136108448148,
+      "per_round_matched": 0.0006130136108448148,
+      "per_round_ci": [
+       0.0005640587932533858,
+       0.0006662145097292571
+      ],
+      "unprotected_added": 0.0
+     }
+    ],
+    "Lambda": [
+     9.290916142127212,
+     2.764798389951454
+    ]
+   },
+   "repetition": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.0007122607655502393,
+     "p1": 0.00044770334928229664,
+     "data_z": 0.004275797635800731,
+     "data_x": 0.0003029411764705882,
+     "data_depol": 0.0002,
+     "p_meas": 0.005,
+     "p_init": 0.005,
+     "p_zz": 0.0001,
+     "label": "nitrogen T2 1 s"
+    },
+    "points": [
+     {
+      "code": "repetition",
+      "d": 3,
+      "rounds": 3,
+      "errors": 721,
+      "shots": 31744,
+      "per_round": 0.008597431442799477,
+      "per_round_matched": 0.007688607913387713,
+      "per_round_ci": [
+       0.008054049275276722,
+       0.009181821265502845
+      ],
+      "unprotected_added": 0.0009088235294117645
+     },
+     {
+      "code": "repetition",
+      "d": 5,
+      "rounds": 5,
+      "errors": 169,
+      "shots": 600000,
+      "per_round": 0.0015710519137562503,
+      "per_round_matched": 5.6346031403309293e-05,
+      "per_round_ci": [
+       0.0015631723277444117,
+       0.001580212464675513
+      ],
+      "unprotected_added": 0.001514705882352941
+     },
+     {
+      "code": "repetition",
+      "d": 7,
+      "rounds": 7,
+      "errors": 11,
+      "shots": 600000,
+      "per_round": 0.002123207324070585,
+      "per_round_matched": 2.6190887764676596e-06,
+      "per_round_ci": [
+       0.002122050722130918,
+       0.002125278615797331
+      ],
+      "unprotected_added": 0.002120588235294117
+     },
+     {
+      "code": "repetition",
+      "d": 9,
+      "rounds": 9,
+      "errors": 2,
+      "shots": 600000,
+      "per_round": 0.0027268409597030665,
+      "per_round_matched": 3.7037146777274543e-07,
+      "per_round_ci": [
+       0.002726572155159165,
+       0.0027278211748371275
+      ],
+      "unprotected_added": 0.0027264705882352937
+     }
+    ],
+    "Lambda": [
+     5.47240442376201,
+     0.7399427724016374,
+     0.7786326212078709
+    ]
+   }
+  },
+  "3x frequency tracking": {
+   "surface": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.00021226076555023925,
+     "p1": 0.0003321477937267411,
+     "data_z": 0.005202797635800732,
+     "data_x": 0.0003029411764705882,
+     "data_depol": 0.0002,
+     "p_meas": 0.005,
+     "p_init": 0.005,
+     "p_zz": 0.0001,
+     "label": "3x tracking"
+    },
+    "points": [
+     {
+      "code": "surface",
+      "d": 3,
+      "rounds": 3,
+      "errors": 681,
+      "shots": 15360,
+      "per_round": 0.015238342034983976,
+      "per_round_matched": 0.015238342034983976,
+      "per_round_ci": [
+       0.014126343844933664,
+       0.016436659828015954
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 5,
+      "rounds": 5,
+      "errors": 543,
+      "shots": 64512,
+      "per_round": 0.001694859044282071,
+      "per_round_matched": 0.001694859044282071,
+      "per_round_ci": [
+       0.0015578247483615248,
+       0.0018439265349741163
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 7,
+      "rounds": 7,
+      "errors": 481,
+      "shots": 130048,
+      "per_round": 0.0005300591365185459,
+      "per_round_matched": 0.0005300591365185459,
+      "per_round_ci": [
+       0.0004846994774428959,
+       0.0005796613131490713
+      ],
+      "unprotected_added": 0.0
+     }
+    ],
+    "Lambda": [
+     8.990919974373927,
+     3.197490482692153
+    ]
+   },
+   "repetition": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.00021226076555023925,
+     "p1": 0.0003321477937267411,
+     "data_z": 0.005202797635800732,
+     "data_x": 0.0003029411764705882,
+     "data_depol": 0.0002,
+     "p_meas": 0.005,
+     "p_init": 0.005,
+     "p_zz": 0.0001,
+     "label": "3x tracking"
+    },
+    "points": [
+     {
+      "code": "repetition",
+      "d": 3,
+      "rounds": 3,
+      "errors": 755,
+      "shots": 31744,
+      "per_round": 0.008965968697838247,
+      "per_round_matched": 0.008057145168426483,
+      "per_round_ci": [
+       0.008408930625663415,
+       0.009564049116299957
+      ],
+      "unprotected_added": 0.0009088235294117645
+     },
+     {
+      "code": "repetition",
+      "d": 5,
+      "rounds": 5,
+      "errors": 159,
+      "shots": 600000,
+      "per_round": 0.001567717121927293,
+      "per_round_matched": 5.3011239574352054e-05,
+      "per_round_ci": [
+       0.0015600921228540962,
+       0.0015766230602522143
+      ],
+      "unprotected_added": 0.001514705882352941
+     },
+     {
+      "code": "repetition",
+      "d": 7,
+      "rounds": 7,
+      "errors": 19,
+      "shots": 600000,
+      "per_round": 0.002125112167611874,
+      "per_round_matched": 4.523932317757051e-06,
+      "per_round_ci": [
+       0.0021234845117325193,
+       0.00212765453070337
+      ],
+      "unprotected_added": 0.002120588235294117
+     },
+     {
+      "code": "repetition",
+      "d": 9,
+      "rounds": 9,
+      "errors": 2,
+      "shots": 600000,
+      "per_round": 0.0027268409597030665,
+      "per_round_matched": 3.7037146777274543e-07,
+      "per_round_ci": [
+       0.002726572155159165,
+       0.0027278211748371275
+      ],
+      "unprotected_added": 0.0027264705882352937
+     }
+    ],
+    "Lambda": [
+     5.719124051420589,
+     0.7377102939884054,
+     0.7793311744309737
+    ]
+   }
+  },
+  "swap at 17 mT": {
+   "surface": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.0007122607655502393,
+     "p1": 0.00044770334928229664,
+     "data_z": 0.0037427976358007315,
+     "data_x": 0.0003029411764705882,
+     "data_depol": 0.0002,
+     "p_meas": 0.005,
+     "p_init": 0.005,
+     "p_zz": 0.0001,
+     "label": "B1 17 mT"
+    },
+    "points": [
+     {
+      "code": "surface",
+      "d": 3,
+      "rounds": 3,
+      "errors": 670,
+      "shots": 15360,
+      "per_round": 0.01498451591103106,
+      "per_round_matched": 0.01498451591103106,
+      "per_round_ci": [
+       0.013882614033486451,
+       0.01617268078488343
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 5,
+      "rounds": 5,
+      "errors": 515,
+      "shots": 64512,
+      "per_round": 0.0016068975208003433,
+      "per_round_matched": 0.0016068975208003433,
+      "per_round_ci": [
+       0.0014736581852773933,
+       0.001752163511434368
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 7,
+      "rounds": 7,
+      "errors": 489,
+      "shots": 130048,
+      "per_round": 0.0005389036760412025,
+      "per_round_matched": 0.0005389036760412025,
+      "per_round_ci": [
+       0.0004931481549610983,
+       0.0005889020942002055
+      ],
+      "unprotected_added": 0.0
+     }
+    ],
+    "Lambda": [
+     9.325122303734567,
+     2.981789867541164
+    ]
+   },
+   "repetition": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.0007122607655502393,
+     "p1": 0.00044770334928229664,
+     "data_z": 0.0037427976358007315,
+     "data_x": 0.0003029411764705882,
+     "data_depol": 0.0002,
+     "p_meas": 0.005,
+     "p_init": 0.005,
+     "p_zz": 0.0001,
+     "label": "B1 17 mT"
+    },
+    "points": [
+     {
+      "code": "repetition",
+      "d": 3,
+      "rounds": 3,
+      "errors": 713,
+      "shots": 31744,
+      "per_round": 0.008510796938103273,
+      "per_round_matched": 0.007601973408691509,
+      "per_round_ci": [
+       0.007970668657733406,
+       0.009091924754099114
+      ],
+      "unprotected_added": 0.0009088235294117645
+     },
+     {
+      "code": "repetition",
+      "d": 5,
+      "rounds": 5,
+      "errors": 131,
+      "shots": 600000,
+      "per_round": 0.0015583801781296155,
+      "per_round_matched": 4.3674295776674477e-05,
+      "per_round_ci": [
+       0.001551513709800579,
+       0.0015665275138889386
+      ],
+      "unprotected_added": 0.001514705882352941
+     },
+     {
+      "code": "repetition",
+      "d": 7,
+      "rounds": 7,
+      "errors": 13,
+      "shots": 600000,
+      "per_round": 0.0021236835308739085,
+      "per_round_matched": 3.0952955797913795e-06,
+      "per_round_ci": [
+       0.002122397196826685,
+       0.002125884559064338
+      ],
+      "unprotected_added": 0.002120588235294117
+     },
+     {
+      "code": "repetition",
+      "d": 9,
+      "rounds": 9,
+      "errors": 1,
+      "shots": 600000,
+      "per_round": 0.0027266557736948163,
+      "per_round_matched": 1.8518545952250776e-07,
+      "per_round_ci": [
+       0.0027265032771420974,
+       0.002727519678993281
+      ],
+      "unprotected_added": 0.0027264705882352937
+     }
+    ],
+    "Lambda": [
+     5.461309799459861,
+     0.7338099841497253,
+     0.7788601521915484
+    ]
+   }
+  },
+  "plausible best": {
+   "surface": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.00021226076555023925,
+     "p1": 0.0003321477937267411,
+     "data_z": 0.0028157976358007316,
+     "data_x": 0.0003029411764705882,
+     "data_depol": 0.0002,
+     "p_meas": 0.005,
+     "p_init": 0.005,
+     "p_zz": 0.0001,
+     "label": "5 K island, plausible best"
+    },
+    "points": [
+     {
+      "code": "surface",
+      "d": 3,
+      "rounds": 3,
+      "errors": 578,
+      "shots": 15360,
+      "per_round": 0.012871932458466462,
+      "per_round_matched": 0.012871932458466462,
+      "per_round_ci": [
+       0.011857105458941919,
+       0.013972561547014428
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 5,
+      "rounds": 5,
+      "errors": 651,
+      "shots": 130048,
+      "per_round": 0.001005202409404049,
+      "per_round_matched": 0.001005202409404049,
+      "per_round_ci": [
+       0.0009307820112423038,
+       0.0010855668115675732
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 7,
+      "rounds": 7,
+      "errors": 402,
+      "shots": 195584,
+      "per_round": 0.00029414473998773394,
+      "per_round_matched": 0.00029414473998773394,
+      "per_round_ci": [
+       0.0002667419183021158,
+       0.0003243618010254634
+      ],
+      "unprotected_added": 0.0
+     }
+    ],
+    "Lambda": [
+     12.805313972633433,
+     3.417373397348417
+    ]
+   },
+   "repetition": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.00021226076555023925,
+     "p1": 0.0003321477937267411,
+     "data_z": 0.0028157976358007316,
+     "data_x": 0.0003029411764705882,
+     "data_depol": 0.0002,
+     "p_meas": 0.005,
+     "p_init": 0.005,
+     "p_zz": 0.0001,
+     "label": "5 K island, plausible best"
+    },
+    "points": [
+     {
+      "code": "repetition",
+      "d": 3,
+      "rounds": 3,
+      "errors": 541,
+      "shots": 31744,
+      "per_round": 0.006655482239810354,
+      "per_round_matched": 0.005746658710398589,
+      "per_round_ci": [
+       0.006189763866169787,
+       0.007162029474978429
+      ],
+      "unprotected_added": 0.0009088235294117645
+     },
+     {
+      "code": "repetition",
+      "d": 5,
+      "rounds": 5,
+      "errors": 98,
+      "shots": 600000,
+      "per_round": 0.0015473768183008837,
+      "per_round_matched": 3.267093594794268e-05,
+      "per_round_ci": [
+       0.0015415167604850518,
+       0.0015545176589278572
+      ],
+      "unprotected_added": 0.001514705882352941
+     },
+     {
+      "code": "repetition",
+      "d": 7,
+      "rounds": 7,
+      "errors": 8,
+      "shots": 600000,
+      "per_round": 0.0021224930189679622,
+      "per_round_matched": 1.9047836738450563e-06,
+      "per_round_ci": [
+       0.0021215534216520657,
+       0.0021243472995369425
+      ],
+      "unprotected_added": 0.002120588235294117
+     },
+     {
+      "code": "repetition",
+      "d": 9,
+      "rounds": 9,
+      "errors": 0,
+      "shots": 600000,
+      "per_round": 0.0027264705882352937,
+      "per_round_matched": 0.0,
+      "per_round_ci": [
+       0.0027264705882352937,
+       0.0027271819951366263
+      ],
+      "unprotected_added": 0.0027264705882352937
+     }
+    ],
+    "Lambda": [
+     4.301138650324676,
+     0.729037412360149,
+     0.7784764039364696
+    ]
+   }
+  },
+  "crosstalk ZZ 1e-3": {
+   "surface": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.0007122607655502393,
+     "p1": 0.00044770334928229664,
+     "data_z": 0.005202797635800732,
+     "data_x": 0.0003029411764705882,
+     "data_depol": 0.0002,
+     "p_meas": 0.005,
+     "p_init": 0.005,
+     "p_zz": 0.001,
+     "label": "ZZ 1e-3"
+    },
+    "points": [
+     {
+      "code": "surface",
+      "d": 3,
+      "rounds": 3,
+      "errors": 459,
+      "shots": 7168,
+      "per_round": 0.02232701760487521,
+      "per_round_matched": 0.02232701760487521,
+      "per_round_ci": [
+       0.02034939151795473,
+       0.024493228521738797
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 5,
+      "rounds": 5,
+      "errors": 816,
+      "shots": 31744,
+      "per_round": 0.0052502372822321175,
+      "per_round_matched": 0.0052502372822321175,
+      "per_round_ci": [
+       0.004899328023195593,
+       0.005626162094663711
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 7,
+      "rounds": 7,
+      "errors": 561,
+      "shots": 31744,
+      "per_round": 0.0025637635768170353,
+      "per_round_matched": 0.0025637635768170353,
+      "per_round_ci": [
+       0.0023589045831312605,
+       0.0027863720611255305
+      ],
+      "unprotected_added": 0.0
+     }
+    ],
+    "Lambda": [
+     4.2525730561615624,
+     2.047863277919875
+    ]
+   },
+   "repetition": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.0007122607655502393,
+     "p1": 0.00044770334928229664,
+     "data_z": 0.005202797635800732,
+     "data_x": 0.0003029411764705882,
+     "data_depol": 0.0002,
+     "p_meas": 0.005,
+     "p_init": 0.005,
+     "p_zz": 0.001,
+     "label": "ZZ 1e-3"
+    },
+    "points": [
+     {
+      "code": "repetition",
+      "d": 3,
+      "rounds": 3,
+      "errors": 849,
+      "shots": 31744,
+      "per_round": 0.009987750112606854,
+      "per_round_matched": 0.00907892658319509,
+      "per_round_ci": [
+       0.009394285479983912,
+       0.010622354562154625
+      ],
+      "unprotected_added": 0.0009088235294117645
+     },
+     {
+      "code": "repetition",
+      "d": 5,
+      "rounds": 5,
+      "errors": 420,
+      "shots": 326656,
+      "per_round": 0.001772122052186987,
+      "per_round_matched": 0.000257416169834046,
+      "per_round_ci": [
+       0.0017486434410286197,
+       0.0017979563786828753
+      ],
+      "unprotected_added": 0.001514705882352941
+     },
+     {
+      "code": "repetition",
+      "d": 7,
+      "rounds": 7,
+      "errors": 146,
+      "shots": 600000,
+      "per_round": 0.002155357392581235,
+      "per_round_matched": 3.4769157287117824e-05,
+      "per_round_ci": [
+       0.002150155942449737,
+       0.0021614738267393893
+      ],
+      "unprotected_added": 0.002120588235294117
+     },
+     {
+      "code": "repetition",
+      "d": 9,
+      "rounds": 9,
+      "errors": 18,
+      "shots": 600000,
+      "per_round": 0.002729804010460876,
+      "per_round_matched": 3.3334222255820833e-06,
+      "per_round_ci": [
+       0.002728579200566369,
+       0.002731740260458934
+      ],
+      "unprotected_added": 0.0027264705882352937
+     }
+    ],
+    "Lambda": [
+     5.636039628467413,
+     0.822194063168666,
+     0.7895648860950071
+    ]
+   }
+  },
+  "single-shot readout (6.8 %, 41 us)": {
+   "surface": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.0007122607655502393,
+     "p1": 0.00044770334928229664,
+     "data_z": 0.004135150576977203,
+     "data_x": 6.029411764705882e-05,
+     "data_depol": 0.0002,
+     "p_meas": 0.068,
+     "p_init": 0.068,
+     "p_zz": 0.0001,
+     "label": "single shot"
+    },
+    "points": [
+     {
+      "code": "surface",
+      "d": 3,
+      "rounds": 3,
+      "errors": 806,
+      "shots": 3072,
+      "per_round": 0.10980603099718211,
+      "per_round_matched": 0.10980603099718211,
+      "per_round_ci": [
+       0.10162986923352452,
+       0.11867988507446625
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 5,
+      "rounds": 5,
+      "errors": 608,
+      "shots": 3072,
+      "per_round": 0.04793450840845881,
+      "per_round_matched": 0.04793450840845881,
+      "per_round_ci": [
+       0.043904088283541476,
+       0.05234864868402833
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 7,
+      "rounds": 7,
+      "errors": 678,
+      "shots": 3072,
+      "per_round": 0.03991203641311625,
+      "per_round_matched": 0.03991203641311625,
+      "per_round_ci": [
+       0.036615744471050315,
+       0.04352837541628368
+      ],
+      "unprotected_added": 0.0
+     }
+    ],
+    "Lambda": [
+     2.2907511653505366,
+     1.2010038253198763
+    ]
+   },
+   "repetition": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.0007122607655502393,
+     "p1": 0.00044770334928229664,
+     "data_z": 0.004135150576977203,
+     "data_x": 6.029411764705882e-05,
+     "data_depol": 0.0002,
+     "p_meas": 0.068,
+     "p_init": 0.068,
+     "p_zz": 0.0001,
+     "label": "single shot"
+    },
+    "points": [
+     {
+      "code": "repetition",
+      "d": 3,
+      "rounds": 3,
+      "errors": 687,
+      "shots": 7168,
+      "per_round": 0.03441947281368724,
+      "per_round_matched": 0.034238590460746066,
+      "per_round_ci": [
+       0.03189780916093183,
+       0.037136961466469005
+      ],
+      "unprotected_added": 0.00018088235294117644
+     },
+     {
+      "code": "repetition",
+      "d": 5,
+      "rounds": 5,
+      "errors": 432,
+      "shots": 31744,
+      "per_round": 0.0030533703287619917,
+      "per_round_matched": 0.0027518997405266976,
+      "per_round_ci": [
+       0.0028047884372610376,
+       0.00332656842494364
+      ],
+      "unprotected_added": 0.0003014705882352941
+     },
+     {
+      "code": "repetition",
+      "d": 7,
+      "rounds": 7,
+      "errors": 579,
+      "shots": 130048,
+      "per_round": 0.0010605283798855699,
+      "per_round_matched": 0.0006384695563561582,
+      "per_round_ci": [
+       0.0010105188201442435,
+       0.0011147851163611474
+      ],
+      "unprotected_added": 0.0004220588235294117
+     },
+     {
+      "code": "repetition",
+      "d": 9,
+      "rounds": 9,
+      "errors": 430,
+      "shots": 326656,
+      "per_round": 0.0006890817659805575,
+      "per_round_matched": 0.00014643470715702822,
+      "per_round_ci": [
+       0.0006758729489043308,
+       0.000703599977218659
+      ],
+      "unprotected_added": 0.0005426470588235293
+     }
+    ],
+    "Lambda": [
+     11.272616521312315,
+     2.8791028950035717,
+     1.5390457740184822
+    ]
+   }
+  },
+  "no nuclear storage": {
+   "surface": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.0007122607655502393,
+     "p1": 0.00044770334928229664,
+     "data_z": 0.05075215311004785,
+     "data_x": 0.0003029411764705882,
+     "data_depol": 0.0002,
+     "p_meas": 0.005,
+     "p_init": 0.005,
+     "p_zz": 0.0001,
+     "label": "no storage"
+    },
+    "points": [
+     {
+      "code": "surface",
+      "d": 3,
+      "rounds": 3,
+      "errors": 684,
+      "shots": 3072,
+      "per_round": 0.08917884678484816,
+      "per_round_matched": 0.08917884678484816,
+      "per_round_ci": [
+       0.08220726542928175,
+       0.09675014951736394
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 5,
+      "rounds": 5,
+      "errors": 700,
+      "shots": 3072,
+      "per_round": 0.05727604991987695,
+      "per_round_matched": 0.05727604991987695,
+      "per_round_ci": [
+       0.052659440648216205,
+       0.06232498024712252
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 7,
+      "rounds": 7,
+      "errors": 839,
+      "shots": 3072,
+      "per_round": 0.05337053553950205,
+      "per_round_matched": 0.05337053553950205,
+      "per_round_ci": [
+       0.049143359199800285,
+       0.05802185048049707
+      ],
+      "unprotected_added": 0.0
+     }
+    ],
+    "Lambda": [
+     1.5570006470348394,
+     1.0731773504030935
+    ]
+   },
+   "repetition": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.0007122607655502393,
+     "p1": 0.00044770334928229664,
+     "data_z": 0.05075215311004785,
+     "data_x": 0.0003029411764705882,
+     "data_depol": 0.0002,
+     "p_meas": 0.005,
+     "p_init": 0.005,
+     "p_zz": 0.0001,
+     "label": "no storage"
+    },
+    "points": [
+     {
+      "code": "repetition",
+      "d": 3,
+      "rounds": 3,
+      "errors": 466,
+      "shots": 3072,
+      "per_round": 0.05767367597461617,
+      "per_round_matched": 0.056764852445204406,
+      "per_round_ci": [
+       0.05253725461634559,
+       0.06331028226451405
+      ],
+      "unprotected_added": 0.0009088235294117645
+     },
+     {
+      "code": "repetition",
+      "d": 5,
+      "rounds": 5,
+      "errors": 496,
+      "shots": 31744,
+      "per_round": 0.0046795172162384605,
+      "per_round_matched": 0.00316481133388552,
+      "per_round_ci": [
+       0.004411705843443381,
+       0.004972009166234271
+      ],
+      "unprotected_added": 0.001514705882352941
+     },
+     {
+      "code": "repetition",
+      "d": 7,
+      "rounds": 7,
+      "errors": 410,
+      "shots": 64512,
+      "per_round": 0.003033488619154999,
+      "per_round_matched": 0.0009129003838608818,
+      "per_round_ci": [
+       0.0029491077643419503,
+       0.0031264551271385707
+      ],
+      "unprotected_added": 0.002120588235294117
+     },
+     {
+      "code": "repetition",
+      "d": 9,
+      "rounds": 9,
+      "errors": 498,
+      "shots": 195584,
+      "per_round": 0.0030100263632325177,
+      "per_round_matched": 0.00028355577499722395,
+      "per_round_ci": [
+       0.002986168464804392,
+       0.0030360753784962804
+      ],
+      "unprotected_added": 0.0027264705882352937
+     }
+    ],
+    "Lambda": [
+     12.32470644075887,
+     1.5426190118827527,
+     1.0077947011391903
+    ]
+   }
+  },
+  "T2n = 17 ms (Stage-1 minimum)": {
+   "surface": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.0007122607655502393,
+     "p1": 0.00044770334928229664,
+     "data_z": 0.010231621165212496,
+     "data_x": 0.0003029411764705882,
+     "data_depol": 0.0002,
+     "p_meas": 0.005,
+     "p_init": 0.005,
+     "p_zz": 0.0001,
+     "label": "T2n 17 ms"
+    },
+    "points": [
+     {
+      "code": "surface",
+      "d": 3,
+      "rounds": 3,
+      "errors": 488,
+      "shots": 7168,
+      "per_round": 0.023809213789884376,
+      "per_round_matched": 0.023809213789884376,
+      "per_round_ci": [
+       0.021759005291270006,
+       0.026048826658686797
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 5,
+      "rounds": 5,
+      "errors": 675,
+      "shots": 31744,
+      "per_round": 0.0043270192373674465,
+      "per_round_matched": 0.0043270192373674465,
+      "per_round_ci": [
+       0.004010589435238521,
+       0.004668314244574756
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 7,
+      "rounds": 7,
+      "errors": 496,
+      "shots": 31744,
+      "per_round": 0.002262629177245623,
+      "per_round_matched": 0.002262629177245623,
+      "per_round_ci": [
+       0.0020710027309999157,
+       0.0024719489799125416
+      ],
+      "unprotected_added": 0.0
+     }
+    ],
+    "Lambda": [
+     5.502451568569839,
+     1.912385503061035
+    ]
+   },
+   "repetition": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.0007122607655502393,
+     "p1": 0.00044770334928229664,
+     "data_z": 0.010231621165212496,
+     "data_x": 0.0003029411764705882,
+     "data_depol": 0.0002,
+     "p_meas": 0.005,
+     "p_init": 0.005,
+     "p_zz": 0.0001,
+     "label": "T2n 17 ms"
+    },
+    "points": [
+     {
+      "code": "repetition",
+      "d": 3,
+      "rounds": 3,
+      "errors": 588,
+      "shots": 15360,
+      "per_round": 0.014009497600934864,
+      "per_round_matched": 0.0131006740715231,
+      "per_round_ci": [
+       0.012984957964851853,
+       0.01511988835857744
+      ],
+      "unprotected_added": 0.0009088235294117645
+     },
+     {
+      "code": "repetition",
+      "d": 5,
+      "rounds": 5,
+      "errors": 408,
+      "shots": 457728,
+      "per_round": 0.0016931049539343998,
+      "per_round_matched": 0.00017839907158145873,
+      "per_round_ci": [
+       0.0016766092747811608,
+       0.0017112809823049088
+      ],
+      "unprotected_added": 0.001514705882352941
+     },
+     {
+      "code": "repetition",
+      "d": 7,
+      "rounds": 7,
+      "errors": 66,
+      "shots": 600000,
+      "per_round": 0.002136304002842891,
+      "per_round_matched": 1.5715767548774018e-05,
+      "per_round_ci": [
+       0.002132942195674413,
+       0.0021405806196244867
+      ],
+      "unprotected_added": 0.002120588235294117
+     },
+     {
+      "code": "repetition",
+      "d": 9,
+      "rounds": 9,
+      "errors": 10,
+      "shots": 600000,
+      "per_round": 0.002728322467522545,
+      "per_round_matched": 1.851879287251279e-06,
+      "per_round_ci": [
+       0.0027274765114358637,
+       0.0027298798489555267
+      ],
+      "unprotected_added": 0.0027264705882352937
+     }
+    ],
+    "Lambda": [
+     8.274441326498929,
+     0.7925393350765138,
+     0.7830100834021879
+    ]
+   }
+  },
+  "250 K purified what-if, ideal 1 us readout": {
+   "surface": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.0011247504990019959,
+     "p1": 0.0011381836327345309,
+     "data_z": 0.007129740518962075,
+     "data_x": 0.002,
+     "data_depol": 0.0002,
+     "p_meas": 0.0,
+     "p_init": 0.0,
+     "p_zz": 0.0001,
+     "label": "250 K what-if"
+    },
+    "points": [
+     {
+      "code": "surface",
+      "d": 3,
+      "rounds": 3,
+      "errors": 596,
+      "shots": 15360,
+      "per_round": 0.013283822227199149,
+      "per_round_matched": 0.013283822227199149,
+      "per_round_ci": [
+       0.01225155908697706,
+       0.014401975899713648
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 5,
+      "rounds": 5,
+      "errors": 692,
+      "shots": 64512,
+      "per_round": 0.0021639877804002783,
+      "per_round_matched": 0.0021639877804002783,
+      "per_round_ci": [
+       0.002008142728336104,
+       0.0023319011387829547
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 7,
+      "rounds": 7,
+      "errors": 416,
+      "shots": 64512,
+      "per_round": 0.000926334519660954,
+      "per_round_matched": 0.000926334519660954,
+      "per_round_ci": [
+       0.0008412990365779804,
+       0.0010199568320715668
+      ],
+      "unprotected_added": 0.0
+     }
+    ],
+    "Lambda": [
+     6.138584675714761,
+     2.336075936360782
+    ]
+   },
+   "repetition": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.0011247504990019959,
+     "p1": 0.0011381836327345309,
+     "data_z": 0.007129740518962075,
+     "data_x": 0.002,
+     "data_depol": 0.0002,
+     "p_meas": 0.0,
+     "p_init": 0.0,
+     "p_zz": 0.0001,
+     "label": "250 K what-if"
+    },
+    "points": [
+     {
+      "code": "repetition",
+      "d": 3,
+      "rounds": 3,
+      "errors": 405,
+      "shots": 15360,
+      "per_round": 0.014948249509500184,
+      "per_round_matched": 0.008948249509500183,
+      "per_round_ci": [
+       0.014114051030939096,
+       0.01586744105899251
+      ],
+      "unprotected_added": 0.006
+     },
+     {
+      "code": "repetition",
+      "d": 5,
+      "rounds": 5,
+      "errors": 151,
+      "shots": 600000,
+      "per_round": 0.010050343470172576,
+      "per_round_matched": 5.034347017257579e-05,
+      "per_round_ci": [
+       0.010042927917897617,
+       0.010059039941176675
+      ],
+      "unprotected_added": 0.01
+     },
+     {
+      "code": "repetition",
+      "d": 7,
+      "rounds": 7,
+      "errors": 14,
+      "shots": 600000,
+      "per_round": 0.014003333400001915,
+      "per_round_matched": 3.3334000019147325e-06,
+      "per_round_ci": [
+       0.014001985692423601,
+       0.014005595803901582
+      ],
+      "unprotected_added": 0.014
+     },
+     {
+      "code": "repetition",
+      "d": 9,
+      "rounds": 9,
+      "errors": 1,
+      "shots": 600000,
+      "per_round": 0.018000185185459525,
+      "per_round_matched": 1.8518545952250776e-07,
+      "per_round_ci": [
+       0.018000032688906806,
+       0.01800104909075799
+      ],
+      "unprotected_added": 0.018000000000000002
+     }
+    ],
+    "Lambda": [
+     1.487337179456963,
+     0.7177107895018198,
+     0.7779549630030335
+    ]
+   }
+  },
+  "300 K purified what-if, ideal 1 us readout": {
+   "surface": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.001434328358208955,
+     "p1": 0.0015882089552238805,
+     "data_z": 0.010662686567164178,
+     "data_x": 0.002976190476190476,
+     "data_depol": 0.0002,
+     "p_meas": 0.0,
+     "p_init": 0.0,
+     "p_zz": 0.0001,
+     "label": "300 K what-if"
+    },
+    "points": [
+     {
+      "code": "surface",
+      "d": 3,
+      "rounds": 3,
+      "errors": 400,
+      "shots": 7168,
+      "per_round": 0.01933958506674549,
+      "per_round_matched": 0.01933958506674549,
+      "per_round_ci": [
+       0.017514208940898113,
+       0.02135195948571994
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 5,
+      "rounds": 5,
+      "errors": 606,
+      "shots": 31744,
+      "per_round": 0.003877726752206545,
+      "per_round_matched": 0.003877726752206545,
+      "per_round_ci": [
+       0.0035792801122813134,
+       0.004200966615725388
+      ],
+      "unprotected_added": 0.0
+     },
+     {
+      "code": "surface",
+      "d": 7,
+      "rounds": 7,
+      "errors": 503,
+      "shots": 31744,
+      "per_round": 0.0022950065518144713,
+      "per_round_matched": 0.0022950065518144713,
+      "per_round_ci": [
+       0.0021019199571400415,
+       0.0025057925131378167
+      ],
+      "unprotected_added": 0.0
+     }
+    ],
+    "Lambda": [
+     4.987351173143047,
+     1.689636462754648
+    ]
+   },
+   "repetition": {
+    "noise": {
+     "p2_depol": 0.0018124999999999999,
+     "p2_dephase": 0.001434328358208955,
+     "p1": 0.0015882089552238805,
+     "data_z": 0.010662686567164178,
+     "data_x": 0.002976190476190476,
+     "data_depol": 0.0002,
+     "p_meas": 0.0,
+     "p_init": 0.0,
+     "p_zz": 0.0001,
+     "label": "300 K what-if"
+    },
+    "points": [
+     {
+      "code": "repetition",
+      "d": 3,
+      "rounds": 3,
+      "errors": 548,
+      "shots": 15360,
+      "per_round": 0.021115564757199033,
+      "per_round_matched": 0.012186993328627604,
+      "per_round_ci": [
+       0.020130282789630447,
+       0.022186503242088904
+      ],
+      "unprotected_added": 0.008928571428571428
+     },
+     {
+      "code": "repetition",
+      "d": 5,
+      "rounds": 5,
+      "errors": 255,
+      "shots": 600000,
+      "per_round": 0.014965981295700145,
+      "per_round_matched": 8.502891474776453e-05,
+      "per_round_ci": [
+       0.014956164478500563,
+       0.014977079298559234
+      ],
+      "unprotected_added": 0.01488095238095238
+     },
+     {
+      "code": "repetition",
+      "d": 7,
+      "rounds": 7,
+      "errors": 36,
+      "shots": 600000,
+      "per_round": 0.020841905202753825,
+      "per_round_matched": 8.571869420492817e-06,
+      "per_round_ci": [
+       0.02083952526547191,
+       0.02084519988428087
+      ],
+      "unprotected_added": 0.020833333333333332
+     },
+     {
+      "code": "repetition",
+      "d": 9,
+      "rounds": 9,
+      "errors": 7,
+      "shots": 600000,
+      "per_round": 0.026787010595453836,
+      "per_round_matched": 1.2963097395513046e-06,
+      "per_round_ci": [
+       0.026786342219834097,
+       0.026788390390886246
+      ],
+      "unprotected_added": 0.026785714285714284
+     }
+    ],
+    "Lambda": [
+     1.4109041258300727,
+     0.7180716518047833,
+     0.7780601395771656
+    ]
+   }
+  }
+ },
+ "baseline_rounds_3d": {
+  "surface": [
+   {
+    "code": "surface",
+    "d": 3,
+    "rounds": 9,
+    "errors": 503,
+    "shots": 7168,
+    "per_round": 0.008331214280982213,
+    "per_round_matched": 0.008331214280982213,
+    "per_round_ci": [
+     0.007612735005552318,
+     0.009117442925257124
+    ],
+    "unprotected_added": 0.0
+   },
+   {
+    "code": "surface",
+    "d": 5,
+    "rounds": 15,
+    "errors": 433,
+    "shots": 15360,
+    "per_round": 0.001930661490813168,
+    "per_round_matched": 0.001930661490813168,
+    "per_round_ci": [
+     0.0017550167567529362,
+     0.0021238693078958204
+    ],
+    "unprotected_added": 0.0
+   },
+   {
+    "code": "surface",
+    "d": 7,
+    "rounds": 21,
+    "errors": 528,
+    "shots": 31744,
+    "per_round": 0.0008048760594493998,
+    "per_round_matched": 0.0008048760594493998,
+    "per_round_ci": [
+     0.0007385949633270106,
+     0.0008771024364722657
+    ],
+    "unprotected_added": 0.0
+   }
+  ]
+ },
+ "walltime_s": 30.45551896095276
+}
