@@ -293,3 +293,63 @@ records:
     provenance: unknown
     verified_from: full_text
     validity: "no single-molecule readout and no initialisation beyond thermal polarisation (~1.5e-3 at X band and 295 K)"
+  # ----------------- architecture program (2026-10-12): hybrid NV readout of N@C60, Pinto et al. 2020
+  - id: nc60.single.nv_deer.4K
+    platform: nc60
+    system: "single 14N@C60 on an oxygen-terminated (100) diamond surface, read by one shallow NV- (3-8 nm deep)"
+    quantity: dipolar_coupling
+    value: 0.29
+    unit: MHz
+    uncertainty: 0.02
+    temperature_K: 4.7
+    field_T: 0.009697
+    host: "drop-cast from toluene (filling factor 1e-4) onto electronic-grade diamond"
+    geometry: "NV-N@C60 distance 5.6(1) nm (+-1 nm from possible unknown bath spins)"
+    method: "NV DEER (double electron-electron resonance): RF-driven Rabi oscillations and spin echoes of the endofullerene, detected through the NV"
+    basis: single
+    reference: "Pinto et al., Nat. Commun. 11, 6405 (2020), Readout and control of an endofullerene electronic spin"
+    doi: "10.1038/s41467-020-20202-3"
+    provenance: measured
+    verified_from: full_text
+    validity: "4.7 K only; detection, not single-shot readout; NV echo T2 about 2.5 us limits the measurable N@C60 coherence to about T2_NV/2; single-spin T2 >= 1 us (lower limit); endofullerene Rabi up to 12.47 MHz; about 1 NV in 22 coupled to one N@C60"
+  - id: nc60.single.rt_laser_loss
+    platform: nc60
+    system: "the same single N@C60-NV pair heated to 300 K under the NV readout laser"
+    quantity: readout_fidelity
+    temperature_K: 300
+    method: "the DEER measurement repeated at 300 K: all hyperfine side peaks disappeared, leaving a broad featureless central dip"
+    basis: single
+    reference: "Pinto et al., Nat. Commun. 11, 6405 (2020)"
+    doi: "10.1038/s41467-020-20202-3"
+    provenance: measured
+    verified_from: full_text
+    validity: "a negative observation: no N@C60 signal at 300 K under laser illumination, consistent with earlier room-temperature attempts (text); proposed causes: thermo-optical decay (photoreaction to a radical) or thermally assisted fast dephasing of an intact spin; at 4.7 K the signal was stable for weeks; ensemble work reports thermo-optical decay under strong illumination well below the 550 K thermal-stability limit"
+  - id: nc60.surface.zfs_D
+    platform: nc60
+    system: "single 14N@C60 adsorbed on diamond"
+    quantity: zfs_D
+    value: 1.52
+    unit: MHz
+    temperature_K: 4.7
+    method: "second-order perturbation fit of the NV-detected EPR spectrum (peaks 251.5, 271.4, 288.7 MHz)"
+    basis: single
+    reference: "Pinto et al., Nat. Commun. 11, 6405 (2020)"
+    doi: "10.1038/s41467-020-20202-3"
+    provenance: measured
+    verified_from: full_text
+    validity: "model-dependent fit; attributed to surface adsorption; isotropic hyperfine fitted as 19 MHz (vs 15.85 MHz in bulk); simulated line broadening 4 MHz"
+  - id: nv.shallow.T2.pinto
+    platform: nv_diamond
+    system: "single NV- 3-8 nm below an O-terminated diamond surface covered with drop-cast N@C60"
+    quantity: T2_hahn
+    value: 2.5
+    unit: us
+    temperature_K: 4.7
+    field_T: 0.009697
+    method: "NV spin echo"
+    basis: single
+    reference: "Pinto et al., Nat. Commun. 11, 6405 (2020)"
+    doi: "10.1038/s41467-020-20202-3"
+    provenance: measured
+    verified_from: full_text
+    validity: "one NV with surface molecules at 4.7 K; shallow-NV coherence varies widely between NVs and surface treatments"
