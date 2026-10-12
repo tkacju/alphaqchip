@@ -1,0 +1,157 @@
+{
+ "fc_conversion_MHz_per_au": 323.1046558535615,
+ "free_atom": {
+  "cc-pcvdz/b3lyp": {
+   "energy_hartree": -54.590076388282505,
+   "converged": true,
+   "nao": 18,
+   "A_iso_14N_MHz": -2.958732169725168,
+   "S2": 3.7520081815172306,
+   "walltime_s": 0.18249917030334473
+  },
+  "cc-pcvdz/pbe0": {
+   "energy_hartree": -54.53148413006446,
+   "converged": true,
+   "nao": 18,
+   "A_iso_14N_MHz": -10.395010037983509,
+   "S2": 3.7516538097028853,
+   "walltime_s": 0.12426185607910156
+  },
+  "cc-pcvtz/b3lyp": {
+   "energy_hartree": -54.60253528443633,
+   "converged": true,
+   "nao": 43,
+   "A_iso_14N_MHz": 7.0234354178853025,
+   "S2": 3.752975717988856,
+   "walltime_s": 0.2869832515716553
+  },
+  "cc-pcvtz/pbe0": {
+   "energy_hartree": -54.54226082492294,
+   "converged": true,
+   "nao": 43,
+   "A_iso_14N_MHz": -2.9254487294514515,
+   "S2": 3.7525194247709104,
+   "walltime_s": 0.23345589637756348
+  },
+  "unc-cc-pcvtz/b3lyp": {
+   "energy_hartree": -54.60301335199339,
+   "converged": true,
+   "nao": 55,
+   "A_iso_14N_MHz": 8.13622401706079,
+   "S2": 3.7530222023085313,
+   "walltime_s": 0.27775001525878906
+  },
+  "unc-cc-pcvtz/pbe0": {
+   "energy_hartree": -54.54274265090934,
+   "converged": true,
+   "nao": 55,
+   "A_iso_14N_MHz": 0.07248710170884531,
+   "S2": 3.7525838006977463,
+   "walltime_s": 0.26935768127441406
+  },
+  "cc-pcvqz/b3lyp": {
+   "energy_hartree": -54.60596421605205,
+   "converged": true,
+   "nao": 84,
+   "A_iso_14N_MHz": 9.364438133744352,
+   "S2": 3.7533044162482367,
+   "walltime_s": 0.45629191398620605
+  },
+  "cc-pcvqz/pbe0": {
+   "energy_hartree": -54.545582588862956,
+   "converged": true,
+   "nao": 84,
+   "A_iso_14N_MHz": 1.2421745432672506,
+   "S2": 3.7528191014356063,
+   "walltime_s": 0.43202924728393555
+  },
+  "unc-cc-pcvqz/b3lyp": {
+   "energy_hartree": -54.6061633273671,
+   "converged": true,
+   "nao": 97,
+   "A_iso_14N_MHz": 9.495771674511886,
+   "S2": 3.753316397417292,
+   "walltime_s": 0.5301380157470703
+  },
+  "unc-cc-pcvqz/pbe0": {
+   "energy_hartree": -54.54578621425103,
+   "converged": true,
+   "nao": 97,
+   "A_iso_14N_MHz": 1.1619164671107851,
+   "S2": 3.752833739982004,
+   "walltime_s": 0.5101759433746338
+  }
+ },
+ "nc60": {
+  "C:def2-svp/N:cc-pcvdz/b3lyp/grid3": {
+   "energy_hartree": -2339.1245685235426,
+   "converged": true,
+   "nao": 858,
+   "A_iso_14N_MHz": -1.7848660067684214,
+   "S2": 3.752541208513918,
+   "walltime_s": 2169.2126309871674,
+   "ratio_to_free_atom_same_basis": 0.603253658790689
+  },
+  "C:def2-svp/N:cc-pcvtz/b3lyp/grid3": {
+   "energy_hartree": -2339.1351764067713,
+   "converged": true,
+   "nao": 883,
+   "A_iso_14N_MHz": 7.2676184462459155,
+   "S2": 3.753185949289957,
+   "walltime_s": 1401.3181550502777,
+   "ratio_to_free_atom_same_basis": 1.0347668930988954
+  },
+  "C:def2-svp/N:unc-cc-pcvtz/b3lyp/grid3": {
+   "energy_hartree": -2339.13569708206,
+   "converged": true,
+   "nao": 895,
+   "A_iso_14N_MHz": 7.939783008136239,
+   "S2": 3.7532094884167577,
+   "walltime_s": 1402.1820299625397,
+   "ratio_to_free_atom_same_basis": 0.9758559980019434
+  },
+  "C:def2-svp/N:unc-cc-pcvqz/b3lyp/grid3": {
+   "energy_hartree": -2339.139046004342,
+   "converged": true,
+   "nao": 937,
+   "A_iso_14N_MHz": 8.783257351269338,
+   "S2": 3.75334040483898,
+   "walltime_s": 1495.4750728607178,
+   "ratio_to_free_atom_same_basis": 0.9249650952375944
+  },
+  "C:def2-svp/N:unc-cc-pcvtz/b3lyp/grid5": {
+   "energy_hartree": -2339.135651495346,
+   "converged": true,
+   "nao": 895,
+   "A_iso_14N_MHz": 7.957504453234751,
+   "S2": 3.7532129444531677,
+   "walltime_s": 2948.6434848308563,
+   "ratio_to_free_atom_same_basis": 0.978034090082662
+  },
+  "C:cc-pvdz/N:unc-cc-pcvtz/b3lyp/grid3": {
+   "energy_hartree": -2340.9170618718763,
+   "converged": true,
+   "nao": 895,
+   "A_iso_14N_MHz": 7.774007385582667,
+   "S2": 3.753134894690106,
+   "walltime_s": 1305.5500419139862,
+   "ratio_to_free_atom_same_basis": 0.9554809908480157
+  },
+  "C:def2-svp/N:unc-cc-pcvtz/pbe0/grid3": {
+   "energy_hartree": -2336.615764718157,
+   "converged": true,
+   "nao": 895,
+   "A_iso_14N_MHz": 0.8352078548656975,
+   "S2": 3.7528933750748763,
+   "walltime_s": 1201.599065065384,
+   "ratio_to_free_atom_same_basis": 11.522158220926363
+  }
+ },
+ "measured": {
+  "N@C60_14N_MHz": 15.68327426864012,
+  "source": "nc60.15N.hyperfine (22 MHz) x gamma14/gamma15",
+  "free_atom_14N_MHz": 10.45,
+  "free_atom_source": "secondary, not verified in this session",
+  "ratio_measured": 1.5007917960421169
+ }
+}

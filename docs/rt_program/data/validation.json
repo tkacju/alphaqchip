@@ -1,0 +1,155 @@
+{
+ "qutip_branches": {
+  "tau_s": 3.7651761451953115e-08,
+  "units": 777,
+  "duration_s": 0.00011702167459267029,
+  "infidelity_m0": -2.55351295663786e-14,
+  "infidelity_m-1": -1.900701818158268e-13
+ },
+ "lindblad_spectator": [
+  {
+   "duration_s": 0.00011702167459267029,
+   "qutip_lindblad": 0.005284386516015593,
+   "event_model": 0.00545435518292602
+  },
+  {
+   "duration_s": 0.00046808669837068115,
+   "qutip_lindblad": 0.01907352876789503,
+   "event_model": 0.01892054710834254
+  },
+  {
+   "duration_s": 0.0018723467934827246,
+   "qutip_lindblad": 0.0720675640975158,
+   "event_model": 0.07151975152780508
+  }
+ ],
+ "experiments": {
+  "unden_2016": {
+   "10/us": {
+    "variance_first_reset": 0.003770571653862513,
+    "variance_per_later_reset": 0.001965162562170639,
+    "coherence_after_resets": 0.9796554701827956,
+    "measured": 0.95
+   },
+   "50/us": {
+    "variance_first_reset": 0.0005969425566966656,
+    "variance_per_later_reset": 0.000470634674982559,
+    "coherence_after_resets": 0.9952418553164019,
+    "measured": 0.95
+   },
+   "200/us": {
+    "variance_first_reset": 0.00015567581048242616,
+    "variance_per_later_reset": 0.0001324772103429494,
+    "coherence_after_resets": 0.9986645211431293,
+    "measured": 0.95
+   }
+  },
+  "gillespie_vs_exact_one_reset": {
+   "mc_coherence": 0.9997649642909139,
+   "exact_abs": 0.9997634194914257
+  },
+  "maurer_2012_dark_T2star": {
+   "measured_s": 0.0082,
+   "measured_err_s": 0.0013,
+   "model_1_over_2Omega_s": 0.009000000000000001,
+   "within_1p5_sigma": true
+  },
+  "cambria_fit_295K_T1_s": 0.005711456118726221,
+  "jarmola_2012_T1_s": 0.006
+ },
+ "coherent_vs_twirled": {
+  "bound_10kHz": {
+   "code": "five_qubit",
+   "basis": "x",
+   "points": [
+    {
+     "rounds": 1,
+     "stim_twirled": {
+      "p": 0.08855,
+      "ci95": [
+       0.08580530234806051,
+       0.09137371847589383
+      ],
+      "unseen": 0.0
+     },
+     "sv_twirled": {
+      "p": 0.089725,
+      "ci95": [
+       0.08696359010168463,
+       0.09256520505823239
+      ],
+      "unseen": 0.0
+     },
+     "sv_coherent": {
+      "p": 0.0892,
+      "ci95": [
+       0.08644603922023386,
+       0.09203285676829559
+      ],
+      "unseen": 0.0
+     }
+    },
+    {
+     "rounds": 2,
+     "stim_twirled": {
+      "p": 0.1491,
+      "ci95": [
+       0.14564313227794837,
+       0.15262425964604134
+      ],
+      "unseen": 0.0003
+     },
+     "sv_twirled": {
+      "p": 0.148475,
+      "ci95": [
+       0.14502423572259027,
+       0.15199327623546183
+      ],
+      "unseen": 0.0004
+     },
+     "sv_coherent": {
+      "p": 0.14545,
+      "ci95": [
+       0.1420290792068412,
+       0.14893901371607288
+      ],
+      "unseen": 0.000475
+     }
+    }
+   ]
+  },
+  "init_leak_0.08_10kHz": {
+   "code": "five_qubit",
+   "basis": "x",
+   "points": [
+    {
+     "rounds": 1,
+     "stim_twirled": {
+      "p": 0.206875,
+      "ci95": [
+       0.20293367372604743,
+       0.21087262224921471
+      ],
+      "unseen": 0.0
+     },
+     "sv_twirled": {
+      "p": 0.20795,
+      "ci95": [
+       0.20400096953720395,
+       0.21195511997947084
+      ],
+      "unseen": 0.0
+     },
+     "sv_coherent": {
+      "p": 0.21585,
+      "ci95": [
+       0.2118456364235623,
+       0.21990893586256383
+      ],
+      "unseen": 0.0
+     }
+    }
+   ]
+  }
+ }
+}

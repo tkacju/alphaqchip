@@ -1,0 +1,117 @@
+{
+ "seed": 20261011,
+ "base": {
+  "eps_round": 0.04817087927211133,
+  "eps_round_upper": 0.04857661327569629,
+  "saturated": false,
+  "eps_prep": 0.0651739739392071,
+  "round_time_s": 0.00822831853071796,
+  "B2_weakest": 0.003184578306357211,
+  "max_unseen_fraction": 0.008985
+ },
+ "P1_backaction_x10.7_A5kHz": {
+  "eps_round": 0.12279369143735991,
+  "eps_round_upper": 0.12389261509112565,
+  "saturated": false,
+  "eps_prep": 0.060748581187212825,
+  "round_time_s": 0.010113274122871834,
+  "B2_weakest": 0.003911246160536452,
+  "max_unseen_fraction": 0.011805
+ },
+ "P1_backaction_x10.7_A10kHz": {
+  "eps_round": 0.08575039939552354,
+  "eps_round_upper": 0.08653390796624527,
+  "saturated": false,
+  "eps_prep": 0.12208514777439333,
+  "round_time_s": 0.008856637061435918,
+  "B2_weakest": 0.003426919116237215,
+  "max_unseen_fraction": 0.01186
+ },
+ "P1_backaction_x10.7_A20kHz": {
+  "eps_round": 0.22278582744431497,
+  "eps_round_upper": 0.22630774318333352,
+  "saturated": false,
+  "eps_prep": 0.12446479554334772,
+  "round_time_s": 0.00822831853071796,
+  "B2_weakest": 0.003184578306357211,
+  "max_unseen_fraction": 0.007065
+ },
+ "P2_no_plus_one_dephasing_perfect_init": {
+  "eps_round": 0.010935908214416312,
+  "eps_round_upper": 0.011035517845427112,
+  "saturated": false,
+  "eps_prep": 0.08158774440161187,
+  "round_time_s": 0.00822831853071796,
+  "B2_weakest": 0.003184578306357211,
+  "max_unseen_fraction": 0.00712
+ },
+ "P2_no_plus_one_dephasing_computed_init": {
+  "eps_round": 0.11152752141389577,
+  "eps_round_upper": 0.11245665683386596,
+  "saturated": false,
+  "eps_prep": 0.019134629778535306,
+  "round_time_s": 0.00822831853071796,
+  "B2_weakest": 0.003184578306357211,
+  "max_unseen_fraction": 0.00695
+ },
+ "P3_t2dd_equals_natural_hahn": {
+  "eps_round": 0.08166955447494734,
+  "eps_round_upper": 0.0823729971146791,
+  "saturated": false,
+  "eps_prep": 0.09247679965922384,
+  "round_time_s": 0.00822831853071796,
+  "B2_weakest": 0.003184578306357211,
+  "max_unseen_fraction": 0.011665
+ },
+ "P4_crot_time_1.28_over_Aperp": {
+  "eps_round": 0.06531887433344363,
+  "eps_round_upper": 0.06586729834075666,
+  "saturated": false,
+  "eps_prep": 0.07602917903763712,
+  "round_time_s": 0.008624,
+  "B2_weakest": 0.0033372053960616377,
+  "max_unseen_fraction": 0.00978
+ },
+ "Q1_training_x4": {
+  "eps_round": 0.04632456088852588,
+  "eps_round_upper": 0.04671543418449825,
+  "saturated": false,
+  "eps_prep": 0.06727814153539846,
+  "round_time_s": 0.00822831853071796,
+  "B2_weakest": 0.003184578306357211,
+  "max_unseen_fraction": 0.00234
+ },
+ "Q2_five_rounds": {
+  "eps_round": 0.05185527812092172,
+  "eps_round_upper": 0.0523041672525103,
+  "saturated": false,
+  "eps_prep": 0.058455195034420704,
+  "round_time_s": 0.00822831853071796,
+  "B2_weakest": 0.003184578306357211,
+  "max_unseen_fraction": 0.092165
+ },
+ "E1_nv0_in_dark_period": {
+  "eps_round": 0.5,
+  "eps_round_upper": 0.5,
+  "saturated": true,
+  "eps_prep": 0.380875,
+  "round_time_s": 0.00822831853071796,
+  "B2_weakest": 0.003184578306357211,
+  "max_unseen_fraction": 0.00357
+ },
+ "E2_register_yield": {
+  "samples": 30,
+  "fraction_with_5_gates_below_1e-2": 0.26666666666666666,
+  "criteria": "natural abundance, |A_par| 2-40 kHz, A_perp > 2 kHz, r > 0.7 nm, DD order <= 9, 0.1 ns timing, 0.62 T"
+ },
+ "E3_dreau_20ms_83pct_readout": {
+  "eps_round": 0.2259252175576168,
+  "eps_round_upper": 0.22921434982819427,
+  "saturated": false,
+  "eps_prep": 0.21384634769713895,
+  "round_time_s": 0.08106831853071796,
+  "B2_weakest": 0.030505673160290014,
+  "max_unseen_fraction": 6e-05
+ },
+ "runtime_s": 305.93736386299133
+}

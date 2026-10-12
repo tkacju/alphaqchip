@@ -21,6 +21,8 @@ everything from the repository root with `PYTHONPATH=src` and the project venv.
 | — | N@C₆₀–C₉H₈O full preprint (2026-10-12): evidence, spectra benchmark, orientation, screens, T2 requirement, qudit code | `docs/rt_program/c9h8o_update.md`, `results/rt_program/c9h8o_update.json` | `PYTHONPATH=src:scripts python scripts/rt_c9h8o_update.py` |
 | — | plots | `results/rt_program/figures/*.png` | `python scripts/rt_figures.py` |
 
+**Snapshot.** `docs/rt_program/data/` holds the exact JSON and Markdown outputs and Stim circuits the documents quote (the run directory `results/` is gitignored); `docs/rt_program/figures/` the plots.
+
 **Gate.** `configs/verification/gate_v1.yaml` was committed (2969254) before any platform was
 scored. Results name the gate version they used.
 
