@@ -44,12 +44,12 @@ class LeakageParams:
 
 def leaky_memory(n: NoiseParams, lk: LeakageParams, d: int, rounds: int, shots: int,
                  seed: int = 1, batch: int = 2048) -> dict[str, Any]:
-    import pymatching
     import stim
 
+    from alphaqchip.qec.dem_matching import matching_from_circuit
+
     circ = surface_memory(d, rounds, n, marker=True)
-    matching = pymatching.Matching.from_detector_error_model(
-        circ.detector_error_model(decompose_errors=True))
+    matching = matching_from_circuit(circ)
     flat = circ.flattened()
     nq = flat.num_qubits
     rng = np.random.default_rng(seed)

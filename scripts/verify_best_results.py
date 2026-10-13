@@ -581,12 +581,10 @@ def build_circuit(ch: dict[str, float], d: int, basis: str, pauli: tuple[float, 
 
 
 def logical_per_round(circ: Any, d: int, target: int = 400, max_shots: int = 400_000) -> float:
-    import pymatching
+    from alphaqchip.qec.dem_matching import matching_from_circuit
 
     sampler = circ.compile_detector_sampler(seed=1)
-    matching = pymatching.Matching.from_detector_error_model(
-        circ.detector_error_model(decompose_errors=True)
-    )
+    matching = matching_from_circuit(circ)
     errors = shots = 0
     batch = 2048
     while errors < target and shots < max_shots:

@@ -136,9 +136,11 @@ class ErasureDecoder:
         import scipy.sparse as sp
         import stim
 
+        from alphaqchip.qec.dem_matching import matching_from_dem
+
         self.pm = pymatching
         dem = circ.detector_error_model(decompose_errors=True)
-        self.base = pymatching.Matching.from_detector_error_model(dem)
+        self.base = matching_from_dem(dem)
         edges = self.base.edges()
         nd = self.base.num_detectors
         rows: list[int] = []
@@ -234,12 +236,12 @@ def periodic_memory(n: NoiseParams, p_leak_cz: float, p_seep: float, sched: Repa
                     ) -> dict[str, Any]:
     """Leakage-aware memory (X basis) with periodic explicit repair. ``p_seep``: per-round
     return probability of a leaked molecule in a normal round."""
-    import pymatching
     import stim
 
+    from alphaqchip.qec.dem_matching import matching_from_circuit
+
     circ = surface_memory(d, rounds, n, marker=True)
-    matching = pymatching.Matching.from_detector_error_model(
-        circ.detector_error_model(decompose_errors=True))
+    matching = matching_from_circuit(circ)
     flat = circ.flattened()
     nq = flat.num_qubits
     data = sorted({t.value for inst in flat if inst.name == "DEPOLARIZE1"

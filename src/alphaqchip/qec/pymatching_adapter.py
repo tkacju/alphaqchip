@@ -13,6 +13,7 @@ import numpy as np
 
 from alphaqchip.core.enums import FidelityLevel, QECCodeFamily, SourceType
 from alphaqchip.core.provenance import Provenance, package_versions
+from alphaqchip.qec.dem_matching import decoder_mode, matching_from_circuit
 from alphaqchip.qec.interfaces import LogicalErrorEstimate, per_round_from_per_shot, wilson_interval
 from alphaqchip.qec.noise_model import CircuitNoiseModel
 from alphaqchip.qec.stim_adapter import build_memory_circuit
@@ -29,14 +30,12 @@ def is_available() -> bool:
 
 def count_logical_errors(circuit: Any, shots: int, seed: int | None = None) -> int:
     try:
-        import pymatching
+        import pymatching  # noqa: F401
     except ImportError as exc:
         raise ImportError('PyMatching is optional: pip install -e ".[qec]"') from exc
     sampler = circuit.compile_detector_sampler(seed=seed)
     detectors, observables = sampler.sample(shots, separate_observables=True)
-    matching = pymatching.Matching.from_detector_error_model(
-        circuit.detector_error_model(decompose_errors=True)
-    )
+    matching = matching_from_circuit(circuit)
     predictions = matching.decode_batch(detectors)
     return int(np.sum(np.any(predictions != observables, axis=1)))
 
@@ -52,13 +51,11 @@ def sample_logical_errors(
     """(logical errors, shots): decode growing batches until ``target_errors`` errors
     have been seen or ``max_shots`` shots taken (deterministic for a fixed seed)."""
     try:
-        import pymatching
+        import pymatching  # noqa: F401
     except ImportError as exc:
         raise ImportError('PyMatching is optional: pip install -e ".[qec]"') from exc
     sampler = circuit.compile_detector_sampler(seed=seed)
-    matching = pymatching.Matching.from_detector_error_model(
-        circuit.detector_error_model(decompose_errors=True)
-    )
+    matching = matching_from_circuit(circuit)
     errors = shots = 0
     size = batch
     while shots < max_shots and (target_errors is None or errors < target_errors):
@@ -103,7 +100,8 @@ class StimMatchingEstimator:
             producer_fidelity=self.fidelity,
             producer_is_toy=False,
             producer_version=", ".join(f"{pkg}={ver}" for pkg, ver in versions.items()),
-            notes="Stim rotated_memory_z + PyMatching MWPM; see CircuitNoiseModel.stim_parameters",
+            notes="Stim rotated_memory_z + PyMatching MWPM; see CircuitNoiseModel.stim_parameters"
+            f"; parallel-edge merge: {decoder_mode()}",
         )
         if noise.provenance is None:
             provenance = provenance.model_copy(update={"source_type": SourceType.SIMULATION})

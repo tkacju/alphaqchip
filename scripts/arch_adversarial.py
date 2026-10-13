@@ -32,6 +32,7 @@ import numpy as np
 
 from alphaqchip.arch.qec_sim import NoiseParams, scan, surface_memory, wilson
 from alphaqchip.qec.correlated import per_round
+from alphaqchip.qec.dem_matching import matching_from_circuit
 
 sys.path.insert(0, str(Path(__file__).parent))
 from arch_stage3 import CZ_COH, CZ_TOTAL, T2DD, island
@@ -42,14 +43,11 @@ OUT = Path("docs/arch_program/data")
 def mismatched(d: int, true: NoiseParams, model: NoiseParams, shots: int = 300_000,
                seed: int = 3) -> dict[str, Any]:
     """Sample with ``true``, decode with the error model of ``model``."""
-    import pymatching
-
     circ_true = surface_memory(d, d, true)
     circ_model = surface_memory(d, d, model)
     det, obs = circ_true.compile_detector_sampler(seed=seed).sample(shots,
                                                                     separate_observables=True)
-    m = pymatching.Matching.from_detector_error_model(
-        circ_model.detector_error_model(decompose_errors=True))
+    m = matching_from_circuit(circ_model)
     pred = m.decode_batch(det)
     k = int(np.sum(np.any(pred != obs, axis=1)))
     lo, hi = wilson(k, shots)

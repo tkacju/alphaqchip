@@ -55,6 +55,7 @@ from alphaqchip.phase4.island_sampler import (
     periodic_memory,
 )
 from alphaqchip.qec.correlated import per_round
+from alphaqchip.qec.dem_matching import matching_from_circuit, matching_from_dem
 from alphaqchip.qec.nv_rt_register import baseline_illuminated
 from alphaqchip.spin import nv_relaxation
 
@@ -63,11 +64,8 @@ SEED = 20261014
 
 
 def stim_memory(n: Any, d: int, shots: int, seed: int) -> dict[str, Any]:
-    import pymatching
-
     circ = surface_memory(d, d, n)
-    m = pymatching.Matching.from_detector_error_model(
-        circ.detector_error_model(decompose_errors=True))
+    m = matching_from_circuit(circ)  # ALPHAQCHIP_DECODER=legacy reproduces docs/phase4/data
     det, obs = circ.compile_detector_sampler(seed=seed).sample(shots, separate_observables=True)
     err = int(np.sum(np.any(m.decode_batch(det) != obs, axis=1)))
     return {"errors": err, "shots": shots, "per_round": per_round(err / shots, d)}
@@ -89,11 +87,9 @@ def part_a(quick: bool) -> dict[str, Any]:
                   flush=True)
         out[label] = rows
     # the d = 3 decoder artefact: the merged D0 boundary edge
-    import pymatching
-
     circ = surface_memory(3, 3, n)
     dem = circ.detector_error_model(decompose_errors=True)
-    m = pymatching.Matching.from_detector_error_model(dem)
+    m = matching_from_dem(dem, "legacy")  # the artefact: pymatching's own merge
     d0 = [str(e) for e in dem if e.type == "error"
           and [t.val for t in e.targets_copy() if t.is_relative_detector_id()] == [0]]
     merged = [a for u, v, a in m.edges() if u == 0 and v is None]
