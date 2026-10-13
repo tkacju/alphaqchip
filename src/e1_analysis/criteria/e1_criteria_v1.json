@@ -1,0 +1,191 @@
+{
+ "name": "E1: protected 13C-pair memory under repeated NV optical readout at room temperature",
+ "version": "1.0",
+ "frozen_on": "2026-10-13",
+ "status": "Pre-registered before any data. No laboratory has agreed to run E1, no quotation exists and no data exist.",
+ "estimands": {
+  "gamma": "per-repetition decay rate of a phase-cycled coherence: weighted least-squares fit of A exp(-gamma n) exp(i theta) to both quadratures, gamma unconstrained",
+  "backaction_rate": "gamma(laser on) - gamma(laser off), same register, protocol, echo and grid",
+  "R": "backaction_rate(ZQ, T1 phase, n <= zq_t1_max) / backaction_rate(SQ)",
+  "R_full": "as R, with the ZQ fit over the whole ZQ grid (T3)",
+  "dZZ": "mapped <Z_a Z_b>(bright ZQ phase) - mapped <Z_a Z_b>(reference ZQ phase) at n = n_t2, no echo, laser on; multiplied by the frozen expected sign"
+ },
+ "design": {
+  "repetition": "MW pi on 0 <-> -1 in a 1 us slot (protocol flip) or an idle 1 us slot (no_flip); 532 nm laser 1 us at saturation; wait 0.5 us",
+  "x_grid": [
+   0.0,
+   0.2,
+   0.4,
+   0.8,
+   1.6
+  ],
+  "zq_extension_x": [
+   3.2,
+   6.4
+  ],
+  "grid_rule": "sq: n = even(x / gamma_sq_pilot); zq: the sq points plus n = even(x / (R_threshold gamma_sq_pilot)) for x in x_grid + zq_extension_x; zq_t1_max = even(1.6 / (R_threshold gamma_sq_pilot)); the pilot SQ scan is not part of the analysed data",
+  "n_t2": 20000,
+  "t1_zq_phase_deg": 0.0,
+  "t2_phases_deg": {
+   "bright": 240.0,
+   "reference": 0.0
+  },
+  "echo": "a global RF pi at the time midpoint of every rate setting (ZQ, SQ), applied at n = 0 too; no echo for ZZ",
+  "phase_cycle_deg": [
+   0.0,
+   90.0,
+   180.0,
+   270.0
+  ],
+  "controls": [
+   "laser off (same timing, laser blanked), all rate settings",
+   "RF off: zq_x at n = 0, both receiver signs"
+  ],
+  "receiver_alternation": "every ZQ and ZZ setting is measured with both mapping phases (receiver sign +1 and -1)",
+  "interleaving": "every run contains every setting once, in a fresh random order; bright and dark references in every run",
+  "one_protocol_per_dataset": true
+ },
+ "analysis": {
+  "normalisation": "per register, references pooled over runs: p = (c - d) / (b - d), e = 2 p - 1; per-run references serve the drift gate G6",
+  "uncertainty": "fit covariance inflated by sqrt(chi2 / dof) when above 1; ratio by the delta method",
+  "sigma_level": 3.0,
+  "bootstrap": {
+   "resamples": 2000,
+   "seed": 20261013,
+   "max_width_difference": 0.3,
+   "role": "secondary: reported, and flagged if its interval width differs from the primary by more than 30 %"
+  }
+ },
+ "gates": {
+  "G1_rf_off": {
+   "max_abs_over_signal": 0.05,
+   "max_3sigma_over_signal": 0.05,
+   "meaning": "the RF-off ZQ correlator is below 5 % of the ZQ amplitude and the control resolves 5 % at 3 sigma"
+  },
+  "G2_receiver_alternation": {
+   "meaning": "every ZQ and ZZ setting and the RF-off control are measured with both receiver signs, so (x(+) - x(-)) / 2 cancels receiver-independent offsets; the background (x(+) + x(-)) / 2 is reported, not used"
+  },
+  "G3_laser_off": {
+   "required": true
+  },
+  "G4_dynamic_range": {
+   "sq_gamma_n_max": [
+    0.8,
+    3.2
+   ],
+   "zq_threshold_x_min": 1.0
+  },
+  "G5_sq_not_saturated": {
+   "min_snr_at_n_max": 3.0,
+   "meaning": "fitted SQ signal at the longest SQ exposure over that point's standard error"
+  },
+  "G6_drift": {
+   "max_reference_change": 0.1,
+   "max_half_split_sigma": 3.0,
+   "meaning": "bright-reference rate, first vs last third of runs: change <= 10 % or within 3 sigma of its noise; laser-on ZQ and SQ rates from the first and second half of runs agree within 3 sigma"
+  },
+  "G7_model_adequacy": {
+   "min_p_value": 0.001
+  },
+  "G8_references": {
+   "min_contrast_sigma": 10.0
+  }
+ },
+ "tests": {
+  "T1_protection": {
+   "question": "Is the ZQ coherence of the pair protected against readout back-action relative to a single nucleus of the same register?",
+   "threshold": 0.1,
+   "pass": "R + 3 sigma <= 0.1",
+   "fail": "R - 3 sigma > 0.1, or the robust lower bound > 0.1: (profile-chi2 3-sigma lower bound of gamma_zq(on) - gamma_zq(off) - 3 se) / (sq back-action rate + 3 se); the robust bound covers a ZQ coherence that dies before the first exposure point",
+   "otherwise": "INCONCLUSIVE",
+   "requires": [
+    "G1_rf_off",
+    "G2_receiver_alternation",
+    "G3_laser_off",
+    "G4_dynamic_range",
+    "G5_sq_not_saturated",
+    "G6_drift",
+    "G7_model_adequacy",
+    "G8_references"
+   ]
+  },
+  "T2_interference": {
+   "question": "Does the readout leakage depend on the ZQ phase with the predicted sign (dark / bright interference)?",
+   "min_effect": 0.08,
+   "null_below": 0.03,
+   "pass": "s dZZ - 3 sigma >= 0.08",
+   "fail": "s dZZ + 3 sigma < 0.03",
+   "otherwise": "INCONCLUSIVE",
+   "sign_rule": "s = t2_expected_sign in the manifest, frozen before data; +1 for the model sites 1478 and 1419 with bright = 240 deg and reference = 0 deg. Any other register needs a frozen, hashed addendum with its own phases, sign and predictions before data",
+   "requires": [
+    "G2_receiver_alternation",
+    "G6_drift",
+    "G8_references"
+   ]
+  },
+  "T3_model": {
+   "question": "Does the readout-back-action model used for every room-temperature number in Phases II-IV predict the measured rates?",
+   "ranges": {
+    "flip": {
+     "R": [
+      0.003,
+      0.035
+     ],
+     "zq_backaction_rate": [
+      5e-06,
+      2.5e-05
+     ]
+    },
+    "no_flip": {
+     "R": [
+      0.003,
+      0.035
+     ],
+     "zq_backaction_rate": [
+      5e-06,
+      2.5e-05
+     ]
+    }
+   },
+   "ranges_origin": "Phase IV 68 % model budget (docs/phase4/e1_lab_protocol.md section 4), per block of 200 repetitions converted to per repetition",
+   "pass": "R_full and the full-grid ZQ back-action rate both inside their ranges",
+   "fail": "the 3-sigma interval of either lies entirely outside its range, or the robust lower bound of R exceeds the upper end of the R range",
+   "otherwise": "INCONCLUSIVE",
+   "requires": [
+    "G1_rf_off",
+    "G2_receiver_alternation",
+    "G3_laser_off",
+    "G4_dynamic_range",
+    "G5_sq_not_saturated",
+    "G6_drift",
+    "G7_model_adequacy",
+    "G8_references"
+   ]
+  }
+ },
+ "predictions": {
+  "source": "scripts/gate0_e1_predictions.py -> docs/experimental_gate0/data/e1_predictions.json: Phase III exact readout channel, site 1478, 0.5 T, p_n = 0.8, one continuous block per exposure, echo modelled, analysed with this package's estimator",
+  "site": 1478,
+  "flip": {
+   "gamma_sq_per_rep": 0.001418531822315677,
+   "zq_backaction_per_rep": 1.3249583728366309e-05,
+   "R_t1": 0.009340350015368057,
+   "zq_backaction_per_rep_full": 1.224189065634002e-05,
+   "R_full": 0.00862997252776169,
+   "dZZ_signed": 0.17766477911897116,
+   "dZZ_mapped_at_0.9": 0.15989830120707405,
+   "naive_loss_ratio_at_n_20000": 0.22676311340580693
+  },
+  "no_flip": {
+   "gamma_sq_per_rep": 0.0003678322733890776,
+   "zq_backaction_per_rep": 1.0621332330866941e-05,
+   "R_t1": 0.028875476947701487,
+   "zq_backaction_per_rep_full": 9.347827120530906e-06,
+   "R_full": 0.025413286970181557,
+   "dZZ_signed": 0.16029135584359588,
+   "dZZ_mapped_at_0.9": 0.1442622202592363,
+   "naive_loss_ratio_at_n_20000": 0.19945313179742388
+  },
+  "not_predicted": "laser-off rates (the model has no intrinsic nuclear decay) and the absolute amplitudes (set by polarisation and mapping)"
+ }
+}
