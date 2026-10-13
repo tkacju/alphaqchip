@@ -1,0 +1,89 @@
+# Specimen registry (Experimental Gate 0, WS4). What exists, what is measured on exactly that
+# specimen, and what must not be transferred between specimens. Supply is recorded only as
+# documented; "not established" means nobody has asked. No specimen access is confirmed.
+version: 1
+updated: "2026-10-13"
+rule: >-
+  A number measured on one specimen is not evidence for another (isotope, cage
+  functionalisation, host matrix and concentration all change the nitrogen and electron
+  relaxation). Transfers are allowed only as stated priors, labelled [A].
+
+specimens:
+  - id: S-15N-C60-PRISTINE
+    material: "15N@C60, pristine"
+    isotope: 15N (I = 1/2)
+    form: "dilute in a C60 matrix (2.5e15 cm^-3 in Brown 2011), HPLC-purified, degassed"
+    exists: true
+    measured:
+      - "T2n = 135 +- 13 ms at 10 K, ~130 ms below 50 K; m_S = +-3/2 of similar order (LIT-BROWN2011-T2N)"
+      - "two-way transfer process fidelity 0.88; BB1 +X state fidelity 0.937 (LIT-BROWN2011-TRANSFER)"
+      - "A_iso = 22 MHz; T2e = 160 us (Hahn, 10 K), 300 us extrapolated"
+    unknown: ["nothing essential for its role as the M4a calibration control"]
+    sources_documented:
+      - "ion implantation plus HPLC purification in academic groups (Brown 2011 sample: Oxford)"
+      - "a commercial sale reported in the press (Designer Carbon Materials, Oxford spin-off; ~200 ug for ~USD 32k): a press report, not a quote"
+    supply_status: "not established (no request made)"
+    role: "M4a control (sample a)"
+
+  - id: S-14N-C60-PRISTINE
+    material: "14N@C60, pristine"
+    isotope: 14N (I = 1)
+    form: "dilute in C60 or in solution"
+    exists: true
+    measured:
+      - "room-temperature electron T1 120 us (crystal), Hahn T2 80 us (CS2) (nc60.T1.crystal.300K, nc60.T2_hahn.cs2.300K)"
+    unknown: ["14N T2n at 5-20 K in any manifold"]
+    sources_documented: ["as S-15N-C60-PRISTINE (natural nitrogen is 99.6 % 14N)"]
+    supply_status: "not established (no request made)"
+    role: "M4a isotope comparison (sample c)"
+
+  - id: S-14N-C60-C9H8O
+    material: "14N@C60-C9H8O (indano[60]fullerene ketone adduct)"
+    isotope: 14N (I = 1)
+    form: "powder of the C60-C9H8O precursor with ~7e-3 % N@C60-C9H8O, flame-sealed under N2"
+    exists: true
+    measured:
+      - "D = 17.17 MHz, E = 0.39 MHz, A_iso(14N) = 15.86 MHz, room temperature (nc60.c9h8o.*)"
+      - "ENDOR 6.8 / 9.0 / 22.8 / 24.9 MHz for m_S = +1/2 / -1/2 / +3/2 / -3/2 at 3441-3463 G, room temperature"
+      - "room temperature: T1 174-273 us, Hahn T2 7.63 us, CPMG T2 38.2 us"
+    unknown:
+      - "everything at 5-20 K: T1e, T2e, T2n in every manifold, the transfer fidelity"
+      - "whether HPLC-purified or more concentrated material exists"
+    sources_documented:
+      - "Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), doi:10.26434/chemrxiv.15006604/v1 (preprint, not peer reviewed)"
+      - "institution recorded in Phase IV as NUDT; NOT re-verified (ChemRxiv returned HTTP 403 to automated access on 2026-10-13); confirm from the paper's affiliation lines"
+    supply_status: "not established: no contact made; restricted-party and export-control screening required first (collaboration_gating.md)"
+    role: "M4a target (sample b)"
+
+  - id: S-15N-C60-C9H8O
+    material: "15N@C60-C9H8O"
+    isotope: 15N
+    form: "-"
+    exists: false
+    measured: []
+    unknown: ["not reported; chemically plausible (15N@C60 plus the same addition)"]
+    sources_documented: []
+    supply_status: "would need synthesis"
+    role: "none in M4a v1"
+
+  - id: S-D-C60-C9H8O
+    material: "deuterated 14N@C60-C9H8O (the island's material, hypothesis H1)"
+    isotope: 14N
+    form: "-"
+    exists: false
+    measured: []
+    unknown: ["hypothetical: deuterated addend synthesis; every property"]
+    sources_documented: []
+    supply_status: "would need synthesis"
+    role: "only after M4a passes on S-14N-C60-C9H8O"
+
+  - id: S-DIAMOND-NAT-CVD
+    material: "electronic-grade CVD diamond, natural 13C abundance (1.1 %)"
+    isotope: "13C 1.1 %"
+    form: "plate"
+    exists: true
+    measured: ["standard NV host; T1 6 ms at 300 K (nv.T1.rt)"]
+    unknown: ["which NVs host a symmetric 13C pair (screening; modelled yield 9.9 %)"]
+    sources_documented: ["commercial electronic-grade CVD diamond (standard laboratory stock)"]
+    supply_status: "standard; a partner laboratory normally has it"
+    role: "E1 sample"

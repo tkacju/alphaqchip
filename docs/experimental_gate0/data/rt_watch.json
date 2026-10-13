@@ -1,0 +1,236 @@
+{
+ "source": "configs/strict/partner_candidates.yaml",
+ "systems": [
+  {
+   "id": "ges2_defects",
+   "label": "spin defects in GeS2 (ensemble)",
+   "family": "2D defect",
+   "host": "GeS2",
+   "T1_300K": "14.5 us",
+   "T2_hahn_300K": "-",
+   "evidence": "review",
+   "placement": "layer"
+  },
+  {
+   "id": "nv_diamond",
+   "label": "NV- in diamond",
+   "family": "NV- in diamond (13C registers)",
+   "host": "diamond",
+   "T1_300K": "6 ms",
+   "T2_hahn_300K": "0.65 ms",
+   "evidence": "full_text",
+   "placement": "bulk"
+  },
+  {
+   "id": "divacancy_pl6_4h_sic",
+   "label": "divacancy PL6 in 4H-SiC",
+   "family": "SiC PL6 divacancy",
+   "host": "4H-SiC",
+   "T1_300K": "149.1 us",
+   "T2_hahn_300K": "23.2 us",
+   "evidence": "full_text",
+   "placement": "bulk"
+  },
+  {
+   "id": "divacancy_pl6_alkene_surface",
+   "label": "near-surface divacancy PL6 (alkene-terminated 4H-SiC)",
+   "family": "SiC PL6 divacancy",
+   "host": "4H-SiC",
+   "T1_300K": "85 us",
+   "T2_hahn_300K": "-",
+   "evidence": "full_text",
+   "placement": "surface"
+  },
+  {
+   "id": "v_si_4h_sic",
+   "label": "V_Si- (V2) in 4H-SiC",
+   "family": "V_Si in 4H-SiC",
+   "host": "4H-SiC",
+   "T1_300K": "500 us",
+   "T2_hahn_300K": "160 us",
+   "evidence": "full_text",
+   "placement": "bulk"
+  },
+  {
+   "id": "c_hbn",
+   "label": "carbon-related S = 1 defect in hBN",
+   "family": "hBN defects (V_B-, carbon)",
+   "host": "hBN",
+   "T1_300K": "35 us",
+   "T2_hahn_300K": "228 ns",
+   "evidence": "full_text",
+   "placement": "layer"
+  },
+  {
+   "id": "c_hbn_13c",
+   "label": "carbon-related S = 1/2 defect with a 13C in hBN",
+   "family": "hBN defects (V_B-, carbon)",
+   "host": "hBN",
+   "T1_300K": "144 us",
+   "T2_hahn_300K": "148 ns",
+   "evidence": "full_text",
+   "placement": "layer"
+  },
+  {
+   "id": "hbn_single_spin_guo2023",
+   "label": "bright single spin in hBN (carbon-oxygen complex, model)",
+   "family": "hBN defects (V_B-, carbon)",
+   "host": "hBN",
+   "T1_300K": "16.17 us",
+   "T2_hahn_300K": "2.45 us",
+   "evidence": "full_text",
+   "placement": "layer"
+  },
+  {
+   "id": "v_b_hbn",
+   "label": "V_B- in hBN",
+   "family": "hBN defects (V_B-, carbon)",
+   "host": "hBN",
+   "T1_300K": "18 us",
+   "T2_hahn_300K": "62 ns",
+   "evidence": "full_text",
+   "placement": "layer"
+  },
+  {
+   "id": "cu_macrocycle",
+   "label": "Cu(II) in a rigid macrocycle (Cu(MesN6))",
+   "family": "molecular spins (radicals, triplets, metal complexes)",
+   "host": "solid",
+   "T1_300K": "0.462 us",
+   "T2_hahn_300K": "0.28 us",
+   "evidence": "review",
+   "placement": "molecular"
+  },
+  {
+   "id": "diradicaloid_lombardi2021",
+   "label": "meta-quinodimethane diradicaloid (nanographene fragment)",
+   "family": "molecular spins (radicals, triplets, metal complexes)",
+   "host": "deuterated o-terphenyl glass",
+   "T1_300K": "-",
+   "T2_hahn_300K": "12 us",
+   "evidence": "review",
+   "placement": "molecular"
+  },
+  {
+   "id": "mof_azaacene_radicals",
+   "label": "photogenerated azaacene radicals in a MOF",
+   "family": "molecular spins (radicals, triplets, metal complexes)",
+   "host": "metal-organic framework",
+   "T1_300K": "214 us",
+   "T2_hahn_300K": "0.98 us",
+   "evidence": "abstract",
+   "placement": "molecular"
+  },
+  {
+   "id": "pdi_tempo_quartet",
+   "label": "PDI-TEMPO photogenerated quartet",
+   "family": "molecular spins (radicals, triplets, metal complexes)",
+   "host": "molecular glass",
+   "T1_300K": "-",
+   "T2_hahn_300K": "0.7 us",
+   "evidence": "review",
+   "placement": "molecular"
+  },
+  {
+   "id": "pentacene_triplet",
+   "label": "photoexcited pentacene triplet in p-terphenyl",
+   "family": "molecular spins (radicals, triplets, metal complexes)",
+   "host": "p-terphenyl",
+   "T1_300K": "22.9 us",
+   "T2_hahn_300K": "2.7 us",
+   "evidence": "full_text",
+   "placement": "molecular"
+  },
+  {
+   "id": "scrp_dyads",
+   "label": "photogenerated spin-correlated radical pairs (organic dyads)",
+   "family": "molecular spins (radicals, triplets, metal complexes)",
+   "host": "molecular",
+   "T1_300K": "-",
+   "T2_hahn_300K": "0.3 us",
+   "evidence": "review",
+   "placement": "molecular"
+  },
+  {
+   "id": "sf_quintet_macrocycle",
+   "label": "singlet-fission quintet in a macrocyclic pentacene dimer",
+   "family": "molecular spins (radicals, triplets, metal complexes)",
+   "host": "molecular solid",
+   "T1_300K": "-",
+   "T2_hahn_300K": "648 ns",
+   "evidence": "review",
+   "placement": "molecular"
+  },
+  {
+   "id": "trityl_radicals",
+   "label": "triarylmethyl (trityl) radicals",
+   "family": "molecular spins (radicals, triplets, metal complexes)",
+   "host": "solution",
+   "T1_300K": "10 us",
+   "T2_hahn_300K": "-",
+   "evidence": "review",
+   "placement": "molecular"
+  },
+  {
+   "id": "vo_porphyrin_dimer",
+   "label": "vanadyl porphyrin - free-base porphyrin dimer (optical polarisation via triplet)",
+   "family": "molecular spins (radicals, triplets, metal complexes)",
+   "host": "toluene solution",
+   "T1_300K": "-",
+   "T2_hahn_300K": "-",
+   "evidence": "full_text",
+   "placement": "molecular"
+  },
+  {
+   "id": "vopc_in_tiopc",
+   "label": "vanadyl phthalocyanine diluted in TiOPc",
+   "family": "molecular spins (radicals, triplets, metal complexes)",
+   "host": "TiOPc crystal",
+   "T1_300K": "-",
+   "T2_hahn_300K": "1 us",
+   "evidence": "review",
+   "placement": "molecular"
+  },
+  {
+   "id": "gan_single_spins",
+   "label": "single spin defects in GaN (ground-state group)",
+   "family": "wide-gap defect",
+   "host": "GaN",
+   "T1_300K": "-",
+   "T2_hahn_300K": "-",
+   "evidence": "abstract",
+   "placement": "bulk"
+  }
+ ],
+ "families": {
+  "NV- in diamond (13C registers)": {
+   "blocker": "Hyperfine-mediated entangling gates at 300 K cannot beat electron T1 (interaction bound, P4-INTERACTION-BOUND), and readout back-action dephases stored nuclei.",
+   "trigger": "a non-electron-mediated nuclear-nuclear gate, or a gate that heralds electron T1 jumps as erasures; a measured 300 K electron T1 >= 30 ms (no known mechanism)"
+  },
+  "SiC PL6 divacancy": {
+   "blocker": "No room-temperature single-shot readout; registers (13C, 29Si) shown at cryogenic or room temperature with averaged readout only (sic.* records).",
+   "trigger": "single-shot readout of PL6 or its nuclear register at 300 K with >= 90 % fidelity in <= 1 ms; a room-temperature entangling-gate fidelity measurement"
+  },
+  "other 4H-SiC divacancies (PL1-PL5, PL7)": {
+   "blocker": "Separate defects with their own spectra; room-temperature coherence and readout are largely unreported in the library.",
+   "trigger": "a full-text report of 300 K ODMR contrast, T1 and T2 for a named divacancy"
+  },
+  "V_Si in 4H-SiC": {
+   "blocker": "Room-temperature T1 and T2 measured; no room-temperature register QEC primitive.",
+   "trigger": "300 K single-shot readout, or a 300 K nuclear register with entangling gates"
+  },
+  "hBN defects (V_B-, carbon)": {
+   "blocker": "Short 300 K coherence; single-spin control is recent (Guo 2023) and readout is averaged.",
+   "trigger": "a 300 K single-defect T2 >= 100 us together with a nuclear register"
+  },
+  "molecular spins (radicals, triplets, metal complexes)": {
+   "blocker": "Ensemble coherence at 300 K; no single-molecule readout at room temperature.",
+   "trigger": "room-temperature single-molecule spin readout (any method)"
+  },
+  "N@C60 and derivatives": {
+   "blocker": "The 300 K signal is lost under the NV laser (Pinto 2020); no single-molecule readout.",
+   "trigger": "a photostable host that keeps an N@C60 spin signal under 300 K NV readout"
+  }
+ },
+ "rule": "watch for the trigger measurements; no optimisation without a mechanism"
+}
