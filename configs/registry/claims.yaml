@@ -30,6 +30,7 @@ claims:
         arxiv: "1011.5157"
         locator: "arXiv v2: p.3 text and Fig. 3 inset (135 +- 13 ms, 10 K); Fig. 3 (10-80 K); Suppl. p.9 (m_S = +-3/2)"
     outputs: ["configs/architecture/fullerene/n15_c60_literature.yaml"]
+    commit: "026efde"
     documents: ["docs/experimental_gate0/fullerene_gate.md", "docs/phase4/m4a_lab_protocol.md"]
     limitations:
       - "pristine 15N@C60: not the C9H8O derivative, not 14N, not deuterated"
@@ -52,6 +53,7 @@ claims:
         arxiv: "1011.5157"
         locator: "arXiv v2: p.3 and Fig. 2 (chi, 0.88); Suppl. p.11 Fig. 8 (state fidelities), p.11-12 Figs. 9-10 (re-store, BB1 +X 0.937), p.7 (tau = 140 us)"
     outputs: ["configs/architecture/fullerene/n15_c60_literature.yaml"]
+    commit: "026efde"
     documents: ["docs/experimental_gate0/fullerene_gate.md"]
     limitations:
       - "ensemble, X-band 0.35 T: not the island's 0.05-0.15 T single-molecule swap"
@@ -126,6 +128,7 @@ claims:
       - reference: "Brown et al., Phys. Rev. Lett. 106, 110504 (2011)"
         arxiv: "1011.5157"
     outputs: ["configs/strict/nc60_library.yaml", "configs/architecture/fullerene/n15_c60_literature.yaml"]
+    commit: "026efde"
     documents: ["docs/experimental_gate0/fullerene_gate.md"]
     limitations:
       - "the 0.94 is a +X state fidelity with BB1, not a process fidelity; the measured two-way process fidelity is 0.88 (one-way process infidelity ~0.06 if split equally)"
@@ -755,6 +758,7 @@ claims:
         arxiv: "1011.5157"
     code: ["scripts/gate0_fullerene_gate.py"]
     outputs: ["docs/experimental_gate0/data/fullerene_gate.json#A_brown_decomposition", "docs/experimental_gate0/data/fullerene_gate.json#B_island_swap_scaling"]
+    commit: "487a16b"
     documents: ["docs/experimental_gate0/fullerene_gate.md"]
     depends_on: [P-EN-SWAP, P-DERIVATIVE-ELECTRON-T2]
     limitations: ["first-order decomposition (dephasing floor plus pulse terms); the tomography temperature and storage time are not stated in the paper"]
@@ -769,6 +773,7 @@ claims:
     temperature_K: "5"
     code: ["scripts/gate0_fullerene_gate.py", "src/alphaqchip/phase4/island_sampler.py"]
     outputs: ["docs/experimental_gate0/data/fullerene_gate.json#C_requirement_scan"]
+    commit: "487a16b"
     documents: ["docs/experimental_gate0/fullerene_gate.md", "docs/experimental_gate0/m4a_specification.md"]
     depends_on: [P-EN-SWAP, P-14N-T2N-DERIVATIVE, P-FLAG-RESET, P-SINGLE-MOLECULE-READOUT, P-PLACEMENT]
     limitations: ["model-internal, conditional on H1-H9; d = 5 and 7 only (40k / 24k shots)"]

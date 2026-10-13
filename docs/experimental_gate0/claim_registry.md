@@ -121,7 +121,7 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-13) by
 
 - **Publications:** Brown et al., Phys. Rev. Lett. 106, 110504 (2011) (doi:10.1103/PhysRevLett.106.110504), arXiv:1011.5157 [arXiv v2: p.3 text and Fig. 3 inset (135 +- 13 ms, 10 K); Fig. 3 (10-80 K); Suppl. p.9 (m_S = +-3/2)]
 - **Host:** C60 matrix; X-band (9-10 GHz), ~0.35 T, Bruker Elexsys, Oxford CF935
-- **Outputs:** `configs/architecture/fullerene/n15_c60_literature.yaml`
+- **Outputs:** `configs/architecture/fullerene/n15_c60_literature.yaml` (commit 026efde)
 - **Documents:** `docs/experimental_gate0/fullerene_gate.md`, `docs/phase4/m4a_lab_protocol.md`
 - **Limitation:** pristine 15N@C60: not the C9H8O derivative, not 14N, not deuterated
 - **Limitation:** ensemble; inhomogeneous NMR line 15 kHz; dipolar coupling between nuclei << 25 Hz (upper bound)
@@ -130,7 +130,7 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-13) by
 
 - **Publications:** Brown et al., Phys. Rev. Lett. 106, 110504 (2011) (doi:10.1103/PhysRevLett.106.110504), arXiv:1011.5157 [arXiv v2: p.3 and Fig. 2 (chi, 0.88); Suppl. p.11 Fig. 8 (state fidelities), p.11-12 Figs. 9-10 (re-store, BB1 +X 0.937), p.7 (tau = 140 us)]
 - **Host:** C60 matrix; X-band, ~0.35 T; mw pi 80 ns (TWT), rf pi 10 us (500 W); reference echo tau = 140 us
-- **Outputs:** `configs/architecture/fullerene/n15_c60_literature.yaml`
+- **Outputs:** `configs/architecture/fullerene/n15_c60_literature.yaml` (commit 026efde)
 - **Documents:** `docs/experimental_gate0/fullerene_gate.md`
 - **Limitation:** ensemble, X-band 0.35 T: not the island's 0.05-0.15 T single-molecule swap
 - **Limitation:** the authors attribute the infidelity mainly to transfer-pulse errors; electron decoherence during the two 10 us rf pulses is not separated
@@ -162,7 +162,7 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-13) by
 
 - **Publications:** Brown et al., Phys. Rev. Lett. 106, 110504 (2011), arXiv:1011.5157
 - **Host:** C60 matrix
-- **Outputs:** `configs/strict/nc60_library.yaml`, `configs/architecture/fullerene/n15_c60_literature.yaml`
+- **Outputs:** `configs/strict/nc60_library.yaml`, `configs/architecture/fullerene/n15_c60_literature.yaml` (commit 026efde)
 - **Documents:** `docs/experimental_gate0/fullerene_gate.md`
 - **Limitation:** the 0.94 is a +X state fidelity with BB1, not a process fidelity; the measured two-way process fidelity is 0.88 (one-way process infidelity ~0.06 if split equally)
 
@@ -449,7 +449,7 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-13) by
 
 - **Publications:** Brown et al., Phys. Rev. Lett. 106, 110504 (2011) (doi:10.1103/PhysRevLett.106.110504), arXiv:1011.5157
 - **Code:** `scripts/gate0_fullerene_gate.py`
-- **Outputs:** `docs/experimental_gate0/data/fullerene_gate.json#A_brown_decomposition`, `docs/experimental_gate0/data/fullerene_gate.json#B_island_swap_scaling`
+- **Outputs:** `docs/experimental_gate0/data/fullerene_gate.json#A_brown_decomposition`, `docs/experimental_gate0/data/fullerene_gate.json#B_island_swap_scaling` (commit 487a16b)
 - **Documents:** `docs/experimental_gate0/fullerene_gate.md`
 - **Depends on:** P-EN-SWAP, P-DERIVATIVE-ELECTRON-T2
 - **Limitation:** first-order decomposition (dephasing floor plus pulse terms); the tomography temperature and storage time are not stated in the paper
@@ -457,7 +457,7 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-13) by
 ### G0-ISLAND-REQUIREMENT
 
 - **Code:** `scripts/gate0_fullerene_gate.py`, `src/alphaqchip/phase4/island_sampler.py`
-- **Outputs:** `docs/experimental_gate0/data/fullerene_gate.json#C_requirement_scan`
+- **Outputs:** `docs/experimental_gate0/data/fullerene_gate.json#C_requirement_scan` (commit 487a16b)
 - **Documents:** `docs/experimental_gate0/fullerene_gate.md`, `docs/experimental_gate0/m4a_specification.md`
 - **Depends on:** P-EN-SWAP, P-14N-T2N-DERIVATIVE, P-FLAG-RESET, P-SINGLE-MOLECULE-READOUT, P-PLACEMENT
 - **Limitation:** model-internal, conditional on H1-H9; d = 5 and 7 only (40k / 24k shots)
