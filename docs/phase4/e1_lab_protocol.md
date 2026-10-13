@@ -1,5 +1,7 @@
 # E1 lab protocol: a protected 13C-pair memory under repeated NV readout at room temperature
 
+> **Status note (Experimental Gate 0, 2026-10-13).** The measurement design here is superseded by `docs/experimental_gate0/e1_partner_protocol.md`. Changes: rates per repetition on grids matched to each coherence's dynamic range (the per-block, matched-exposure reading saturates); a required laser-off control; receiver alternation; an RF-off control; frozen criteria with a hash; one continuous channel per exposure in the predictions (the flip SQ rate was 8.6 % low with 200-repetition blocks). The register yield and the physics predictions stand. The original text below is kept.
+
 Date: 2026-10-13. **Status:** ready for a partner laboratory. Every prediction below is
 pre-registered: it is written down here before any data exist.
 

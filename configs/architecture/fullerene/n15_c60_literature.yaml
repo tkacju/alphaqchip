@@ -170,6 +170,9 @@ params:
       notes: "Rabi frequency 1 / (2 x 10 us)"
     control_error: "1e-3 x/ 3"
     demonstration: demonstrated_ensemble
+  # Gate 0 correction (2026-10-13, docs/experimental_gate0/fullerene_gate.md section 1): Brown 2011's
+  # 94 % (0.937) is the +X STATE fidelity with BB1 microwave pulses, not a process fidelity; the
+  # two-way process fidelity is 0.88 (plain pulses), i.e. ~0.06 one-way. Value kept for history.
   en_gate:
     mechanism: hyperfine_selective_pulse
     control_error:

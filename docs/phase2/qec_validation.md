@@ -1,5 +1,7 @@
 # QEC validation (Phase II, Task 5)
 
+> **Status note (Experimental Gate 0, 2026-10-13).** The d = 3 value (1.88e-2) and Lambda 3->5 (6.48) in table rows 2 and 4 are a pymatching parallel-edge artefact, not "pre-asymptotic" behaviour. Corrected: d = 3 6.82e-3, Lambda 3->5 2.35 [2.21, 2.50] (`docs/experimental_gate0/decoder_correction.md`; claim P2-D3-LAMBDA35). Every d >= 5 number is unchanged. The original text below is kept.
+
 Date: 2026-10-12. Branch `phase2-discovery`.
 
 **Sources:**

@@ -1,5 +1,7 @@
 # Complete QEC results (Phase III, A4 and B3)
 
+> **Status note (Experimental Gate 0, 2026-10-13).** "Lambda 3->5 (3.8-5.4) is pre-asymptotic" is wrong: it was a decoder artefact (`docs/experimental_gate0/decoder_correction.md`). The CNOT cost, the 77 K phase-flip result and the E1 ratio here are superseded or refuted by Phase IV (`configs/registry/claims.yaml`: P3-CNOT-COST, P3-77K-PHASEFLIP, P3-E1-RATIO). The original text below is kept.
+
 Date: 2026-10-12.
 
 **Data:**
