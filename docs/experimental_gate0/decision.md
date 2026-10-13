@@ -76,7 +76,7 @@ The registry lists 22 valid, 6 conditional, 5 refined, 2 open, 11 superseded, 1 
   a ~0.5 T magnet, MW and RF;
 - natural-abundance electronic-grade diamond.
 
-A solid immersion lens or single-shot nuclear readout shortens it from ~10 days to ~4 days or
+A solid immersion lens or single-shot nuclear readout shortens it from ~12 days to ~3.6 days or
 hours of averaging.
 
 **The M4a control** (pristine 15N@C60) runs on a standard pulsed X-band ENDOR spectrometer,
