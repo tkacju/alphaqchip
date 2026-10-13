@@ -194,3 +194,29 @@ def test_command_line(tmp_path: Path) -> None:
     r = subprocess.run([sys.executable, "-m", "e1_analysis", "verify-criteria"], env=env,
                        capture_output=True, text=True)
     assert r.returncode == 0 and '"matches_sidecar": true' in r.stdout
+
+
+def test_partner_package_runs_without_the_repository(tmp_path: Path) -> None:
+    """The exported tarball, unpacked alone, verifies its criteria and analyses its example
+    dataset: no AlphaQChip code is needed."""
+    import tarfile
+
+    root = PKG.parents[1]
+    out = tmp_path / "pkg.tar.gz"
+    env = {**os.environ, "PYTHONPATH": str(root / "src")}
+    subprocess.run([sys.executable, str(root / "scripts" / "gate0_export_e1_package.py"),
+                    "--out", str(out)], env=env, check=True, capture_output=True)
+    with tarfile.open(out) as tf:
+        tf.extractall(tmp_path / "x", filter="data")
+    pkg = tmp_path / "x" / "e1_partner_package"
+    assert not any(p.name.startswith("alphaqchip") for p in pkg.rglob("*"))
+    clean = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+    clean["PYTHONPATH"] = str(pkg)
+    r = subprocess.run([sys.executable, "-m", "e1_analysis", "verify-criteria"], env=clean,
+                       capture_output=True, text=True, cwd=tmp_path)
+    assert r.returncode == 0, r.stderr
+    r = subprocess.run([sys.executable, "-m", "e1_analysis", "analyze",
+                        str(pkg / "example_dataset")], env=clean, capture_output=True, text=True,
+                       cwd=tmp_path)
+    assert r.returncode == 0, r.stderr
+    assert "T1_protection | **PASS**" in r.stdout
