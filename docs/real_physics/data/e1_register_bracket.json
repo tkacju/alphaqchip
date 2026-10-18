@@ -1,0 +1,17 @@
+{
+ "e1_register_orbit_1478": {
+  "point_dipole": {
+   "a_zz_hz": 6034.24497333557,
+   "a_perp_hz": 10861.086829056336
+  },
+  "with cap spin": {
+   "a_zz_hz": 6163.151078919667,
+   "a_perp_hz": 11527.945366788086
+  },
+  "cap spin removed, rest rescaled to 2S": {
+   "a_zz_hz": 6121.016056545372,
+   "a_perp_hz": 11453.363091328145
+  }
+ },
+ "cap_spin_fraction": 0.15265191639448972
+}

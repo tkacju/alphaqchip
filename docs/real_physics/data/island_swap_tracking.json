@@ -1,0 +1,14 @@
+[
+ {
+  "B1_mT": 6.0,
+  "error": 0.0020658602369618695,
+  "label": "15N circular + 3x bath tracking",
+  "sigma_qs_hz": 4200.0
+ },
+ {
+  "B1_mT": 6.0,
+  "error": 0.0007619422305185641,
+  "label": "15N circular, noise fully refocused",
+  "sigma_qs_hz": 0.0
+ }
+]

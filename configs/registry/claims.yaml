@@ -11,7 +11,7 @@
 # - commit: the commit that last wrote the claim's first output (checked against git
 #   history when available). null: written by the Gate 0 branch itself, not yet committed.
 version: 1
-updated: "2026-10-13"
+updated: "2026-10-18"
 
 claims:
   # ===================================================================== literature
@@ -504,8 +504,9 @@ claims:
     commit: "da116c6"
     documents: ["docs/phase4/critical_audit.md"]
     depends_on: [P-14N-T2N-DERIVATIVE, P-EN-SWAP, P-SINGLE-MOLECULE-READOUT, P-DERIVATIVE-ELECTRON-T2, P-FLAG-RESET, P-PLACEMENT]
-    limitations: ["inherits H1-H9; d >= 5 only (unaffected by the d = 3 decoder artefact)"]
-    status: conditional
+    limitations: ["inherits H1-H9; d >= 5 only (unaffected by the d = 3 decoder artefact)", "assumes a 1.2e-3 swap that the specified 14N swap does not reach (RP-ISLAND-SWAP-SIM)"]
+    status: refined
+    superseded_by: [RP-ISLAND-LAMBDA-SIM]
     independent_check: internal_cross_check
 
   - id: P4-ISLAND-BREAKEVEN
@@ -548,8 +549,9 @@ claims:
     commit: "ac627b8"
     documents: ["docs/phase4/alternative_nv_control.md"]
     depends_on: [P-NV-T1-300K]
-    limitations: ["claim 3 (any architecture) is not established; the bound's control space is local control of electron and pair (WS3 challenge)"]
-    status: valid
+    limitations: ["claim 3 (any architecture) is not established; the bound's control space is local control of electron and pair (WS3 challenge)", "evaluated on the 257 point-dipole orbits beyond 0.7 nm only; 26 nearer orbits pass the bound (RP-NV-NOGO-ALLSITES)"]
+    status: refined
+    superseded_by: [RP-NV-NOGO-ALLSITES]
 
   - id: P4-AZIMUTH-ZL
     statement: "The azimuth difference breaks the pair's exchange symmetry: Z_L(2 dphi) and controlled-Z_L(4 dphi) are reachable without dA"
@@ -761,8 +763,9 @@ claims:
     commit: "487a16b"
     documents: ["docs/experimental_gate0/fullerene_gate.md"]
     depends_on: [P-EN-SWAP, P-DERIVATIVE-ELECTRON-T2]
-    limitations: ["first-order decomposition (dephasing floor plus pulse terms); the tomography temperature and storage time are not stated in the paper"]
-    status: valid
+    limitations: ["first-order decomposition (dephasing floor plus pulse terms); the tomography temperature and storage time are not stated in the paper", "the pulse-level simulation (RP-BROWN-SIM) confirms the T2e floor but not the 38 % microwave / 31-57 % T2e split, which the published data do not determine"]
+    status: refined
+    superseded_by: [RP-BROWN-SIM, RP-ISLAND-SWAP-SIM]
 
   - id: G0-ISLAND-REQUIREMENT
     statement: "Under the complete flag-reset channel (Protocol A, design b, repair every 2 rounds), Lambda 5->7 > 1.3 needs a single-molecule swap error <= ~4e-3 and T2n >= 0.1 s; at the ensemble value (3e-2) Lambda < 1; no swap/T2n point beats the matched memory at d = 7"
@@ -777,6 +780,89 @@ claims:
     documents: ["docs/experimental_gate0/fullerene_gate.md", "docs/experimental_gate0/m4a_specification.md"]
     depends_on: [P-EN-SWAP, P-14N-T2N-DERIVATIVE, P-FLAG-RESET, P-SINGLE-MOLECULE-READOUT, P-PLACEMENT]
     limitations: ["model-internal, conditional on H1-H9; d = 5 and 7 only (40k / 24k shots)"]
+    status: conditional
+
+  # ===================================================================== real physics (2026-10-18)
+  - id: RP-NV-DFT-VALIDATION
+    statement: "Ab initio NV- hyperfine tensors (UKS B3LYP, C33H36N- cluster, unrelaxed) against the measured first-shell 13C and 14N tensors: the anisotropic (dipolar) part agrees to -9 %, the contact part is overestimated (+41 % first-shell 13C, x1.5 for 14N), as expected without the outward relaxation of the dangling-bond carbons"
+    program: real_physics
+    kind: simulation
+    value: "first-shell 13C: A_iso 206 vs 147 MHz, b 23.5 vs 25.8 MHz; 14N: A_par -3.10 vs -2.14, A_perp -4.09 vs -2.70 MHz; spin on the grid 2.0000; 15 % of the spin on the capping hydrogens"
+    specimen: "NV- in diamond (cluster model)"
+    temperature_K: "0 (electronic structure)"
+    publications:
+      - reference: "Felton et al., Phys. Rev. B 79, 075203 (2009)"
+        doi: "10.1103/PhysRevB.79.075203"
+    code: ["src/alphaqchip/quantum_chemistry/nv_cluster.py", "scripts/real_nv_hyperfine.py"]
+    outputs: ["docs/real_physics/data/nv_dft_c33_b3lyp.json#validation"]
+    commit: null
+    documents: ["docs/real_physics/README.md"]
+    limitations: ["33-carbon cluster: tensors trusted to 0.26 nm (DFT) and beyond 0.6 nm (dipolar field of the spin density); 0.26-0.6 nm not resolved", "unrelaxed geometry; B3LYP; contracted basis (contact densities ~10 % low at the cusp)", "a larger cluster (C85, C145) needs more memory than this machine has"]
+    status: valid
+    independent_check: published_measurement
+
+  - id: RP-NV-NOGO-ALLSITES
+    statement: "With ab initio tensors for every symmetric 13C orbit to 2.5 nm (2,129), no pair supports an entangling gate within the per-gate budget at 300 K and <= 3 T once the rf Rabi frequency is limited to 20 kHz: pairs beyond 0.7 nm fail the T1 floor (as in Phase IV), near pairs leak under readout. The interaction bound alone does not exclude 26 near orbits (r < 0.7 nm, not examined before)"
+    program: real_physics
+    kind: simulation
+    value: "257 window orbits: 0 pass (couplings change median +4 %); 26 near orbits pass the idealised bound: 4 resolved (leakage >= 0.094 per block at 3 T), 22 unresolved; a gate within budget with rf <= 20 kHz needs A_perp >= 136 kHz, which leaks >= 37x the budget at 3 T"
+    specimen: "NV-13C symmetric pairs, natural abundance"
+    temperature_K: "300"
+    code: ["src/alphaqchip/realphys/nv_sites.py", "scripts/real_nv_nogo.py"]
+    outputs: ["docs/real_physics/data/nv_nogo_c33.json#summary"]
+    commit: null
+    documents: ["docs/real_physics/README.md"]
+    depends_on: [P-NV-T1-300K]
+    limitations: ["the near-pair closure uses a speed-limit estimate t >= 1/(4 (A_perp + Omega_rf)); a protocol 4x faster would reopen near pairs at 3 T", "fields above ~18 T are not excluded", "ground-state tensors also used for the excited state and NV0 (chi = 1), as in Phase III"]
+    status: conditional
+
+  - id: RP-BROWN-SIM
+    statement: "A pulse-level simulation of Brown et al. 2011 (8 levels, both hyperfine lines, ensemble spreads) reproduces the measured two-way process fidelity with physical parameters; the published data do not determine a unique split of the error; for one molecule with Brown's 10 us rf pulses and a synchronised 88 ns selective pulse the one-way error is 2.5-3.1 %"
+    program: real_physics
+    kind: simulation
+    value: "best fits F_pro 0.877-0.884 (measured 0.88); budget: crosstalk to the other 15N line 0.054, electron T2 during the transfer 0.041-0.048, rf pulses 0.006-0.012, microwave pulses 0.005-0.008; the measured BB1 gain (+0.039) is not reproduced (model <= +0.006)"
+    specimen: "pristine 15N@C60 in C60 (simulated ensemble); one molecule (prediction)"
+    temperature_K: "10"
+    publications:
+      - reference: "Brown et al., Phys. Rev. Lett. 106, 110504 (2011)"
+        doi: "10.1103/PhysRevLett.106.110504"
+        arxiv: "1011.5157"
+    code: ["src/alphaqchip/realphys/transfer.py", "scripts/real_swap_dynamics.py"]
+    outputs: ["docs/real_physics/data/brown2011_budget.json#sets", "docs/real_physics/data/brown2011_calibration_grid.json#rows"]
+    commit: null
+    documents: ["docs/real_physics/README.md"]
+    limitations: ["the selective-pulse length, B1 spreads, phase cycling and tomography readout are not reported; they are calibration parameters (chi2 22.5 for 4 data points at sigma 0.007)"]
+    status: conditional
+    independent_check: published_measurement
+
+  - id: RP-ISLAND-SWAP-SIM
+    statement: "The island's electron-nitrogen swap as specified (14N, 0.15 T, linear rf 6 mT, Gaussian microwave pi) fails: the 14N transitions 0<->+1 and -1<->0 are split by 29 kHz, the 6 mT pulse drives both at 214 kHz and rotates the whole spin 1. A 15N-labelled derivative with circular rf and 3x slow-bath tracking reaches ~2e-3"
+    program: real_physics
+    kind: simulation
+    value: "14N as specified: 0.41 per swap (exact integration; 0.32 from the pulses alone) vs 1.2e-3 assumed; 15N circular 6 mT: 1.24e-2 (island noise), 2.1e-3 (3x tracking), 7.6e-4 (noise refocused)"
+    specimen: "single N@C60-C9H8O molecule (model)"
+    temperature_K: "5"
+    code: ["src/alphaqchip/realphys/island_swap.py", "scripts/real_island_swap.py"]
+    outputs: ["docs/real_physics/data/island_swap_designed_exact.json#error", "docs/real_physics/data/island_swap_scan.json#rows"]
+    commit: null
+    documents: ["docs/real_physics/README.md"]
+    depends_on: [P-DERIVATIVE-ELECTRON-T2]
+    limitations: ["uses the island's own noise numbers (H1: 12.6 kHz quasi-static, T2 2.09 ms)", "14N quadrupole set to zero (unmeasured)", "simple pulse shapes; a 14N optimal-control swap is untested", "the 15N-labelled derivative has not been made"]
+    status: conditional
+
+  - id: RP-ISLAND-LAMBDA-SIM
+    statement: "At the simulated swap errors the island's Lambda 5->7 (Gate 0 sampler, T2n 0.1 s) is 1.10 (15N, circular 6 mT), 1.22 (circular 10 mT) and 1.52 (with 3x slow-bath tracking); the specified 14N swap gives Lambda < 1; no point beats the matched memory at d = 7"
+    program: real_physics
+    kind: simulation
+    value: "1.10 [1.06, 1.14], 1.22 [1.16, 1.29], 1.52 [1.41, 1.64]; eps7 / matched memory 6.5, 2.9, 1.35"
+    specimen: "island model"
+    temperature_K: "5"
+    code: ["scripts/real_island_lambda.py", "scripts/gate0_fullerene_gate.py", "src/alphaqchip/phase4/island_sampler.py"]
+    outputs: ["docs/real_physics/data/island_lambda_at_simulated_swap.json#rows"]
+    commit: null
+    documents: ["docs/real_physics/README.md"]
+    depends_on: [P-14N-T2N-DERIVATIVE, P-FLAG-RESET, P-SINGLE-MOLECULE-READOUT, P-PLACEMENT, P-DERIVATIVE-ELECTRON-T2]
+    limitations: ["model-internal, conditional on H1-H9 apart from the swap", "d = 5 and 7 only (40k / 24k shots)"]
     status: conditional
 
 parameters:
