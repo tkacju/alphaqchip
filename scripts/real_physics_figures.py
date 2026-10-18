@@ -251,6 +251,106 @@ def fig_lambda(out: Path) -> None:
     plt.close(fig)
 
 
+# --------------------------------------------------------------------- pipeline (document figure)
+def fig_pipeline(out: Path) -> None:
+    """Figure 1 of the candidate-pipeline document, revision 2 (stage 13 added)."""
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+
+    stages = [
+        ("1  Discovery engine (7 Oct, PR #1)",
+         "Thousands of designs, from toy to real data, with circuit-level QEC simulation.\n"
+         "Nothing works at 300 K; the best real-data platforms need 13-23x smaller errors.", "n"),
+        ("2  Environment study (8 Oct, #5)",
+         "N@C60 with better hosts, cooling and an NV partner: the gap shrinks from 13.9x to 7.3x.\n"
+         "The floor is the electron's T1, set by a vibration of the C60 cage.", "n"),
+        ("3-4  Strict search and partner materials (9 Oct, #6-#8)",
+         "Measured data only: 137 hosts; NV, SiC, hBN and molecular partners; 20 room-temperature "
+         "spins.\nNo combination reaches threshold. Best next partner: the near-surface SiC PL6.",
+         "n"),
+        ("5  Independent verification (10 Oct, #9)",
+         "Arithmetic correct; three optimistic physics errors found and fixed.\n"
+         "The leaders drop 20-75 %. One design stays above threshold (R4, bound 1.43).", "n"),
+        ("6  Deep simulation and device screens (11 Oct, #10-#11)",
+         "Real spin levels (S = 3/2), spectral crowding, frequency plans, correlated flips.\n"
+         "R4 fails all four screens: room-temperature N@C60 designs are closed.", "r"),
+        ("7  Pre-registered 300 K programme (11-12 Oct, #12)",
+         "Pass/fail gate fixed before any scoring. Verdict: NO-GO at 300 K.\n"
+         "Closest: NV + 13C register, blocked by the NV electron's T1 during gates.", "r"),
+        ("8  Architecture programme (12 Oct, #13)",
+         "5 families, 12 failure modes, ~17,800 design points from 5 K to 300 K.\n"
+         "Nothing works at 20-300 K. One family survives at 5-10 K.", "n"),
+        ("9-11  Phases II-IV (12-13 Oct, #14-#16)",
+         "Audit of our own no-go claims; physical models of readout, gates and leakage repair;\n"
+         "independent re-derivation. The 300 K processor is closed by a lower bound.", "n"),
+        ("12  Experimental Gate 0 (13 Oct, #17)",
+         "Record corrected, claims registered, E1 pre-registered, the island's requirement "
+         "computed.", "n"),
+        ("13  Full physics (18 Oct, #18)",
+         "First-principles couplings for every 13C site; the island swap and Brown 2011 "
+         "simulated pulse by pulse.\nThe island's specified swap fails (41 %); the 300 K NO-GO "
+         "holds with realistic rf power.", "r"),
+    ]
+    style = {"n": ("#f1f2f4", "#8a93a3"), "r": ("#fdf0f0", "#b23b3b"),
+             "g": ("#ecf8f1", "#2e8b57"), "a": ("#fff8ea", "#c77d16")}
+    w_in, x0, bw = 7.2, 0.45, 6.3
+    bh, gap = 0.62, 0.17
+    top = 0.95
+    n = len(stages)
+    h_in = top + n * (bh + gap) + 1.35 + 0.25
+    fig = plt.figure(figsize=(w_in, h_in))
+    ax = fig.add_axes((0, 0, 1, 1))
+    ax.set_xlim(0, w_in)
+    ax.set_ylim(0, h_in)
+    ax.axis("off")
+    ax.text(x0, h_in - 0.35, "How the candidates were reached", fontsize=11, fontweight="bold",
+            color=INK, va="center")
+    ax.text(x0, h_in - 0.62, "Each stage removed options. Red = closed, green = open test, "
+            "amber = conditional.", fontsize=7.2, color=INK2, va="center")
+    y = h_in - top
+    centers = []
+    for title, body, kind in stages:
+        fc, ec = style[kind]
+        ax.add_patch(FancyBboxPatch((x0, y - bh), bw, bh,
+                                    boxstyle="round,pad=0,rounding_size=0.06", fc=fc, ec=ec,
+                                    lw=1.0))
+        ax.text(x0 + 0.13, y - 0.15, title, fontsize=7.6, fontweight="bold", color=INK,
+                va="center")
+        ax.text(x0 + 0.13, y - 0.41, body, fontsize=6.3, color=INK2, va="center",
+                linespacing=1.25)
+        centers.append(y)
+        y -= bh + gap
+    for k in range(n - 1):
+        ya = centers[k] - bh
+        yb = centers[k + 1]
+        ax.add_patch(FancyArrowPatch((x0 + bw / 2, ya), (x0 + bw / 2, yb), arrowstyle="-|>",
+                                     mutation_scale=7, color="#6b7280", lw=0.9))
+    # outcomes
+    oh, ow = 1.12, 3.05
+    yo = y + gap - 0.12
+    out_boxes = [
+        (x0, "Room temperature (300 K)", "g",
+         "Processor: NO-GO for NV + 13C (first-principles\ncouplings; T1, rf power and readout "
+         "leakage).\nMemory: protected 13C pair = OPEN prediction,\ntested by experiment E1."),
+        (x0 + bw - ow, "Cryogenic (5-10 K)", "a",
+         "Nuclear-memory islands: the specified swap\nfails (simulated). Reopens only with a "
+         "15N-\nlabelled molecule, circular rf and noise\ntracking; then measurement M4a."),
+    ]
+    for xb, title, kind, body in out_boxes:
+        fc, ec = style[kind]
+        ax.add_patch(FancyBboxPatch((xb, yo - oh), ow, oh,
+                                    boxstyle="round,pad=0,rounding_size=0.06", fc=fc, ec=ec,
+                                    lw=1.1))
+        ax.text(xb + 0.12, yo - 0.16, title, fontsize=7.6, fontweight="bold", color=INK,
+                va="center")
+        ax.text(xb + 0.12, yo - 0.66, body, fontsize=6.3, color=INK2, va="center",
+                linespacing=1.3)
+        ax.add_patch(FancyArrowPatch((x0 + bw / 2, centers[-1] - bh), (xb + ow / 2, yo),
+                                     arrowstyle="-|>", mutation_scale=7, color="#6b7280",
+                                     lw=0.9))
+    fig.savefig(out / "fig1_pipeline_v2.png", dpi=220)
+    plt.close(fig)
+
+
 def main() -> None:
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
@@ -263,6 +363,8 @@ def main() -> None:
         fig_nv(out, "c33_b3lyp_ideal")
     if "lambda" in which:
         fig_lambda(out)
+    if "pipeline" in which:  # the document's Figure 1 (not part of the default set)
+        fig_pipeline(out)
 
 
 if __name__ == "__main__":
