@@ -795,7 +795,7 @@ claims:
         doi: "10.1103/PhysRevB.79.075203"
     code: ["src/alphaqchip/quantum_chemistry/nv_cluster.py", "scripts/real_nv_hyperfine.py"]
     outputs: ["docs/real_physics/data/nv_dft_c33_b3lyp.json#validation"]
-    commit: null
+    commit: "d74cc84"
     documents: ["docs/real_physics/README.md"]
     limitations: ["33-carbon cluster: tensors trusted to 0.26 nm (DFT) and beyond 0.6 nm (dipolar field of the spin density); 0.26-0.6 nm not resolved", "unrelaxed geometry; B3LYP; contracted basis (contact densities ~10 % low at the cusp)", "a larger cluster (C85, C145) needs more memory than this machine has"]
     status: valid
@@ -810,7 +810,7 @@ claims:
     temperature_K: "300"
     code: ["src/alphaqchip/realphys/nv_sites.py", "scripts/real_nv_nogo.py"]
     outputs: ["docs/real_physics/data/nv_nogo_c33.json#summary"]
-    commit: null
+    commit: "d74cc84"
     documents: ["docs/real_physics/README.md"]
     depends_on: [P-NV-T1-300K]
     limitations: ["the near-pair closure uses a speed-limit estimate t >= 1/(4 (A_perp + Omega_rf)); a protocol 4x faster would reopen near pairs at 3 T", "fields above ~18 T are not excluded", "ground-state tensors also used for the excited state and NV0 (chi = 1), as in Phase III"]
@@ -829,7 +829,7 @@ claims:
         arxiv: "1011.5157"
     code: ["src/alphaqchip/realphys/transfer.py", "scripts/real_swap_dynamics.py"]
     outputs: ["docs/real_physics/data/brown2011_budget.json#sets", "docs/real_physics/data/brown2011_calibration_grid.json#rows"]
-    commit: null
+    commit: "d74cc84"
     documents: ["docs/real_physics/README.md"]
     limitations: ["the selective-pulse length, B1 spreads, phase cycling and tomography readout are not reported; they are calibration parameters (chi2 22.5 for 4 data points at sigma 0.007)"]
     status: conditional
@@ -844,7 +844,7 @@ claims:
     temperature_K: "5"
     code: ["src/alphaqchip/realphys/island_swap.py", "scripts/real_island_swap.py"]
     outputs: ["docs/real_physics/data/island_swap_designed_exact.json#error", "docs/real_physics/data/island_swap_scan.json#rows"]
-    commit: null
+    commit: "d74cc84"
     documents: ["docs/real_physics/README.md"]
     depends_on: [P-DERIVATIVE-ELECTRON-T2]
     limitations: ["uses the island's own noise numbers (H1: 12.6 kHz quasi-static, T2 2.09 ms)", "14N quadrupole set to zero (unmeasured)", "simple pulse shapes; a 14N optimal-control swap is untested", "the 15N-labelled derivative has not been made"]
@@ -859,7 +859,7 @@ claims:
     temperature_K: "5"
     code: ["scripts/real_island_lambda.py", "scripts/gate0_fullerene_gate.py", "src/alphaqchip/phase4/island_sampler.py"]
     outputs: ["docs/real_physics/data/island_lambda_at_simulated_swap.json#rows"]
-    commit: null
+    commit: "d74cc84"
     documents: ["docs/real_physics/README.md"]
     depends_on: [P-14N-T2N-DERIVATIVE, P-FLAG-RESET, P-SINGLE-MOLECULE-READOUT, P-PLACEMENT, P-DERIVATIVE-ELECTRON-T2]
     limitations: ["model-internal, conditional on H1-H9 apart from the swap", "d = 5 and 7 only (40k / 24k shots)"]

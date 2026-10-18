@@ -1,6 +1,6 @@
 # Claim registry
 
-Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-13) by `scripts/gate0_claim_registry.py`. Do not edit by hand.
+Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-18) by `scripts/gate0_claim_registry.py`. Do not edit by hand.
 
 **Status:**
 - **valid**: stands as stated;
@@ -18,12 +18,12 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-13) by
 | status | claims |
 |---|---|
 | artefact | 3 |
-| conditional | 6 |
+| conditional | 9 |
 | open | 2 |
-| refined | 5 |
+| refined | 8 |
 | refuted | 1 |
 | superseded | 11 |
-| valid | 22 |
+| valid | 21 |
 
 ## Published measurements the project relies on
 
@@ -89,10 +89,10 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-13) by
 | P4-FLAG-RESIDUAL | A residual flag inverts the conditional repair (a healthy target leaks with p ~ 1); with the measured NV initialisation (0.3 %) or the simulated molecular reset, the induced leakage is ~10x Phase III's |  | S = 3/2 N@C60 with molecular or NV flag (modelled) | 5 | simulation | **valid** |  | internal_cross_check |
 | P4-ECHO-DEPHASING | Phase III calibrated the random quasi-static phase per realisation, hiding a 13.4 % data dephasing over the repair window; an echo restores 0.9997 |  | N@C60 data molecule during repair (modelled) | 5 | simulation | **valid** |  | none |
 | P4-NV-MEDIATED-RESET | An NV-mediated molecular flag reset is physically specified and simulated: 8.9 us, flagged->reference 0.972, reference->flagged 1.65e-3 |  | molecular flag + NV (modelled; never demonstrated) | 5 | simulation | **conditional** |  | none |
-| P4-ISLAND-LAMBDA | Under the complete flag-reset channel (periodic repair, per-molecule flags, measured NV initialisation, window dephasing) the island keeps Lambda 1.3-1.7 (d = 5-9) | 1.3-1.7 | island model (Protocols A / A' / B) | 5 | simulation | **conditional** |  | internal_cross_check |
+| P4-ISLAND-LAMBDA | Under the complete flag-reset channel (periodic repair, per-molecule flags, measured NV initialisation, window dephasing) the island keeps Lambda 1.3-1.7 (d = 5-9) | 1.3-1.7 | island model (Protocols A / A' / B) | 5 | simulation | **refined** | RP-ISLAND-LAMBDA-SIM | internal_cross_check |
 | P4-ISLAND-BREAKEVEN | The island reaches model-internal break-even only in the best protocol (eps_L(9) 0.76-0.85 of the matched one-nitrogen memory) and loses it under the coherent-addition bound (1.45x) |  | island model | 5 | simulation | **conditional** |  | none |
 | P4-CNOT-AXIS | Phase III's pair CNOT is coherently wrong: the members' DD axes differ by their hyperfine azimuth difference; fidelity 0.28-0.88 with ideal pulses. A DD-only CNOT reaches 0.9997 (site 1478) |  | NV-13C pairs (sites 1478, 1419, 904, 491, 1864) | 300 | simulation | **valid** |  | none |
-| P4-INTERACTION-BOUND | Interaction-cost lower bound for any local control, t >= 1/(2 A_eff) (single-quantum electron qubit); with the measured T1(T), no symmetric orbit meets a per-gate budget at 300 K | 0 / 257 orbits at 300 K (SQ and DQ); site 1478: 40.2 us (SQ) | NV-13C symmetric pairs (257 orbits) | 300 | derivation | **valid** |  | none |
+| P4-INTERACTION-BOUND | Interaction-cost lower bound for any local control, t >= 1/(2 A_eff) (single-quantum electron qubit); with the measured T1(T), no symmetric orbit meets a per-gate budget at 300 K | 0 / 257 orbits at 300 K (SQ and DQ); site 1478: 40.2 us (SQ) | NV-13C symmetric pairs (257 orbits) | 300 | derivation | **refined** | RP-NV-NOGO-ALLSITES | none |
 | P4-AZIMUTH-ZL | The azimuth difference breaks the pair's exchange symmetry: Z_L(2 dphi) and controlled-Z_L(4 dphi) are reachable without dA |  | NV-13C pairs | 300 | simulation | **valid** |  | none |
 | P4-SOLVERS | GRAPE (exact gradients) and CRAB find no syndrome-extraction map above 0.69 fidelity at 2-6x the interaction bound (an upper bracket, not a proof) |  | NV-13C site 1478, 0.5 T | 300 | simulation | **valid** |  | none |
 | P4-DARK-STATE | A symmetric pair has a dark zero-quantum phase under NV readout (leakage ~1e-9 per block) and a bright one (2x the mean): the protection is state-dependent |  | NV-13C pairs (three sites) | 300 | simulation | **open** |  | none |
@@ -112,7 +112,7 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-13) by
 | G0-REPRODUCTION | 20 deterministic scripts of PRs #12-#16 reproduce their committed outputs on the Gate 0 code in legacy decoder mode; in ML mode only d = 3 entries change | legacy: 19 reproduced; 1 differs only by a key no committed script writes (documented in Phase II); ML: 213 mismatches, all d = 3 | software |  | simulation | **valid** |  | none |
 | G0-E1-BLOCK-CONVERGENCE | The exposure channel traces the electron at block boundaries; composing short blocks underestimates the readout dephasing. One continuous block per exposure is converged; Phase IV's 200-repetition blocks underestimated the flip SQ rate by 8.6 % and the ZQ rate by 2.5 % | flip SQ 1.370e-3 -> 1.496e-3 per repetition (block 200 -> 4000); single-repetition blocks are 30x too low | NV-13C pair site 1478, 0.5 T | 300 | simulation | **valid** |  | none |
 | G0-E1-DESIGN | E1 redesigned and pre-registered: per-repetition back-action rates with matched dynamic range, a laser-off control, receiver alternation, an RF-off control; criteria frozen with a hash; a standalone analysis package; synthetic false-protection scenarios never pass | predicted R = 0.0093 (flip, T1 grid), dZZ = +0.160 (mapped); T1 needs ~5-16 h of averaging, T3 25-84 h, T2 61-204 h (with / without a solid immersion lens) | NV-13C pair site 1478, 0.5 T (model) | 300 | simulation | **open** |  | none |
-| G0-SWAP-CONSTRAINT | Brown 2011's two-way transfer decomposes into electron decoherence during the 10 us rf pulses (31-57 % of the coherence loss), microwave-pulse error (38 % of the +X loss) and rf-pulse error; its one-way floor with perfect pulses is 1.6-3.0 %. Ensemble data constrain but do not determine the single-molecule swap: the island's 1.2e-3 needs T2e >= ~2 ms under the swap and pulse errors <= ~1e-4 | process fidelity from the six states 0.870 (reported 0.88); pristine-like coherence gives a swap floor of 0.8-1.6 % | pristine 15N@C60 in C60 (data); single derivative molecule (island, scaled) | 10 (data); 5 (island) | derivation | **valid** |  | none |
+| G0-SWAP-CONSTRAINT | Brown 2011's two-way transfer decomposes into electron decoherence during the 10 us rf pulses (31-57 % of the coherence loss), microwave-pulse error (38 % of the +X loss) and rf-pulse error; its one-way floor with perfect pulses is 1.6-3.0 %. Ensemble data constrain but do not determine the single-molecule swap: the island's 1.2e-3 needs T2e >= ~2 ms under the swap and pulse errors <= ~1e-4 | process fidelity from the six states 0.870 (reported 0.88); pristine-like coherence gives a swap floor of 0.8-1.6 % | pristine 15N@C60 in C60 (data); single derivative molecule (island, scaled) | 10 (data); 5 (island) | derivation | **refined** | RP-BROWN-SIM, RP-ISLAND-SWAP-SIM | none |
 | G0-ISLAND-REQUIREMENT | Under the complete flag-reset channel (Protocol A, design b, repair every 2 rounds), Lambda 5->7 > 1.3 needs a single-molecule swap error <= ~4e-3 and T2n >= 0.1 s; at the ensemble value (3e-2) Lambda < 1; no swap/T2n point beats the matched memory at d = 7 | Lambda 5->7: 1.55 (1.2e-3), 1.35-1.39 (4e-3), 1.13-1.19 (1e-2), 0.90-0.93 (3e-2) at T2n 0.1-0.135 s | island model | 5 | simulation | **conditional** |  | none |
 
 ## Provenance of each claim
@@ -329,6 +329,7 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-13) by
 - **Documents:** `docs/phase4/critical_audit.md`
 - **Depends on:** P-14N-T2N-DERIVATIVE, P-EN-SWAP, P-SINGLE-MOLECULE-READOUT, P-DERIVATIVE-ELECTRON-T2, P-FLAG-RESET, P-PLACEMENT
 - **Limitation:** inherits H1-H9; d >= 5 only (unaffected by the d = 3 decoder artefact)
+- **Limitation:** assumes a 1.2e-3 swap that the specified 14N swap does not reach (RP-ISLAND-SWAP-SIM)
 
 ### P4-ISLAND-BREAKEVEN
 
@@ -350,6 +351,7 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-13) by
 - **Documents:** `docs/phase4/alternative_nv_control.md`
 - **Depends on:** P-NV-T1-300K
 - **Limitation:** claim 3 (any architecture) is not established; the bound's control space is local control of electron and pair (WS3 challenge)
+- **Limitation:** evaluated on the 257 point-dipole orbits beyond 0.7 nm only; 26 nearer orbits pass the bound (RP-NV-NOGO-ALLSITES)
 
 ### P4-AZIMUTH-ZL
 
@@ -453,6 +455,7 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-13) by
 - **Documents:** `docs/experimental_gate0/fullerene_gate.md`
 - **Depends on:** P-EN-SWAP, P-DERIVATIVE-ELECTRON-T2
 - **Limitation:** first-order decomposition (dephasing floor plus pulse terms); the tomography temperature and storage time are not stated in the paper
+- **Limitation:** the pulse-level simulation (RP-BROWN-SIM) confirms the T2e floor but not the 38 % microwave / 31-57 % T2e split, which the published data do not determine
 
 ### G0-ISLAND-REQUIREMENT
 
@@ -461,6 +464,54 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-13) by
 - **Documents:** `docs/experimental_gate0/fullerene_gate.md`, `docs/experimental_gate0/m4a_specification.md`
 - **Depends on:** P-EN-SWAP, P-14N-T2N-DERIVATIVE, P-FLAG-RESET, P-SINGLE-MOLECULE-READOUT, P-PLACEMENT
 - **Limitation:** model-internal, conditional on H1-H9; d = 5 and 7 only (40k / 24k shots)
+
+### RP-NV-DFT-VALIDATION
+
+- **Publications:** Felton et al., Phys. Rev. B 79, 075203 (2009) (doi:10.1103/PhysRevB.79.075203)
+- **Code:** `src/alphaqchip/quantum_chemistry/nv_cluster.py`, `scripts/real_nv_hyperfine.py`
+- **Outputs:** `docs/real_physics/data/nv_dft_c33_b3lyp.json#validation` (commit d74cc84)
+- **Documents:** `docs/real_physics/README.md`
+- **Limitation:** 33-carbon cluster: tensors trusted to 0.26 nm (DFT) and beyond 0.6 nm (dipolar field of the spin density); 0.26-0.6 nm not resolved
+- **Limitation:** unrelaxed geometry; B3LYP; contracted basis (contact densities ~10 % low at the cusp)
+- **Limitation:** a larger cluster (C85, C145) needs more memory than this machine has
+
+### RP-NV-NOGO-ALLSITES
+
+- **Code:** `src/alphaqchip/realphys/nv_sites.py`, `scripts/real_nv_nogo.py`
+- **Outputs:** `docs/real_physics/data/nv_nogo_c33.json#summary` (commit d74cc84)
+- **Documents:** `docs/real_physics/README.md`
+- **Depends on:** P-NV-T1-300K
+- **Limitation:** the near-pair closure uses a speed-limit estimate t >= 1/(4 (A_perp + Omega_rf)); a protocol 4x faster would reopen near pairs at 3 T
+- **Limitation:** fields above ~18 T are not excluded
+- **Limitation:** ground-state tensors also used for the excited state and NV0 (chi = 1), as in Phase III
+
+### RP-BROWN-SIM
+
+- **Publications:** Brown et al., Phys. Rev. Lett. 106, 110504 (2011) (doi:10.1103/PhysRevLett.106.110504), arXiv:1011.5157
+- **Code:** `src/alphaqchip/realphys/transfer.py`, `scripts/real_swap_dynamics.py`
+- **Outputs:** `docs/real_physics/data/brown2011_budget.json#sets`, `docs/real_physics/data/brown2011_calibration_grid.json#rows` (commit d74cc84)
+- **Documents:** `docs/real_physics/README.md`
+- **Limitation:** the selective-pulse length, B1 spreads, phase cycling and tomography readout are not reported; they are calibration parameters (chi2 22.5 for 4 data points at sigma 0.007)
+
+### RP-ISLAND-SWAP-SIM
+
+- **Code:** `src/alphaqchip/realphys/island_swap.py`, `scripts/real_island_swap.py`
+- **Outputs:** `docs/real_physics/data/island_swap_designed_exact.json#error`, `docs/real_physics/data/island_swap_scan.json#rows` (commit d74cc84)
+- **Documents:** `docs/real_physics/README.md`
+- **Depends on:** P-DERIVATIVE-ELECTRON-T2
+- **Limitation:** uses the island's own noise numbers (H1: 12.6 kHz quasi-static, T2 2.09 ms)
+- **Limitation:** 14N quadrupole set to zero (unmeasured)
+- **Limitation:** simple pulse shapes; a 14N optimal-control swap is untested
+- **Limitation:** the 15N-labelled derivative has not been made
+
+### RP-ISLAND-LAMBDA-SIM
+
+- **Code:** `scripts/real_island_lambda.py`, `scripts/gate0_fullerene_gate.py`, `src/alphaqchip/phase4/island_sampler.py`
+- **Outputs:** `docs/real_physics/data/island_lambda_at_simulated_swap.json#rows` (commit d74cc84)
+- **Documents:** `docs/real_physics/README.md`
+- **Depends on:** P-14N-T2N-DERIVATIVE, P-FLAG-RESET, P-SINGLE-MOLECULE-READOUT, P-PLACEMENT, P-DERIVATIVE-ELECTRON-T2
+- **Limitation:** model-internal, conditional on H1-H9 apart from the swap
+- **Limitation:** d = 5 and 7 only (40k / 24k shots)
 
 ## Parameters and evidence coverage
 
