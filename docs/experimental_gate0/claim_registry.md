@@ -516,7 +516,7 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-18) by
 ### RTQ-SU4-CONTROL
 
 - **Code:** `src/alphaqchip/realphys/ququart.py`, `scripts/rtq_spin_model.py`
-- **Outputs:** `docs/rt_ququart/data/spin_model.json#controllability`
+- **Outputs:** `docs/rt_ququart/data/spin_model.json#controllability` (commit 39b4f0d)
 - **Documents:** `docs/rt_ququart/README.md`
 - **Limitation:** controllability in principle; says nothing about gate speed or fidelity
 - **Limitation:** 14N quadrupole and hyperfine anisotropy set to zero (unmeasured)
@@ -524,7 +524,7 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-18) by
 ### RTQ-GATE-TIME-RT
 
 - **Code:** `src/alphaqchip/realphys/ququart.py`, `scripts/rtq_spin_model.py`
-- **Outputs:** `docs/rt_ququart/data/spin_model.json#su4_gate_budget_14N`, `docs/rt_ququart/data/spin_model.json#best_orientation`
+- **Outputs:** `docs/rt_ququart/data/spin_model.json#su4_gate_budget_14N`, `docs/rt_ququart/data/spin_model.json#best_orientation` (commit 39b4f0d)
 - **Documents:** `docs/rt_ququart/README.md`
 - **Depends on:** P-RT-SINGLE-MOLECULE-COHERENCE
 - **Limitation:** first-order Gaussian selectivity at 1e-3 crosstalk, confirmed by exact 12-level pulses at the design length
@@ -534,7 +534,7 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-18) by
 ### RTQ-NV-PUMP-SIM
 
 - **Code:** `src/alphaqchip/realphys/ququart_nv.py`, `scripts/rtq_route_a.py`
-- **Outputs:** `docs/rt_ququart/data/route_a.json#pumping.sensitivity`, `docs/rt_ququart/data/route_a.json#matching.conditions`
+- **Outputs:** `docs/rt_ququart/data/route_a.json#pumping.sensitivity`, `docs/rt_ququart/data/route_a.json#matching.conditions` (commit 39b4f0d)
 - **Documents:** `docs/rt_ququart/README.md`
 - **Depends on:** P-OPTICAL-BACKACTION-N-SPIN, P-RT-SINGLE-MOLECULE-COHERENCE, P-PLACEMENT
 - **Limitation:** optical backaction and photodestruction of the N spin are unmeasured (they decide the route)
@@ -544,7 +544,7 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-18) by
 ### RTQ-READOUT-SIM
 
 - **Code:** `src/alphaqchip/realphys/ququart_nv.py`, `scripts/rtq_route_a.py`
-- **Outputs:** `docs/rt_ququart/data/route_a.json#readout`
+- **Outputs:** `docs/rt_ququart/data/route_a.json#readout` (commit 39b4f0d)
 - **Documents:** `docs/rt_ququart/README.md`
 - **Depends on:** P-SINGLE-MOLECULE-READOUT, P-OPTICAL-BACKACTION-N-SPIN
 - **Limitation:** bit-error model, not cross-checked by exact simulation
@@ -553,14 +553,14 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-18) by
 ### RTQ-THERMAL-SEPARABLE
 
 - **Code:** `src/alphaqchip/realphys/ququart_pair.py`, `scripts/rtq_pair.py`
-- **Outputs:** `docs/rt_ququart/data/pair.json#phi4.separable_radius`, `docs/rt_ququart/data/pair.json#phi4.thermal_ball`
+- **Outputs:** `docs/rt_ququart/data/pair.json#phi4.separable_radius`, `docs/rt_ququart/data/pair.json#phi4.thermal_ball` (commit 39b4f0d)
 - **Documents:** `docs/rt_ququart/README.md`
 - **Limitation:** applies to thermal (and any) states inside the ball; for pumped states it is only a necessary condition
 
 ### RTQ-PAIR-PHI4-SIM
 
 - **Code:** `src/alphaqchip/realphys/ququart_pair.py`, `scripts/rtq_pair.py`
-- **Outputs:** `docs/rt_ququart/data/pair.json#cz_scan`, `docs/rt_ququart/data/pair.json#phi4.rows`
+- **Outputs:** `docs/rt_ququart/data/pair.json#cz_scan`, `docs/rt_ququart/data/pair.json#phi4.rows` (commit 39b4f0d)
 - **Documents:** `docs/rt_ququart/README.md`
 - **Depends on:** P-PLACEMENT, P-OPTICAL-BACKACTION-N-SPIN
 - **Limitation:** phenomenological echo dephasing with the measured order scaling
@@ -570,7 +570,7 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-18) by
 ### RTQ-PROCESSOR-VERDICT
 
 - **Code:** `scripts/rtq_world_model.py`
-- **Outputs:** `docs/rt_ququart/world_model.yaml`
+- **Outputs:** `docs/rt_ququart/world_model.yaml` (commit 39b4f0d)
 - **Documents:** `docs/rt_ququart/README.md`, `docs/rt_ququart/ooda_log.md`, `docs/rt_ququart/evidence_matrix.md`
 - **Depends on:** P-OPTICAL-BACKACTION-N-SPIN, P-SINGLE-MOLECULE-READOUT
 - **Limitation:** rests on a preprint (Chen 2026, SI missing) and on correlated evidence from one group
