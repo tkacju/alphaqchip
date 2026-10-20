@@ -865,6 +865,103 @@ claims:
     limitations: ["model-internal, conditional on H1-H9 apart from the swap", "d = 5 and 7 only (40k / 24k shots)"]
     status: conditional
 
+  # ----------------- room-temperature ququart study (2026-10-20, branch rt-ququart)
+  - id: RTQ-SU4-CONTROL
+    statement: "Single-carrier (I/Q) control of the four-level N@C60-C9H8O electron is SU(4)-complete only because of the zero-field splitting: the dynamical Lie algebra has dimension 15 with D' = 17.17 MHz and 3 (spin rotations only) with D' = 0. Microwave-only control of the full 12 levels reaches 3 x su(4) + phases (48) and never the 14N nucleus; adding rf on the ENDOR lines gives u(12) (144)"
+    program: rt_ququart
+    kind: derivation
+    value: "15 vs 3 (four levels); 48 vs 144 (12 levels)"
+    specimen: "14N@C60-C9H8O (model with measured g, D, E, A)"
+    code: ["src/alphaqchip/realphys/ququart.py", "scripts/rtq_spin_model.py"]
+    outputs: ["docs/rt_ququart/data/spin_model.json#controllability"]
+    documents: ["docs/rt_ququart/README.md"]
+    limitations: ["controllability in principle; says nothing about gate speed or fidelity", "14N quadrupole and hyperfine anisotropy set to zero (unmeasured)"]
+    status: valid
+    independent_check: internal_cross_check
+
+  - id: RTQ-GATE-TIME-RT
+    statement: "Spectral crowding of the 14N derivative forces selective microwave pi pulses of >= 0.35 us (best orientation; > 1 us for 60 % of orientations, unusable near the magic angle); an arbitrary SU(4) gate takes 1.4-4.9 us, i.e. 0.18-0.64 of the 295 K Hahn T2 and longer than the triple-quantum T2. A 15N label would cut this to ~0.9 us"
+    program: rt_ququart
+    kind: simulation
+    value: "selective pi 0.35-1.2 us (14N), 0.23 us (15N); SU(4) 1.4-4.9 us (14N), 0.9 us (15N)"
+    specimen: "14N@C60-C9H8O and a 15N-labelled variant (model; the 15N derivative is not synthesised)"
+    temperature_K: "295"
+    code: ["src/alphaqchip/realphys/ququart.py", "scripts/rtq_spin_model.py"]
+    outputs: ["docs/rt_ququart/data/spin_model.json#su4_gate_budget_14N", "docs/rt_ququart/data/spin_model.json#best_orientation"]
+    documents: ["docs/rt_ququart/README.md"]
+    depends_on: [P-RT-SINGLE-MOLECULE-COHERENCE]
+    limitations: ["first-order Gaussian selectivity at 1e-3 crosstalk, confirmed by exact 12-level pulses at the design length", "gate errors as t/T2 scalings, not optimal control", "ensemble powder T2 values (Chen 2026 preprint)"]
+    status: conditional
+
+  - id: RTQ-NV-PUMP-SIM
+    statement: "NV-assisted dissipative pumping of one N@C60-C9H8O (|j>|0> <-> |j-1>|-1> via the dipolar double-flip term at nine fields between 50.3 and 52.1 mT, g 0.44-0.51 MHz at 6 nm) reaches P0 = 0.86-0.93 for NV reset polarisation 0.8-0.9 without optical backaction (0.80 when all three 14N manifolds are pumped); 10 % scrambling per reset lowers it to 0.72-0.81. The exchange is confirmed by exact 36-level propagation once the first-order dipolar shift is included in the resonance"
+    program: rt_ququart
+    kind: simulation
+    value: "P0 0.86 / 0.90 / 0.93 (p0 0.80 / 0.85 / 0.90); 90 % in ~18 us at 6 nm"
+    specimen: "one N@C60-C9H8O next to one shallow NV (model)"
+    temperature_K: "295"
+    code: ["src/alphaqchip/realphys/ququart_nv.py", "scripts/rtq_route_a.py"]
+    outputs: ["docs/rt_ququart/data/route_a.json#pumping.sensitivity", "docs/rt_ququart/data/route_a.json#matching.conditions"]
+    documents: ["docs/rt_ququart/README.md"]
+    depends_on: [P-OPTICAL-BACKACTION-N-SPIN, P-RT-SINGLE-MOLECULE-COHERENCE, P-PLACEMENT]
+    limitations: ["optical backaction and photodestruction of the N spin are unmeasured (they decide the route)", "population model with Markovian dephasing; cross-sections illustrative", "NV reset polarisation at the excited-state anticrossing (~51 mT) not quantified"]
+    status: conditional
+
+  - id: RTQ-READOUT-SIM
+    statement: "A four-outcome single-shot readout of one molecule by NV-mediated two-bit phase estimation into two NV nuclear memories and repetitive nuclear readout reaches an assignment fidelity of 0.52 with literature components and 0.90 with target components; it takes ~0.12 s (~700 T1) and puts 1e5-1e6 absorbed photons on the fullerene, so it is destructive and excludes mid-circuit measurement"
+    program: rt_ququart
+    kind: simulation
+    value: "assignment 0.52 (condition number 3.9) / 0.90 (1.2)"
+    specimen: "one N@C60-C9H8O next to one shallow NV (model)"
+    temperature_K: "295"
+    code: ["src/alphaqchip/realphys/ququart_nv.py", "scripts/rtq_route_a.py"]
+    outputs: ["docs/rt_ququart/data/route_a.json#readout"]
+    documents: ["docs/rt_ququart/README.md"]
+    depends_on: [P-SINGLE-MOLECULE-READOUT, P-OPTICAL-BACKACTION-N-SPIN]
+    limitations: ["bit-error model, not cross-checked by exact simulation", "13C readout fidelity from Dreau et al. 2013 (0.2 T)"]
+    status: conditional
+
+  - id: RTQ-THERMAL-SEPARABLE
+    statement: "Thermally polarised pairs of N@C60-C9H8O ququarts at 295 K cannot be entangled by any gate sequence: ||rho - I/16||_2 = 6.2e-4 at X band (6.0e-3 at W band) against the separable-ball radius 0.0645 (Gurvits and Barnum 2002), and unitaries preserve the distance"
+    program: rt_ququart
+    kind: derivation
+    value: "6.2e-4 vs 0.0645"
+    specimen: "two ququarts, thermal state"
+    temperature_K: "295"
+    code: ["src/alphaqchip/realphys/ququart_pair.py", "scripts/rtq_pair.py"]
+    outputs: ["docs/rt_ququart/data/pair.json#phi4.separable_radius", "docs/rt_ququart/data/pair.json#phi4.thermal_ball"]
+    documents: ["docs/rt_ququart/README.md"]
+    limitations: ["applies to thermal (and any) states inside the ball; for pumped states it is only a necessary condition"]
+    status: valid
+    independent_check: internal_cross_check
+
+  - id: RTQ-PAIR-PHI4-SIM
+    statement: "Free-evolution CZ_4 under the full dipolar coupling fails for same-manifold pairs (error ~0.5 at any distance) and at <= 3 nm; m_I-detuned pairs reach 7.5e-3 at 5 nm. Certified four-dimensional entanglement (<Phi4|rho|Phi4> > 3/4) at 295 K needs a 15N label, gates protected to the CPMG T2 and P0 >= 0.95; with today's 14N parameters F <= 0.47"
+    program: rt_ququart
+    kind: simulation
+    value: "CZ_4 error 0.30 / 0.068 / 7.5e-3 at 2 / 3 / 5 nm (m_I +1/-1); F(P0 = 1) 0.47 (14N today) / 0.89 (15N + CPMG-protected)"
+    specimen: "two N@C60-C9H8O ququarts (model)"
+    temperature_K: "295"
+    code: ["src/alphaqchip/realphys/ququart_pair.py", "scripts/rtq_pair.py"]
+    outputs: ["docs/rt_ququart/data/pair.json#cz_scan", "docs/rt_ququart/data/pair.json#phi4.rows"]
+    documents: ["docs/rt_ququart/README.md"]
+    depends_on: [P-PLACEMENT, P-OPTICAL-BACKACTION-N-SPIN]
+    limitations: ["phenomenological echo dephasing with the measured order scaling", "local gate errors as t/T2 estimates", "placement at 5-8 nm with orientation control is hypothetical"]
+    status: conditional
+
+  - id: RTQ-PROCESSOR-VERDICT
+    statement: "A useful room-temperature (295-300 K) ququart processor from N@C60-C9H8O is not supported by the evidence or the calculations: only ensemble spectroscopy and selective control are demonstrated at 295 K, thermal entanglement and error correction are excluded, and initialisation and readout depend on an unmeasured optical compatibility. The justified demonstrator is a room-temperature ensemble four-level testbed; the decisive next experiment is optical compatibility (X1)"
+    program: rt_ququart
+    kind: decision
+    specimen: "N@C60-C9H8O programme"
+    temperature_K: "295-300"
+    code: ["scripts/rtq_world_model.py"]
+    outputs: ["docs/rt_ququart/world_model.yaml"]
+    documents: ["docs/rt_ququart/README.md", "docs/rt_ququart/ooda_log.md", "docs/rt_ququart/evidence_matrix.md"]
+    depends_on: [P-OPTICAL-BACKACTION-N-SPIN, P-SINGLE-MOLECULE-READOUT]
+    limitations: ["rests on a preprint (Chen 2026, SI missing) and on correlated evidence from one group", "reversible: X1 passing would reopen route A"]
+    status: conditional
+
 parameters:
   - id: P-15N-T2N-PRISTINE
     quantity: "15N nuclear T2 (storage)"
@@ -976,3 +1073,24 @@ parameters:
     system: "N@C60 island"
     status: missing
     search: [["leakage"]]
+
+  - id: P-OPTICAL-BACKACTION-N-SPIN
+    quantity: "scrambling and destruction of the encapsulated N spin per absorbed photon at 295 K (N@C60-C9H8O), under NV-reset and readout illumination"
+    system: "N@C60-C9H8O"
+    status: missing
+    search: [["photostability"], ["rt_laser_loss"]]
+    acknowledged:
+      - record: "nc60.single.rt_laser_loss"
+        why_not_sufficient: "Pinto 2020: the single pristine N@C60 signal vanished at 300 K under the NV readout laser. A negative observation without dose, rate or per-photon numbers, on pristine N@C60, not the derivative; it makes the parameter decisive but does not measure it."
+      - record: "nc60.photostability.cw532"
+        why_not_sufficient: "Eckardt 2015 (abstract-level): N@C60 ensembles lose the spin signal within minutes under high-power CW 532 nm, less with pulsed light. No intensities or yields were available, so no per-photon destruction or scrambling probability follows; pristine N@C60, not the derivative."
+      - record: "nc60.photostability.pyrrolidine"
+        why_not_sufficient: "Liu 2011 (abstract-level): an exohedral pyrrolidine adduct lowers N@C60 photostability. A warning for adduct derivatives such as C9H8O, but the C9H8O derivative is untested and no per-photon numbers are given."
+      - record: "nc60.photostability.solvents"
+        why_not_sufficient: "Farrington 2011 (abstract-level): UV (254/365 nm) decomposition of N@C60 in solution is solvent dependent. Different wavelengths, solution phase and pristine N@C60; it does not give the 532-637 nm solid-state per-photon yields that route A needs."
+
+  - id: P-RT-SINGLE-MOLECULE-COHERENCE
+    quantity: "T1, T2 and T2* of one N@C60-C9H8O molecule at 295 K (on a diamond surface)"
+    system: "single N@C60-C9H8O"
+    status: missing
+    search: [["c9h8o", "single molecule"]]
