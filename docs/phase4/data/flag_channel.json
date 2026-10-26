@@ -1,0 +1,2992 @@
+{
+ "reproduction_phase3": {
+  "phase3": {
+   "p_repaired": 0.9748364928892147,
+   "p_leak_induced": 0.0001705648906693249,
+   "qubit_fidelity": 0.9998290625108641,
+   "p_flag_given_leak": 0.9764687339691146
+  },
+  "phase4": {
+   "p_repaired": 0.9748364928892146,
+   "p_leak_induced": 0.00017056489066932486,
+   "qubit_fidelity_per_realisation_calibrated": 0.9998292675813572,
+   "qubit_fidelity_noise_free_reference": 0.866119443853641,
+   "p_flag_given_leak": 0.9764687339691147
+  }
+ },
+ "transfer_tables": {
+  "nv_ref-1|none|echo=False": {
+   "table": {
+    "comp|other:+1.0": {
+     "ok|ref": 2.9283547333243268e-15,
+     "ok|flagged": 8.126083655086244e-14,
+     "ok|other": 0.9999796892937295,
+     "leaked|ref": 5.930500890179008e-20,
+     "leaked|flagged": 4.851800364680444e-11,
+     "leaked|other": 2.0310657560401285e-05
+    },
+    "leak|other:+1.0": {
+     "ok|ref": 3.8460941744355913e-16,
+     "ok|flagged": 2.197055011778184e-11,
+     "ok|other": 2.0310657560564583e-05,
+     "leaked|ref": 1.900645152776854e-11,
+     "leaked|flagged": 3.679779529316852e-14,
+     "leaked|other": 0.9999796893009546
+    },
+    "comp|flagged:+0.0": {
+     "ok|ref": 0.00015051387810527834,
+     "ok|flagged": 0.0016718138291699773,
+     "ok|other": 4.8598269193554345e-11,
+     "leaked|ref": 3.048241242597336e-09,
+     "leaked|flagged": 0.9981776691958618,
+     "leaked|other": 9.930708512195985e-16
+    },
+    "leak|flagged:+0.0": {
+     "ok|ref": 1.9781993510673686e-05,
+     "ok|flagged": 0.023491920190790994,
+     "ok|other": 4.462273751780058e-16,
+     "leaked|ref": 0.9764489519755911,
+     "leaked|flagged": 3.934581807691839e-05,
+     "leaked|other": 2.1988366331659527e-11
+    },
+    "comp|ref:-1.0": {
+     "ok|ref": 0.9998292274165894,
+     "ok|flagged": 2.5167410476042085e-07,
+     "ok|other": 2.93057343443916e-15,
+     "leaked|ref": 2.0255657019367387e-05,
+     "leaked|flagged": 0.0001502652522417727,
+     "leaked|other": 5.953625218498017e-20
+    },
+    "leak|ref:-1.0": {
+     "ok|ref": 4.767117495433479e-07,
+     "ok|flagged": 0.9748360142838677,
+     "ok|other": 3.859783460736852e-16,
+     "leaked|ref": 0.023530789300099376,
+     "leaked|flagged": 0.001632719685242237,
+     "leaked|other": 1.902498551287825e-11
+    }
+   },
+   "process_fidelity": {
+    "other:+1.0": 0.5336648305302172,
+    "flagged:+0.0": 0.0009208173001732216,
+    "ref:-1.0": 0.8661195406894072
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.0": 0.9999795843466154,
+    "flagged:+0.0": 0.0017894289483487565,
+    "ref:-1.0": 0.9998293987696246
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 0.0,
+    "t_coherent_pulses_s": 9.83858570330515e-06,
+    "j_tf_hz": 813125.0
+   },
+   "echo": false,
+   "config": {
+    "flag": "nv",
+    "nv_reference": -1.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "none",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 50000.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  },
+  "nv_ref-1|none|echo=True": {
+   "table": {
+    "comp|other:+1.0": {
+     "ok|ref": 2.9282829610446185e-15,
+     "ok|flagged": 8.118244336203672e-14,
+     "ok|other": 0.9999676037960882,
+     "leaked|ref": 1.3107728862101862e-19,
+     "leaked|flagged": 4.8518082039993286e-11,
+     "leaked|other": 3.2396155248572894e-05
+    },
+    "leak|other:+1.0": {
+     "ok|ref": 8.498725206544962e-16,
+     "ok|flagged": 2.197056544208623e-11,
+     "ok|other": 3.2396155248826754e-05,
+     "leaked|ref": 1.9005986264665132e-11,
+     "leaked|flagged": 3.678247098880425e-14,
+     "leaked|other": 0.9999676038032743
+    },
+    "comp|flagged:+0.0": {
+     "ok|ref": 0.0001505101891987329,
+     "ok|flagged": 0.0016711394510666889,
+     "ok|other": 4.859769374460658e-11,
+     "leaked|ref": 6.737147788600183e-09,
+     "leaked|flagged": 0.9981783435739664,
+     "leaked|other": 1.5685198022835714e-15
+    },
+    "leak|flagged:+0.0": {
+     "ok|ref": 4.3694456373730573e-05,
+     "ok|flagged": 0.023491936061866253,
+     "ok|other": 7.124659569857466e-16,
+     "leaked|ref": 0.9764250395127175,
+     "leaked|flagged": 3.9329947001676556e-05,
+     "leaked|other": 2.198810009307787e-11
+    },
+    "comp|ref:-1.0": {
+     "ok|ref": 0.9998047423927457,
+     "ok|flagged": 2.515646055057021e-07,
+     "ok|other": 2.9305380424475787e-15,
+     "leaked|ref": 4.4740680863729805e-05,
+     "leaked|flagged": 0.00015026536174102755,
+     "leaked|other": 9.492824372634699e-20
+    },
+    "leak|ref:-1.0": {
+     "ok|ref": 1.0529616369239172e-06,
+     "ok|flagged": 0.9748366729003961,
+     "ok|other": 6.164795827151222e-16,
+     "leaked|ref": 0.02353021305021166,
+     "leaked|flagged": 0.0016320610687149142,
+     "leaked|other": 1.9024755011641786e-11
+    }
+   },
+   "process_fidelity": {
+    "other:+1.0": 0.6946215635697776,
+    "flagged:+0.0": 0.00018372724804438493,
+    "ref:-1.0": 0.9996962931489562
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.0": 0.9492885865916005,
+    "flagged:+0.0": 0.0011665086436799432,
+    "ref:-1.0": 0.9997275071976127
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 8e-07,
+    "t_coherent_pulses_s": 1.063858570330515e-05,
+    "j_tf_hz": 813125.0
+   },
+   "echo": true,
+   "config": {
+    "flag": "nv",
+    "nv_reference": -1.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "none",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 50000.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  },
+  "nv_ref-1|parked|echo=False": {
+   "table": {
+    "comp|other:+1.0": {
+     "ok|ref": 2.8253917289395635e-15,
+     "ok|flagged": 1.4048831777246387e-13,
+     "ok|other": 0.9999794175124499,
+     "leaked|ref": 4.706025263111234e-15,
+     "leaked|flagged": 4.399349322068556e-11,
+     "leaked|other": 2.0582442807570756e-05
+    },
+    "leak|other:+1.0": {
+     "ok|ref": 3.7567398818013745e-16,
+     "ok|flagged": 2.053043607060749e-11,
+     "ok|other": 2.0490505547259795e-05,
+     "leaked|ref": 1.8052437248132066e-11,
+     "leaked|flagged": 6.751887110497686e-14,
+     "leaked|other": 0.9999795094554104
+    },
+    "comp|flagged:+0.0": {
+     "ok|ref": 0.0001503355193899585,
+     "ok|flagged": 0.0048734629186464205,
+     "ok|other": 4.409745288366221e-11,
+     "leaked|ref": 0.00024191400927477745,
+     "leaked|flagged": 0.9947342875084073,
+     "leaked|other": 3.7087208791015373e-14
+    },
+    "leak|flagged:+0.0": {
+     "ok|ref": 1.9985320270319697e-05,
+     "ok|flagged": 0.023453078611452762,
+     "ok|other": 4.1628782071291116e-16,
+     "leaked|ref": 0.9764481775686844,
+     "leaked|flagged": 7.875847890685385e-05,
+     "leaked|other": 2.064630471518799e-11
+    },
+    "comp|ref:-1.0": {
+     "ok|ref": 0.9998219291097794,
+     "ok|flagged": 3.82815427640828e-06,
+     "ok|other": 2.939785292182181e-15,
+     "leaked|ref": 2.4033217510736e-05,
+     "leaked|flagged": 0.0001502095183163746,
+     "leaked|other": 6.076702082432942e-17
+    },
+    "leak|ref:-1.0": {
+     "ok|ref": 4.824848508658027e-07,
+     "ok|flagged": 0.9732022167939152,
+     "ok|other": 3.7521961128489263e-16,
+     "leaked|ref": 0.02353135459312845,
+     "leaked|flagged": 0.0032659461099895423,
+     "leaked|other": 1.8003671641460615e-11
+    }
+   },
+   "process_fidelity": {
+    "other:+1.0": 0.5333187987901153,
+    "flagged:+0.0": 0.002514465544499855,
+    "ref:-1.0": 0.8661117284843027
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.0": 0.9999744463886614,
+    "flagged:+0.0": 0.003384683632536452,
+    "ref:-1.0": 0.9998195481181905
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 0.0,
+    "t_coherent_pulses_s": 9.83858570330515e-06,
+    "j_tf_hz": 813125.0
+   },
+   "echo": false,
+   "config": {
+    "flag": "nv",
+    "nv_reference": -1.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "parked",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 50000.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  },
+  "nv_ref-1|parked|echo=True": {
+   "table": {
+    "comp|other:+1.0": {
+     "ok|ref": 2.825414741010283e-15,
+     "ok|flagged": 1.2634503483725171e-13,
+     "ok|other": 0.9999369249317346,
+     "leaked|ref": 4.70600225103999e-15,
+     "leaked|flagged": 4.4007636503620163e-11,
+     "leaked|other": 6.307502353092527e-05
+    },
+    "leak|other:+1.0": {
+     "ok|ref": 8.02720167522457e-16,
+     "ok|flagged": 2.0525542814528666e-11,
+     "ok|other": 3.180502446502543e-05,
+     "leaked|ref": 1.8052010201952197e-11,
+     "leaked|flagged": 7.241212718354819e-14,
+     "leaked|other": 0.9999681949364936
+    },
+    "comp|flagged:+0.0": {
+     "ok|ref": 0.00015034887204851618,
+     "ok|flagged": 0.004187825999571698,
+     "ok|other": 4.409351871331924e-11,
+     "leaked|ref": 0.00024190065661619227,
+     "leaked|flagged": 0.9954199244274688,
+     "leaked|other": 4.102137913485711e-14
+    },
+    "leak|flagged:+0.0": {
+     "ok|ref": 4.295686720626077e-05,
+     "ok|flagged": 0.023447263004371978,
+     "ok|other": 6.590967224890422e-16,
+     "leaked|ref": 0.9764252060217197,
+     "leaked|flagged": 8.457408598734063e-05,
+     "leaked|other": 2.064606190628619e-11
+    },
+    "comp|ref:-1.0": {
+     "ok|ref": 0.999781522600914,
+     "ok|flagged": 3.8418431904704865e-06,
+     "ok|other": 2.940866759123307e-15,
+     "leaked|ref": 6.443972636126792e-05,
+     "leaked|flagged": 0.0001501958294023102,
+     "leaked|other": 5.968555388287663e-17
+    },
+    "leak|ref:-1.0": {
+     "ok|ref": 1.036140400289299e-06,
+     "ok|flagged": 0.9729611306192711,
+     "ok|other": 5.703656356093197e-16,
+     "leaked|ref": 0.023530800937578443,
+     "leaked|flagged": 0.003507032284621133,
+     "leaked|other": 1.800347649543631e-11
+    }
+   },
+   "process_fidelity": {
+    "other:+1.0": 0.6198941761118595,
+    "flagged:+0.0": 0.00044155558339019775,
+    "ref:-1.0": 0.9996807378708643
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.0": 0.9288823675253464,
+    "flagged:+0.0": 0.0016814692209075315,
+    "ref:-1.0": 0.9997119640953074
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 8e-07,
+    "t_coherent_pulses_s": 1.063858570330515e-05,
+    "j_tf_hz": 813125.0
+   },
+   "echo": true,
+   "config": {
+    "flag": "nv",
+    "nv_reference": -1.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "parked",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 50000.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  },
+  "nv_ref-1|active|echo=False": {
+   "table": {
+    "comp|other:+1.0": {
+     "ok|ref": 2.8985615290051277e-15,
+     "ok|flagged": 2.453796842470858e-13,
+     "ok|other": 0.999979500943172,
+     "leaked|ref": 1.3917837324943995e-19,
+     "leaked|flagged": 4.681453893303281e-11,
+     "leaked|other": 2.049900976484827e-05
+    },
+    "leak|other:+1.0": {
+     "ok|ref": 4.605243861212411e-16,
+     "ok|flagged": 2.1473136579677868e-11,
+     "ok|other": 2.0602412338741416e-05,
+     "leaked|ref": 1.8667412251081218e-11,
+     "leaked|flagged": 4.805867718489111e-14,
+     "leaked|other": 0.9999793975478947
+    },
+    "comp|flagged:+0.0": {
+     "ok|ref": 0.00015071738761330818,
+     "ok|flagged": 0.005229121347425563,
+     "ok|other": 4.7059119064940695e-11,
+     "leaked|ref": 7.192960694764995e-09,
+     "leaked|flagged": 0.9946201540248085,
+     "leaked|other": 9.692388361742742e-16
+    },
+    "leak|flagged:+0.0": {
+     "ok|ref": 2.3926992994668928e-05,
+     "ok|flagged": 0.0234024414935444,
+     "ok|other": 6.086051723319585e-15,
+     "leaked|ref": 0.9762041766132118,
+     "leaked|flagged": 0.00036945487864526675,
+     "leaked|other": 2.1516720243254503e-11
+    },
+    "comp|ref:-1.0": {
+     "ok|ref": 0.9998283974957745,
+     "ok|flagged": 7.857446095216913e-07,
+     "ok|other": 2.941272148556641e-15,
+     "leaked|ref": 2.047198009794094e-05,
+     "leaked|flagged": 0.00015034477920848838,
+     "leaked|other": 1.399494624980013e-19
+    },
+    "leak|ref:-1.0": {
+     "ok|ref": 3.8039553232607364e-06,
+     "ok|flagged": 0.971726083200104,
+     "ok|other": 3.612655801258247e-14,
+     "leaked|ref": 0.023529386066963278,
+     "leaked|flagged": 0.004740726758639332,
+     "leaked|other": 1.863450850783851e-11
+    }
+   },
+   "process_fidelity": {
+    "other:+1.0": 0.5342922562516546,
+    "flagged:+0.0": 0.0017345908385886645,
+    "ref:-1.0": 0.8661099487187468
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.0": 0.9999705794175864,
+    "flagged:+0.0": 0.0025957050515092875,
+    "ref:-1.0": 0.9998175034907476
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 0.0,
+    "t_coherent_pulses_s": 9.83858570330515e-06,
+    "j_tf_hz": 813125.0
+   },
+   "echo": false,
+   "config": {
+    "flag": "nv",
+    "nv_reference": -1.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "active",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 50000.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  },
+  "nv_ref-1|active|echo=True": {
+   "table": {
+    "comp|other:+1.0": {
+     "ok|ref": 2.898492590781723e-15,
+     "ok|flagged": 2.552063468221469e-13,
+     "ok|other": 0.9999676715584229,
+     "leaked|ref": 2.081165969586731e-19,
+     "leaked|flagged": 4.680471227045445e-11,
+     "leaked|other": 3.2328394442699456e-05
+    },
+    "leak|other:+1.0": {
+     "ok|ref": 1.2288604145049574e-15,
+     "ok|flagged": 2.147219850649099e-11,
+     "ok|other": 6.364085175421816e-05,
+     "leaked|ref": 1.8666643915051663e-11,
+     "leaked|flagged": 4.899675037054064e-14,
+     "leaked|other": 0.999936359108454
+    },
+    "comp|flagged:+0.0": {
+     "ok|ref": 0.00015071377675851796,
+     "ok|flagged": 0.005407943354110306,
+     "ok|other": 4.705857098943702e-11,
+     "leaked|ref": 1.0803815500683672e-08,
+     "leaked|flagged": 0.994441332018073,
+     "leaked|other": 1.517314335601649e-15
+    },
+    "leak|flagged:+0.0": {
+     "ok|ref": 6.383709519321773e-05,
+     "ok|flagged": 0.02341912078145393,
+     "ok|other": 6.224054874863534e-15,
+     "leaked|ref": 0.9761642665109529,
+     "leaked|flagged": 0.0003527755907344166,
+     "leaked|other": 2.1516582240102493e-11
+    },
+    "comp|ref:-1.0": {
+     "ok|ref": 0.9998042525997451,
+     "ok|flagged": 8.129871747367548e-07,
+     "ok|other": 2.941237303700932e-15,
+     "leaked|ref": 4.461687611888802e-05,
+     "leaked|flagged": 0.00015031753664326416,
+     "leaked|other": 1.7479431806702476e-19
+    },
+    "leak|ref:-1.0": {
+     "ok|ref": 4.967489227235557e-06,
+     "ok|flagged": 0.9723950280887059,
+     "ok|other": 3.736414706095041e-14,
+     "leaked|ref": 0.02352822253305764,
+     "leaked|flagged": 0.004071781869981643,
+     "leaked|other": 1.863327091878969e-11
+    }
+   },
+   "process_fidelity": {
+    "other:+1.0": 0.6706479341301218,
+    "flagged:+0.0": 0.001084588892257719,
+    "ref:-1.0": 0.9996645495574041
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.0": 0.943778092839116,
+    "flagged:+0.0": 0.00259374088424135,
+    "ref:-1.0": 0.9996962303044333
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 8e-07,
+    "t_coherent_pulses_s": 1.063858570330515e-05,
+    "j_tf_hz": 813125.0
+   },
+   "echo": true,
+   "config": {
+    "flag": "nv",
+    "nv_reference": -1.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "active",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 50000.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  },
+  "nv_ref0|none|echo=False": {
+   "table": {
+    "comp|other:+1.0": {
+     "ok|ref": 4.85982718313854e-11,
+     "ok|flagged": 4.89649648788529e-18,
+     "ok|other": 0.9999853224552504,
+     "leaked|ref": 9.926519697563868e-16,
+     "leaked|flagged": 2.9235175418453723e-15,
+     "leaked|other": 1.4677496113948873e-05
+    },
+    "leak|other:+1.0": {
+     "ok|ref": 4.455469766414413e-16,
+     "ok|flagged": 1.8975055501232768e-11,
+     "ok|other": 1.4677496114056256e-05,
+     "leaked|ref": 2.200690236609808e-11,
+     "leaked|flagged": 3.178063595347584e-14,
+     "leaked|other": 0.9999853224626399
+    },
+    "comp|ref:+0.0": {
+     "ok|ref": 0.9998291833867307,
+     "ok|flagged": 2.516739766946084e-07,
+     "ok|other": 4.8598548718153103e-11,
+     "leaked|ref": 2.0299638298783457e-05,
+     "leaked|flagged": 0.00015026525236982787,
+     "leaked|other": 7.135462574115455e-16
+    },
+    "leak|ref:+0.0": {
+     "ok|ref": 4.777493611585079e-07,
+     "ok|flagged": 0.9748360151398531,
+     "ok|other": 3.2272607072469726e-16,
+     "leaked|ref": 0.02353078825950644,
+     "leaked|flagged": 0.0016327188292616197,
+     "leaked|other": 2.198848983296886e-11
+    },
+    "comp|flagged:-1.0": {
+     "ok|ref": 0.00015051386940560647,
+     "ok|flagged": 0.0016718129527756127,
+     "ok|other": 2.9305899558299e-15,
+     "leaked|ref": 3.056940926207777e-09,
+     "leaked|flagged": 0.9981776701208404,
+     "leaked|other": 4.301486159591738e-20
+    },
+    "leak|flagged:-1.0": {
+     "ok|ref": 1.9824945879084925e-05,
+     "ok|flagged": 0.023491920214390342,
+     "ok|other": 2.79227879259093e-16,
+     "leaked|ref": 0.9764489090232181,
+     "leaked|flagged": 3.934579745892335e-05,
+     "leaked|other": 1.9025092263349687e-11
+    }
+   },
+   "process_fidelity": {
+    "other:+1.0": 0.8024346322149577,
+    "ref:+0.0": 0.866119443853641,
+    "flagged:-1.0": 0.0009201329922191152
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.0": 0.9999852581967575,
+    "ref:+0.0": 0.9998292675813572,
+    "flagged:-1.0": 0.001789427768436281
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 0.0,
+    "t_coherent_pulses_s": 9.83858570330515e-06,
+    "j_tf_hz": 813125.0
+   },
+   "echo": false,
+   "config": {
+    "flag": "nv",
+    "nv_reference": 0.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "none",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 50000.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  },
+  "nv_ref0|none|echo=True": {
+   "table": {
+    "comp|other:+1.0": {
+     "ok|ref": 4.859839573361804e-11,
+     "ok|flagged": 4.947041785130564e-18,
+     "ok|other": 0.9999789306382588,
+     "leaked|ref": 8.687497372408151e-16,
+     "leaked|flagged": 2.9234669965480728e-15,
+     "leaked|other": 2.1069313133129528e-05
+    },
+    "leak|other:+1.0": {
+     "ok|ref": 3.942634168671618e-16,
+     "ok|flagged": 1.8974730292115987e-11,
+     "ok|other": 2.1069313133283156e-05,
+     "leaked|ref": 2.2006953649657868e-11,
+     "leaked|flagged": 3.210584507007825e-14,
+     "leaked|other": 0.9999789306456267
+    },
+    "comp|ref:+0.0": {
+     "ok|ref": 0.9998315351316812,
+     "ok|flagged": 2.5427166827241324e-07,
+     "ok|other": 4.859823857403247e-11,
+     "leaked|ref": 1.794789335144471e-05,
+     "leaked|flagged": 0.00015026265467824726,
+     "leaked|other": 1.023690379413555e-15
+    },
+    "leak|ref:+0.0": {
+     "ok|ref": 4.2240098366024036e-07,
+     "ok|flagged": 0.9748192145344632,
+     "ok|other": 4.634559155902006e-16,
+     "leaked|ref": 0.023530843607883947,
+     "leaked|flagged": 0.001649519434642755,
+     "leaked|other": 2.1988349103124077e-11
+    },
+    "comp|flagged:-1.0": {
+     "ok|ref": 0.00015051422511411016,
+     "ok|flagged": 0.001689015821853261,
+     "ok|other": 2.930571224845428e-15,
+     "leaked|ref": 2.7012324230731354e-09,
+     "leaked|flagged": 0.9981604672517541,
+     "leaked|other": 6.174584598007606e-20
+    },
+    "leak|flagged:-1.0": {
+     "ok|ref": 1.752819360067019e-05,
+     "ok|flagged": 0.023491515353002517,
+     "ok|other": 4.0104440518516533e-16,
+     "leaked|ref": 0.976451205775497,
+     "leaked|flagged": 3.975065884669138e-05,
+     "leaked|other": 1.9024970446823892e-11
+    }
+   },
+   "process_fidelity": {
+    "other:+1.0": 0.8240834067355571,
+    "ref:+0.0": 0.9997730928505701,
+    "flagged:-1.0": 0.00016340177852649368
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.0": 0.8429035653295749,
+    "ref:+0.0": 0.9998042122372889,
+    "flagged:-1.0": 0.0012796103572510092
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 8e-07,
+    "t_coherent_pulses_s": 1.063858570330515e-05,
+    "j_tf_hz": 813125.0
+   },
+   "echo": true,
+   "config": {
+    "flag": "nv",
+    "nv_reference": 0.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "none",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 50000.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  },
+  "nv_ref0|parked|echo=False": {
+   "table": {
+    "comp|other:+1.0": {
+     "ok|ref": 4.3884377728328996e-11,
+     "ok|flagged": 4.700079448559576e-15,
+     "ok|other": 0.9999853279403585,
+     "leaked|ref": 2.496038101282753e-13,
+     "leaked|flagged": 2.8313375434889445e-15,
+     "leaked|other": 1.4672015027527057e-05
+    },
+    "leak|other:+1.0": {
+     "ok|ref": 4.2316007780297524e-16,
+     "ok|flagged": 1.802258020453373e-11,
+     "ok|other": 1.4672201054399166e-05,
+     "leaked|ref": 2.0597531781634298e-11,
+     "leaked|flagged": 3.0232717586268895e-14,
+     "leaked|other": 0.9999853277600456
+    },
+    "comp|ref:+0.0": {
+     "ok|ref": 0.9908456690877535,
+     "ok|flagged": 0.00024161521750838629,
+     "ok|other": 4.4098547106580835e-11,
+     "leaked|ref": 0.008762081339283218,
+     "leaked|flagged": 0.00015063431115623283,
+     "leaked|other": 3.599298587718214e-14
+    },
+    "leak|ref:+0.0": {
+     "ok|ref": 4.774645398536476e-07,
+     "ok|flagged": 0.9748330223391213,
+     "ok|other": 3.0266514901503284e-16,
+     "leaked|ref": 0.023531359625819315,
+     "leaked|flagged": 0.001635140549822274,
+     "leaked|other": 2.0646418337862756e-11
+    },
+    "comp|flagged:-1.0": {
+     "ok|ref": 0.0001501050207028609,
+     "ok|flagged": 0.001672126705314402,
+     "ok|other": 2.9398368011871586e-15,
+     "leaked|ref": 3.932651889920155e-06,
+     "leaked|flagged": 0.9981738356219695,
+     "leaked|other": 6.071551181960774e-17
+    },
+    "leak|flagged:-1.0": {
+     "ok|ref": 1.9793077605574807e-05,
+     "ok|flagged": 0.02349243121209538,
+     "ok|other": 2.6439671298862593e-16,
+     "leaked|ref": 0.9764483698262808,
+     "leaked|flagged": 3.9405865884451345e-05,
+     "leaked|other": 1.8003782464361452e-11
+    }
+   },
+   "process_fidelity": {
+    "other:+1.0": 0.8020776694373182,
+    "ref:+0.0": 0.8584316431821974,
+    "flagged:-1.0": 0.0009194722023786572
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.0": 0.9999852736602626,
+    "ref:+0.0": 0.990945923036644,
+    "flagged:-1.0": 0.0017900354524070493
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 0.0,
+    "t_coherent_pulses_s": 9.83858570330515e-06,
+    "j_tf_hz": 813125.0
+   },
+   "echo": false,
+   "config": {
+    "flag": "nv",
+    "nv_reference": 0.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "parked",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 50000.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  },
+  "nv_ref0|parked|echo=True": {
+   "table": {
+    "comp|other:+1.0": {
+     "ok|ref": 4.395094475586471e-11,
+     "ok|flagged": 4.706464905070659e-15,
+     "ok|other": 0.9999447700713323,
+     "leaked|ref": 1.8303678258959558e-13,
+     "leaked|flagged": 2.8249520869773393e-15,
+     "leaked|other": 5.5229884023816866e-05
+    },
+    "leak|other:+1.0": {
+     "ok|ref": 3.4610402340715283e-16,
+     "ok|flagged": 1.8022089756804238e-11,
+     "ok|other": 2.3236135720650754e-05,
+     "leaked|ref": 2.0597608837688453e-11,
+     "leaked|flagged": 3.072316531499072e-14,
+     "leaked|other": 0.9999767638253292
+    },
+    "comp|ref:+0.0": {
+     "ok|ref": 0.9944266566559715,
+     "ok|flagged": 0.00024193373131982103,
+     "ok|other": 4.4093180606608863e-11,
+     "leaked|ref": 0.00518109377099997,
+     "leaked|flagged": 0.0001503157973447705,
+     "leaked|other": 4.135948584810747e-14
+    },
+    "leak|ref:+0.0": {
+     "ok|ref": 3.916303460670824e-07,
+     "ok|flagged": 0.9748077713773831,
+     "ok|other": 4.818416654106591e-16,
+     "leaked|ref": 0.023531445460012828,
+     "leaked|flagged": 0.0016603915115178452,
+     "leaked|other": 2.0646239161345302e-11
+    },
+    "comp|flagged:-1.0": {
+     "ok|ref": 0.0001501016421936115,
+     "ok|flagged": 0.0016982267746157129,
+     "ok|other": 2.9405302339468025e-15,
+     "leaked|ref": 3.9360303991594175e-06,
+     "leaked|flagged": 0.9981477355526245,
+     "leaked|other": 6.002207905953903e-17
+    },
+    "leak|flagged:-1.0": {
+     "ok|ref": 1.6230162905331845e-05,
+     "ok|flagged": 0.023491822559778133,
+     "ok|other": 4.164033898577443e-16,
+     "leaked|ref": 0.9764519327409693,
+     "leaked|flagged": 4.001451820079014e-05,
+     "leaked|other": 1.8003630457683687e-11
+    }
+   },
+   "process_fidelity": {
+    "other:+1.0": 0.7842213669886348,
+    "ref:+0.0": 0.9943743327305644,
+    "flagged:-1.0": 0.00018204890683484412
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.0": 0.8049703878515103,
+    "ref:+0.0": 0.9944048582166781,
+    "flagged:-1.0": 0.0012555332082482239
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 8e-07,
+    "t_coherent_pulses_s": 1.063858570330515e-05,
+    "j_tf_hz": 813125.0
+   },
+   "echo": true,
+   "config": {
+    "flag": "nv",
+    "nv_reference": 0.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "parked",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 50000.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  },
+  "nv_ref0|active|echo=False": {
+   "table": {
+    "comp|other:+1.0": {
+     "ok|ref": 4.705895084848078e-11,
+     "ok|flagged": 4.933345566355544e-18,
+     "ok|other": 0.9999853184261369,
+     "leaked|ref": 9.677688187905865e-16,
+     "leaked|flagged": 2.8937673618122598e-15,
+     "leaked|other": 1.4681526469388472e-05
+    },
+    "leak|other:+1.0": {
+     "ok|ref": 7.090953956601814e-14,
+     "ok|flagged": 1.8636649230052856e-11,
+     "ok|other": 1.4682598220424079e-05,
+     "leaked|ref": 2.1450285717297692e-11,
+     "leaked|flagged": 3.122354541008841e-14,
+     "leaked|other": 0.9999853173620701
+    },
+    "comp|ref:+0.0": {
+     "ok|ref": 0.9998290116783994,
+     "ok|flagged": 2.564831563373865e-07,
+     "ok|other": 4.705939706309004e-11,
+     "leaked|ref": 2.026369426344843e-05,
+     "leaked|flagged": 0.00015046809741767864,
+     "leaked|other": 6.912406548167608e-16
+    },
+    "leak|ref:+0.0": {
+     "ok|ref": 0.0004621672674655992,
+     "ok|flagged": 0.9745952936062043,
+     "ok|other": 5.885902242866765e-15,
+     "leaked|ref": 0.023309729104725077,
+     "leaked|flagged": 0.0016328099997749625,
+     "leaked|other": 2.1516920392735887e-11
+    },
+    "comp|flagged:-1.0": {
+     "ok|ref": 0.00015112321170006337,
+     "ok|flagged": 0.001674584041918379,
+     "ok|other": 2.9412892453187225e-15,
+     "leaked|ref": 7.312118010583867e-09,
+     "leaked|flagged": 0.9981742854338727,
+     "leaked|other": 1.2285270080078022e-19
+    },
+    "leak|flagged:-1.0": {
+     "ok|ref": 0.008536504424549712,
+     "ok|flagged": 0.023490471842658237,
+     "ok|other": 3.535395572476119e-14,
+     "leaked|ref": 0.9679303055342366,
+     "leaked|flagged": 4.271817962506359e-05,
+     "leaked|other": 1.8635281110127427e-11
+    }
+   },
+   "process_fidelity": {
+    "other:+1.0": 0.8009357888412009,
+    "ref:+0.0": 0.8495471625049967,
+    "flagged:-1.0": 0.0009208186886864408
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.0": 0.9999836683272776,
+    "ref:+0.0": 0.9807038113336823,
+    "flagged:-1.0": 0.0017895038155087846
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 0.0,
+    "t_coherent_pulses_s": 9.83858570330515e-06,
+    "j_tf_hz": 813125.0
+   },
+   "echo": false,
+   "config": {
+    "flag": "nv",
+    "nv_reference": 0.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "active",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 50000.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  },
+  "nv_ref0|active|echo=True": {
+   "table": {
+    "comp|other:+1.0": {
+     "ok|ref": 4.7059076932981743e-11,
+     "ok|flagged": 5.0123648546150534e-18,
+     "ok|other": 0.9999782291333373,
+     "leaked|ref": 8.416843121966312e-16,
+     "leaked|flagged": 2.8936883425232136e-15,
+     "leaked|other": 2.1770819150583725e-05
+    },
+    "leak|other:+1.0": {
+     "ok|ref": 7.619826711500987e-14,
+     "ok|flagged": 1.8636151880237894e-11,
+     "ok|other": 5.378578368807535e-05,
+     "leaked|ref": 2.1444996989748103e-11,
+     "leaked|flagged": 3.1720895223864266e-14,
+     "leaked|other": 0.9999462141765373
+    },
+    "comp|ref:+0.0": {
+     "ok|ref": 0.9998312912263223,
+     "ok|flagged": 2.6065931949191436e-07,
+     "ok|other": 4.705906346608391e-11,
+     "leaked|ref": 1.798414622325531e-05,
+     "leaked|flagged": 0.0001504639212544836,
+     "leaked|other": 1.024837654707469e-15
+    },
+    "leak|ref:+0.0": {
+     "ok|ref": 0.0003749851980217877,
+     "ok|flagged": 0.9745697907703552,
+     "ok|other": 6.3278266833697944e-15,
+     "leaked|ref": 0.023396911174168256,
+     "leaked|flagged": 0.001658312835562225,
+     "leaked|other": 2.1516478468294096e-11
+    },
+    "comp|flagged:-1.0": {
+     "ok|ref": 0.00015112351949389224,
+     "ok|flagged": 0.001699916486924024,
+     "ok|other": 2.941268011001624e-15,
+     "leaked|ref": 7.0043241638279e-09,
+     "leaked|flagged": 0.9981489529888036,
+     "leaked|other": 1.4408701850971683e-19
+    },
+    "leak|flagged:-1.0": {
+     "ok|ref": 0.005051870079693504,
+     "ok|flagged": 0.023489956061485986,
+     "ok|other": 3.802620938301138e-14,
+     "leaked|ref": 0.9714149398790659,
+     "leaked|flagged": 4.32339607952599e-05,
+     "leaked|other": 1.863260885646798e-11
+    }
+   },
+   "process_fidelity": {
+    "other:+1.0": 0.8109215413801335,
+    "ref:+0.0": 0.9881020857231886,
+    "flagged:-1.0": 0.00017099546841988755
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.0": 0.8304088060371881,
+    "ref:+0.0": 0.9881355648975639,
+    "flagged:-1.0": 0.0012724847843661375
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 8e-07,
+    "t_coherent_pulses_s": 1.063858570330515e-05,
+    "j_tf_hz": 813125.0
+   },
+   "echo": true,
+   "config": {
+    "flag": "nv",
+    "nv_reference": 0.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "active",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 50000.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  },
+  "molecule|none|echo=False": {
+   "table": {
+    "comp|other:+1.5": {
+     "ok|ref": 1.751786988358939e-08,
+     "ok|flagged": 7.336036320494448e-16,
+     "ok|other": 0.9999853047944894,
+     "leaked|ref": 3.988419857544115e-13,
+     "leaked|flagged": 4.380195135916555e-13,
+     "leaked|other": 1.4677686810164622e-05
+    },
+    "leak|other:+1.5": {
+     "ok|ref": 9.37406438855336e-13,
+     "ok|flagged": 5.373041650544889e-08,
+     "ok|other": 1.467768562554027e-05,
+     "leaked|ref": 4.45603834408092e-08,
+     "leaked|flagged": 8.998910309002103e-11,
+     "leaked|other": 0.9999852239326491
+    },
+    "comp|ref:+0.5": {
+     "ok|ref": 0.9999714943802507,
+     "ok|flagged": 1.3680524389270548e-08,
+     "ok|other": 1.7518504276774193e-08,
+     "leaked|ref": 2.0306288280724228e-05,
+     "leaked|flagged": 8.168132179231058e-06,
+     "leaked|other": 2.587997744793382e-13
+    },
+    "leak|ref:+0.5": {
+     "ok|ref": 3.1324120331617947e-08,
+     "ok|flagged": 0.996787838424208,
+     "ok|other": 1.902660071135223e-12,
+     "leaked|ref": 0.0015425382255075963,
+     "leaked|flagged": 0.0016694857569964133,
+     "leaked|other": 1.0626726542910168e-07
+    },
+    "comp|flagged:-0.5": {
+     "ok|ref": 8.181646671203568e-06,
+     "ok|flagged": 0.001672051501746603,
+     "ok|other": 1.7518253987065426e-08,
+     "leaked|ref": 1.6614361229580134e-10,
+     "leaked|flagged": 0.9983197491667904,
+     "leaked|other": 3.9789370109995745e-13
+    },
+    "leak|flagged:-0.5": {
+     "ok|ref": 2.0275128866684395e-05,
+     "ok|flagged": 0.0015399902727475032,
+     "ok|other": 1.6108433097842668e-12,
+     "leaked|ref": 0.9984370648266669,
+     "leaked|flagged": 2.579276880429401e-06,
+     "leaked|other": 9.049323372036413e-08
+    },
+    "comp|other:-1.5": {
+     "ok|ref": 3.8314777618141507e-13,
+     "ok|flagged": 2.9293989523190786e-11,
+     "ok|other": 0.9999797191466065,
+     "leaked|ref": 7.420275622495835e-18,
+     "leaked|flagged": 1.7489030333899857e-08,
+     "leaked|other": 2.0263334676840317e-05
+    },
+    "leak|other:-1.5": {
+     "ok|ref": 8.987625568274785e-13,
+     "ok|flagged": 5.2361062680535434e-08,
+     "ok|other": 2.0263333004656875e-05,
+     "leaked|ref": 4.593262495386624e-08,
+     "leaked|flagged": 8.769980009716134e-11,
+     "leaked|other": 0.9999796382847195
+    }
+   },
+   "process_fidelity": {
+    "other:+1.5": 0.8025412634012655,
+    "ref:+0.5": 0.8662472474334216,
+    "flagged:-0.5": 0.0008791855064471484,
+    "other:-1.5": 0.5336744057228214
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.5": 0.9999852570905076,
+    "ref:+0.5": 0.9999714191300776,
+    "flagged:-0.5": 0.0016746427164928063,
+    "other:-1.5": 0.9999797014343753
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 0.0,
+    "t_coherent_pulses_s": 9.83858570330515e-06,
+    "j_tf_hz": 813125.0
+   },
+   "echo": false,
+   "config": {
+    "flag": "molecule",
+    "nv_reference": 0.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "none",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 12600.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  },
+  "molecule|none|echo=True": {
+   "table": {
+    "comp|other:+1.5": {
+     "ok|ref": 1.7517989756051992e-08,
+     "ok|flagged": 7.437093099928668e-16,
+     "ok|other": 0.999966245752321,
+     "leaked|ref": 2.7896952316956497e-13,
+     "leaked|flagged": 4.3800940791371283e-13,
+     "leaked|other": 3.373672898041135e-05
+    },
+    "leak|other:+1.5": {
+     "ok|ref": 7.47921497434503e-13,
+     "ok|flagged": 5.3729411504851747e-08,
+     "ok|other": 3.373672626403367e-05,
+     "leaked|ref": 4.456057292575064e-08,
+     "leaked|flagged": 9.099410368711904e-11,
+     "leaked|other": 0.9999661648920095
+    },
+    "comp|ref:+0.5": {
+     "ok|ref": 0.9999754713804958,
+     "ok|flagged": 1.3861913515605119e-08,
+     "ok|other": 1.7518114044239222e-08,
+     "leaked|ref": 1.6329288033949226e-05,
+     "leaked|flagged": 8.167950790104727e-06,
+     "leaked|other": 6.49032309492937e-13
+    },
+    "leak|ref:+0.5": {
+     "ok|ref": 2.5189269922302374e-08,
+     "ok|flagged": 0.9967657028280649,
+     "ok|other": 3.238540281298458e-12,
+     "leaked|ref": 0.0015425443603580026,
+     "leaked|flagged": 0.0016916213531381662,
+     "leaked|other": 1.0626592954889142e-07
+    },
+    "comp|flagged:-0.5": {
+     "ok|ref": 8.181679210542368e-06,
+     "ok|flagged": 0.0016942211169619214,
+     "ok|other": 1.7518187534391414e-08,
+     "leaked|ref": 1.336042735006683e-10,
+     "leaked|flagged": 0.9982975795515736,
+     "leaked|other": 4.6434637514217e-13
+    },
+    "leak|flagged:-0.5": {
+     "ok|ref": 1.6304231170456094e-05,
+     "ok|flagged": 0.0015399560742870866,
+     "ok|other": 2.7634016907737974e-12,
+     "leaked|ref": 0.9984410357243632,
+     "leaked|flagged": 2.6134753408447286e-06,
+     "leaked|other": 9.049208116198302e-08
+    },
+    "comp|other:-1.5": {
+     "ok|ref": 3.8314888047328387e-13,
+     "ok|flagged": 2.964094944053778e-11,
+     "ok|other": 0.9999749631997786,
+     "leaked|ref": 6.315983753735772e-18,
+     "leaked|flagged": 1.7488683373982457e-08,
+     "leaked|other": 2.5019281505016314e-05
+    },
+    "leak|other:-1.5": {
+     "ok|ref": 7.288971934443529e-13,
+     "ok|flagged": 5.235971843187593e-08,
+     "ok|other": 2.5019279332830787e-05,
+     "leaked|ref": 4.59327948192296e-08,
+     "leaked|flagged": 8.904404875660968e-11,
+     "leaked|other": 0.9999748823383898
+    }
+   },
+   "process_fidelity": {
+    "other:+1.5": 0.5859034403336225,
+    "ref:+0.5": 0.9999294463781854,
+    "flagged:-0.5": 0.0002319591331633917,
+    "other:-1.5": 0.20887198458925504
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.5": 0.6028849981696383,
+    "ref:+0.5": 0.9999545266073264,
+    "flagged:-0.5": 0.0010777397565075216,
+    "other:-1.5": 0.661803267254868
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 8e-07,
+    "t_coherent_pulses_s": 1.063858570330515e-05,
+    "j_tf_hz": 813125.0
+   },
+   "echo": true,
+   "config": {
+    "flag": "molecule",
+    "nv_reference": 0.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "none",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 12600.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  },
+  "molecule|parked|echo=False": {
+   "table": {
+    "comp|other:+1.5": {
+     "ok|ref": 1.2571807438840176e-08,
+     "ok|flagged": 3.0899249053459223e-12,
+     "ok|other": 0.9999853033390779,
+     "leaked|ref": 3.5425178874703767e-12,
+     "leaked|flagged": 4.2388058343757343e-13,
+     "leaked|other": 1.4684082087400559e-05
+    },
+    "leak|other:+1.5": {
+     "ok|ref": 9.23317966973382e-13,
+     "ok|flagged": 5.366194870742751e-08,
+     "ok|other": 1.4685631217496809e-05,
+     "leaked|ref": 4.3773176891563184e-08,
+     "leaked|flagged": 9.257134899868202e-11,
+     "leaked|other": 0.9999852168401562
+    },
+    "comp|ref:+0.5": {
+     "ok|ref": 0.9998605080786566,
+     "ok|flagged": 6.14432321423438e-05,
+     "ok|other": 1.2574724373366142e-08,
+     "leaked|ref": 6.966637730605598e-05,
+     "leaked|flagged": 8.369730846779065e-06,
+     "leaked|other": 6.339696068383237e-12
+    },
+    "leak|ref:+0.5": {
+     "ok|ref": 3.1853595280670695e-08,
+     "ok|flagged": 0.9967315464901387,
+     "ok|other": 1.9454865494645605e-12,
+     "leaked|ref": 0.0015425801988210013,
+     "leaked|flagged": 0.0017257346325696985,
+     "leaked|other": 1.0682292420682488e-07
+    },
+    "comp|flagged:-0.5": {
+     "ok|ref": 8.243208806529383e-06,
+     "ok|flagged": 0.0016745186421379787,
+     "ok|other": 2.4648497807725424e-08,
+     "leaked|ref": 6.157001934161839e-05,
+     "leaked|flagged": 0.9982556434747543,
+     "leaked|other": 6.4623520986675585e-12
+    },
+    "leak|flagged:-0.5": {
+     "ok|ref": 2.0199233188638633e-05,
+     "ok|flagged": 0.0015399447481601752,
+     "ok|other": 1.6403430306231257e-12,
+     "leaked|ref": 0.9984370977731933,
+     "leaked|flagged": 2.667131126850268e-06,
+     "leaked|other": 9.111268014798106e-08
+    },
+    "comp|other:-1.5": {
+     "ok|ref": 3.849126395871957e-13,
+     "ok|flagged": 4.536947294748056e-11,
+     "ok|other": 0.9999795360640136,
+     "leaked|ref": 2.9991661426928337e-12,
+     "leaked|flagged": 2.460646057684322e-08,
+     "leaked|other": 2.043928083020783e-05
+    },
+    "leak|other:-1.5": {
+     "ok|ref": 9.287204213507384e-13,
+     "ok|flagged": 5.3135530842799195e-08,
+     "ok|other": 2.068752346674281e-05,
+     "leaked|ref": 4.718174423142441e-08,
+     "leaked|flagged": 9.236612345415332e-11,
+     "leaked|other": 0.9999792120659137
+    }
+   },
+   "process_fidelity": {
+    "other:+1.5": 0.8023986329828361,
+    "ref:+0.5": 0.8661790772359595,
+    "flagged:-0.5": 0.0008792564591281406,
+    "other:-1.5": 0.5331980208787339
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.5": 0.9999847250794218,
+    "ref:+0.5": 0.9998873723778545,
+    "flagged:-0.5": 0.0016759845978914216,
+    "other:-1.5": 0.9999791195319552
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 0.0,
+    "t_coherent_pulses_s": 9.83858570330515e-06,
+    "j_tf_hz": 813125.0
+   },
+   "echo": false,
+   "config": {
+    "flag": "molecule",
+    "nv_reference": 0.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "parked",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 12600.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  },
+  "molecule|parked|echo=True": {
+   "table": {
+    "comp|other:+1.5": {
+     "ok|ref": 1.2570459426315241e-08,
+     "ok|flagged": 3.0894883398629677e-12,
+     "ok|other": 0.9999535170832684,
+     "leaked|ref": 4.890530412466794e-12,
+     "leaked|flagged": 4.243171489205283e-13,
+     "leaked|other": 4.6470337899897957e-05
+    },
+    "leak|other:+1.5": {
+     "ok|ref": 7.231627363393013e-13,
+     "ok|flagged": 5.3660420102153034e-08,
+     "ok|other": 3.631592192939143e-05,
+     "leaked|ref": 4.3773377046793695e-08,
+     "leaked|flagged": 9.409995427310455e-11,
+     "leaked|other": 0.9999635865494443
+    },
+    "comp|ref:+0.5": {
+     "ok|ref": 0.999775332284321,
+     "ok|flagged": 6.145427221476273e-05,
+     "ok|other": 1.2574226842516409e-08,
+     "leaked|ref": 0.00015484217164009028,
+     "leaked|flagged": 8.358690774360058e-06,
+     "leaked|other": 6.8372269181467264e-12
+    },
+    "leak|ref:+0.5": {
+     "ok|ref": 2.537027483308944e-08,
+     "ok|flagged": 0.9967000539940647,
+     "ok|other": 3.388720860041029e-12,
+     "leaked|ref": 0.0015425866821414489,
+     "leaked|flagged": 0.0017572271286432262,
+     "leaked|other": 1.0682148097251408e-07
+    },
+    "comp|flagged:-0.5": {
+     "ok|ref": 8.248928132283736e-06,
+     "ok|flagged": 0.0017575493204928236,
+     "ok|other": 2.4647550262504592e-08,
+     "leaked|ref": 6.156430001586374e-05,
+     "leaked|flagged": 0.9981726127963986,
+     "leaked|other": 7.409897319605711e-12
+    },
+    "leak|flagged:-0.5": {
+     "ok|ref": 1.599594369291875e-05,
+     "ok|flagged": 0.0015398957489058574,
+     "ok|other": 2.8643659707604347e-12,
+     "leaked|ref": 0.998441301062686,
+     "leaked|flagged": 2.7161303811662536e-06,
+     "leaked|other": 9.111145612504071e-08
+    },
+    "comp|other:-1.5": {
+     "ok|ref": 3.852155672659745e-13,
+     "ok|flagged": 4.399140560395456e-11,
+     "ok|other": 0.9999687824194597,
+     "leaked|ref": 2.998863215014038e-12,
+     "leaked|flagged": 2.4607838644186578e-08,
+     "leaked|other": 3.119292539086365e-05
+    },
+    "leak|other:-1.5": {
+     "ok|ref": 7.409371415943035e-13,
+     "ok|flagged": 5.3133669386161396e-08,
+     "ok|other": 2.4840389910648042e-05,
+     "leaked|ref": 4.7181932014704045e-08,
+     "leaked|flagged": 9.422758009193899e-11,
+     "leaked|other": 0.9999750591994653
+    }
+   },
+   "process_fidelity": {
+    "other:+1.5": 0.5560033352457653,
+    "ref:+0.5": 0.9997248256329055,
+    "flagged:-0.5": 0.0002555837232504327,
+    "other:-1.5": 0.278567184910318
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.5": 0.5700601790330468,
+    "ref:+0.5": 0.9997501554676527,
+    "flagged:-0.5": 0.0011103316088632597,
+    "other:-1.5": 0.7306873806994126
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 8e-07,
+    "t_coherent_pulses_s": 1.063858570330515e-05,
+    "j_tf_hz": 813125.0
+   },
+   "echo": true,
+   "config": {
+    "flag": "molecule",
+    "nv_reference": 0.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "parked",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 12600.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  },
+  "molecule|active|echo=False": {
+   "table": {
+    "comp|other:+1.5": {
+     "ok|ref": 1.561324170431002e-08,
+     "ok|flagged": 1.179389922914119e-15,
+     "ok|other": 0.9999852896257099,
+     "leaked|ref": 3.560718220731646e-13,
+     "leaked|flagged": 4.316769087575934e-13,
+     "leaked|other": 1.4694760282205223e-05
+    },
+    "leak|other:+1.5": {
+     "ok|ref": 5.121882788928061e-12,
+     "ok|flagged": 5.363607388393362e-08,
+     "ok|other": 1.4693483368724751e-05,
+     "leaked|ref": 4.422843754639319e-08,
+     "leaked|flagged": 8.996343447761344e-11,
+     "leaked|other": 0.9999852085571045
+    },
+    "comp|ref:+0.5": {
+     "ok|ref": 0.999971517995257,
+     "ok|flagged": 1.8387705010352457e-08,
+     "ok|other": 1.5612804914675595e-08,
+     "leaked|ref": 2.0257641190305145e-05,
+     "leaked|flagged": 8.190362802860387e-06,
+     "leaked|other": 2.311749478490951e-13
+    },
+    "leak|ref:+0.5": {
+     "ok|ref": 6.221852250163519e-05,
+     "ok|flagged": 0.9967228864344625,
+     "ok|other": 7.908120969920728e-12,
+     "leaked|ref": 0.0015427118931881445,
+     "leaked|flagged": 0.001672076844211304,
+     "leaked|other": 1.0629770341464992e-07
+    },
+    "comp|flagged:-0.5": {
+     "ok|ref": 8.204481163459746e-06,
+     "ok|flagged": 0.0017421148374351407,
+     "ok|other": 1.9660948634954588e-08,
+     "leaked|ref": 4.420103956436893e-09,
+     "leaked|flagged": 0.9982496565998757,
+     "leaked|other": 4.579407097376583e-13
+    },
+    "leak|flagged:-0.5": {
+     "ok|ref": 7.105061245367961e-05,
+     "ok|flagged": 0.0015400996169395661,
+     "ok|other": 7.604247585088001e-12,
+     "leaked|ref": 0.998323928351645,
+     "leaked|flagged": 6.483084674182558e-05,
+     "leaked|other": 9.05646088118467e-08
+    },
+    "comp|other:-1.5": {
+     "ok|ref": 3.838182981899901e-13,
+     "ok|flagged": 3.456231122944547e-11,
+     "ok|other": 0.9999792773846382,
+     "leaked|ref": 4.752442398609275e-16,
+     "leaked|flagged": 1.9627302911306507e-08,
+     "leaked|other": 2.070295313756952e-05
+    },
+    "leak|other:-1.5": {
+     "ok|ref": 3.4976389057287732e-12,
+     "ok|flagged": 5.254136824662098e-08,
+     "ok|other": 2.0440186254057046e-05,
+     "leaked|ref": 4.6284602791431706e-08,
+     "leaked|flagged": 8.895028081259311e-11,
+     "leaked|other": 0.9999794608953184
+    }
+   },
+   "process_fidelity": {
+    "other:+1.5": 0.8028067850962242,
+    "ref:+0.5": 0.866182836351658,
+    "flagged:-0.5": 0.0009092553419824873,
+    "other:-1.5": 0.5345524096356316
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.5": 0.9999834025646025,
+    "ref:+0.5": 0.9998963927387556,
+    "flagged:-0.5": 0.0017027377329990555,
+    "other:-1.5": 0.9999759911839474
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 0.0,
+    "t_coherent_pulses_s": 9.83858570330515e-06,
+    "j_tf_hz": 813125.0
+   },
+   "echo": false,
+   "config": {
+    "flag": "molecule",
+    "nv_reference": 0.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "active",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 12600.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  },
+  "molecule|active|echo=True": {
+   "table": {
+    "comp|other:+1.5": {
+     "ok|ref": 1.5613349580806906e-08,
+     "ok|flagged": 1.2215787374689385e-15,
+     "ok|other": 0.9999653747721534,
+     "leaked|ref": 2.481953252145145e-13,
+     "leaked|flagged": 4.3163471994303865e-13,
+     "leaked|other": 3.46096138352958e-05
+    },
+    "leak|other:+1.5": {
+     "ok|ref": 8.61454695569174e-12,
+     "ok|flagged": 5.3632161861758934e-08,
+     "ok|other": 4.4766134259085354e-05,
+     "leaked|ref": 4.4224944882226355e-08,
+     "leaked|flagged": 9.387545665222845e-11,
+     "leaked|other": 0.9999551359062145
+    },
+    "comp|ref:+0.5": {
+     "ok|ref": 0.9999755509133035,
+     "ok|flagged": 1.8425615830160364e-08,
+     "ok|other": 1.561244369252435e-08,
+     "leaked|ref": 1.622472314419826e-05,
+     "leaked|flagged": 8.190324892040557e-06,
+     "leaked|other": 5.923970993471094e-13
+    },
+    "leak|ref:+0.5": {
+     "ok|ref": 6.232047835684548e-05,
+     "ok|flagged": 0.9966401466485802,
+     "ok|other": 8.854455957362108e-12,
+     "leaked|ref": 0.0015426099373329295,
+     "leaked|flagged": 0.0017548166300914798,
+     "leaked|other": 1.0629675707966257e-07
+    },
+    "comp|flagged:-0.5": {
+     "ok|ref": 8.20450299937153e-06,
+     "ok|flagged": 0.0017721235199112662,
+     "ok|other": 1.9660877118297737e-08,
+     "leaked|ref": 4.398268044653764e-09,
+     "leaked|flagged": 0.9982196479173979,
+     "leaked|other": 5.294573663447408e-13
+    },
+    "leak|flagged:-0.5": {
+     "ok|ref": 0.00015616231731788331,
+     "ok|flagged": 0.0015401161297871383,
+     "ok|other": 8.30113621523958e-12,
+     "leaked|ref": 0.9982388166467783,
+     "leaked|flagged": 6.481433389424928e-05,
+     "leaked|other": 9.056391192321669e-08
+    },
+    "comp|other:-1.5": {
+     "ok|ref": 3.8382046037979795e-13,
+     "ok|flagged": 3.457563622428144e-11,
+     "ok|other": 0.9999746833548574,
+     "leaked|ref": 4.730820500537956e-16,
+     "leaked|flagged": 1.962728958631153e-08,
+     "leaked|other": 2.529698291427495e-05
+    },
+    "leak|other:-1.5": {
+     "ok|ref": 7.871149199457435e-12,
+     "ok|flagged": 5.2537657291223596e-08,
+     "ok|other": 3.1612791285399293e-05,
+     "leaked|ref": 4.628022928113788e-08,
+     "leaked|flagged": 9.266123620990912e-11,
+     "leaked|other": 0.9999682882902895
+    }
+   },
+   "process_fidelity": {
+    "other:+1.5": 0.5753839122535375,
+    "ref:+0.5": 0.9999156252007559,
+    "flagged:-0.5": 0.0002642556860185716,
+    "other:-1.5": 0.23082875192996274
+   },
+   "process_fidelity_per_realisation_calibrated": {
+    "other:+1.5": 0.5914137069328469,
+    "ref:+0.5": 0.9999413193478193,
+    "flagged:-0.5": 0.001111816895463777,
+    "other:-1.5": 0.685202828164538
+   },
+   "timing": {
+    "t_flag_pulses_s": 4.919292851652575e-06,
+    "t_repair_pulses_s": 4.919292851652575e-06,
+    "t_echo_s": 8e-07,
+    "t_coherent_pulses_s": 1.063858570330515e-05,
+    "j_tf_hz": 813125.0
+   },
+   "echo": true,
+   "config": {
+    "flag": "molecule",
+    "nv_reference": 0.0,
+    "r_tf_nm": 4.0,
+    "r_ts_nm": 25.0,
+    "r_sf_nm": 25.0,
+    "angular_tf": 1.0,
+    "spectator": "active",
+    "flag_widths": 2.0,
+    "repair_widths": 2.0,
+    "sigma_flag_hz": 12600.0,
+    "sigma_mol_hz": 12600.0,
+    "t_flag_readout": 0.000206,
+    "p_flag_readout": 0.0049,
+    "t_reset": 5e-06
+   }
+  }
+ },
+ "nv_reset": {
+  "ref-1": {
+   "+1.0": 0.0015,
+   "+0.0": 0.0024955000000000003,
+   "-1.0": 0.9960045,
+   "nv0": 0.0
+  },
+  "ref0": {
+   "+1.0": 0.0015,
+   "+0.0": 0.997,
+   "-1.0": 0.0015,
+   "nv0": 0.0
+  },
+  "ref-1, 1 % init error": {
+   "+1.0": 0.005,
+   "+0.0": 0.005985000000000001,
+   "-1.0": 0.989015,
+   "nv0": 0.0
+  },
+  "ref-1, 0.1 % init error": {
+   "+1.0": 0.0005,
+   "+0.0": 0.0014985000000000003,
+   "-1.0": 0.9980015,
+   "nv0": 0.0
+  }
+ },
+ "molecule_reset": {
+  "base": {
+   "transition": {
+    "+1.5": {
+     "+1.5": 0.99999982249657,
+     "+0.5": 1.7742446923320688e-07,
+     "-0.5": 7.791792837347005e-11,
+     "-1.5": 9.297168382527301e-13
+    },
+    "+0.5": {
+     "+1.5": 1.774107685203612e-07,
+     "+0.5": 0.9983458435958816,
+     "-0.5": 0.0016539789132025576,
+     "-1.5": 8.012326308184437e-11
+    },
+    "-0.5": {
+     "+1.5": 4.9058011472018614e-08,
+     "+0.5": 0.9718813414764838,
+     "-0.5": 0.02811855611097608,
+     "-1.5": 5.335453871268183e-08
+    },
+    "-1.5": {
+     "+1.5": 9.9554746204139e-13,
+     "+0.5": 8.009779923342427e-11,
+     "-0.5": 2.0082047799449098e-07,
+     "-1.5": 0.9999997990984033
+    }
+   },
+   "t_reset_s": 8.919292851652574e-06,
+   "j_nf_hz": 813125.0,
+   "config": {
+    "r_nf_nm": 4.0,
+    "angular": 1.0,
+    "sigma_nv_hz": 50000.0,
+    "sigma_mol_hz": 12600.0,
+    "widths": 2.0,
+    "eps_nv_init": 0.003,
+    "t_nv_init": 2e-06,
+    "steps": 240
+   },
+   "dims": [
+    4,
+    3
+   ]
+  },
+  "NV noise 20 kHz": {
+   "transition": {
+    "+1.5": {
+     "+1.5": 0.9999998224958179,
+     "+0.5": 1.7742569970398505e-07,
+     "-0.5": 7.742650091424814e-11,
+     "-1.5": 9.237757045369696e-13
+    },
+    "+0.5": {
+     "+1.5": 1.7742396841642427e-07,
+     "+0.5": 0.9984502821905513,
+     "-0.5": 0.0015495403103932873,
+     "-1.5": 7.506911196607648e-11
+    },
+    "-0.5": {
+     "+1.5": 5.005203605203102e-08,
+     "+0.5": 0.9915737824287729,
+     "-0.5": 0.008426117157726653,
+     "-1.5": 5.036146426546234e-08
+    },
+    "-1.5": {
+     "+1.5": 9.319721628012506e-13,
+     "+0.5": 7.505620250957239e-11,
+     "-0.5": 2.0083631229571647e-07,
+     "-1.5": 0.9999997990876867
+    }
+   },
+   "t_reset_s": 8.919292851652574e-06,
+   "j_nf_hz": 813125.0,
+   "config": {
+    "r_nf_nm": 4.0,
+    "angular": 1.0,
+    "sigma_nv_hz": 20000.0,
+    "sigma_mol_hz": 12600.0,
+    "widths": 2.0,
+    "eps_nv_init": 0.003,
+    "t_nv_init": 2e-06,
+    "steps": 240
+   },
+   "dims": [
+    4,
+    3
+   ]
+  },
+  "NV noise 80 kHz": {
+   "transition": {
+    "+1.5": {
+     "+1.5": 0.9999998224974986,
+     "+0.5": 1.7742289910195054e-07,
+     "-0.5": 7.854500999501155e-11,
+     "-1.5": 9.372979688841154e-13
+    },
+    "+0.5": {
+     "+1.5": 1.773614970275598e-07,
+     "+0.5": 0.9979560037485835,
+     "-0.5": 0.0020438187909108045,
+     "-1.5": 9.898898514142218e-11
+    },
+    "-0.5": {
+     "+1.5": 4.734917707639623e-08,
+     "+0.5": 0.9380279327078239,
+     "-0.5": 0.061971961443047056,
+     "-1.5": 5.84999532898836e-08
+    },
+    "-1.5": {
+     "+1.5": 1.2330766168437862e-12,
+     "+0.5": 9.893414326930642e-11,
+     "-0.5": 2.0076131809710782e-07,
+     "-1.5": 0.999999799138498
+    }
+   },
+   "t_reset_s": 8.919292851652574e-06,
+   "j_nf_hz": 813125.0,
+   "config": {
+    "r_nf_nm": 4.0,
+    "angular": 1.0,
+    "sigma_nv_hz": 80000.0,
+    "sigma_mol_hz": 12600.0,
+    "widths": 2.0,
+    "eps_nv_init": 0.003,
+    "t_nv_init": 2e-06,
+    "steps": 240
+   },
+   "dims": [
+    4,
+    3
+   ]
+  },
+  "3/J pulses": {
+   "transition": {
+    "+1.5": {
+     "+1.5": 0.9999999347414694,
+     "+0.5": 6.522306327025301e-08,
+     "-0.5": 3.5041968013256495e-11,
+     "-1.5": 1.8147241137526955e-13
+    },
+    "+0.5": {
+     "+1.5": 6.522274573688887e-08,
+     "+0.5": 0.9984807560967163,
+     "-0.5": 0.0015191786487337823,
+     "-1.5": 3.159785110268719e-11
+    },
+    "-0.5": {
+     "+1.5": 2.1857584045423412e-08,
+     "+0.5": 0.9426643514615289,
+     "-0.5": 0.05733560401086861,
+     "-1.5": 2.2669982976340687e-08
+    },
+    "-1.5": {
+     "+1.5": 1.8237978896416588e-13,
+     "+0.5": 3.159708349861789e-11,
+     "-0.5": 4.9306729315190226e-08,
+     "-1.5": 0.9999999506614519
+    }
+   },
+   "t_reset_s": 1.1378939277478863e-05,
+   "j_nf_hz": 813125.0,
+   "config": {
+    "r_nf_nm": 4.0,
+    "angular": 1.0,
+    "sigma_nv_hz": 50000.0,
+    "sigma_mol_hz": 12600.0,
+    "widths": 3.0,
+    "eps_nv_init": 0.003,
+    "t_nv_init": 2e-06,
+    "steps": 240
+   },
+   "dims": [
+    4,
+    3
+   ]
+  },
+  "NV init 0.1 %": {
+   "transition": {
+    "+1.5": {
+     "+1.5": 0.9999998224198199,
+     "+0.5": 1.7755222224648615e-07,
+     "-0.5": 2.7524214557647566e-11,
+     "-1.5": 3.204763827037191e-13
+    },
+    "+0.5": {
+     "+1.5": 1.7753848024570616e-07,
+     "+0.5": 0.999343856068104,
+     "-0.5": 0.000655966361565431,
+     "-1.5": 3.182591439057783e-11
+    },
+    "-0.5": {
+     "+1.5": 4.915522225908771e-08,
+     "+0.5": 0.9738071682896783,
+     "-0.5": 0.02619272950323042,
+     "-1.5": 5.305187912817182e-08
+    },
+    "-1.5": {
+     "+1.5": 3.865053910944378e-13,
+     "+0.5": 3.1800373805303176e-11,
+     "-0.5": 2.009622160170583e-07,
+     "-1.5": 0.9999997990055716
+    }
+   },
+   "t_reset_s": 8.919292851652574e-06,
+   "j_nf_hz": 813125.0,
+   "config": {
+    "r_nf_nm": 4.0,
+    "angular": 1.0,
+    "sigma_nv_hz": 50000.0,
+    "sigma_mol_hz": 12600.0,
+    "widths": 2.0,
+    "eps_nv_init": 0.001,
+    "t_nv_init": 2e-06,
+    "steps": 240
+   },
+   "dims": [
+    4,
+    3
+   ]
+  },
+  "NV init 1 %": {
+   "transition": {
+    "+1.5": {
+     "+1.5": 0.9999998227651952,
+     "+0.5": 1.7697733368672955e-07,
+     "-0.5": 2.5429592672884836e-10,
+     "-1.5": 3.0620584326742694e-12
+    },
+    "+0.5": {
+     "+1.5": 1.7696377748165365e-07,
+     "+0.5": 0.994852799943102,
+     "-0.5": 0.005147022843932502,
+     "-1.5": 2.491639835012773e-10
+    },
+    "-0.5": {
+     "+1.5": 4.8717773717276794e-08,
+     "+0.5": 0.9651409476303033,
+     "-0.5": 0.0348589492380859,
+     "-1.5": 5.4413847258466864e-08
+    },
+    "-1.5": {
+     "+1.5": 3.1271947103557237e-12,
+     "+0.5": 2.4913878823184836e-10,
+     "-0.5": 2.0032439491550552e-07,
+     "-1.5": 0.9999997994233133
+    }
+   },
+   "t_reset_s": 8.919292851652574e-06,
+   "j_nf_hz": 813125.0,
+   "config": {
+    "r_nf_nm": 4.0,
+    "angular": 1.0,
+    "sigma_nv_hz": 50000.0,
+    "sigma_mol_hz": 12600.0,
+    "widths": 2.0,
+    "eps_nv_init": 0.01,
+    "t_nv_init": 2e-06,
+    "steps": 240
+   },
+   "dims": [
+    4,
+    3
+   ]
+  }
+ },
+ "measurement_reset": {
+  "NV majority readout (0.49 %)": {
+   "ref": {
+    "ref": 0.9951049,
+    "flagged": 0.0048950999999999995
+   },
+   "flagged": {
+    "ref": 0.9941049,
+    "flagged": 0.0058951
+   }
+  },
+  "single-shot NV readout (6.8 %, Robledo 2011)": {
+   "ref": {
+    "ref": 0.9320679999999999,
+    "flagged": 0.067932
+   },
+   "flagged": {
+    "ref": 0.9310679999999999,
+    "flagged": 0.06893200000000001
+   }
+  }
+ },
+ "repeated_cycles": {
+  "nv_ref-1|reset=nv|echo=True|p_in=0.0005": {
+   "history": {
+    "cycle": [
+     1,
+     20,
+     40,
+     60,
+     80,
+     100,
+     120,
+     140,
+     160,
+     180,
+     200,
+     220,
+     240,
+     260,
+     280,
+     300,
+     320,
+     340,
+     360,
+     380,
+     400
+    ],
+    "leaked": [
+     0.00022909958494434328,
+     0.0028056321669448236,
+     0.0028041329456281465,
+     0.0028016811637075686,
+     0.002799359685377352,
+     0.0027977388324103123,
+     0.0027966097210455213,
+     0.0027953153818557177,
+     0.0027934259443492156,
+     0.0027911989783991086,
+     0.0027894238781219563,
+     0.002788753561335949,
+     0.0027890649803279776,
+     0.0027893967747605578,
+     0.0027885711269690205,
+     0.002786063017863209,
+     0.00278246362257497,
+     0.002779169262014945,
+     0.0027774972456050895,
+     0.002777851932145357,
+     0.0027795233600060518
+    ],
+    "flag_residual": [
+     0.003995499999999851,
+     0.0039954999999971055,
+     0.0039954999999943525,
+     0.003995499999991418,
+     0.003995499999987896,
+     0.00399549999998362,
+     0.003995499999978803,
+     0.003995499999973886,
+     0.003995499999969247,
+     0.003995499999964973,
+     0.003995499999960836,
+     0.003995499999956479,
+     0.003995499999951655,
+     0.003995499999946374,
+     0.003995499999940867,
+     0.003995499999935429,
+     0.003995499999930235,
+     0.003995499999925268,
+     0.00399549999992037,
+     0.003995499999915378,
+     0.003995499999910237
+    ],
+    "coherence": [
+     0.9991378161832681,
+     0.8946503722442681,
+     0.7287164904224621,
+     0.5653642755533225,
+     0.4520059487579951,
+     0.40010987526416014,
+     0.3876079650608422,
+     0.3798214593788076,
+     0.35328030895540224,
+     0.3074697960160014,
+     0.2594399308707514,
+     0.22780247469438564,
+     0.2183435239032573,
+     0.2205417628396233,
+     0.2158407904691205,
+     0.19075898896603988,
+     0.14567897462434257,
+     0.09407152742613901,
+     0.053619581047114666,
+     0.035593556190437886,
+     0.03910213928869481
+    ]
+   },
+   "reset": "nv",
+   "p_leak_in": 0.0005,
+   "echo": true,
+   "deterministic_phase_rad": -0.2792218935475663
+  },
+  "nv_ref-1|reset=nv|echo=True|p_in=0.005": {
+   "history": {
+    "cycle": [
+     1,
+     20,
+     40,
+     60,
+     80,
+     100,
+     120,
+     140,
+     160,
+     180,
+     200,
+     220,
+     240,
+     260,
+     280,
+     300,
+     320,
+     340,
+     360,
+     380,
+     400
+    ],
+    "leaked": [
+     0.0003413255434502528,
+     0.0029298513919369523,
+     0.0029264261374767307,
+     0.002922791735760526,
+     0.0029197974802418025,
+     0.0029176078370175685,
+     0.0029158960618259865,
+     0.00291427717862351,
+     0.0029126424917737086,
+     0.002911180875550169,
+     0.002910143901803004,
+     0.0029095937056983195,
+     0.002909339124244916,
+     0.002909082645991631,
+     0.002908635312726861,
+     0.0029080293610984436,
+     0.002907462047719214,
+     0.0029071367099124195,
+     0.0029071270558480087,
+     0.002907350353405664,
+     0.0029076442516072967
+    ],
+    "flag_residual": [
+     0.00399549999999985,
+     0.003995499999997065,
+     0.0039954999999942285,
+     0.003995499999991227,
+     0.003995499999987834,
+     0.003995499999984052,
+     0.003995499999980083,
+     0.0039954999999761735,
+     0.003995499999972465,
+     0.003995499999968936,
+     0.003995499999965479,
+     0.003995499999961984,
+     0.003995499999958411,
+     0.003995499999954792,
+     0.003995499999951193,
+     0.0039954999999476555,
+     0.003995499999944197,
+     0.003995499999940793,
+     0.003995499999937415,
+     0.003995499999934047,
+     0.003995499999930682
+    ],
+    "coherence": [
+     0.9946391766388152,
+     0.8180371735816702,
+     0.6127719786023385,
+     0.4412995105682274,
+     0.32781738734479293,
+     0.26448468640631795,
+     0.22769702169901013,
+     0.19648086073573914,
+     0.1621769044691242,
+     0.12723046938043447,
+     0.0979437147234949,
+     0.07782836397086347,
+     0.06542789750705989,
+     0.056356555584001315,
+     0.04677152324733963,
+     0.03554409743588206,
+     0.024117102475979067,
+     0.01481236447404275,
+     0.009078400003509414,
+     0.00674907223754848,
+     0.006450052406678688
+    ]
+   },
+   "reset": "nv",
+   "p_leak_in": 0.005,
+   "echo": true,
+   "deterministic_phase_rad": -0.2792218935475663
+  },
+  "nv_ref-1|reset=perfect|echo=True|p_in=0.0005": {
+   "history": {
+    "cycle": [
+     1,
+     20,
+     40,
+     60,
+     80,
+     100,
+     120,
+     140,
+     160,
+     180,
+     200,
+     220,
+     240,
+     260,
+     280,
+     300,
+     320,
+     340,
+     360,
+     380,
+     400
+    ],
+    "leaked": [
+     0.0002290995849443433,
+     0.00024398125164253485,
+     0.0002421863347637528,
+     0.00023918519864836614,
+     0.00023555340800318725,
+     0.00023176841878152262,
+     0.00022823240013216276,
+     0.000225342008762991,
+     0.0002234915238944523,
+     0.0002229688821555687,
+     0.00022379614598460807,
+     0.0002256189234955749,
+     0.0002277381951103074,
+     0.00022931240888200423,
+     0.00022966904853229588,
+     0.0002285938942817921,
+     0.00022645147194842928,
+     0.000224051978830035,
+     0.0002223016288177929,
+     0.00022179637533754776,
+     0.0002225675390830301
+    ],
+    "flag_residual": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "coherence": [
+     0.9991378161832682,
+     0.9303998020864835,
+     0.781630345136293,
+     0.619896740452338,
+     0.5052974847634896,
+     0.45955281791312697,
+     0.4613952039678274,
+     0.4695234132783261,
+     0.4544876342540238,
+     0.4166708566154889,
+     0.379521495324243,
+     0.3657744091314619,
+     0.37599271304949283,
+     0.38567190781710037,
+     0.36259767365300616,
+     0.29125341940328536,
+     0.18642277193819776,
+     0.08635496706609484,
+     0.03036501142394105,
+     0.03604082763612704,
+     0.09057866884690786
+    ]
+   },
+   "reset": "perfect",
+   "p_leak_in": 0.0005,
+   "echo": true,
+   "deterministic_phase_rad": -0.2792218935475663
+  },
+  "nv_ref-1|reset=perfect|echo=True|p_in=0.005": {
+   "history": {
+    "cycle": [
+     1,
+     20,
+     40,
+     60,
+     80,
+     100,
+     120,
+     140,
+     160,
+     180,
+     200,
+     220,
+     240,
+     260,
+     280,
+     300,
+     320,
+     340,
+     360,
+     380,
+     400
+    ],
+    "leaked": [
+     0.0003413255434502528,
+     0.0003622127854523157,
+     0.00035860755433516587,
+     0.00035471178947102687,
+     0.00035108623073789875,
+     0.00034797447714216196,
+     0.0003454777071916308,
+     0.0003436678424398153,
+     0.00034258479500438773,
+     0.00034217411408403865,
+     0.00034225152552187126,
+     0.0003425398904864289,
+     0.00034276241023905034,
+     0.00034273897048459713,
+     0.0003424357078969558,
+     0.0003419487108246468,
+     0.0003414378319340692,
+     0.0003410473312200415,
+     0.0003408497872266957,
+     0.0003408327645924312,
+     0.00034092484112313196
+    ],
+    "flag_residual": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "coherence": [
+     0.9946391766388152,
+     0.8508150657048168,
+     0.6580235082498013,
+     0.48579281230323845,
+     0.36955126066864025,
+     0.30739385291520277,
+     0.2748142402503605,
+     0.24711146987366847,
+     0.21361770015047066,
+     0.17776664397252348,
+     0.1478335934344157,
+     0.12768907880535574,
+     0.11398348487036133,
+     0.09986595835249355,
+     0.080780287515562,
+     0.05761711764306912,
+     0.03551995582254894,
+     0.020026571102264086,
+     0.01362133096682077,
+     0.01478513919582675,
+     0.019542383400048102
+    ]
+   },
+   "reset": "perfect",
+   "p_leak_in": 0.005,
+   "echo": true,
+   "deterministic_phase_rad": -0.2792218935475663
+  },
+  "nv_ref-1|reset=nv|echo=False|p_in=0.0005": {
+   "history": {
+    "cycle": [
+     1,
+     20,
+     40,
+     60,
+     80,
+     100,
+     120,
+     140,
+     160,
+     180,
+     200,
+     220,
+     240,
+     260,
+     280,
+     300,
+     320,
+     340,
+     360,
+     380,
+     400
+    ],
+    "leaked": [
+     0.00018310479767507927,
+     0.002757856823742965,
+     0.0027578586857382567,
+     0.0027578553915688846,
+     0.002757849963952392,
+     0.0027578369896799357,
+     0.002757818578548191,
+     0.002757797254635612,
+     0.0027577675278189035,
+     0.002757737467328316,
+     0.0027577036960419227,
+     0.002757664917882358,
+     0.002757630757663048,
+     0.0027575925608604424,
+     0.0027575551181063733,
+     0.002757524159391235,
+     0.0027574905140031448,
+     0.0027574625192938137,
+     0.002757440045410779,
+     0.0027574178488147002,
+     0.0027574030724630944
+    ],
+    "flag_residual": [
+     0.003995499999999786,
+     0.003995499999995691,
+     0.003995499999991377,
+     0.003995499999987059,
+     0.003995499999982739,
+     0.003995499999978417,
+     0.00399549999997409,
+     0.003995499999969762,
+     0.00399549999996543,
+     0.003995499999961098,
+     0.003995499999956763,
+     0.003995499999952425,
+     0.003995499999948083,
+     0.0039954999999437385,
+     0.003995499999939391,
+     0.003995499999935044,
+     0.003995499999930694,
+     0.0039954999999263436,
+     0.00399549999992199,
+     0.003995499999917636,
+     0.00399549999991328
+    ],
+    "coherence": [
+     0.7337790907401207,
+     0.43756022230095526,
+     0.4821992604052743,
+     0.7323301579208844,
+     0.2842861577639163,
+     0.4111474086748329,
+     0.4738540055240735,
+     0.17892636872815204,
+     0.3060481787111546,
+     0.2641531276670293,
+     0.10554335199509395,
+     0.19188794100497525,
+     0.1148236647731104,
+     0.05073903644865209,
+     0.0907095615576526,
+     0.02041653296864733,
+     0.007918047481411181,
+     0.015825141928109097,
+     -0.032460395702138406,
+     -0.023876847006463246,
+     -0.02951336273151655
+    ]
+   },
+   "reset": "nv",
+   "p_leak_in": 0.0005,
+   "echo": false,
+   "deterministic_phase_rad": 0.8926986446509175
+  },
+  "nv_ref-1|reset=nv|echo=False|p_in=0.005": {
+   "history": {
+    "cycle": [
+     1,
+     20,
+     40,
+     60,
+     80,
+     100,
+     120,
+     140,
+     160,
+     180,
+     200,
+     220,
+     240,
+     260,
+     280,
+     300,
+     320,
+     340,
+     360,
+     380,
+     400
+    ],
+    "leaked": [
+     0.0002955433889009816,
+     0.002884543720492988,
+     0.002884545565379123,
+     0.002884543179033646,
+     0.002884539098880232,
+     0.002884530374507575,
+     0.002884519020825723,
+     0.002884506787688441,
+     0.0028844913653610126,
+     0.002884477072778504,
+     0.0028844622877849634,
+     0.002884446889494352,
+     0.0028844344423422084,
+     0.002884421681793145,
+     0.0028844103169378852,
+     0.002884401683209757,
+     0.0028843931053303606,
+     0.0028843866096633563,
+     0.002884381813032593,
+     0.0028843774918996578,
+     0.0028843748665298556
+    ],
+    "flag_residual": [
+     0.003995499999999784,
+     0.003995499999995671,
+     0.003995499999991336,
+     0.003995499999986999,
+     0.00399549999998266,
+     0.003995499999978318,
+     0.003995499999973972,
+     0.003995499999969624,
+     0.003995499999965276,
+     0.003995499999960926,
+     0.003995499999956576,
+     0.003995499999952224,
+     0.0039954999999478715,
+     0.003995499999943517,
+     0.003995499999939162,
+     0.003995499999934807,
+     0.003995499999930451,
+     0.003995499999926096,
+     0.003995499999921739,
+     0.0039954999999173854,
+     0.003995499999913029
+    ],
+    "coherence": [
+     0.7304754288156424,
+     0.3998290194332154,
+     0.40263034296854344,
+     0.5586345771979686,
+     0.1981945467729436,
+     0.2618871427607752,
+     0.27567622365360867,
+     0.09514830293419418,
+     0.14866204150058093,
+     0.11714087138052265,
+     0.04278009312143328,
+     0.07102900270773006,
+     0.03873968911976607,
+     0.01563945311678021,
+     0.025522986250510485,
+     0.0051354008090199335,
+     0.0017936597555480323,
+     0.003285407861876897,
+     -0.006511879089818204,
+     -0.0043752071797559765,
+     -0.0049656490736049415
+    ]
+   },
+   "reset": "nv",
+   "p_leak_in": 0.005,
+   "echo": false,
+   "deterministic_phase_rad": 0.8926986446509175
+  },
+  "molecule|reset=molecule|echo=True|p_in=0.0005": {
+   "history": {
+    "cycle": [
+     1,
+     20,
+     40,
+     60,
+     80,
+     100,
+     120,
+     140,
+     160,
+     180,
+     200,
+     220,
+     240,
+     260,
+     280,
+     300,
+     320,
+     340,
+     360,
+     380,
+     400
+    ],
+    "leaked": [
+     1.8625637954229552e-05,
+     0.0017790681328093347,
+     0.00177887837595061,
+     0.0017790341523345123,
+     0.0017795386291334864,
+     0.0017803340586398382,
+     0.0017813141176035098,
+     0.001782348277504725,
+     0.001783311356145374,
+     0.0017841105507259232,
+     0.0017847033212351785,
+     0.0017851020101153033,
+     0.0017853649139909652,
+     0.0017855773382837838,
+     0.0017858282865739795,
+     0.0017861890566246135,
+     0.001786699182803636,
+     0.001787362625022457,
+     0.0017881538026431093,
+     0.0017890307153740617,
+     0.0017899506435040667
+    ],
+    "flag_residual": [
+     0.0016676022153967872,
+     0.0017622131389948507,
+     0.0017660993111179007,
+     0.0017699960863024862,
+     0.001773902935207197,
+     0.0017778164924178697,
+     0.0017817314479554446,
+     0.00178564192318622,
+     0.0017895429400229216,
+     0.0017934315854878338,
+     0.0017973075782346285,
+     0.0018011731237249171,
+     0.001805032145536209,
+     0.001808889144204286,
+     0.0018127480186357703,
+     0.001816611170168584,
+     0.0018204791066642285,
+     0.0018243506082065224,
+     0.0018282233546136734,
+     0.0018320947937218162,
+     0.0018359629797885142
+    ],
+    "coherence": [
+     0.9994301277136254,
+     0.9608234055788458,
+     0.8942529396897789,
+     0.8116323692884607,
+     0.7267349260304193,
+     0.6520715973077763,
+     0.5963723352383742,
+     0.5632072812873044,
+     0.5509819049128456,
+     0.5541631585827338,
+     0.5652867263043775,
+     0.5771323812723844,
+     0.5844748269148916,
+     0.584993836578175,
+     0.5792070321894648,
+     0.5695750870653782,
+     0.5591521463762362,
+     0.5502452289477827,
+     0.5435015020129101,
+     0.5376734767795481,
+     0.5300886607396535
+    ]
+   },
+   "reset": "molecule",
+   "p_leak_in": 0.0005,
+   "echo": true,
+   "deterministic_phase_rad": 0.27950651387553893
+  },
+  "molecule|reset=molecule|echo=True|p_in=0.005": {
+   "history": {
+    "cycle": [
+     1,
+     20,
+     40,
+     60,
+     80,
+     100,
+     120,
+     140,
+     160,
+     180,
+     200,
+     220,
+     240,
+     260,
+     280,
+     300,
+     320,
+     340,
+     360,
+     380,
+     400
+    ],
+    "leaked": [
+     3.310329958445937e-05,
+     0.0019196283354908025,
+     0.0019205670760660612,
+     0.0019220447770907855,
+     0.001923984232807203,
+     0.0019262743844562311,
+     0.001928795572519378,
+     0.001931442775376129,
+     0.0019341410718889211,
+     0.001936851191921705,
+     0.00193956612970753,
+     0.0019423016609505894,
+     0.0019450844907138388,
+     0.001947941517530399,
+     0.0019508923678320615,
+     0.001953945939410288,
+     0.0019571006319264433,
+     0.001960347090075379,
+     0.001963671905281794,
+     0.0019670610969085593,
+     0.0019705025878091237
+    ],
+    "flag_residual": [
+     0.001786508181723123,
+     0.0018872875331447864,
+     0.0018911915240221288,
+     0.0018951030853777574,
+     0.0018990202282421831,
+     0.0019029394701138406,
+     0.0019068570673554195,
+     0.0019107700306687072,
+     0.0019146767112932423,
+     0.0019185769122225006,
+     0.0019224716145927049,
+     0.0019263624861271232,
+     0.0019302513512766786,
+     0.0019341397650387226,
+     0.0019380287678249148,
+     0.0019419188314533634,
+     0.0019458099548565224,
+     0.0019497018416175216,
+     0.0019535940900840864,
+     0.0019574863438993535,
+     0.00196137837667152
+    ],
+    "coherence": [
+     0.9949307905275733,
+     0.87818588281027,
+     0.7477957205948421,
+     0.6217536654034641,
+     0.5101720200243955,
+     0.41858559428113973,
+     0.3481045571412566,
+     0.29647610676444297,
+     0.2595527100830884,
+     0.23270826789413057,
+     0.21189030310143686,
+     0.19417777949022122,
+     0.17787679487050573,
+     0.16229070698292453,
+     0.1473404674074984,
+     0.1331905274299577,
+     0.11998221006803257,
+     0.10771085799500645,
+     0.09622980017035736,
+     0.08533118444202005,
+     0.07484664539266983
+    ]
+   },
+   "reset": "molecule",
+   "p_leak_in": 0.005,
+   "echo": true,
+   "deterministic_phase_rad": 0.27950651387553893
+  },
+  "molecule|reset=perfect|echo=True|p_in=0.0005": {
+   "history": {
+    "cycle": [
+     1,
+     20,
+     40,
+     60,
+     80,
+     100,
+     120,
+     140,
+     160,
+     180,
+     200,
+     220,
+     240,
+     260,
+     280,
+     300,
+     320,
+     340,
+     360,
+     380,
+     400
+    ],
+    "leaked": [
+     1.862563795422969e-05,
+     1.8230916494725374e-05,
+     1.792535048841941e-05,
+     1.7969711508834154e-05,
+     1.839308503918923e-05,
+     1.9146794820472855e-05,
+     2.0112412336855357e-05,
+     2.1127049328370676e-05,
+     2.2019593024453315e-05,
+     2.2648687279983817e-05,
+     2.293293268997981e-05,
+     2.2866014550964154e-05,
+     2.2513592574346444e-05,
+     2.1993617154139744e-05,
+     2.1445930812923957e-05,
+     2.099944987292939e-05,
+     2.0745310011287233e-05,
+     2.072218688975882e-05,
+     2.091628365080101e-05,
+     2.127432621296469e-05,
+     2.1724509671138573e-05
+    ],
+    "flag_residual": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "coherence": [
+     0.9994301277136494,
+     0.9690669963134826,
+     0.9023335233563045,
+     0.812375274427045,
+     0.7156178063135571,
+     0.6285307411880557,
+     0.5640570027618493,
+     0.5291517091801661,
+     0.5239586916081636,
+     0.542689636798614,
+     0.5758180068472953,
+     0.6128818576417278,
+     0.6450875748116984,
+     0.6670366804231056,
+     0.6772097903563918,
+     0.6772355608580836,
+     0.6703293838781733,
+     0.6595043387845294,
+     0.6461785087758473,
+     0.6296314409709933,
+     0.6074584879448431
+    ]
+   },
+   "reset": "perfect",
+   "p_leak_in": 0.0005,
+   "echo": true,
+   "deterministic_phase_rad": 0.27950651387553893
+  },
+  "molecule|reset=perfect|echo=True|p_in=0.005": {
+   "history": {
+    "cycle": [
+     1,
+     20,
+     40,
+     60,
+     80,
+     100,
+     120,
+     140,
+     160,
+     180,
+     200,
+     220,
+     240,
+     260,
+     280,
+     300,
+     320,
+     340,
+     360,
+     380,
+     400
+    ],
+    "leaked": [
+     3.31032995844596e-05,
+     3.342767493359704e-05,
+     3.375576082699857e-05,
+     3.434088125529244e-05,
+     3.5145664907504675e-05,
+     3.608173033834833e-05,
+     3.703770278945951e-05,
+     3.7908029965585884e-05,
+     3.8615274022707346e-05,
+     3.912174140705912e-05,
+     3.942985799490293e-05,
+     3.9573600602950974e-05,
+     3.9604956552642714e-05,
+     3.9579665356654526e-05,
+     3.9545655497207974e-05,
+     3.9536108878990766e-05,
+     3.956749729634087e-05,
+     3.964166750889431e-05,
+     3.975034319230242e-05,
+     3.9880297410672835e-05,
+     4.001780047607914e-05
+    ],
+    "flag_residual": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "coherence": [
+     0.9949307905275971,
+     0.8857811864836987,
+     0.7550164624809967,
+     0.6233905154124515,
+     0.5039975237124998,
+     0.405297824878645,
+     0.33058111586677014,
+     0.27867708345299463,
+     0.2454176264985039,
+     0.22530764277536847,
+     0.21296158722906983,
+     0.2040465491091003,
+     0.19567021895844677,
+     0.1863089865583856,
+     0.17545785240011194,
+     0.16319669794946698,
+     0.1498240652882626,
+     0.13563774903798936,
+     0.12086923614016987,
+     0.10572691115628086,
+     0.09048038101096748
+    ]
+   },
+   "reset": "perfect",
+   "p_leak_in": 0.005,
+   "echo": true,
+   "deterministic_phase_rad": 0.27950651387553893
+  }
+ },
+ "runtime_s": 2097.9007329940796
+}

@@ -1,0 +1,143 @@
+{
+ "optimal_control": {
+  "site": 1478,
+  "bound_sq_s": 4.023812199842563e-05,
+  "dd_first_order_tau_s": 4.666596918276579e-08,
+  "mw_max_hz": 20000000.0,
+  "rf_max_hz": 20000.0,
+  "target": "syndrome-extraction isometry, electron starts in 0",
+  "grape": [
+   {
+    "fidelity": 0.589971374804069,
+    "fidelity_best_frame": 0.23566583506629854,
+    "t_total_s": 8e-05,
+    "dt_s": 5e-09,
+    "n_steps": 16000,
+    "iterations": 150,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "init": "DD seed",
+    "seed_fidelity": 0.2903773419569593,
+    "runtime_s": 146.4475610256195
+   },
+   {
+    "fidelity": 0.49999952409611065,
+    "fidelity_best_frame": 0.25004275555261535,
+    "t_total_s": 8e-05,
+    "dt_s": 5e-09,
+    "n_steps": 16000,
+    "iterations": 150,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "init": "random",
+    "seed_fidelity": null,
+    "runtime_s": 187.24831795692444
+   },
+   {
+    "fidelity": 0.6930788993103355,
+    "fidelity_best_frame": 0.17499183125991552,
+    "t_total_s": 0.00012,
+    "dt_s": 5e-09,
+    "n_steps": 24000,
+    "iterations": 150,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "init": "DD seed",
+    "seed_fidelity": 0.3659144906336971,
+    "runtime_s": 250.22114205360413
+   },
+   {
+    "fidelity": 0.5000087868634637,
+    "fidelity_best_frame": 0.2501200108593639,
+    "t_total_s": 0.00012,
+    "dt_s": 5e-09,
+    "n_steps": 24000,
+    "iterations": 150,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "init": "random",
+    "seed_fidelity": null,
+    "runtime_s": 330.91838788986206
+   },
+   {
+    "fidelity": 0.5284938091089574,
+    "fidelity_best_frame": 0.2487435360338114,
+    "t_total_s": 0.00016,
+    "dt_s": 5e-09,
+    "n_steps": 32000,
+    "iterations": 150,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "init": "DD seed",
+    "seed_fidelity": 0.02693891692608282,
+    "runtime_s": 217.38625383377075
+   },
+   {
+    "fidelity": 0.5001170699466492,
+    "fidelity_best_frame": 0.25002295945287106,
+    "t_total_s": 0.00016,
+    "dt_s": 5e-09,
+    "n_steps": 32000,
+    "iterations": 150,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "init": "random",
+    "seed_fidelity": null,
+    "runtime_s": 263.5279951095581
+   },
+   {
+    "fidelity": 0.6313304322729809,
+    "fidelity_best_frame": 0.19844270418465973,
+    "t_total_s": 0.00024,
+    "dt_s": 5e-09,
+    "n_steps": 48000,
+    "iterations": 150,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "init": "DD seed",
+    "seed_fidelity": 0.3302079959635251,
+    "runtime_s": 320.73582792282104
+   },
+   {
+    "fidelity": 0.5002234086900057,
+    "fidelity_best_frame": 0.25000186003855523,
+    "t_total_s": 0.00024,
+    "dt_s": 5e-09,
+    "n_steps": 48000,
+    "iterations": 150,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "init": "random",
+    "seed_fidelity": null,
+    "runtime_s": 365.99473214149475
+   }
+  ],
+  "crab": [
+   {
+    "fidelity": 0.45920263057246113,
+    "fidelity_best_frame": 0.2505288187022833,
+    "t_total_s": 8e-05,
+    "n_params": 36,
+    "evaluations": 1890,
+    "runtime_s": 366.2650728225708
+   },
+   {
+    "fidelity": 0.49998090129389205,
+    "fidelity_best_frame": 4.3309281883618255e-05,
+    "t_total_s": 0.00012,
+    "n_params": 36,
+    "evaluations": 1918,
+    "runtime_s": 457.8992667198181
+   },
+   {
+    "fidelity": 0.4996815037378943,
+    "fidelity_best_frame": 1.7799708984463694e-05,
+    "t_total_s": 0.00016,
+    "n_params": 36,
+    "evaluations": 1966,
+    "runtime_s": 468.65066599845886
+   },
+   {
+    "fidelity": 0.4770575583300453,
+    "fidelity_best_frame": 0.2500333962388512,
+    "t_total_s": 0.00024,
+    "n_params": 36,
+    "evaluations": 1867,
+    "runtime_s": 647.507180929184
+   }
+  ]
+ },
+ "runtime_s": 4023.8823680877686
+}
