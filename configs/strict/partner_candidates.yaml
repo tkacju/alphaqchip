@@ -1,0 +1,278 @@
+# Room-temperature spin systems screened as partners of 15N@C60
+# (alphaqchip.strict.partner_screen, scripts/partner_screen.py).
+#
+# Every number carries its source in the library's Estimate format. `evidence` says how
+# the numbers were read:
+#   full_text - in the paper (or its arXiv version);
+#   abstract  - in the abstract or the publisher's summary only;
+#   review    - quoted by a review or perspective, or a search summary of the paper
+#               (not read in the paper itself: lowest confidence).
+# What is not reported is absent; the screen reports it as unknown, never guessed.
+# `placement` says how close to a molecule the measured system can sit:
+#   molecular - a molecule or framework site: van der Waals contact (~1 nm) by construction;
+#   layer     - a defect in a van der Waals crystal: in a top layer by design (not shown);
+#   surface   - a defect measured a few nm below a passivated surface: the distance to a
+#               molecule on top is depth + passivation layer + the C60 standoff (0.66 nm);
+#   bulk      - a defect whose coherence was measured >= 9 nm below a surface.
+# Verified 2026-10-09 (see docs/data_sources.md, "Partner candidates").
+
+candidates:
+  # ---------------------------------------------------------------- wide-gap defects
+  nv_diamond:
+    label: "NV- in diamond"
+    family: wide-gap defect
+    host: diamond
+    spin: 1.0
+    g_iso: {value: 2.0030, std: 0.0002, source: experiment, basis: ensemble, reference: "Felton et al., Phys. Rev. B 79, 075203 (2009)"}
+    zfs_D: {value: 2.872, unit: GHz, std: 0.002, source: experiment, basis: ensemble, reference: "Felton et al., Phys. Rev. B 79, 075203 (2009)"}
+    T1: {value: 6.0, unit: ms, source: experiment, basis: ensemble, reference: "Jarmola et al., Phys. Rev. Lett. 108, 197601 (2012)", notes: "bulk, 300 K"}
+    T2_hahn: {value: 0.65, unit: ms, source: experiment, basis: single_system, reference: "Mizuochi et al., Phys. Rev. B 80, 041201(R) (2009)", notes: "bulk single NV, natural 13C"}
+    init_error: {value: 0.191, source: derived, basis: single_system, reference: "Hopper et al., Phys. Rev. Applied 13, 024016 (2020)", notes: "charge (NV- 75 %) and spin purity (0.91) after 2 us of 532 nm light"}
+    init_time: {value: 2.0, unit: us, exact: true, source: experiment, basis: single_system, reference: "Hopper et al., Phys. Rev. Applied 13, 024016 (2020)"}
+    placement: bulk
+    evidence: full_text
+    peer_reviewed: true
+    notes: "coherence of shallow NVs measured at >= 9 nm in the library (Myers 2014); charge stability of NV- above ~3 nm depth is under debate"
+
+  v_si_4h_sic:
+    label: "V_Si- (V2) in 4H-SiC"
+    family: wide-gap defect
+    host: 4H-SiC
+    spin: 1.5
+    g_iso: {value: 2.0028, exact: true, source: literature, reference: "Widmann et al., Nat. Mater. 14, 164 (2015)"}
+    zfs_D: {value: 35, unit: MHz, exact: true, source: literature, reference: "Widmann et al., Nat. Mater. 14, 164 (2015)", notes: "2D = 70 MHz"}
+    T1: {value: 500, unit: us, exact: true, source: experiment, basis: single_system, reference: "Widmann et al., Nat. Mater. 14, 164 (2015)", notes: "single V2, room temperature, bulk"}
+    T2_hahn: {value: 160, unit: us, exact: true, source: experiment, basis: single_system, reference: "Widmann et al., Nat. Mater. 14, 164 (2015)", notes: "lower bound (echo revival), 270 G"}
+    placement: bulk
+    evidence: full_text
+    peer_reviewed: true
+    notes: "single-spin initialisation fidelity and time at room temperature not quantified (ODMR contrast ~2 %)"
+
+  divacancy_pl6_4h_sic:
+    label: "divacancy PL6 in 4H-SiC"
+    family: wide-gap defect
+    host: 4H-SiC
+    spin: 1.0
+    g_iso: {value: 2.00, std: 0.01, source: derived, basis: single_system, reference: "Li et al., Natl. Sci. Rev. 9, nwab122 (2022)", notes: "from the measured 2.80 MHz/G Zeeman slope"}
+    zfs_D: {value: 1.3514, unit: GHz, exact: true, source: experiment, basis: single_system, reference: "Li et al., Natl. Sci. Rev. 9, nwab122 (2022)", notes: "zero-field ms = 0 <-> +-1 frequency of a single PL6"}
+    T1: {value: 149.1, unit: us, std: 12.4, source: experiment, basis: single_system, reference: "Li et al., Natl. Sci. Rev. 9, nwab122 (2022)", notes: "single PL6, room temperature, 220 G"}
+    T2_hahn: {value: 23.2, unit: us, std: 2.5, source: experiment, basis: single_system, reference: "Li et al., Natl. Sci. Rev. 9, nwab122 (2022)", notes: "Hahn echo, 330 G; T2* = 463(35) ns; CPMG-2 41 us"}
+    placement: bulk
+    evidence: full_text
+    peer_reviewed: true
+    notes: "30 keV C+ implantation into a 12.5 um epilayer (depth not stated, tens of nm); ODMR contrast ~26-30 %, 150 kcps; spin polarisation assumed, not measured; spin-selective optical lifetimes 13.4 and 8.9 ns"
+
+  divacancy_pl6_alkene_surface:
+    label: "near-surface divacancy PL6 (alkene-terminated 4H-SiC)"
+    family: wide-gap defect
+    host: 4H-SiC
+    spin: 1.0
+    g_iso: {value: 2.00, std: 0.01, source: derived, basis: single_system, reference: "Li et al., Natl. Sci. Rev. 9, nwab122 (2022)", notes: "deep PL6 Zeeman slope 2.80 MHz/G"}
+    zfs_D: {value: 1.336, unit: GHz, exact: true, source: experiment, basis: single_system, reference: "Li et al., Nat. Mater. 24, 1913 (2025)"}
+    T1: {value: 85, unit: us, source: experiment, basis: single_system, reference: "Li et al., Nat. Mater. 24, 1913 (2025)", notes: "~2 nm deep, alkene(H) surface, room temperature, 180 G"}
+    T2_star: {value: 1.0, unit: us, source: experiment, basis: single_system, reference: "Li et al., Nat. Mater. 24, 1913 (2025)", notes: "Ramsey; no echo T2 reported"}
+    depth: {value: 2.0, unit: nm, source: simulation, reference: "Li et al., Nat. Mater. 24, 1913 (2025), Methods", notes: "central implantation depth at 1 keV"}
+    surface_layer: {value: 1.0, unit: nm, source: simulation, reference: "Li et al., Nat. Mater. 24, 1913 (2025)", notes: "C12 alkene chain ~10 A"}
+    placement: surface
+    evidence: full_text
+    peer_reviewed: true
+    notes: "single centres; ODMR contrast ~0.1; optical pumping at 914 nm, polarisation not quantified; simulated T2* 37.6 us with deuterated chains (not measured)"
+
+  gan_single_spins:
+    label: "single spin defects in GaN (ground-state group)"
+    family: wide-gap defect
+    host: GaN
+    spin: 0.5
+    placement: bulk
+    evidence: abstract
+    peer_reviewed: true
+    references: ["Luo et al., Nat. Mater. 23, 512 (2024), arXiv:2306.12337"]
+    notes: "room-temperature ODMR of single spins with positive contrast up to ~30 %; spin, g, T1, T2 not in the abstract"
+
+  # ------------------------------------------------------------- van der Waals hosts
+  v_b_hbn:
+    label: "V_B- in hBN"
+    family: 2D defect
+    host: hBN
+    spin: 1.0
+    g_iso: {value: 2.000, exact: true, source: experiment, basis: ensemble, reference: "Gottscholl et al., Nat. Mater. 19, 540 (2020)"}
+    zfs_D: {value: 3.48, unit: GHz, exact: true, source: experiment, basis: ensemble, reference: "Gottscholl et al., Nat. Mater. 19, 540 (2020)"}
+    T1: {value: 18, unit: us, exact: true, source: experiment, basis: ensemble, reference: "Gottscholl et al., Sci. Adv. 7, eabf3630 (2021)"}
+    T2_hahn: {value: 62, unit: ns, std: 3, source: experiment, basis: ensemble, reference: "Haykal et al., Nat. Commun. 13, 4347 (2022)", notes: "h10BN, 15 mT, ambient; 46(3) ns in h11BN; 2 us reported by Gottscholl 2021 with weak echo contrast"}
+    placement: layer
+    evidence: full_text
+    peer_reviewed: true
+
+  c_hbn:
+    label: "carbon-related S = 1 defect in hBN"
+    family: 2D defect
+    host: hBN
+    spin: 1.0
+    zfs_axis: in_plane
+    g_iso: {value: 2.0023, std: 0.01, source: experiment, basis: single_system, reference: "Stern et al., Nat. Mater. 23, 1379 (2024)"}
+    zfs_D: {value: 1.971, unit: GHz, std: 0.025, source: experiment, basis: single_system, reference: "Stern et al., Nat. Mater. 23, 1379 (2024)"}
+    zfs_E: {value: 62, unit: MHz, std: 10, source: experiment, basis: single_system, reference: "Stern et al., Nat. Mater. 23, 1379 (2024)"}
+    T1: {value: 35, unit: us, source: experiment, basis: single_system, reference: "Stern et al., Nat. Mater. 23, 1379 (2024)", notes: "35-200 us across defects, zero field"}
+    T2_hahn: {value: 228, unit: ns, std: 11, source: experiment, basis: single_system, reference: "Stern et al., Nat. Mater. 23, 1379 (2024)", notes: "zero field"}
+    init_time: {value: 30, unit: us, exact: true, source: experiment, basis: single_system, reference: "Stern et al., Nat. Mater. 23, 1379 (2024), Supplementary 3.1", notes: "30-100 us at 100 uW"}
+    placement: layer
+    evidence: full_text
+    peer_reviewed: true
+
+  c_hbn_13c:
+    label: "carbon-related S = 1/2 defect with a 13C in hBN"
+    family: 2D defect
+    host: hBN
+    spin: 0.5
+    g_iso: {value: 2.0, std: 0.01, source: experiment, basis: single_system, reference: "Gao et al., Nature 643, 943 (2025)"}
+    line_shift: {value: 145, unit: MHz, std: 5, source: derived, basis: single_system, reference: "Gao et al., arXiv:2509.23170 (2025)", notes: "|A|/2 of the 13C"}
+    T1: {value: 144, unit: us, source: experiment, basis: single_system, reference: "Gao et al., Nature 643, 943 (2025)"}
+    T2_hahn: {value: 148, unit: ns, std: 8, source: experiment, basis: single_system, reference: "Gao et al., arXiv:2509.23170 (2025)", notes: "73.5 mT; 38 us with CPMG-1024"}
+    init_time: {value: 10, unit: us, exact: true, source: experiment, basis: single_system, reference: "Gao et al., Nature 643, 943 (2025), Fig. 3c"}
+    placement: layer
+    evidence: full_text
+    peer_reviewed: true
+
+  hbn_single_spin_guo2023:
+    label: "bright single spin in hBN (carbon-oxygen complex, model)"
+    family: 2D defect
+    host: hBN
+    spin: 0.5
+    g_iso: {value: 2.011, std: 0.012, source: experiment, basis: single_system, reference: "Guo et al., Nat. Commun. 14, 2893 (2023)"}
+    T1: {value: 16.17, unit: us, std: 1.55, source: experiment, basis: single_system, reference: "Guo et al., Nat. Commun. 14, 2893 (2023)", notes: "35.8 mT"}
+    T2_hahn: {value: 2.45, unit: us, std: 0.41, source: experiment, basis: single_system, reference: "Guo et al., Nat. Commun. 14, 2893 (2023)", notes: "35.8 mT; T2* ~140 ns"}
+    placement: layer
+    evidence: full_text
+    peer_reviewed: true
+    notes: "S = 1/2 from a model; ODMR contrast 0.8-2 %"
+
+  ges2_defects:
+    label: "spin defects in GeS2 (ensemble)"
+    family: 2D defect
+    host: GeS2
+    spin: 0.5
+    T1: {value: 14.5, unit: us, source: experiment, basis: ensemble, reference: "Vaidya et al., Nano Lett. 25, 14356 (2025), arXiv:2507.05133"}
+    T2_DD: {value: 1.3, unit: us, source: experiment, basis: ensemble, reference: "Vaidya et al., Nano Lett. 25, 14356 (2025)", notes: "dynamical decoupling"}
+    placement: layer
+    evidence: review
+    peer_reviewed: true
+    notes: "host with few nuclear spins (73Ge 7.8 %, 33S 0.76 %); tens of us T2 at 5 K"
+
+  # ------------------------------------------------------------------ molecular
+  mof_azaacene_radicals:
+    label: "photogenerated azaacene radicals in a MOF"
+    family: molecular radical
+    host: metal-organic framework
+    spin: 0.5
+    T1: {value: 214, unit: us, source: experiment, basis: ensemble, reference: "Orihashi et al., J. Am. Chem. Soc. 145, 27650 (2023)", notes: "longest value, room temperature"}
+    T2_hahn: {value: 0.98, unit: us, source: experiment, basis: ensemble, reference: "Orihashi et al., J. Am. Chem. Soc. 145, 27650 (2023)", notes: "longest value, room temperature"}
+    placement: molecular
+    evidence: abstract
+    peer_reviewed: true
+    notes: "radicals made by photoinduced charge separation and spin-polarised by a photoexcited triplet; degree of polarisation and g not in the abstract"
+
+  diradicaloid_lombardi2021:
+    label: "meta-quinodimethane diradicaloid (nanographene fragment)"
+    family: molecular radical
+    host: deuterated o-terphenyl glass
+    spin: 1.0
+    T2_hahn: {value: 12, unit: us, source: experiment, basis: ensemble, reference: "Lombardi et al., Chem 7, 1363 (2021)", notes: "phase memory time Tm at room temperature (38 us at 200 K)"}
+    placement: molecular
+    evidence: review
+    peer_reviewed: true
+    notes: "T1 at room temperature 'several us' (Nat. Sci. Rev. 13, nwag129 (2026) perspective); no optical initialisation; zero-field splitting not read"
+
+  pentacene_triplet:
+    label: "photoexcited pentacene triplet in p-terphenyl"
+    family: photoexcited triplet
+    host: p-terphenyl
+    spin: 1.0
+    transient: true
+    zfs_D: {value: 1.392, unit: GHz, exact: true, source: experiment, basis: ensemble, reference: "Singh et al., Phys. Rev. Research 7, 013192 (2025)"}
+    T1: {value: 22.9, unit: us, std: 0.4, source: experiment, basis: ensemble, reference: "Singh et al., Phys. Rev. Research 7, 013192 (2025)"}
+    T2_hahn: {value: 2.7, unit: us, std: 0.1, source: experiment, basis: ensemble, reference: "Singh et al., Phys. Rev. Research 7, 013192 (2025)"}
+    init_error: {value: 0.24, source: simulation, reference: "Singh et al., Phys. Rev. Research 7, 013192 (2025)", notes: "1 - N_x (sublevel population 0.76)"}
+    init_time: {value: 0.08, unit: us, exact: true, source: simulation, reference: "Singh et al., Phys. Rev. Research 7, 013192 (2025)", notes: "populations 80 ns after the pulse"}
+    placement: molecular
+    evidence: full_text
+    peer_reviewed: true
+    notes: "g not in the cited sources; decays to a spinless ground state after use; best dominant sublevel populations reported elsewhere 0.76-0.82"
+
+  vo_porphyrin_dimer:
+    label: "vanadyl porphyrin - free-base porphyrin dimer (optical polarisation via triplet)"
+    family: metal complex with chromophore
+    host: toluene solution
+    spin: 0.5
+    g_iso: {value: 1.978, source: derived, basis: ensemble, reference: "J. Am. Chem. Soc. 147, 331 (2025), PMC11726572", notes: "mean of g(VO) = (1.985, 1.985, 1.964)"}
+    hyperfine: {value: 162, unit: MHz, source: experiment, basis: ensemble, reference: "J. Am. Chem. Soc. 147, 331 (2025)", notes: "51V A_perp (A_par 475 MHz), I = 7/2"}
+    nuclear_spin: 3.5
+    placement: molecular
+    evidence: full_text
+    peer_reviewed: true
+    notes: "room-temperature optical spin polarisation of the vanadyl qudit (not quantified); free-base triplet lifetime 46.3 us; T1, T2 at room temperature not reported"
+
+  pdi_tempo_quartet:
+    label: "PDI-TEMPO photogenerated quartet"
+    family: chromophore-radical
+    host: molecular glass
+    spin: 1.5
+    T2_hahn: {value: 0.7, unit: us, source: experiment, basis: ensemble, reference: "Richert group, J. Am. Chem. Soc. (2023)", notes: "room-temperature coherence time"}
+    placement: molecular
+    evidence: review
+    peer_reviewed: true
+    transient: true
+
+  sf_quintet_macrocycle:
+    label: "singlet-fission quintet in a macrocyclic pentacene dimer"
+    family: photoexcited multiexciton
+    host: molecular solid
+    spin: 2.0
+    T2_hahn: {value: 648, unit: ns, source: experiment, basis: ensemble, reference: "Macrocyclic parallel dimer, PubMed 39248728 (2024)", notes: "room temperature"}
+    placement: molecular
+    evidence: review
+    peer_reviewed: true
+    transient: true
+
+  scrp_dyads:
+    label: "photogenerated spin-correlated radical pairs (organic dyads)"
+    family: radical pair
+    host: molecular
+    spin: 0.5
+    T2_hahn: {value: 0.3, unit: us, source: experiment, basis: ensemble, reference: "Lin and Mani, J. Am. Chem. Soc. (2025), doi:10.1021/jacs.4c16164", notes: "hundreds of ns at room temperature (order of magnitude)"}
+    placement: molecular
+    evidence: review
+    peer_reviewed: true
+    transient: true
+    notes: "born in a pure singlet within < 1 ns: a pure two-spin state, but each radical alone is unpolarised"
+
+  trityl_radicals:
+    label: "triarylmethyl (trityl) radicals"
+    family: molecular radical
+    host: solution
+    spin: 0.5
+    T1: {value: 10, unit: us, source: experiment, basis: ensemble, reference: "Kuzhelev et al., J. Phys. Chem. B 119, 13630 (2015)", notes: "10-20 us at room temperature in solution"}
+    placement: molecular
+    evidence: review
+    peer_reviewed: true
+    notes: "no optical initialisation on its own (PDI-trityl dyads polarise it)"
+
+  cu_macrocycle:
+    label: "Cu(II) in a rigid macrocycle (Cu(MesN6))"
+    family: metal complex
+    host: solid
+    spin: 0.5
+    T1: {value: 0.462, unit: us, source: experiment, basis: ensemble, reference: "J. Am. Chem. Soc. 147, 14036 (2025)", notes: "room temperature"}
+    T2_hahn: {value: 0.28, unit: us, source: experiment, basis: ensemble, reference: "J. Am. Chem. Soc. 147, 14036 (2025)", notes: "phase memory time, room temperature"}
+    placement: molecular
+    evidence: review
+    peer_reviewed: true
+
+  vopc_in_tiopc:
+    label: "vanadyl phthalocyanine diluted in TiOPc"
+    family: metal complex
+    host: TiOPc crystal
+    spin: 0.5
+    T2_hahn: {value: 1.0, unit: us, source: experiment, basis: ensemble, reference: "Atzori et al., J. Am. Chem. Soc. 138, 2154 (2016)", notes: "phase memory time ~1 us at 300 K, 1:1000 dilution"}
+    placement: molecular
+    evidence: review
+    peer_reviewed: true

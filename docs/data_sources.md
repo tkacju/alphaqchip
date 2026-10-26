@@ -220,6 +220,41 @@ Not available in the cited sources, so absent from the library:
 - any field gradient that would detune neighbouring identical spins (magnitudes near
   6 mT/nm exist only at single MRFM tips and write poles).
 
+**Near-surface divacancy (`vv_sic_alkene`)**, from Li et al., Nat. Mater. 24, 1913 (2025)
+(full text):
+- single PL6 centres ~2 nm below an alkene-terminated 4H-SiC surface: implanted at 1 keV,
+  central depth 2 nm;
+- T₁ ≈ 85 µs (one centre 86.05 µs; 3.91 µs under an oxide surface), room temperature, 180 G;
+- T₂* ≈ 1 µs (0.84 µs with C₇F₁₆); no echo T₂ reported;
+- D = 1,336 MHz; ODMR contrast ~0.1 (0.21 deep);
+- the C₁₂ alkene chain is ~10 Å long, so the molecule sits on top of it.
+
+## Partner candidates (`configs/strict/partner_candidates.yaml`)
+
+The screen database (`scripts/partner_screen.py`) holds 20 room-temperature spin systems.
+`evidence` records how each was read:
+- **full text:** NV, V_Si, PL6 (deep and near-surface), V_B⁻ (Haykal T₂), the hBN carbon
+  defects, Guo 2023, pentacene, the vanadyl–porphyrin dimer (J. Am. Chem. Soc. 147, 331
+  (2025): g = (1.985, 1.985, 1.964), A(⁵¹V) = (162, 162, 475) MHz, triplet lifetime 46.3 µs);
+- **abstract:** GaN single spins (Luo 2024: contrast ≤ 30 %); MOF azaacene radicals (Orihashi
+  et al., J. Am. Chem. Soc. 145, 27650 (2023): T₁ up to 214 µs, T₂ up to 0.98 µs at room
+  temperature, spin-polarised by a triplet);
+- **review or search summary** (lowest confidence): GeS₂ (Vaidya 2025), the meta-quinodimethane
+  diradicaloid (Lombardi et al., Chem 7, 1363 (2021): Tm 12 µs at room temperature in
+  deuterated o-terphenyl), PDI–TEMPO quartets (0.7 µs), singlet-fission quintets (648 ns),
+  radical pairs (~0.3 µs), trityl (T₁ 10–20 µs in solution), Cu(MesN₆) (T₁ 462 ns), VOPc in
+  TiOPc (Tm ~1 µs).
+- Deep PL6 (Li et al., Natl. Sci. Rev. 9, nwab122 (2022), full text): T₁ = 149.1(12.4) µs
+  (220 G); Hahn T₂ = 23.2(2.5) µs (330 G); T₂* = 463 ns; zero-field line 1.3514 GHz; Zeeman
+  slope 2.80 MHz/G; ~150 kcps.
+
+**Nuclear-bath scaling law** (`alphaqchip.spin.bath_scaling`): Kanai et al., PNAS 119,
+e2121808119 (2022), Eqs. 1–2 (full text: PMC9169712).
+- T₂,i = 1.5×10¹⁸ |g_i|^−1.6 I_i^−1.1 n_i^−1 s, combined in quadrature; ~20 % of CCE; valid
+  for n_i < 10²² cm⁻³.
+- Reproduces the paper's Table 1 for diamond (0.99 vs 0.89 ms), 4H-SiC (1.14 vs 1.1 ms) and
+  ZnO (1.7 vs 1.9 ms).
+
 ## Computed from database structures: bath-limited T2 (CCE)
 
 `scripts/cce_t2.py` computes the Hahn-echo T2 that the nuclear-spin bath alone
