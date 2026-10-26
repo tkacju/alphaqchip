@@ -1,6 +1,6 @@
 {
- "claims": 55,
- "parameters": 12,
+ "claims": 62,
+ "parameters": 14,
  "evidence_records": 271,
  "validation_errors": [],
  "coverage_unacknowledged": [],
@@ -46,7 +46,14 @@
    "nv.13C.T2star.illuminated.rt"
   ],
   "P-FLAG-RESET": [],
-  "P-LEAKAGE-REPAIR": []
+  "P-LEAKAGE-REPAIR": [],
+  "P-OPTICAL-BACKACTION-N-SPIN": [
+   "nc60.single.rt_laser_loss",
+   "nc60.photostability.cw532",
+   "nc60.photostability.pyrrolidine",
+   "nc60.photostability.solvents"
+  ],
+  "P-RT-SINGLE-MOLECULE-COHERENCE": []
  },
  "commit_mismatches": [],
  "orphan_references": [
@@ -61,8 +68,6 @@
   "Dreau et al., Phys. Rev. Lett. 110, 060502 (2013) (2 records)",
   "Dreau et al., Phys. Rev. Lett. 110, 060502 (2013), arXiv:1210.6195 (2 records)",
   "Dr\u00e9au et al., Phys. Rev. Lett. 110, 060502 (2013) (3 records)",
-  "Eckardt, Wieczorek, Harneit, Carbon 95, 601 (2015) (1 records)",
-  "Farrington, Hingston, Briggs, Sambrook, Porfyrakis, ECS Trans. 35, 113 (2011) (1 records)",
   "Gao et al., Nature 643, 943 (2025) (2 records)",
   "Gao et al., Nature 643, 943 (2025), Fig. 3c (3 records)",
   "Gao et al., Nature 643, 943 (2025), Methods (2 records)",
@@ -95,7 +100,6 @@
   "Li et al., Nat. Mater. 24, 1913 (2025), Methods (1 records)",
   "Li et al., Natl. Sci. Rev. 9, nwab122 (2022) (11 records)",
   "Lin and Mani, J. Am. Chem. Soc. (2025), doi:10.1021/jacs.4c16164 (1 records)",
-  "Liu, Khlobystov, Ardavan, Briggs, Porfyrakis, Chem. Phys. Lett. 508, 187 (2011) (1 records)",
   "Lombardi et al., Chem 7, 1363 (2021) (1 records)",
   "Macrocyclic parallel dimer, PubMed 39248728 (2024) (1 records)",
   "Materials Project mp-11714, entry modified 2023-03-11T04:35:31.203000 (https://optimade.materialsproject.org/v1/structures/mp-11714), retrieved 2026-10-04 (2 records)",
@@ -157,11 +161,11 @@
  ],
  "status_counts": {
   "artefact": 3,
-  "conditional": 9,
+  "conditional": 14,
   "open": 2,
   "refined": 8,
   "refuted": 1,
   "superseded": 11,
-  "valid": 21
+  "valid": 23
  }
 }

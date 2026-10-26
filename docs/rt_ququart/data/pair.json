@@ -1,0 +1,942 @@
+{
+ "cz_scan": [
+  {
+   "config": "14N same m_I, same orientation",
+   "r_nm": 1.0,
+   "J_zz_MHz": 52.00618904540706,
+   "t_gate_ns": 4.807120163750564,
+   "cz_error": 0.857487990397858,
+   "min_flipflop_detuning_MHz": 0.0,
+   "max_mixing": 0.7343923835587988
+  },
+  {
+   "config": "14N m_I +1 / -1",
+   "r_nm": 1.0,
+   "J_zz_MHz": 52.00618890683042,
+   "t_gate_ns": 4.807120176559705,
+   "cz_error": 0.8379494766816247,
+   "min_flipflop_detuning_MHz": 3.232947311515808,
+   "max_mixing": 0.6062658215154331
+  },
+  {
+   "config": "14N same m_I, 20 / 70 deg",
+   "r_nm": 1.0,
+   "J_zz_MHz": 52.00614926822185,
+   "t_gate_ns": 4.8071238405024825,
+   "cz_error": 0.7857292804247431,
+   "min_flipflop_detuning_MHz": 0.018387520778656005,
+   "max_mixing": 0.6501772675625282
+  },
+  {
+   "config": "14N / 15N heteropair",
+   "r_nm": 1.0,
+   "J_zz_MHz": 52.0061889276038,
+   "t_gate_ns": 4.807120174639546,
+   "cz_error": 0.8439451099897671,
+   "min_flipflop_detuning_MHz": 1.430525731449127,
+   "max_mixing": 0.6175177336106725
+  },
+  {
+   "config": "14N same m_I, same orientation",
+   "r_nm": 1.5,
+   "J_zz_MHz": 15.409241198639124,
+   "t_gate_ns": 16.22403055265816,
+   "cz_error": 0.808211368517862,
+   "min_flipflop_detuning_MHz": 0.0,
+   "max_mixing": 0.6637868443391641
+  },
+  {
+   "config": "14N m_I +1 / -1",
+   "r_nm": 1.5,
+   "J_zz_MHz": 15.409241157579377,
+   "t_gate_ns": 16.22403059588901,
+   "cz_error": 0.5113562144754595,
+   "min_flipflop_detuning_MHz": 3.232947311515808,
+   "max_mixing": 0.5119988490587641
+  },
+  {
+   "config": "14N same m_I, 20 / 70 deg",
+   "r_nm": 1.5,
+   "J_zz_MHz": 15.409229412806472,
+   "t_gate_ns": 16.22404296169588,
+   "cz_error": 0.6989702180666533,
+   "min_flipflop_detuning_MHz": 0.018387520778656005,
+   "max_mixing": 0.7182632373068134
+  },
+  {
+   "config": "14N / 15N heteropair",
+   "r_nm": 1.5,
+   "J_zz_MHz": 15.409241163734457,
+   "t_gate_ns": 16.22403058940847,
+   "cz_error": 0.59968442899644,
+   "min_flipflop_detuning_MHz": 1.430525731449127,
+   "max_mixing": 0.44449611425704716
+  },
+  {
+   "config": "14N same m_I, same orientation",
+   "r_nm": 2.0,
+   "J_zz_MHz": 6.500773630675883,
+   "t_gate_ns": 38.45696131000451,
+   "cz_error": 0.5286014054086925,
+   "min_flipflop_detuning_MHz": 0.0,
+   "max_mixing": 0.5477304724091941
+  },
+  {
+   "config": "14N m_I +1 / -1",
+   "r_nm": 2.0,
+   "J_zz_MHz": 6.500773613353802,
+   "t_gate_ns": 38.45696141247764,
+   "cz_error": 0.30364705491789956,
+   "min_flipflop_detuning_MHz": 3.232947311515808,
+   "max_mixing": 0.19326149583327468
+  },
+  {
+   "config": "14N same m_I, 20 / 70 deg",
+   "r_nm": 2.0,
+   "J_zz_MHz": 6.500768658527731,
+   "t_gate_ns": 38.45699072401986,
+   "cz_error": 0.4440852603536063,
+   "min_flipflop_detuning_MHz": 0.018387520778656005,
+   "max_mixing": 0.7202930264109655
+  },
+  {
+   "config": "14N / 15N heteropair",
+   "r_nm": 2.0,
+   "J_zz_MHz": 6.500773615950475,
+   "t_gate_ns": 38.456961397116366,
+   "cz_error": 0.36064635112845045,
+   "min_flipflop_detuning_MHz": 1.430525731449127,
+   "max_mixing": 0.328454014526382
+  },
+  {
+   "config": "14N same m_I, same orientation",
+   "r_nm": 3.0,
+   "J_zz_MHz": 1.9261551498298906,
+   "t_gate_ns": 129.79224442126528,
+   "cz_error": 0.4899455284087104,
+   "min_flipflop_detuning_MHz": 0.0,
+   "max_mixing": 0.5038704033327258
+  },
+  {
+   "config": "14N m_I +1 / -1",
+   "r_nm": 3.0,
+   "J_zz_MHz": 1.926155144697422,
+   "t_gate_ns": 129.79224476711207,
+   "cz_error": 0.06817540944982003,
+   "min_flipflop_detuning_MHz": 3.232947311515808,
+   "max_mixing": 0.0820673237457108
+  },
+  {
+   "config": "14N same m_I, 20 / 70 deg",
+   "r_nm": 3.0,
+   "J_zz_MHz": 1.926153676600809,
+   "t_gate_ns": 129.79234369356703,
+   "cz_error": 0.25372948125786676,
+   "min_flipflop_detuning_MHz": 0.018387520778656005,
+   "max_mixing": 0.5041436796503392
+  },
+  {
+   "config": "14N / 15N heteropair",
+   "r_nm": 3.0,
+   "J_zz_MHz": 1.926155145466807,
+   "t_gate_ns": 129.79224471526777,
+   "cz_error": 0.360142598169085,
+   "min_flipflop_detuning_MHz": 1.430525731449127,
+   "max_mixing": 0.44516111923524504
+  },
+  {
+   "config": "14N same m_I, same orientation",
+   "r_nm": 4.0,
+   "J_zz_MHz": 0.8125967038344853,
+   "t_gate_ns": 307.65569048003607,
+   "cz_error": 0.4821923562186884,
+   "min_flipflop_detuning_MHz": 0.0,
+   "max_mixing": 0.5006469048814127
+  },
+  {
+   "config": "14N m_I +1 / -1",
+   "r_nm": 4.0,
+   "J_zz_MHz": 0.8125967016692253,
+   "t_gate_ns": 307.6556912998211,
+   "cz_error": 0.02728130524385508,
+   "min_flipflop_detuning_MHz": 3.232947311515808,
+   "max_mixing": 0.02802424237686485
+  },
+  {
+   "config": "14N same m_I, 20 / 70 deg",
+   "r_nm": 4.0,
+   "J_zz_MHz": 0.8125960823159664,
+   "t_gate_ns": 307.6559257921589,
+   "cz_error": 0.23845629521277922,
+   "min_flipflop_detuning_MHz": 0.018387520778656005,
+   "max_mixing": 0.49513200520527845
+  },
+  {
+   "config": "14N / 15N heteropair",
+   "r_nm": 4.0,
+   "J_zz_MHz": 0.8125967019938094,
+   "t_gate_ns": 307.65569117693093,
+   "cz_error": 0.3129772070360596,
+   "min_flipflop_detuning_MHz": 1.430525731449127,
+   "max_mixing": 0.2965732204742766
+  },
+  {
+   "config": "14N same m_I, same orientation",
+   "r_nm": 5.0,
+   "J_zz_MHz": 0.4160495123632566,
+   "t_gate_ns": 600.8900204688204,
+   "cz_error": 0.4808483535430872,
+   "min_flipflop_detuning_MHz": 0.0,
+   "max_mixing": 0.5001652897871153
+  },
+  {
+   "config": "14N m_I +1 / -1",
+   "r_nm": 5.0,
+   "J_zz_MHz": 0.4160495112546434,
+   "t_gate_ns": 600.890022069963,
+   "cz_error": 0.00747368510199109,
+   "min_flipflop_detuning_MHz": 3.232947311515808,
+   "max_mixing": 0.009528370906163652
+  },
+  {
+   "config": "14N same m_I, 20 / 70 deg",
+   "r_nm": 5.0,
+   "J_zz_MHz": 0.4160491941457749,
+   "t_gate_ns": 600.8904800628103,
+   "cz_error": 0.23530955766571282,
+   "min_flipflop_detuning_MHz": 0.018387520778656005,
+   "max_mixing": 0.4891477278365963
+  },
+  {
+   "config": "14N / 15N heteropair",
+   "r_nm": 5.0,
+   "J_zz_MHz": 0.41604951142083063,
+   "t_gate_ns": 600.890021829943,
+   "cz_error": 0.08360058469624465,
+   "min_flipflop_detuning_MHz": 1.430525731449127,
+   "max_mixing": 0.09203394302102386
+  },
+  {
+   "config": "14N same m_I, same orientation",
+   "r_nm": 6.0,
+   "J_zz_MHz": 0.24076939372873632,
+   "t_gate_ns": 1038.3379553701222,
+   "cz_error": 0.48073770804801297,
+   "min_flipflop_detuning_MHz": 0.0,
+   "max_mixing": 0.5000547042298582
+  },
+  {
+   "config": "14N m_I +1 / -1",
+   "r_nm": 6.0,
+   "J_zz_MHz": 0.24076939308717776,
+   "t_gate_ns": 1038.3379581368965,
+   "cz_error": 0.003846000862408938,
+   "min_flipflop_detuning_MHz": 3.232947311515808,
+   "max_mixing": 0.003581115396626644
+  },
+  {
+   "config": "14N same m_I, 20 / 70 deg",
+   "r_nm": 6.0,
+   "J_zz_MHz": 0.24076920957510112,
+   "t_gate_ns": 1038.3387495485363,
+   "cz_error": 0.23425914039287588,
+   "min_flipflop_detuning_MHz": 0.018387520778656005,
+   "max_mixing": 0.48098931534859257
+  },
+  {
+   "config": "14N / 15N heteropair",
+   "r_nm": 6.0,
+   "J_zz_MHz": 0.2407693931833509,
+   "t_gate_ns": 1038.3379577221422,
+   "cz_error": 0.028015565231531148,
+   "min_flipflop_detuning_MHz": 1.430525731449127,
+   "max_mixing": 0.02810347405856184
+  },
+  {
+   "config": "14N same m_I, same orientation",
+   "r_nm": 8.0,
+   "J_zz_MHz": 0.10157458797931067,
+   "t_gate_ns": 2461.2455238402886,
+   "cz_error": 0.4806462609550167,
+   "min_flipflop_detuning_MHz": 0.0,
+   "max_mixing": 0.5000096399900389
+  },
+  {
+   "config": "14N m_I +1 / -1",
+   "r_nm": 8.0,
+   "J_zz_MHz": 0.10157458770865316,
+   "t_gate_ns": 2461.245530398569,
+   "cz_error": 0.0006590071230484496,
+   "min_flipflop_detuning_MHz": 3.232947311515808,
+   "max_mixing": 0.0006972639897333544
+  },
+  {
+   "config": "14N same m_I, 20 / 70 deg",
+   "r_nm": 8.0,
+   "J_zz_MHz": 0.1015745102894958,
+   "t_gate_ns": 2461.247406337271,
+   "cz_error": 0.23212280125179452,
+   "min_flipflop_detuning_MHz": 0.018387520778656005,
+   "max_mixing": 0.4549431570066068
+  },
+  {
+   "config": "14N / 15N heteropair",
+   "r_nm": 8.0,
+   "J_zz_MHz": 0.10157458774922618,
+   "t_gate_ns": 2461.2455294154474,
+   "cz_error": 0.004768376986117984,
+   "min_flipflop_detuning_MHz": 1.430525731449127,
+   "max_mixing": 0.004322567211628492
+  },
+  {
+   "config": "14N same m_I, same orientation",
+   "r_nm": 10.0,
+   "J_zz_MHz": 0.052006189045407075,
+   "t_gate_ns": 4807.120163750563,
+   "cz_error": 0.4806353345036144,
+   "min_flipflop_detuning_MHz": 0.0,
+   "max_mixing": 0.5000025003569648
+  },
+  {
+   "config": "14N m_I +1 / -1",
+   "r_nm": 10.0,
+   "J_zz_MHz": 0.052006188906830425,
+   "t_gate_ns": 4807.120176559704,
+   "cz_error": 0.00011469014151421764,
+   "min_flipflop_detuning_MHz": 3.232947311515808,
+   "max_mixing": 0.0001885993521840712
+  },
+  {
+   "config": "14N same m_I, 20 / 70 deg",
+   "r_nm": 10.0,
+   "J_zz_MHz": 0.05200614926822186,
+   "t_gate_ns": 4807.123840502482,
+   "cz_error": 0.22584617111829886,
+   "min_flipflop_detuning_MHz": 0.018387520778656005,
+   "max_mixing": 0.4129638163708538
+  },
+  {
+   "config": "14N / 15N heteropair",
+   "r_nm": 10.0,
+   "J_zz_MHz": 0.05200618892760383,
+   "t_gate_ns": 4807.120174639544,
+   "cz_error": 0.0008139362312219456,
+   "min_flipflop_detuning_MHz": 1.430525731449127,
+   "max_mixing": 0.0010637270556204115
+  }
+ ],
+ "window": [
+  {
+   "isotope": "14N",
+   "selective_pi_us": 0.35174448182994106,
+   "T2_gate": "Hahn 7.63 us",
+   "eps": 0.01,
+   "J_min_MHz": 3.2765399737876804,
+   "J_max_MHz": 0.09476576053138795,
+   "window_open": false,
+   "r_for_J_max_nm": 8.188957399759737
+  },
+  {
+   "isotope": "14N",
+   "selective_pi_us": 0.35174448182994106,
+   "T2_gate": "Hahn 7.63 us",
+   "eps": 0.05,
+   "J_min_MHz": 0.655307994757536,
+   "J_max_MHz": 0.09476576053138795,
+   "window_open": false,
+   "r_for_J_max_nm": 8.188957399759737
+  },
+  {
+   "isotope": "14N",
+   "selective_pi_us": 0.35174448182994106,
+   "T2_gate": "CPMG 38.2 us",
+   "eps": 0.01,
+   "J_min_MHz": 0.6544502617801047,
+   "J_max_MHz": 0.09476576053138795,
+   "window_open": false,
+   "r_for_J_max_nm": 8.188957399759737
+  },
+  {
+   "isotope": "14N",
+   "selective_pi_us": 0.35174448182994106,
+   "T2_gate": "CPMG 38.2 us",
+   "eps": 0.05,
+   "J_min_MHz": 0.13089005235602094,
+   "J_max_MHz": 0.09476576053138795,
+   "window_open": false,
+   "r_for_J_max_nm": 8.188957399759737
+  },
+  {
+   "isotope": "14N",
+   "selective_pi_us": 0.35174448182994106,
+   "T2_gate": "target 200 us",
+   "eps": 0.01,
+   "J_min_MHz": 0.12499999999999999,
+   "J_max_MHz": 0.09476576053138795,
+   "window_open": false,
+   "r_for_J_max_nm": 8.188957399759737
+  },
+  {
+   "isotope": "14N",
+   "selective_pi_us": 0.35174448182994106,
+   "T2_gate": "target 200 us",
+   "eps": 0.05,
+   "J_min_MHz": 0.024999999999999998,
+   "J_max_MHz": 0.09476576053138795,
+   "window_open": true,
+   "r_for_J_max_nm": 8.188957399759737
+  },
+  {
+   "isotope": "15N",
+   "selective_pi_us": 0.2252546477624581,
+   "T2_gate": "Hahn 7.63 us",
+   "eps": 0.01,
+   "J_min_MHz": 3.2765399737876804,
+   "J_max_MHz": 0.1479806683877393,
+   "window_open": false,
+   "r_for_J_max_nm": 7.058473162149714
+  },
+  {
+   "isotope": "15N",
+   "selective_pi_us": 0.2252546477624581,
+   "T2_gate": "Hahn 7.63 us",
+   "eps": 0.05,
+   "J_min_MHz": 0.655307994757536,
+   "J_max_MHz": 0.1479806683877393,
+   "window_open": false,
+   "r_for_J_max_nm": 7.058473162149714
+  },
+  {
+   "isotope": "15N",
+   "selective_pi_us": 0.2252546477624581,
+   "T2_gate": "CPMG 38.2 us",
+   "eps": 0.01,
+   "J_min_MHz": 0.6544502617801047,
+   "J_max_MHz": 0.1479806683877393,
+   "window_open": false,
+   "r_for_J_max_nm": 7.058473162149714
+  },
+  {
+   "isotope": "15N",
+   "selective_pi_us": 0.2252546477624581,
+   "T2_gate": "CPMG 38.2 us",
+   "eps": 0.05,
+   "J_min_MHz": 0.13089005235602094,
+   "J_max_MHz": 0.1479806683877393,
+   "window_open": true,
+   "r_for_J_max_nm": 7.058473162149714
+  },
+  {
+   "isotope": "15N",
+   "selective_pi_us": 0.2252546477624581,
+   "T2_gate": "target 200 us",
+   "eps": 0.01,
+   "J_min_MHz": 0.12499999999999999,
+   "J_max_MHz": 0.1479806683877393,
+   "window_open": true,
+   "r_for_J_max_nm": 7.058473162149714
+  },
+  {
+   "isotope": "15N",
+   "selective_pi_us": 0.2252546477624581,
+   "T2_gate": "target 200 us",
+   "eps": 0.05,
+   "J_min_MHz": 0.024999999999999998,
+   "J_max_MHz": 0.1479806683877393,
+   "window_open": true,
+   "r_for_J_max_nm": 7.058473162149714
+  }
+ ],
+ "phi4": {
+  "gate": {
+   "r_nm": 5.0,
+   "config": "14N m_I +1 / -1, 20 deg, r perp B0",
+   "J_zz_MHz": 0.4160495112546434,
+   "t_gate_ns": 600.890022069963,
+   "cz_error": 0.00747368510199109
+  },
+  "su4_local_gate_us": {
+   "14N": 1.4069779273197642,
+   "15N": 0.9010185910498324
+  },
+  "rows": [
+   {
+    "scenario": "RT today, 14N (Hahn T2, unprotected local gates)",
+    "local_gate_error": 0.2645955272529892,
+    "P0": 0.2505859748813559,
+    "F": 0.06263813133114736,
+    "entangled": false,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT today, 14N (Hahn T2, unprotected local gates)",
+    "local_gate_error": 0.2645955272529892,
+    "P0": 0.5,
+    "F": 0.1472421707085367,
+    "entangled": false,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT today, 14N (Hahn T2, unprotected local gates)",
+    "local_gate_error": 0.2645955272529892,
+    "P0": 0.6,
+    "F": 0.1956265378919918,
+    "entangled": false,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT today, 14N (Hahn T2, unprotected local gates)",
+    "local_gate_error": 0.2645955272529892,
+    "P0": 0.7,
+    "F": 0.2522894758754699,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT today, 14N (Hahn T2, unprotected local gates)",
+    "local_gate_error": 0.2645955272529892,
+    "P0": 0.8,
+    "F": 0.3172309846589712,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT today, 14N (Hahn T2, unprotected local gates)",
+    "local_gate_error": 0.2645955272529892,
+    "P0": 0.866,
+    "F": 0.3646273815403346,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT today, 14N (Hahn T2, unprotected local gates)",
+    "local_gate_error": 0.2645955272529892,
+    "P0": 0.9,
+    "F": 0.3904510642424954,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT today, 14N (Hahn T2, unprotected local gates)",
+    "local_gate_error": 0.2645955272529892,
+    "P0": 0.95,
+    "F": 0.4301655680842662,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT today, 14N (Hahn T2, unprotected local gates)",
+    "local_gate_error": 0.2645955272529892,
+    "P0": 0.99,
+    "F": 0.4634273139016871,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT today, 14N (Hahn T2, unprotected local gates)",
+    "local_gate_error": 0.2645955272529892,
+    "P0": 1.0,
+    "F": 0.47194971462604285,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N label (Hahn T2)",
+    "local_gate_error": 0.17865734643785847,
+    "P0": 0.2505859748813559,
+    "F": 0.0626723012456362,
+    "entangled": false,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N label (Hahn T2)",
+    "local_gate_error": 0.17865734643785847,
+    "P0": 0.5,
+    "F": 0.16820506669062277,
+    "entangled": false,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N label (Hahn T2)",
+    "local_gate_error": 0.17865734643785847,
+    "P0": 0.6,
+    "F": 0.22855840337232614,
+    "entangled": false,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N label (Hahn T2)",
+    "local_gate_error": 0.17865734643785847,
+    "P0": 0.7,
+    "F": 0.29923820291428904,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N label (Hahn T2)",
+    "local_gate_error": 0.17865734643785847,
+    "P0": 0.8,
+    "F": 0.3802444653165117,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N label (Hahn T2)",
+    "local_gate_error": 0.17865734643785847,
+    "P0": 0.866,
+    "F": 0.4393654348568286,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N label (Hahn T2)",
+    "local_gate_error": 0.17865734643785847,
+    "P0": 0.9,
+    "F": 0.47157719057899367,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N label (Hahn T2)",
+    "local_gate_error": 0.17865734643785847,
+    "P0": 0.95,
+    "F": 0.521115976782832,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N label (Hahn T2)",
+    "local_gate_error": 0.17865734643785847,
+    "P0": 0.99,
+    "F": 0.5626057690607494,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N label (Hahn T2)",
+    "local_gate_error": 0.17865734643785847,
+    "P0": 1.0,
+    "F": 0.5732363787017353,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N + gates protected to CPMG T2",
+    "local_gate_error": 0.038548788059346806,
+    "P0": 0.2505859748813559,
+    "F": 0.06276191414444093,
+    "entangled": false,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N + gates protected to CPMG T2",
+    "local_gate_error": 0.038548788059346806,
+    "P0": 0.5,
+    "F": 0.22852454928732086,
+    "entangled": false,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N + gates protected to CPMG T2",
+    "local_gate_error": 0.038548788059346806,
+    "P0": 0.6,
+    "F": 0.3254035058150291,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N + gates protected to CPMG T2",
+    "local_gate_error": 0.038548788059346806,
+    "P0": 0.7,
+    "F": 0.4396933976643259,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N + gates protected to CPMG T2",
+    "local_gate_error": 0.038548788059346806,
+    "P0": 0.8,
+    "F": 0.5713942248352115,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N + gates protected to CPMG T2",
+    "local_gate_error": 0.038548788059346806,
+    "P0": 0.866,
+    "F": 0.6678544811371618,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N + gates protected to CPMG T2",
+    "local_gate_error": 0.038548788059346806,
+    "P0": 0.9,
+    "F": 0.7205059873276852,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "RT, 15N + gates protected to CPMG T2",
+    "local_gate_error": 0.038548788059346806,
+    "P0": 0.95,
+    "F": 0.8015909693195179,
+    "entangled": true,
+    "certified_4d": true
+   },
+   {
+    "scenario": "RT, 15N + gates protected to CPMG T2",
+    "local_gate_error": 0.038548788059346806,
+    "P0": 0.99,
+    "F": 0.8695929232708699,
+    "entangled": true,
+    "certified_4d": true
+   },
+   {
+    "scenario": "RT, 15N + gates protected to CPMG T2",
+    "local_gate_error": 0.038548788059346806,
+    "P0": 1.0,
+    "F": 0.8870286851417477,
+    "entangled": true,
+    "certified_4d": true
+   },
+   {
+    "scenario": "target: 15N, T2 200 us",
+    "local_gate_error": 0.007480369980050083,
+    "P0": 0.2505859748813559,
+    "F": 0.06278510137806907,
+    "entangled": false,
+    "certified_4d": false
+   },
+   {
+    "scenario": "target: 15N, T2 200 us",
+    "local_gate_error": 0.007480369980050083,
+    "P0": 0.5,
+    "F": 0.2444874392935517,
+    "entangled": false,
+    "certified_4d": false
+   },
+   {
+    "scenario": "target: 15N, T2 200 us",
+    "local_gate_error": 0.007480369980050083,
+    "P0": 0.6,
+    "F": 0.35115890713281694,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "target: 15N, T2 200 us",
+    "local_gate_error": 0.007480369980050083,
+    "P0": 0.7,
+    "F": 0.47718837047027907,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "target: 15N, T2 200 us",
+    "local_gate_error": 0.007480369980050083,
+    "P0": 0.8,
+    "F": 0.6225758293059384,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "target: 15N, T2 200 us",
+    "local_gate_error": 0.007480369980050083,
+    "P0": 0.866,
+    "F": 0.7291358620713854,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "target: 15N, T2 200 us",
+    "local_gate_error": 0.007480369980050083,
+    "P0": 0.9,
+    "F": 0.787321283639794,
+    "entangled": true,
+    "certified_4d": true
+   },
+   {
+    "scenario": "target: 15N, T2 200 us",
+    "local_gate_error": 0.007480369980050083,
+    "P0": 0.95,
+    "F": 0.8769532591185458,
+    "entangled": true,
+    "certified_4d": true
+   },
+   {
+    "scenario": "target: 15N, T2 200 us",
+    "local_gate_error": 0.007480369980050083,
+    "P0": 0.99,
+    "F": 0.9521432786912227,
+    "entangled": true,
+    "certified_4d": true
+   },
+   {
+    "scenario": "target: 15N, T2 200 us",
+    "local_gate_error": 0.007480369980050083,
+    "P0": 1.0,
+    "F": 0.9714247334718469,
+    "entangled": true,
+    "certified_4d": true
+   },
+   {
+    "scenario": "ideal gates, no decoherence",
+    "local_gate_error": 0.0,
+    "P0": 0.2505859748813559,
+    "F": 0.06279087267709753,
+    "entangled": false,
+    "certified_4d": false
+   },
+   {
+    "scenario": "ideal gates, no decoherence",
+    "local_gate_error": 0.0,
+    "P0": 0.5,
+    "F": 0.2484808481033128,
+    "entangled": false,
+    "certified_4d": false
+   },
+   {
+    "scenario": "ideal gates, no decoherence",
+    "local_gate_error": 0.0,
+    "P0": 0.6,
+    "F": 0.3576091351314735,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "ideal gates, no decoherence",
+    "local_gate_error": 0.0,
+    "P0": 0.7,
+    "F": 0.486586535180683,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "ideal gates, no decoherence",
+    "local_gate_error": 0.0,
+    "P0": 0.8,
+    "F": 0.6354130482509417,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "ideal gates, no decoherence",
+    "local_gate_error": 0.0,
+    "P0": 0.866,
+    "F": 0.7445118909902426,
+    "entangled": true,
+    "certified_4d": false
+   },
+   {
+    "scenario": "ideal gates, no decoherence",
+    "local_gate_error": 0.0,
+    "P0": 0.9,
+    "F": 0.8040886743422488,
+    "entangled": true,
+    "certified_4d": true
+   },
+   {
+    "scenario": "ideal gates, no decoherence",
+    "local_gate_error": 0.0,
+    "P0": 0.95,
+    "F": 0.8958699047707959,
+    "entangled": true,
+    "certified_4d": true
+   },
+   {
+    "scenario": "ideal gates, no decoherence",
+    "local_gate_error": 0.0,
+    "P0": 0.99,
+    "F": 0.9728677294574222,
+    "entangled": true,
+    "certified_4d": true
+   },
+   {
+    "scenario": "ideal gates, no decoherence",
+    "local_gate_error": 0.0,
+    "P0": 1.0,
+    "F": 0.992613413454605,
+    "entangled": true,
+    "certified_4d": true
+   }
+  ],
+  "thermal_ball": [
+   {
+    "band": "X band 9.6 GHz",
+    "T_K": 295.0,
+    "P(m=-3/2)": 0.2505859748813559,
+    "hs_distance": 0.0006173509399552014,
+    "inside_separable_ball": true,
+    "F_max_any_unitary": 0.06279333080723955
+   },
+   {
+    "band": "X band 9.6 GHz",
+    "T_K": 77.0,
+    "P(m=-3/2)": 0.25224825704910353,
+    "hs_distance": 0.002365185870924609,
+    "inside_separable_ball": true,
+    "F_max_any_unitary": 0.06362918318431061
+   },
+   {
+    "band": "X band 9.6 GHz",
+    "T_K": 4.0,
+    "P(m=-3/2)": 0.29469986036911444,
+    "hs_distance": 0.04560631041271751,
+    "inside_separable_ball": true,
+    "F_max_any_unitary": 0.08684800770157555
+   },
+   {
+    "band": "W band 94 GHz",
+    "T_K": 295.0,
+    "P(m=-3/2)": 0.2557635832414467,
+    "hs_distance": 0.006045075258653842,
+    "inside_separable_ball": true,
+    "F_max_any_unitary": 0.06541501051250444
+   },
+   {
+    "band": "W band 94 GHz",
+    "T_K": 77.0,
+    "P(m=-3/2)": 0.2723801894112724,
+    "hs_distance": 0.023169227105760977,
+    "inside_separable_ball": true,
+    "F_max_any_unitary": 0.07419096758372062
+   },
+   {
+    "band": "W band 94 GHz",
+    "T_K": 4.0,
+    "P(m=-3/2)": 0.6837732187676723,
+    "hs_distance": 0.4584922249461486,
+    "inside_separable_ball": false,
+    "F_max_any_unitary": 0.467545814703903
+   },
+   {
+    "band": "263 GHz",
+    "T_K": 295.0,
+    "P(m=-3/2)": 0.2662662495450104,
+    "hs_distance": 0.01691682791906839,
+    "inside_separable_ball": true,
+    "F_max_any_unitary": 0.07089771564676574
+   },
+   {
+    "band": "263 GHz",
+    "T_K": 77.0,
+    "P(m=-3/2)": 0.3143835244079107,
+    "hs_distance": 0.06501315235372973,
+    "inside_separable_ball": false,
+    "F_max_any_unitary": 0.09883700041913937
+   },
+   {
+    "band": "263 GHz",
+    "T_K": 4.0,
+    "P(m=-3/2)": 0.9573861698473249,
+    "hs_distance": 0.8835689682519522,
+    "inside_separable_ball": false,
+    "F_max_any_unitary": 0.9165882782149309
+   }
+  ],
+  "separable_radius": 0.06454972243679027,
+  "P0_to_leave_ball": 0.3285,
+  "witness": "F = <Phi4|rho|Phi4>: > 1/4 entangled; > k/4 Schmidt number > k; > 3/4 genuinely 4-dimensional (Bavaresco et al. 2018: two local bases suffice for the estimate)"
+ }
+}

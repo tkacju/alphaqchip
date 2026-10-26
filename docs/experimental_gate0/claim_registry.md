@@ -18,12 +18,12 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-18) by
 | status | claims |
 |---|---|
 | artefact | 3 |
-| conditional | 9 |
+| conditional | 14 |
 | open | 2 |
 | refined | 8 |
 | refuted | 1 |
 | superseded | 11 |
-| valid | 21 |
+| valid | 23 |
 
 ## Published measurements the project relies on
 
@@ -513,6 +513,69 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-18) by
 - **Limitation:** model-internal, conditional on H1-H9 apart from the swap
 - **Limitation:** d = 5 and 7 only (40k / 24k shots)
 
+### RTQ-SU4-CONTROL
+
+- **Code:** `src/alphaqchip/realphys/ququart.py`, `scripts/rtq_spin_model.py`
+- **Outputs:** `docs/rt_ququart/data/spin_model.json#controllability` (commit 39b4f0d)
+- **Documents:** `docs/rt_ququart/README.md`
+- **Limitation:** controllability in principle; says nothing about gate speed or fidelity
+- **Limitation:** 14N quadrupole and hyperfine anisotropy set to zero (unmeasured)
+
+### RTQ-GATE-TIME-RT
+
+- **Code:** `src/alphaqchip/realphys/ququart.py`, `scripts/rtq_spin_model.py`
+- **Outputs:** `docs/rt_ququart/data/spin_model.json#su4_gate_budget_14N`, `docs/rt_ququart/data/spin_model.json#best_orientation` (commit 39b4f0d)
+- **Documents:** `docs/rt_ququart/README.md`
+- **Depends on:** P-RT-SINGLE-MOLECULE-COHERENCE
+- **Limitation:** first-order Gaussian selectivity at 1e-3 crosstalk, confirmed by exact 12-level pulses at the design length
+- **Limitation:** gate errors as t/T2 scalings, not optimal control
+- **Limitation:** ensemble powder T2 values (Chen 2026 preprint)
+
+### RTQ-NV-PUMP-SIM
+
+- **Code:** `src/alphaqchip/realphys/ququart_nv.py`, `scripts/rtq_route_a.py`
+- **Outputs:** `docs/rt_ququart/data/route_a.json#pumping.sensitivity`, `docs/rt_ququart/data/route_a.json#matching.conditions` (commit 39b4f0d)
+- **Documents:** `docs/rt_ququart/README.md`
+- **Depends on:** P-OPTICAL-BACKACTION-N-SPIN, P-RT-SINGLE-MOLECULE-COHERENCE, P-PLACEMENT
+- **Limitation:** optical backaction and photodestruction of the N spin are unmeasured (they decide the route)
+- **Limitation:** population model with Markovian dephasing; cross-sections illustrative
+- **Limitation:** NV reset polarisation at the excited-state anticrossing (~51 mT) not quantified
+
+### RTQ-READOUT-SIM
+
+- **Code:** `src/alphaqchip/realphys/ququart_nv.py`, `scripts/rtq_route_a.py`
+- **Outputs:** `docs/rt_ququart/data/route_a.json#readout` (commit 39b4f0d)
+- **Documents:** `docs/rt_ququart/README.md`
+- **Depends on:** P-SINGLE-MOLECULE-READOUT, P-OPTICAL-BACKACTION-N-SPIN
+- **Limitation:** bit-error model, not cross-checked by exact simulation
+- **Limitation:** 13C readout fidelity from Dreau et al. 2013 (0.2 T)
+
+### RTQ-THERMAL-SEPARABLE
+
+- **Code:** `src/alphaqchip/realphys/ququart_pair.py`, `scripts/rtq_pair.py`
+- **Outputs:** `docs/rt_ququart/data/pair.json#phi4.separable_radius`, `docs/rt_ququart/data/pair.json#phi4.thermal_ball` (commit 39b4f0d)
+- **Documents:** `docs/rt_ququart/README.md`
+- **Limitation:** applies to thermal (and any) states inside the ball; for pumped states it is only a necessary condition
+
+### RTQ-PAIR-PHI4-SIM
+
+- **Code:** `src/alphaqchip/realphys/ququart_pair.py`, `scripts/rtq_pair.py`
+- **Outputs:** `docs/rt_ququart/data/pair.json#cz_scan`, `docs/rt_ququart/data/pair.json#phi4.rows` (commit 39b4f0d)
+- **Documents:** `docs/rt_ququart/README.md`
+- **Depends on:** P-PLACEMENT, P-OPTICAL-BACKACTION-N-SPIN
+- **Limitation:** phenomenological echo dephasing with the measured order scaling
+- **Limitation:** local gate errors as t/T2 estimates
+- **Limitation:** placement at 5-8 nm with orientation control is hypothetical
+
+### RTQ-PROCESSOR-VERDICT
+
+- **Code:** `scripts/rtq_world_model.py`
+- **Outputs:** `docs/rt_ququart/world_model.yaml` (commit 39b4f0d)
+- **Documents:** `docs/rt_ququart/README.md`, `docs/rt_ququart/ooda_log.md`, `docs/rt_ququart/evidence_matrix.md`
+- **Depends on:** P-OPTICAL-BACKACTION-N-SPIN, P-SINGLE-MOLECULE-READOUT
+- **Limitation:** rests on a preprint (Chen 2026, SI missing) and on correlated evidence from one group
+- **Limitation:** reversible: X1 passing would reopen route A
+
 ## Parameters and evidence coverage
 
 | parameter | system | status | evidence | related records acknowledged |
@@ -529,6 +592,8 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-18) by
 | P-READOUT-BACKACTION: dephasing of a stored 13C by NV optical readout cycles at 300 K | NV-13C | **assumed** |  | 1 |
 | P-FLAG-RESET: reset of a molecular flag spin (island repair) in < 10 us with < 1e-3 residual | N@C60 flag molecule | **missing** |  | 0 |
 | P-LEAKAGE-REPAIR: a physical leakage-reduction operation for S = 3/2 N@C60 qubits | N@C60 island | **missing** |  | 0 |
+| P-OPTICAL-BACKACTION-N-SPIN: scrambling and destruction of the encapsulated N spin per absorbed photon at 295 K (N@C60-C9H8O), under NV-reset and readout illumination | N@C60-C9H8O | **missing** |  | 4 |
+| P-RT-SINGLE-MOLECULE-COHERENCE: T1, T2 and T2* of one N@C60-C9H8O molecule at 295 K (on a diamond surface) | single N@C60-C9H8O | **missing** |  | 0 |
 
 **Coverage check:** 0 unacknowledged records, 0 missing evidence links.
 
@@ -547,3 +612,7 @@ Generated from `configs/registry/claims.yaml` (version 1, updated 2026-10-18) by
 - P-PLACEMENT / `configs/architecture/fullerene/n15_c60_literature.yaml#params.link.distance`: A crystal lattice spacing (Materials Project) whose note records that deterministic placement of single molecules is hypothetical; it confirms the parameter is missing.
 - P-PAIR-PROTECTION / `nv.memory.protected_pair.reiserer`: Reiserer 2016 (abstract-level record): a qubit in a decoherence-protected subspace of two 13C kept coherence over > 1000 entangling attempts with electron resets in a cryogenic network node. Same protection mechanism, different perturbation (electron-reset dephasing, cryogenic) from 300 K optical readout. It is prior art that E1 must cite and that narrows E1's novelty to room-temperature readout back-action and the dark ZQ phase.
 - P-READOUT-BACKACTION / `nv.13C.T2star.illuminated.rt`: Maurer 2012: one 13C under continuous green illumination with dissipative decoupling (isotopically purified diamond, 295 K), T2* 0.53 s. The Phase III optical model reproduces it (P3-OPTICS-VALIDATION), but it is not the dephasing of stored data by repeated readout cycles of a natural-abundance register, which remains a model.
+- P-OPTICAL-BACKACTION-N-SPIN / `nc60.single.rt_laser_loss`: Pinto 2020: the single pristine N@C60 signal vanished at 300 K under the NV readout laser. A negative observation without dose, rate or per-photon numbers, on pristine N@C60, not the derivative; it makes the parameter decisive but does not measure it.
+- P-OPTICAL-BACKACTION-N-SPIN / `nc60.photostability.cw532`: Eckardt 2015 (abstract-level): N@C60 ensembles lose the spin signal within minutes under high-power CW 532 nm, less with pulsed light. No intensities or yields were available, so no per-photon destruction or scrambling probability follows; pristine N@C60, not the derivative.
+- P-OPTICAL-BACKACTION-N-SPIN / `nc60.photostability.pyrrolidine`: Liu 2011 (abstract-level): an exohedral pyrrolidine adduct lowers N@C60 photostability. A warning for adduct derivatives such as C9H8O, but the C9H8O derivative is untested and no per-photon numbers are given.
+- P-OPTICAL-BACKACTION-N-SPIN / `nc60.photostability.solvents`: Farrington 2011 (abstract-level): UV (254/365 nm) decomposition of N@C60 in solution is solvent dependent. Different wavelengths, solution phase and pristine N@C60; it does not give the 532-637 nm solid-state per-photon yields that route A needs.

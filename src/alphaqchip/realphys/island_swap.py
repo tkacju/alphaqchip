@@ -35,7 +35,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, replace
-from typing import Any
+from typing import Any, Protocol
 
 import numpy as np
 import numpy.typing as npt
@@ -102,10 +102,20 @@ class Molecule:
         return np.asarray(self.g * MU_B_OVER_H * o["Sx"] - gamma_n * o["Ix"])
 
 
+class SpinModel(Protocol):
+    """Anything with a 12- (or 8-) level electron-nuclear Hamiltonian in the product basis."""
+
+    def ops(self) -> dict[str, ComplexArray]: ...
+
+    def h0(self, delta_e_hz: float = 0.0) -> ComplexArray: ...
+
+    def rf_operator(self) -> ComplexArray: ...
+
+
 class Eigen:
     """Eigenbasis of H0 with product-state labels."""
 
-    def __init__(self, mol: Molecule, delta_e_hz: float = 0.0) -> None:
+    def __init__(self, mol: SpinModel, delta_e_hz: float = 0.0) -> None:
         self.mol = mol
         h = mol.h0(delta_e_hz)
         w, v = np.linalg.eigh(h)

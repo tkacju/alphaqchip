@@ -1,0 +1,272 @@
+# World model of the room-temperature (295-300 K) ququart question, 2026-10-20.
+#
+# Node types: claim, evidence, subsystem, assumption, uncertainty, failure_mode, calculation,
+#   experiment, decision.
+# Edge types: supports, contradicts, requires, constrains, tests.
+#
+# Statuses:
+# - Claims carry one of: demonstrated_here, demonstrated_elsewhere, supported_by_calculation,
+#   proposed, contradicted.
+# - Experiments are "proposed" (no measurement exists for this project).
+# - Calculations are "done" and cite the script and data file.
+# - Validate and render with: PYTHONPATH=src python scripts/rtq_world_model.py
+nodes:
+  # ------------------------------------------------------------------ claims (the seven rungs and more)
+  - {id: K1, type: claim, status: demonstrated_here, label: "N@C60-C9H8O is materially stable at 295 K in the dark (sealed powder)"}
+  - {id: K1o, type: claim, status: contradicted, label: "N@C60(-adducts) stay intact under NV-reset illumination at 300 K"}
+  - {id: K2, type: claim, status: demonstrated_here, label: "Room-temperature ensemble spectroscopy (EPR/ENDOR, T1, T2) of the derivative"}
+  - {id: K3, type: claim, status: demonstrated_here, label: "Coherent control of a selected transition at 295 K (ensemble)"}
+  - {id: K4, type: claim, status: supported_by_calculation, label: "Arbitrary SU(4) control of the four-level electron spin at 295 K"}
+  - {id: K4f, type: claim, status: proposed, label: "SU(4) gate errors <= 1 % at 295 K"}
+  - {id: K5i, type: claim, status: supported_by_calculation, label: "Nonthermal initialisation of one molecule by NV-assisted pumping (P0 ~ 0.9)"}
+  - {id: K5r, type: claim, status: supported_by_calculation, label: "Single-shot four-outcome readout of one molecule at 295 K"}
+  - {id: K5q, type: claim, status: contradicted, label: "QND (repeatable) ququart readout at 295 K"}
+  - {id: K6, type: claim, status: contradicted, label: "Entanglement between molecules from thermally polarised room-temperature ensembles"}
+  - {id: K6p, type: claim, status: supported_by_calculation, label: "Certified 4-dimensional entanglement of two pumped molecules at 295 K"}
+  - {id: K7, type: claim, status: contradicted, label: "Repeated computation with error correction at 295 K"}
+  - {id: KN, type: claim, status: contradicted, label: "The 14N nucleus can store the ququart state at 295 K"}
+  - {id: KA, type: claim, status: contradicted, label: "Four levels give a computational advantage over two qubits"}
+  - {id: KB, type: claim, status: proposed, label: "Route B: a chromophore polarises the encapsulated spin without damaging it"}
+  - {id: KC, type: claim, status: demonstrated_elsewhere, label: "Route C: optically addressable quartets show room-temperature polarisation and ODMR (ensemble, photoexcited)"}
+  - {id: K15, type: claim, status: supported_by_calculation, label: "A 15N label cuts spectral crowding about 3-4x"}
+  - {id: KS, type: claim, status: demonstrated_here, label: "Room-temperature multi-quantum sensing enhancement (ensemble, preprint)"}
+  # ---------------------------------------------------------------------------------- evidence
+  - {id: E-chen, type: evidence, source: chen2026, label: "Chen 2026 (preprint): powder, 295 K, T1 174-273 us, Hahn T2 7.63 us, CPMG 38.2 us, DQ 3.68 us, TQ 2.27 us, thermal init"}
+  - {id: E-chenSI, type: evidence, source: chen2026, label: "Chen 2026 SI not available (per-transition T2, fits, S10 simulation missing)"}
+  - {id: E-pinto4K, type: evidence, source: pinto2020, label: "Pinto 2020: single N@C60 NV-DEER, Rabi and echo at 4.7 K"}
+  - {id: E-pinto300, type: evidence, source: pinto2020, label: "Pinto 2020: signal vanishes at 300 K under the readout laser"}
+  - {id: E-eck, type: evidence, source: eckardt2015, label: "Eckardt 2015 (abstract): N@C60 signal decays within minutes under high-power CW 532 nm; pulsed less"}
+  - {id: E-liu11, type: evidence, source: liu2011, label: "Liu 2011 (abstract): an exohedral adduct lowers N@C60 photostability"}
+  - {id: E-xiong, type: evidence, source: xiong2025, label: "Xiong 2025: cocrystal N@C60 three-level superposition at 250 K, T2 5.47 us; C-phase gate simulated"}
+  - {id: E-zhou22, type: evidence, source: zhou2022, label: "Zhou 2022: aligned derivatives (Ozz 0.61) resolve all transitions at 80 K"}
+  - {id: E-brown, type: evidence, source: brown2011, label: "Brown 2011: 15N@C60, 10 K, qubit (not ququart) stored 135 ms, two-way fidelity 0.88"}
+  - {id: E-farr, type: evidence, source: farrington2012, label: "Farrington 2012 / Plant 2013: N@C60 dimers synthesised, dipolar coupling by cw-EPR, no gate"}
+  - {id: E-gorgon, type: evidence, source: gorgon2023, label: "Gorgon 2023: photoexcited quartet, ODMR at 295 K, T_m 1.5 us only at 80 K, echoes detectable to 10 us (not a T2)"}
+  - {id: E-priv, type: evidence, source: privitera2025, label: "Privitera 2025: room-temperature trip-quartet polarisation; ground state not polarised"}
+  - {id: E-mena, type: evidence, source: mena2024, label: "Mena 2024: pentacene triplet, room-temperature ODMR Rabi, T2 1.17 us, contrast >10 %"}
+  - {id: E-solt, type: evidence, source: soltamov2019, label: "Soltamov 2019: SiC V_Si S = 3/2 ensemble at room temperature, init into +-1/2 pair only"}
+  - {id: E-dreau, type: evidence, source: dreau2013, label: "Dreau 2013: room-temperature 13C single-shot readout F 96 %, 120 ms"}
+  - {id: E-liu12, type: evidence, source: liu2012, label: "Liu 2012: Cu-porphyrin partner suppresses N@C60 ESR (27 MHz); 82 % back after demetalation"}
+  - {id: E-surf, type: evidence, source: azafullerene_nv_2025, label: "First-principles 2025: H-terminated diamond quenches a fullerene radical spin by charge transfer"}
+  - {id: E-fu22, type: evidence, source: fu2022, label: "Fu 2022 (abstract): ensemble 'QEC' +17.82 % correct rate (not fault-tolerant QEC)"}
+  - {id: E-tri, type: evidence, source: triangulene2026, label: "Triangulene triradical: ambient-stable organic S = 3/2 ground state (no optical interface)"}
+  # --------------------------------------------------------------------------------- subsystems
+  - {id: S-mol, type: subsystem, label: "Molecule: 14N@C60-C9H8O, S = 3/2 x I = 1 (12 levels)"}
+  - {id: S-host, type: subsystem, label: "Host and orientation (powder / cocrystal / aligned film / diamond surface)"}
+  - {id: S-nuc, type: subsystem, label: "14N nuclear manifold (3 levels, unpolarised at 295 K)"}
+  - {id: S-mw, type: subsystem, label: "Multi-tone microwave + rf control"}
+  - {id: S-nv, type: subsystem, label: "Shallow NV ancilla (optically reset)"}
+  - {id: S-opt, type: subsystem, label: "Optics: NV reset and readout illumination"}
+  - {id: S-ro, type: subsystem, label: "Readout chain: NV phase estimation -> NV nuclear memories -> repetitive readout"}
+  - {id: S-pair, type: subsystem, label: "Second molecule + dipolar coupling"}
+  - {id: S-field, type: subsystem, label: "Field and temperature stabilisation"}
+  # -------------------------------------------------------------------------------- assumptions
+  - {id: A-dip, type: assumption, label: "Point-dipole coupling (molecule spin centred in the cage)"}
+  - {id: A-markov, type: assumption, label: "Pumping as a population Markov chain; two-level exchange per step (checked by a full Lindblad test)"}
+  - {id: A-alpha, type: assumption, label: "Coherence of order k decays as T2/k (fit of measured SQ/DQ/TQ: alpha 1.05-1.10)"}
+  - {id: A-rel, type: assumption, label: "Population relaxation: rank-1 or rank-2 operator calibrated to the measured slow T1"}
+  - {id: A-p0, type: assumption, label: "NV m_S = 0 after reset 0.85 (literature 0.8-0.9; scanned 0.7-1.0)"}
+  - {id: A-eps, type: assumption, label: "Fullerene absorption at 532 nm ~ C60 (940 M^-1 cm^-1) [I]"}
+  - {id: A-dark, type: assumption, label: "Readout bits extracted in the dark (no laser between rounds)"}
+  - {id: A-free-z, type: assumption, label: "Single-ququart phases are free frame updates"}
+  # ------------------------------------------------------------------------------ uncertainties
+  - {id: U-bk, type: uncertainty, label: "Probability that one absorbed photon scrambles the N spin state (unknown, 0-1)"}
+  - {id: U-phd, type: uncertainty, label: "Photodestruction yield per absorbed photon at 295 K (unknown)"}
+  - {id: U-single, type: uncertainty, label: "Single-molecule T1, T2, T2* at 295 K on a surface (unknown)"}
+  - {id: U-bath, type: uncertainty, label: "Identity of the dephasing bath (electron vs 1H) in the powder"}
+  - {id: U-orient, type: uncertainty, label: "Orientation control of single molecules / ensembles at 295 K"}
+  - {id: U-15N, type: uncertainty, label: "Synthesis of 15N@C60-C9H8O by 15N2 plasma implantation"}
+  - {id: U-xiong, type: uncertainty, label: "Xiong 2025 full text / SI inaccessible: gate status from the SI list only"}
+  - {id: U-eslac, type: uncertainty, label: "The 50.3-52.1 mT crossing sits on the NV excited-state anticrossing (~51 mT): effect on the NV electron reset p0 not quantified (covered by the p0 scan); NV nucleus is polarised there"}
+  # ------------------------------------------------------------------------------ failure modes
+  - {id: F-bk, type: failure_mode, label: "Optical backaction: every NV reset excites the fullerene 0.6-12 times"}
+  - {id: F-phd, type: failure_mode, label: "Photodestruction during repeated cycles (readout: 1e5-1e6 photons absorbed)"}
+  - {id: F-crowd, type: failure_mode, label: "Spectral crowding (14N: 0.35-1.2 us selective pi; magic angle unusable)"}
+  - {id: F-hiq, type: failure_mode, label: "High-order coherences dephase k times faster (TQ 2.27 us)"}
+  - {id: F-t1, type: failure_mode, label: "Phonon (Raman) T1 floor 50-270 us for every coherence"}
+  - {id: F-rev, type: failure_mode, label: "Reverse pumping from imperfect NV reset caps P0 (0.91 at p0 0.85)"}
+  - {id: F-rot1, type: failure_mode, label: "Readout (0.12 s) ~ 700x longer than T1: no mid-circuit measurement"}
+  - {id: F-ff, type: failure_mode, label: "Flip-flop terms break the Ising gate for close or same-manifold pairs"}
+  - {id: F-addr, type: failure_mode, label: "Addressability vs coupling conflict (window closed for 14N at today's T2)"}
+  - {id: F-sep, type: failure_mode, label: "Thermal states are inside the separable ball (no entanglement possible)"}
+  - {id: F-man, type: failure_mode, label: "Random 14N manifold: 1/3 per shot or 3x pumping and multiplexed gates"}
+  - {id: F-surf, type: failure_mode, label: "Surface charge transfer quenches spins (H-terminated diamond)"}
+  # -------------------------------------------------------------------------------- calculations
+  - {id: C1a, type: calculation, label: "12-level spectrum; ENDOR check (6.82/9.03/22.7/24.9 MHz vs measured 6.8/9.0/22.8/24.9)", file: data/spin_model.json}
+  - {id: C1b, type: calculation, label: "Crowding vs orientation; exact selective pi pulses (14N, 15N)", file: data/spin_model.json}
+  - {id: C1c, type: calculation, label: "Lie algebra: su(4) (15) with ZFS, su(2) (3) without; 12 levels: 48 microwave-only, 144 with rf", file: data/spin_model.json}
+  - {id: C1d, type: calculation, label: "Nuclear memory: 3 < 4 levels; rf pi 3-35 us at 1-3 mT vs T2e 7.6 us", file: data/spin_model.json}
+  - {id: C1e, type: calculation, label: "SU(4) gate 1.4-4.9 us (14N), 0.9 us (15N) vs T2", file: data/spin_model.json}
+  - {id: C2a, type: calculation, label: "Order scaling alpha = 1.05 (DQ), 1.10 (TQ): slow field noise dominates", file: data/spin_model.json}
+  - {id: C2b, type: calculation, label: "T1 floor per coherence: 50-182 us (rank 1), 174-273 us (rank 2)", file: data/spin_model.json}
+  - {id: C2c, type: calculation, label: "Clock transitions only below 2.6 mT, curvature 10-2500 MHz/mT^2, ZFS-sensitive", file: data/routes_compare.json}
+  - {id: C3a, type: calculation, label: "Matching fields 50.4-52.1 mT, 9 conditions; tolerance ~8 uT, ~6 K; leakage 1.5e-5", file: data/route_a.json}
+  - {id: C3b, type: calculation, label: "Pumping steady state 0.90 (p0 0.85), 0.80 with three manifolds; collapses with backaction", file: data/route_a.json}
+  - {id: C3c, type: calculation, label: "Photon budget: 0.6-12 photons absorbed by the fullerene per NV reset", file: data/route_a.json}
+  - {id: C4a, type: calculation, label: "Confusion matrix: assignment 0.52 (literature components) / 0.90 (targets)", file: data/route_a.json}
+  - {id: C5a, type: calculation, label: "CZ_4 error beyond Ising: 0.3 (2 nm) -> 7e-3 (5 nm) for m_I +-1; ~0.5 for same manifold", file: data/pair.json}
+  - {id: C5b, type: calculation, label: "Addressability window: closed for 14N today; open for 15N with CPMG-protected gates", file: data/pair.json}
+  - {id: C5c, type: calculation, label: "|Phi4> fidelity vs P0: certified 4D needs 15N + protected gates + P0 >= 0.95", file: data/pair.json}
+  - {id: C5d, type: calculation, label: "Separable ball: thermal X-band 295 K distance 6e-4 << 0.0645", file: data/pair.json}
+  - {id: C6a, type: calculation, label: "Route B pumping: P0 0.94 needs tau_T ~1 us and 0.9 ancilla polarisation", file: data/routes_compare.json}
+  - {id: C6b, type: calculation, label: "Route C: F_max 0.09-0.16 from ISC-polarised quartets (no witness without purification)", file: data/routes_compare.json}
+  - {id: C7, type: calculation, label: "Fair comparison: ququart vs encoded qubit vs two molecules (matched resources)", file: data/routes_compare.json}
+  # --------------------------------------------------------------------------------- experiments
+  - {id: X1, type: experiment, status: proposed, label: "X1 optical compatibility: ensemble pump-probe EPR of N@C60-C9H8O under pulsed 532/594/637 nm at 295 K"}
+  - {id: X2, type: experiment, status: proposed, label: "X2 oriented-ensemble ququart tomography + per-coherence T2/T2* + deuterated addend at 295 K"}
+  - {id: X3, type: experiment, status: proposed, label: "X3 single molecule on F-terminated diamond: room-temperature NV-DEER survival, T1/T2, then the 51 mT pumping primitive"}
+  - {id: X4, type: experiment, status: proposed, label: "X4 15N-labelled derivative (15N2 implantation)"}
+  - {id: X5, type: experiment, status: proposed, label: "X5 coupled pair (m_I-detuned or 14N/15N, 5-8 nm) with |Phi4> witness"}
+  # ----------------------------------------------------------------------------------- decisions
+  - {id: D1, type: decision, label: "No room-temperature processor claim; a justified demonstrator is an ensemble four-level testbed at 295 K", reversibility: Reversible}
+  - {id: D2, type: decision, label: "Route A stays conditional until X1 measures backaction and photodestruction", reversibility: Reversible}
+  - {id: D3, type: decision, label: "Route C only as a benchmark; it replaces the molecule, not the objective", reversibility: Reversible}
+  - {id: D4, type: decision, label: "Request the 15N derivative and oriented samples before any pair work", reversibility: Reversible}
+  - {id: D5, type: decision, label: "Stage order: X1 -> X2 -> X3 -> X5 with pass/fail gates", reversibility: Reversible}
+
+edges:
+  # evidence -> claims
+  - [E-chen, supports, K1]
+  - [E-chen, supports, K2]
+  - [E-chen, supports, K3]
+  - [E-chen, supports, K4]
+  - [E-chen, supports, KS]
+  - [E-chenSI, constrains, K4]
+  - [E-pinto300, contradicts, K1o]
+  - [E-eck, contradicts, K1o]
+  - [E-liu11, contradicts, K1o]
+  - [E-pinto4K, supports, K5r]
+  - [E-pinto300, contradicts, K5r]
+  - [E-xiong, supports, K4]
+  - [E-zhou22, supports, K4]
+  - [E-brown, contradicts, KN]
+  - [E-farr, constrains, K6p]
+  - [E-gorgon, supports, KC]
+  - [E-priv, supports, KC]
+  - [E-priv, constrains, KB]
+  - [E-mena, supports, KC]
+  - [E-solt, supports, KC]
+  - [E-dreau, supports, K5r]
+  - [E-liu12, constrains, KB]
+  - [E-surf, constrains, K5r]
+  - [E-fu22, constrains, K7]
+  - [E-tri, supports, KC]
+  # calculations -> claims
+  - [C1a, supports, K2]
+  - [C1b, constrains, K4f]
+  - [C1c, supports, K4]
+  - [C1d, contradicts, KN]
+  - [C1e, contradicts, K4f]
+  - [C2a, constrains, K4f]
+  - [C2b, constrains, K4f]
+  - [C2c, constrains, K4f]
+  - [C3a, supports, K5i]
+  - [C3b, supports, K5i]
+  - [C3c, constrains, K5i]
+  - [C4a, supports, K5r]
+  - [C4a, contradicts, K5q]
+  - [C5a, constrains, K6p]
+  - [C5b, constrains, K6p]
+  - [C5c, supports, K6p]
+  - [C5d, contradicts, K6]
+  - [C6a, constrains, KB]
+  - [C6b, constrains, KC]
+  - [C7, contradicts, KA]
+  - [C1b, supports, K15]
+  - [C3b, constrains, K7]
+  - [C4a, contradicts, K7]
+  # failure modes
+  - [F-bk, constrains, K5i]
+  - [F-bk, constrains, K5r]
+  - [F-phd, constrains, K5r]
+  - [F-phd, constrains, K5i]
+  - [F-crowd, constrains, K4f]
+  - [F-hiq, constrains, K4f]
+  - [F-t1, constrains, K4f]
+  - [F-rev, constrains, K5i]
+  - [F-rot1, contradicts, K7]
+  - [F-rot1, contradicts, K5q]
+  - [F-ff, constrains, K6p]
+  - [F-addr, constrains, K6p]
+  - [F-sep, contradicts, K6]
+  - [F-man, constrains, K5i]
+  - [F-surf, constrains, K5r]
+  - [C3c, supports, F-bk]
+  - [C1b, supports, F-crowd]
+  - [C2a, supports, F-hiq]
+  - [C2b, supports, F-t1]
+  - [C3b, supports, F-rev]
+  - [C5a, supports, F-ff]
+  - [C5b, supports, F-addr]
+  - [C5d, supports, F-sep]
+  - [E-pinto300, supports, F-phd]
+  - [E-eck, supports, F-phd]
+  - [E-surf, supports, F-surf]
+  # subsystems: requirements
+  - [K4, requires, S-mw]
+  - [K4, requires, S-host]
+  - [K5i, requires, S-nv]
+  - [K5i, requires, S-opt]
+  - [K5i, requires, S-field]
+  - [K5i, requires, S-nuc]
+  - [K5r, requires, S-ro]
+  - [K5r, requires, S-opt]
+  - [K6p, requires, S-pair]
+  - [K6p, requires, K5i]
+  - [K6p, requires, K5r]
+  - [K6p, requires, K4]
+  - [K7, requires, K5r]
+  - [K7, requires, K6p]
+  - [S-nv, requires, S-opt]
+  - [S-ro, requires, S-nv]
+  - [S-mol, requires, S-host]
+  # assumptions -> calculations
+  - [A-dip, constrains, C3a]
+  - [A-dip, constrains, C5a]
+  - [A-markov, constrains, C3b]
+  - [A-alpha, constrains, C5c]
+  - [A-rel, constrains, C2b]
+  - [A-rel, constrains, C3b]
+  - [A-p0, constrains, C3b]
+  - [A-p0, constrains, C4a]
+  - [A-eps, constrains, C3c]
+  - [A-dark, constrains, C4a]
+  - [A-free-z, constrains, C5a]
+  # uncertainties
+  - [U-bk, constrains, K5i]
+  - [U-phd, constrains, K5r]
+  - [U-single, constrains, C3b]
+  - [U-single, constrains, C4a]
+  - [U-bath, constrains, C2a]
+  - [U-orient, constrains, C1b]
+  - [U-15N, constrains, K15]
+  - [U-xiong, constrains, E-xiong]
+  - [U-eslac, constrains, C3b]
+  - [U-eslac, constrains, K5i]
+  # experiments test
+  - [X1, tests, U-bk]
+  - [X1, tests, U-phd]
+  - [X1, tests, K1o]
+  - [X1, tests, F-bk]
+  - [X2, tests, K4f]
+  - [X2, tests, U-bath]
+  - [X2, tests, A-alpha]
+  - [X2, tests, U-orient]
+  - [X3, tests, U-single]
+  - [X3, tests, K5i]
+  - [X3, tests, F-surf]
+  - [X3, tests, U-eslac]
+  - [X4, tests, U-15N]
+  - [X4, tests, K15]
+  - [X5, tests, K6p]
+  - [X5, tests, F-ff]
+  # decisions
+  - [D1, requires, C5d]
+  - [D1, requires, C7]
+  - [D2, requires, X1]
+  - [D3, requires, C6b]
+  - [D4, requires, C5b]
+  - [D4, requires, C1b]
+  - [D5, requires, X1]
+  - [D5, requires, X2]
+  - [D5, requires, X3]
