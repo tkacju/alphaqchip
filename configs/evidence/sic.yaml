@@ -148,3 +148,306 @@ records:
     provenance: unknown
     verified_from: secondary
     validity: "single-shot readout of SiC divacancies is reported at cryogenic temperature only (not a room-temperature value)"
+  # ----------------- Phase II (2026-10-12): PL6 registers at room temperature, full texts
+  # Hu et al., Nat. Commun. 15, 10256 (2024) (full text via Europe PMC); Ren et al., PRL 137,
+  # 100803 (2026) (full text of arXiv:2609.13744v1; its Supplemental Material, which holds the
+  # full hyperfine tensors, T1, Hahn T2 and gate details, was not retrieved).
+  - id: sic.pl6.assignment
+    platform: sic_pl6
+    system: "PL6 colour centre in 4H-SiC"
+    quantity: microscopic_assignment
+    method: "spectroscopic identification: ZPL near 1038 nm (low-temperature PL) and zero-field splitting around 1351 MHz (Ren 2026); D = 1340.4 MHz in a strained 200 nm film (Hu 2024)"
+    basis: single
+    reference: "Ren et al., Phys. Rev. Lett. 137, 100803 (2026); Hu et al., Nat. Commun. 15, 10256 (2024)"
+    doi: "10.1103/454t-n78h"
+    arxiv: "2609.13744"
+    provenance: unknown
+    verified_from: full_text
+    validity: "established: PL6 is an S = 1 colour centre identified by its ZPL and ZFS, robust at room temperature. Tentative: the microscopic structure; Hu 2024 says PL6 is 'believed to be situated within stacking faults' (citing Ivady 2019), Ren 2026 cites modified-divacancy work (Son 2022; O-related, Hu 2026). Not to be equated with the bulk hh/kk/hk/kh divacancies (PL1-PL4)."
+  - id: sic.pl6.sicoi.zfs_D
+    platform: sic_pl6
+    system: "single PL6 (PL6 A) in a 200 nm SiC-on-insulator film"
+    quantity: zfs_D
+    value: 1340.4
+    unit: MHz
+    uncertainty: 1.3
+    temperature_K: 295
+    host: "4H-SiCOI, 30 keV C+ implantation, 900 C anneal"
+    method: "ODMR vs c-axis field (slope 2.82 MHz/G)"
+    basis: single
+    reference: "Hu et al., Nat. Commun. 15, 10256 (2024)"
+    doi: "10.1038/s41467-024-54606-2"
+    arxiv: "2311.06541"
+    provenance: measured
+    verified_from: full_text
+    validity: "E = 6.95 +- 1.82 MHz in the same film; the shift from bulk D is attributed to film strain"
+  - id: sic.pl6.sicoi.T1
+    platform: sic_pl6
+    system: "single PL6 (PL6 A) in SiCOI"
+    quantity: T1
+    value: 146
+    unit: us
+    uncertainty: 44
+    temperature_K: 295
+    method: "spin relaxation (Supplementary Fig. 4)"
+    basis: single
+    reference: "Hu et al., Nat. Commun. 15, 10256 (2024)"
+    doi: "10.1038/s41467-024-54606-2"
+    provenance: measured
+    verified_from: full_text
+    validity: "'similar to those in bulk materials'; waveguide-integrated PL6 C: 188 +- 43 us; the T1 convention (population recovery fit) is not specified in the main text"
+  - id: sic.pl6.waveguide.T1
+    platform: sic_pl6
+    system: "waveguide-integrated PL6 C (first-shell 13C register)"
+    quantity: T1
+    value: 188
+    unit: us
+    uncertainty: 43
+    temperature_K: 295
+    method: "spin relaxation (Supplementary Fig. 10)"
+    basis: single
+    reference: "Hu et al., Nat. Commun. 15, 10256 (2024)"
+    doi: "10.1038/s41467-024-54606-2"
+    provenance: measured
+    verified_from: full_text
+    validity: "T2* = 0.94 +- 0.17 us in the waveguide; comparable to before integration"
+  - id: sic.pl6.sicoi.T2_hahn
+    platform: sic_pl6
+    system: "single PL6 (PL6 A) in SiCOI"
+    quantity: T2_hahn
+    value: 4.62
+    unit: us
+    uncertainty: 1.65
+    temperature_K: 295
+    method: "Hahn echo (Supplementary Fig. 4)"
+    basis: single
+    reference: "Hu et al., Nat. Commun. 15, 10256 (2024)"
+    doi: "10.1038/s41467-024-54606-2"
+    provenance: measured
+    verified_from: full_text
+    validity: "thin film, commercial wafer; 23.2 us in bulk (Li 2022, sic.pl6.T2_hahn.rt); T2* = 460 +- 35 ns"
+  - id: sic.pl6.13C_first_shell.A_par
+    platform: sic_pl6
+    system: "PL6 B with a first-shell 13C"
+    quantity: hyperfine_A_par
+    value: 56.5
+    unit: MHz
+    uncertainty: 0.2
+    temperature_K: 295
+    method: "fit of ODMR vs field near the GSLAC to the full Hamiltonian"
+    basis: single
+    reference: "Hu et al., Nat. Commun. 15, 10256 (2024)"
+    doi: "10.1038/s41467-024-54606-2"
+    provenance: measured
+    verified_from: full_text
+    validity: "Axx = Ayy = 93.1 +- 0.3 MHz; splitting 55.1 +- 0.6 MHz at zero field; PL6 C: 56.1 +- 0.2 MHz; nuclear Ramsey T2* = 13 +- 4 us (electron in ms = -1); RF1 = 27.688 +- 0.009 MHz at ~478 G"
+  - id: sic.pl6.13C.init
+    platform: sic_pl6
+    system: "PL6 B electron + first-shell 13C"
+    quantity: init_fidelity
+    value: 0.98
+    temperature_K: 295
+    method: "optical pumping near the GSLAC (dynamic nuclear polarisation, 478 G), state tomography of |0, up>"
+    basis: single
+    reference: "Hu et al., Nat. Commun. 15, 10256 (2024)"
+    doi: "10.1038/s41467-024-54606-2"
+    provenance: measured
+    verified_from: full_text
+    validity: "nuclear polarisation 0.98 +- 0.04 from ODMR fits; 0.99 +- 0.01 in the waveguide; requires the field near the GSLAC"
+  - id: sic.pl6.13C.bell
+    platform: sic_pl6
+    system: "PL6 B electron - first-shell 13C Bell state"
+    quantity: entanglement_fidelity
+    value: 0.89
+    temperature_K: 295
+    method: "MW + RF gates, quantum state tomography (readout averaged over ~1e7 repetitions)"
+    basis: single
+    reference: "Hu et al., Nat. Commun. 15, 10256 (2024)"
+    doi: "10.1038/s41467-024-54606-2"
+    provenance: measured
+    verified_from: full_text
+    validity: "no uncertainty quoted; 0.88 for the waveguide-integrated PL6 C"
+  - id: sic.pl6.readout.averaged
+    platform: sic_pl6
+    system: "single PL6, optical readout"
+    quantity: readout_fidelity
+    temperature_K: 295
+    method: "photon counting with ~30 % ODMR contrast; every data point averaged over ~1e7 repetitions"
+    basis: single
+    reference: "Hu et al., Nat. Commun. 15, 10256 (2024); Ren et al., PRL 137, 100803 (2026)"
+    doi: "10.1038/s41467-024-54606-2"
+    provenance: unknown
+    verified_from: full_text
+    validity: "absence recorded deliberately: no single-shot or QND readout of the PL6 electron or nuclei at room temperature in either full text; saturation count rate 168.8 +- 2.5 kcps (Hu 2024)"
+  - id: sic.pl6.shallow.zfs_D
+    platform: sic_pl6
+    system: "shallow single PL6 (~15 nm, SRIM peak) in 4H-SiC"
+    quantity: zfs_D
+    value: 1351
+    unit: MHz
+    temperature_K: 295
+    field_T: 0.033
+    method: "zero-field ODMR ('around 1351 MHz')"
+    basis: single
+    reference: "Ren et al., Phys. Rev. Lett. 137, 100803 (2026)"
+    doi: "10.1103/454t-n78h"
+    arxiv: "2609.13744"
+    provenance: measured
+    verified_from: full_text
+    validity: "N2+ implantation; plasmon-assisted collection; B = 330 G along the c axis; qubit in ms = {0, -1}"
+  - id: sic.pl6.29Si.SiIIb.A_par
+    platform: sic_pl6
+    system: "PL6 register nucleus n1 (29Si, SiIIb)"
+    quantity: hyperfine_A_par
+    value: 9.6
+    unit: MHz
+    temperature_K: 295
+    field_T: 0.033
+    method: "ODMR hyperfine splitting; ODNMR resonance 9.18 MHz"
+    basis: single
+    reference: "Ren et al., Phys. Rev. Lett. 137, 100803 (2026)"
+    doi: "10.1103/454t-n78h"
+    arxiv: "2609.13744"
+    provenance: measured
+    verified_from: full_text
+    validity: "site assignment from the splitting (Falk 2015); A_perp and the full tensor are in the Supplemental Material (not retrieved)"
+  - id: sic.pl6.29Si.SiIIa.A_par
+    platform: sic_pl6
+    system: "PL6 register nucleus n2 (29Si, SiIIa)"
+    quantity: hyperfine_A_par
+    value: 12.5
+    unit: MHz
+    temperature_K: 295
+    field_T: 0.033
+    method: "ODMR hyperfine splitting; ODNMR resonance 12.16 MHz"
+    basis: single
+    reference: "Ren et al., Phys. Rev. Lett. 137, 100803 (2026)"
+    doi: "10.1103/454t-n78h"
+    arxiv: "2609.13744"
+    provenance: measured
+    verified_from: full_text
+    validity: "as sic.pl6.29Si.SiIIb.A_par; nuclear-nuclear coupling negligible at 330 G (text)"
+  - id: sic.pl6.shallow.T2_star
+    platform: sic_pl6
+    system: "shallow PL6 electron (register of Ren 2026)"
+    quantity: T2_star
+    value: 1.75
+    unit: us
+    uncertainty: 0.29
+    temperature_K: 295
+    field_T: 0.033
+    method: "Ramsey"
+    basis: single
+    reference: "Ren et al., Phys. Rev. Lett. 137, 100803 (2026)"
+    doi: "10.1103/454t-n78h"
+    arxiv: "2609.13744"
+    provenance: measured
+    verified_from: full_text
+    validity: "Hahn T2 and T1 of this centre are in the Supplemental Material (not retrieved)"
+  - id: sic.pl6.29Si.T2_star
+    platform: sic_pl6
+    system: "29Si nucleus n2 of the Ren 2026 register"
+    quantity: T2_star
+    value: 359
+    unit: us
+    uncertainty: 69
+    temperature_K: 295
+    field_T: 0.033
+    method: "nuclear Ramsey (ODNMR readout)"
+    basis: single
+    reference: "Ren et al., Phys. Rev. Lett. 137, 100803 (2026)"
+    doi: "10.1103/454t-n78h"
+    arxiv: "2609.13744"
+    provenance: measured
+    verified_from: full_text
+    validity: "electron state during the Ramsey not stated in the main text"
+  - id: sic.pl6.29Si.bell
+    platform: sic_pl6
+    system: "Bell state of the two 29Si nuclei, (|101> + |110>)/sqrt2"
+    quantity: entanglement_fidelity
+    value: 0.94
+    uncertainty: 0.02
+    temperature_K: 295
+    method: "MW + RF gates (electron controlled-phase + nuclear pi/2, a nuclear CNOT), full quantum state tomography"
+    basis: single
+    reference: "Ren et al., Phys. Rev. Lett. 137, 100803 (2026)"
+    doi: "10.1103/454t-n78h"
+    arxiv: "2609.13744"
+    provenance: measured
+    verified_from: full_text
+    validity: "coherence time of the Bell state 296 +- 21 us (295 +- 21 in the figure); readout averaged, not single-shot"
+  - id: sic.pl6.ghz
+    platform: sic_pl6
+    system: "three-qubit GHZ-type state (|001> + |110>)/sqrt2"
+    quantity: state_fidelity
+    value: 0.89
+    uncertainty: 0.04
+    temperature_K: 295
+    method: "partial tomography of the dominant density-matrix elements"
+    basis: single
+    reference: "Ren et al., Phys. Rev. Lett. 137, 100803 (2026)"
+    doi: "10.1103/454t-n78h"
+    arxiv: "2609.13744"
+    provenance: measured
+    verified_from: full_text
+    validity: "GHZ coherence time 0.75 +- 0.07 us (electron-involved)"
+  - id: sic.pl6.en_bell
+    platform: sic_pl6
+    system: "electron - n1 Bell state (|000> + |110>)/sqrt2"
+    quantity: entanglement_fidelity
+    value: 0.945
+    uncertainty: 0.015
+    temperature_K: 295
+    method: "quantum state tomography"
+    basis: single
+    reference: "Ren et al., Phys. Rev. Lett. 137, 100803 (2026)"
+    doi: "10.1103/454t-n78h"
+    arxiv: "2609.13744"
+    provenance: measured
+    verified_from: full_text
+    validity: "coherence time 1.06 +- 0.05 us"
+  - id: sic.pl6.swap_storage
+    platform: sic_pl6
+    system: "electron-n1 entanglement transferred by SWAP to the n1-n2 nuclear memory"
+    quantity: state_fidelity
+    value: 0.925
+    uncertainty: 0.025
+    temperature_K: 295
+    method: "strong-coupling SWAP sequence; tomography of the stored nuclear Bell state"
+    basis: single
+    reference: "Ren et al., Phys. Rev. Lett. 137, 100803 (2026)"
+    doi: "10.1103/454t-n78h"
+    arxiv: "2609.13744"
+    provenance: measured
+    verified_from: full_text
+    validity: "fidelity of the stored state (includes preparation); lifetime 244 +- 17 us vs 1.06 us before transfer; 'influenced by residual electron-mediated decoherence associated with the finite electron-spin T1' (text)"
+  - id: sic.pl6.swap_storage.lifetime
+    platform: sic_pl6
+    system: "stored n1-n2 Bell state"
+    quantity: coherence_time
+    value: 244
+    unit: us
+    uncertainty: 17
+    temperature_K: 295
+    method: "decay of the off-diagonal density-matrix element"
+    basis: single
+    reference: "Ren et al., Phys. Rev. Lett. 137, 100803 (2026)"
+    doi: "10.1103/454t-n78h"
+    arxiv: "2609.13744"
+    provenance: measured
+    verified_from: full_text
+    validity: "heteronuclear 29Si-13C register (13C A_zz 6.4 MHz, CII): 1.08 +- 0.09 us -> 196 +- 15 us, fidelities 0.93 +- 0.02 (e-29Si) and 0.91 +- 0.015 (stored)"
+  - id: sic.pl6.survey.registers
+    platform: sic_pl6
+    system: "200 single shallow PL6 centres (N2+ and O+ implantation)"
+    quantity: pair_yield
+    value: 0.10
+    temperature_K: 295
+    method: "statistical survey of hyperfine spectra"
+    basis: ensemble
+    reference: "Ren et al., Phys. Rev. Lett. 137, 100803 (2026)"
+    doi: "10.1103/454t-n78h"
+    arxiv: "2609.13744"
+    provenance: measured
+    verified_from: full_text
+    validity: "a lower bound: registers with two or more strongly coupled nuclear spins occur 'with probabilities above 10%', in agreement with a model (SM Note 4); the fraction with three or more is not given in the main text"

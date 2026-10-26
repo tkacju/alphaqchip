@@ -1,0 +1,427 @@
+{
+ "config": "configs/phase2/sic_pl6_register.yaml",
+ "tolerance_sigma": 2.0,
+ "targets": [
+  {
+   "state": "e-n1 Bell (|000> + |110>)/sqrt2",
+   "measured_us": [
+    1.06,
+    0.05
+   ],
+   "record": "sic.pl6.en_bell",
+   "model_us": 1.7431265830900728,
+   "ratio_measured_to_model": 0.6081027105449327,
+   "reproduced": false,
+   "note": "the model's only electron dephasing is the centre's T2*"
+  },
+  {
+   "state": "GHZ (|001> + |110>)/sqrt2",
+   "measured_us": [
+    0.75,
+    0.07
+   ],
+   "record": "sic.pl6.ghz",
+   "model_us": 1.743126583089234,
+   "ratio_measured_to_model": 0.43026135180086694,
+   "reproduced": false,
+   "note": "the model's only electron dephasing is the centre's T2*"
+  },
+  {
+   "state": "n1-n2 Bell (|101> + |110>)/sqrt2, electron in -1",
+   "measured_us": [
+    296,
+    21
+   ],
+   "record": "sic.pl6.29Si.bell",
+   "grid": [
+    {
+     "T1_us": 146,
+     "r": 0.0,
+     "model_us": 438.00001398151466,
+     "analytic_3T1_over_1pr_us": 438.0
+    },
+    {
+     "T1_us": 146,
+     "r": 0.25,
+     "model_us": 350.4000093431829,
+     "analytic_3T1_over_1pr_us": 350.4
+    },
+    {
+     "T1_us": 146,
+     "r": 0.5,
+     "model_us": 292.0000073700172,
+     "analytic_3T1_over_1pr_us": 292.0
+    },
+    {
+     "T1_us": 146,
+     "r": 0.75,
+     "model_us": 250.28571639086763,
+     "analytic_3T1_over_1pr_us": 250.28571428571428
+    },
+    {
+     "T1_us": 146,
+     "r": 1.0,
+     "model_us": 219.00000513209432,
+     "analytic_3T1_over_1pr_us": 219.0
+    },
+    {
+     "T1_us": 146,
+     "r": 1.25,
+     "model_us": 194.66666586593212,
+     "analytic_3T1_over_1pr_us": 194.66666666666666
+    },
+    {
+     "T1_us": 146,
+     "r": 1.5,
+     "model_us": 175.20000001491434,
+     "analytic_3T1_over_1pr_us": 175.2
+    },
+    {
+     "T1_us": 146,
+     "r": 1.75,
+     "model_us": 159.27273198850932,
+     "analytic_3T1_over_1pr_us": 159.27272727272728
+    },
+    {
+     "T1_us": 146,
+     "r": 2.0,
+     "model_us": 146.00000426445,
+     "analytic_3T1_over_1pr_us": 146.0
+    },
+    {
+     "T1_us": 149,
+     "r": 0.0,
+     "model_us": 447.00001219630906,
+     "analytic_3T1_over_1pr_us": 447.0
+    },
+    {
+     "T1_us": 149,
+     "r": 0.25,
+     "model_us": 357.60000990955916,
+     "analytic_3T1_over_1pr_us": 357.6
+    },
+    {
+     "T1_us": 149,
+     "r": 0.5,
+     "model_us": 298.0000046839073,
+     "analytic_3T1_over_1pr_us": 298.0
+    },
+    {
+     "T1_us": 149,
+     "r": 0.75,
+     "model_us": 255.4285760792471,
+     "analytic_3T1_over_1pr_us": 255.42857142857142
+    },
+    {
+     "T1_us": 149,
+     "r": 1.0,
+     "model_us": 223.5000050164462,
+     "analytic_3T1_over_1pr_us": 223.5
+    },
+    {
+     "T1_us": 149,
+     "r": 1.25,
+     "model_us": 198.6666680980295,
+     "analytic_3T1_over_1pr_us": 198.66666666666666
+    },
+    {
+     "T1_us": 149,
+     "r": 1.5,
+     "model_us": 178.80000322051546,
+     "analytic_3T1_over_1pr_us": 178.8
+    },
+    {
+     "T1_us": 149,
+     "r": 1.75,
+     "model_us": 162.5454588054393,
+     "analytic_3T1_over_1pr_us": 162.54545454545453
+    },
+    {
+     "T1_us": 149,
+     "r": 2.0,
+     "model_us": 149.00000285793848,
+     "analytic_3T1_over_1pr_us": 149.0
+    },
+    {
+     "T1_us": 188,
+     "r": 0.0,
+     "model_us": 564.0000119953489,
+     "analytic_3T1_over_1pr_us": 564.0
+    },
+    {
+     "T1_us": 188,
+     "r": 0.25,
+     "model_us": 451.20000418595055,
+     "analytic_3T1_over_1pr_us": 451.2
+    },
+    {
+     "T1_us": 188,
+     "r": 0.5,
+     "model_us": 376.000002635605,
+     "analytic_3T1_over_1pr_us": 376.0
+    },
+    {
+     "T1_us": 188,
+     "r": 0.75,
+     "model_us": 322.2857170707031,
+     "analytic_3T1_over_1pr_us": 322.2857142857143
+    },
+    {
+     "T1_us": 188,
+     "r": 1.0,
+     "model_us": 282.00000284232163,
+     "analytic_3T1_over_1pr_us": 282.0
+    },
+    {
+     "T1_us": 188,
+     "r": 1.25,
+     "model_us": 250.66666748725473,
+     "analytic_3T1_over_1pr_us": 250.66666666666666
+    },
+    {
+     "T1_us": 188,
+     "r": 1.5,
+     "model_us": 225.60000327595827,
+     "analytic_3T1_over_1pr_us": 225.6
+    },
+    {
+     "T1_us": 188,
+     "r": 1.75,
+     "model_us": 205.09091246040637,
+     "analytic_3T1_over_1pr_us": 205.0909090909091
+    },
+    {
+     "T1_us": 188,
+     "r": 2.0,
+     "model_us": 188.00000045113822,
+     "analytic_3T1_over_1pr_us": 188.0
+    }
+   ],
+   "r_interval_within_tolerance": {
+    "146": [
+     0.29585798816568043,
+     0.7244094488188977
+    ],
+    "149": [
+     0.3224852071005917,
+     0.7598425196850394
+    ],
+    "188": [
+     0.668639053254438,
+     1.220472440944882
+    ]
+   },
+   "reproduced": true,
+   "note": "consistency check with r fitted, not an independent validation"
+  },
+  {
+   "state": "stored n1-n2 Bell after the SWAP, electron in -1",
+   "measured_us": [
+    244,
+    17
+   ],
+   "record": "sic.pl6.swap_storage.lifetime",
+   "grid": [
+    {
+     "T1_us": 146,
+     "r": 0.0,
+     "model_us": 438.00001398151466,
+     "analytic_3T1_over_1pr_us": 438.0
+    },
+    {
+     "T1_us": 146,
+     "r": 0.25,
+     "model_us": 350.4000093431829,
+     "analytic_3T1_over_1pr_us": 350.4
+    },
+    {
+     "T1_us": 146,
+     "r": 0.5,
+     "model_us": 292.0000073700172,
+     "analytic_3T1_over_1pr_us": 292.0
+    },
+    {
+     "T1_us": 146,
+     "r": 0.75,
+     "model_us": 250.28571639086763,
+     "analytic_3T1_over_1pr_us": 250.28571428571428
+    },
+    {
+     "T1_us": 146,
+     "r": 1.0,
+     "model_us": 219.00000513209432,
+     "analytic_3T1_over_1pr_us": 219.0
+    },
+    {
+     "T1_us": 146,
+     "r": 1.25,
+     "model_us": 194.66666586593212,
+     "analytic_3T1_over_1pr_us": 194.66666666666666
+    },
+    {
+     "T1_us": 146,
+     "r": 1.5,
+     "model_us": 175.20000001491434,
+     "analytic_3T1_over_1pr_us": 175.2
+    },
+    {
+     "T1_us": 146,
+     "r": 1.75,
+     "model_us": 159.27273198850932,
+     "analytic_3T1_over_1pr_us": 159.27272727272728
+    },
+    {
+     "T1_us": 146,
+     "r": 2.0,
+     "model_us": 146.00000426445,
+     "analytic_3T1_over_1pr_us": 146.0
+    },
+    {
+     "T1_us": 149,
+     "r": 0.0,
+     "model_us": 447.00001219630906,
+     "analytic_3T1_over_1pr_us": 447.0
+    },
+    {
+     "T1_us": 149,
+     "r": 0.25,
+     "model_us": 357.60000990955916,
+     "analytic_3T1_over_1pr_us": 357.6
+    },
+    {
+     "T1_us": 149,
+     "r": 0.5,
+     "model_us": 298.0000046839073,
+     "analytic_3T1_over_1pr_us": 298.0
+    },
+    {
+     "T1_us": 149,
+     "r": 0.75,
+     "model_us": 255.4285760792471,
+     "analytic_3T1_over_1pr_us": 255.42857142857142
+    },
+    {
+     "T1_us": 149,
+     "r": 1.0,
+     "model_us": 223.5000050164462,
+     "analytic_3T1_over_1pr_us": 223.5
+    },
+    {
+     "T1_us": 149,
+     "r": 1.25,
+     "model_us": 198.6666680980295,
+     "analytic_3T1_over_1pr_us": 198.66666666666666
+    },
+    {
+     "T1_us": 149,
+     "r": 1.5,
+     "model_us": 178.80000322051546,
+     "analytic_3T1_over_1pr_us": 178.8
+    },
+    {
+     "T1_us": 149,
+     "r": 1.75,
+     "model_us": 162.5454588054393,
+     "analytic_3T1_over_1pr_us": 162.54545454545453
+    },
+    {
+     "T1_us": 149,
+     "r": 2.0,
+     "model_us": 149.00000285793848,
+     "analytic_3T1_over_1pr_us": 149.0
+    },
+    {
+     "T1_us": 188,
+     "r": 0.0,
+     "model_us": 564.0000119953489,
+     "analytic_3T1_over_1pr_us": 564.0
+    },
+    {
+     "T1_us": 188,
+     "r": 0.25,
+     "model_us": 451.20000418595055,
+     "analytic_3T1_over_1pr_us": 451.2
+    },
+    {
+     "T1_us": 188,
+     "r": 0.5,
+     "model_us": 376.000002635605,
+     "analytic_3T1_over_1pr_us": 376.0
+    },
+    {
+     "T1_us": 188,
+     "r": 0.75,
+     "model_us": 322.2857170707031,
+     "analytic_3T1_over_1pr_us": 322.2857142857143
+    },
+    {
+     "T1_us": 188,
+     "r": 1.0,
+     "model_us": 282.00000284232163,
+     "analytic_3T1_over_1pr_us": 282.0
+    },
+    {
+     "T1_us": 188,
+     "r": 1.25,
+     "model_us": 250.66666748725473,
+     "analytic_3T1_over_1pr_us": 250.66666666666666
+    },
+    {
+     "T1_us": 188,
+     "r": 1.5,
+     "model_us": 225.60000327595827,
+     "analytic_3T1_over_1pr_us": 225.6
+    },
+    {
+     "T1_us": 188,
+     "r": 1.75,
+     "model_us": 205.09091246040637,
+     "analytic_3T1_over_1pr_us": 205.0909090909091
+    },
+    {
+     "T1_us": 188,
+     "r": 2.0,
+     "model_us": 188.00000045113822,
+     "analytic_3T1_over_1pr_us": 188.0
+    }
+   ],
+   "r_interval_within_tolerance": {
+    "146": [
+     0.5755395683453237,
+     1.0857142857142859
+    ],
+    "149": [
+     0.6079136690647482,
+     1.1285714285714286
+    ],
+    "188": [
+     1.028776978417266,
+     1.6857142857142855
+    ]
+   },
+   "reproduced": true,
+   "note": "consistency check with r fitted, not an independent validation"
+  }
+ ],
+ "prediction_park_in_ms0": {
+  "rows": [
+   {
+    "T1_us": 146,
+    "model_us_ms0": 219.0000169361759,
+    "analytic_1p5_T1_us": 219.0
+   },
+   {
+    "T1_us": 149,
+    "model_us_ms0": 223.5000162410869,
+    "analytic_1p5_T1_us": 223.5
+   },
+   {
+    "T1_us": 188,
+    "model_us_ms0": 282.0000089982815,
+    "analytic_1p5_T1_us": 282.0
+   }
+  ],
+  "test": "store the n1-n2 Bell state with the electron in m_s = 0: the slow-jump model predicts 1.5 T1 for any r; the ratio tau(-1)/tau(0) = 2/(1 + r) gives r"
+ },
+ "runtime_s": 112.37276983261108
+}

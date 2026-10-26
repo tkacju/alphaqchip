@@ -1,0 +1,161 @@
+{
+ "meta": {
+  "tolerance": {
+   "rtol": 1e-09,
+   "atol": 1e-12,
+   "skipped_keys": [
+    "wall",
+    "runtime",
+    "elapsed",
+    "time_s",
+    "generated"
+   ]
+  },
+  "python": "3.12.4",
+  "packages": {
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "stim": "1.16.0",
+   "pymatching": "2.4.0"
+  }
+ },
+ "jobs": [
+  {
+   "label": "PR12 phase-0 audit",
+   "commit": "f666c7dd51ed2eb553ccde26509bd3a1d495c4ce",
+   "script": "scripts/rt_phase0_audit.py",
+   "prerequisites": [
+    {
+     "script": "scripts/verify_best_results.py",
+     "returncode": 0,
+     "runtime_s": 162.13220310211182
+    }
+   ],
+   "runtime_s": 176.53737878799438,
+   "numbers_compared": 101,
+   "max_relative_deviation": 0.0,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "status": "reproduced"
+  },
+  {
+   "label": "PR12 platform slices",
+   "commit": "f666c7dd51ed2eb553ccde26509bd3a1d495c4ce",
+   "script": "scripts/rt_platform_slices.py",
+   "runtime_s": 133.74267601966858,
+   "numbers_compared": 774,
+   "max_relative_deviation": 0.0,
+   "mismatches": 11,
+   "first_mismatches": [
+    "/pl6/bound_by_coupling/1000kHz/params/backaction_scale: key only in new",
+    "/pl6/bound_by_coupling/1000kHz/params/plus_one_dephasing: key only in new",
+    "/pl6/bound_by_coupling/100kHz/params/backaction_scale: key only in new",
+    "/pl6/bound_by_coupling/100kHz/params/plus_one_dephasing: key only in new",
+    "/pl6/bound_by_coupling/3000kHz/params/backaction_scale: key only in new",
+    "/pl6/bound_by_coupling/3000kHz/params/plus_one_dephasing: key only in new",
+    "/pl6/bound_by_coupling/300kHz/params/backaction_scale: key only in new",
+    "/pl6/bound_by_coupling/300kHz/params/plus_one_dephasing: key only in new"
+   ],
+   "status": "differs"
+  },
+  {
+   "label": "PR12 C9H8O update",
+   "commit": "f666c7dd51ed2eb553ccde26509bd3a1d495c4ce",
+   "script": "scripts/rt_c9h8o_update.py",
+   "runtime_s": 92.87758278846741,
+   "numbers_compared": 86,
+   "max_relative_deviation": 0.0,
+   "mismatches": 1,
+   "first_mismatches": [
+    "/t2_scan_R4_C1: key only in reference"
+   ],
+   "status": "differs"
+  },
+  {
+   "label": "PR12 NV slice",
+   "commit": "f666c7dd51ed2eb553ccde26509bd3a1d495c4ce",
+   "script": "scripts/rt_nv_slice.py",
+   "runtime_s": 978.8625259399414,
+   "numbers_compared": 3749,
+   "max_relative_deviation": 0.0,
+   "mismatches": 82,
+   "first_mismatches": [
+    "/environment/commit: 'unknown' vs '2969254cf636449e76bf44519d7fd77aa7f34841'",
+    "/results/five_qubit/bound_10kHz/params/backaction_scale: key only in new",
+    "/results/five_qubit/bound_10kHz/params/plus_one_dephasing: key only in new",
+    "/results/five_qubit/bound_10kHz/params/readout_backaction: key only in new",
+    "/results/five_qubit/bound_15kHz/params/backaction_scale: key only in new",
+    "/results/five_qubit/bound_15kHz/params/plus_one_dephasing: key only in new",
+    "/results/five_qubit/bound_15kHz/params/readout_backaction: key only in new",
+    "/results/five_qubit/bound_20kHz/params/backaction_scale: key only in new"
+   ],
+   "status": "differs"
+  },
+  {
+   "label": "PR13 stage 1",
+   "commit": "70c34c2eee430976704e231243b6b3300de4b41d",
+   "script": "scripts/arch_stage1.py",
+   "runtime_s": 13.918840169906616,
+   "numbers_compared": 2958,
+   "max_relative_deviation": 0.0,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "status": "reproduced"
+  },
+  {
+   "label": "PR13 stage 2",
+   "commit": "70c34c2eee430976704e231243b6b3300de4b41d",
+   "script": "scripts/arch_stage2.py",
+   "runtime_s": 17.812453985214233,
+   "numbers_compared": 1576,
+   "max_relative_deviation": 0.0,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "status": "reproduced"
+  },
+  {
+   "label": "PR13 stage 3",
+   "commit": "70c34c2eee430976704e231243b6b3300de4b41d",
+   "script": "scripts/arch_stage3.py",
+   "runtime_s": 30.156007289886475,
+   "numbers_compared": 973,
+   "max_relative_deviation": 0.0,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "status": "reproduced"
+  },
+  {
+   "label": "PR13 search",
+   "commit": "70c34c2eee430976704e231243b6b3300de4b41d",
+   "script": "scripts/arch_search.py",
+   "runtime_s": 14.132790088653564,
+   "numbers_compared": 1994,
+   "max_relative_deviation": 0.0,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "status": "reproduced"
+  },
+  {
+   "label": "PR13 adversarial",
+   "commit": "70c34c2eee430976704e231243b6b3300de4b41d",
+   "script": "scripts/arch_adversarial.py",
+   "runtime_s": 18.362690925598145,
+   "numbers_compared": 275,
+   "max_relative_deviation": 0.0,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "status": "reproduced"
+  },
+  {
+   "label": "PR13 coherence opportunity",
+   "commit": "70c34c2eee430976704e231243b6b3300de4b41d",
+   "script": "scripts/arch_coherence_opportunity.py",
+   "runtime_s": 1.7579271793365479,
+   "numbers_compared": 2793,
+   "max_relative_deviation": 0.0,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "status": "reproduced"
+  }
+ ]
+}

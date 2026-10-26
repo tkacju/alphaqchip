@@ -1,0 +1,557 @@
+{
+ "design": "NV 300 K, 20 kHz data",
+ "rows": [
+  {
+   "code": "phase_flip_3",
+   "collection": "100x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 2.0,
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.006740547197706004,
+   "eps_round_upper": 0.006919741002497537,
+   "saturated": false,
+   "illuminated_13C": 0.0006809430558268326,
+   "margin": 0.10102192535030041,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates"
+   ]
+  },
+  {
+   "code": "phase_flip_3",
+   "collection": "100x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 1.0,
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.0032918097637305577,
+   "eps_round_upper": 0.0034117140876786523,
+   "saturated": false,
+   "illuminated_13C": 0.0006809430558268326,
+   "margin": 0.20685978373644842,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates"
+   ]
+  },
+  {
+   "code": "phase_flip_3",
+   "collection": "100x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 0.1,
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.0006851951010642954,
+   "eps_round_upper": 0.0007530536131605814,
+   "saturated": false,
+   "illuminated_13C": 0.0006809430558268326,
+   "margin": 0.9937944021624524,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "back-action variance x0.1 (e.g. a protected nuclear-pair encoding)"
+   ]
+  },
+  {
+   "code": "phase_flip_3",
+   "collection": "100x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 0.01,
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.00010835952148985362,
+   "eps_round_upper": 0.00014122647465469873,
+   "saturated": false,
+   "illuminated_13C": 0.0006809430558268326,
+   "margin": 6.284109107021052,
+   "break_even": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "back-action variance x0.01 (e.g. a protected nuclear-pair encoding)"
+   ]
+  },
+  {
+   "code": "phase_flip_3",
+   "collection": "100x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 0.0,
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.0,
+   "eps_round_upper": 0.0,
+   "saturated": false,
+   "illuminated_13C": 0.0006809430558268326,
+   "margin": Infinity,
+   "break_even": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "back-action variance x0 (e.g. a protected nuclear-pair encoding)"
+   ]
+  },
+  {
+   "code": "five_qubit",
+   "collection": "100x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 2.0,
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.034715063718960215,
+   "eps_round_upper": 0.03525721152651656,
+   "saturated": false,
+   "illuminated_13C": 0.0014383852773286465,
+   "margin": 0.04143403823116269,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "code": "five_qubit",
+   "collection": "100x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 1.0,
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.024983715371450055,
+   "eps_round_upper": 0.02539580709778866,
+   "saturated": false,
+   "illuminated_13C": 0.0014383852773286465,
+   "margin": 0.05757291323340763,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "code": "five_qubit",
+   "collection": "100x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 0.1,
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.00640728593123463,
+   "eps_round_upper": 0.006620989800305843,
+   "saturated": false,
+   "illuminated_13C": 0.0014383852773286465,
+   "margin": 0.22449213173345642,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "back-action variance x0.1 (e.g. a protected nuclear-pair encoding)"
+   ]
+  },
+  {
+   "code": "five_qubit",
+   "collection": "100x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 0.01,
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.0008525440413906238,
+   "eps_round_upper": 0.000932529484000022,
+   "saturated": false,
+   "illuminated_13C": 0.0014383852773286465,
+   "margin": 1.687168295707551,
+   "break_even": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "back-action variance x0.01 (e.g. a protected nuclear-pair encoding)"
+   ]
+  },
+  {
+   "code": "five_qubit",
+   "collection": "100x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 0.0,
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.0,
+   "eps_round_upper": 0.0,
+   "saturated": false,
+   "illuminated_13C": 0.0014383852773286465,
+   "margin": Infinity,
+   "break_even": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "back-action variance x0 (e.g. a protected nuclear-pair encoding)"
+   ]
+  },
+  {
+   "code": "phase_flip_3",
+   "collection": "10x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 2.0,
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.12539163671048764,
+   "eps_round_upper": 0.12739346488685005,
+   "saturated": false,
+   "illuminated_13C": 0.005983714348889224,
+   "margin": 0.047720202924735826,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates"
+   ]
+  },
+  {
+   "code": "phase_flip_3",
+   "collection": "10x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 1.0,
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.053229507196998704,
+   "eps_round_upper": 0.0540544390882336,
+   "saturated": false,
+   "illuminated_13C": 0.005983714348889224,
+   "margin": 0.11241348387359502,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates"
+   ]
+  },
+  {
+   "code": "phase_flip_3",
+   "collection": "10x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 0.1,
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.0025479718286020026,
+   "eps_round_upper": 0.0026431417694779413,
+   "saturated": false,
+   "illuminated_13C": 0.005983714348889224,
+   "margin": 2.3484224910651044,
+   "break_even": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "back-action variance x0.1 (e.g. a protected nuclear-pair encoding)"
+   ]
+  },
+  {
+   "code": "phase_flip_3",
+   "collection": "10x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 0.01,
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.0006433879953419153,
+   "eps_round_upper": 0.0007077845082762435,
+   "saturated": false,
+   "illuminated_13C": 0.005983714348889224,
+   "margin": 9.300320167940502,
+   "break_even": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "back-action variance x0.01 (e.g. a protected nuclear-pair encoding)"
+   ]
+  },
+  {
+   "code": "phase_flip_3",
+   "collection": "10x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 0.0,
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.0,
+   "eps_round_upper": 0.0,
+   "saturated": false,
+   "illuminated_13C": 0.005983714348889224,
+   "margin": Infinity,
+   "break_even": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "back-action variance x0 (e.g. a protected nuclear-pair encoding)"
+   ]
+  },
+  {
+   "code": "five_qubit",
+   "collection": "10x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 2.0,
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.2722300281011641,
+   "eps_round_upper": 0.279117956728946,
+   "saturated": false,
+   "illuminated_13C": 0.011971609747586709,
+   "margin": 0.04397608093085862,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "code": "five_qubit",
+   "collection": "10x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 1.0,
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.15306159597285224,
+   "eps_round_upper": 0.15617799896690254,
+   "saturated": false,
+   "illuminated_13C": 0.011971609747586709,
+   "margin": 0.07821432718962405,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "code": "five_qubit",
+   "collection": "10x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 0.1,
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.022676802014932496,
+   "eps_round_upper": 0.023054513153174583,
+   "saturated": false,
+   "illuminated_13C": 0.011971609747586709,
+   "margin": 0.5279231939187676,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "back-action variance x0.1 (e.g. a protected nuclear-pair encoding)"
+   ]
+  },
+  {
+   "code": "five_qubit",
+   "collection": "10x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 0.01,
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.0059017788199177135,
+   "eps_round_upper": 0.006100039815480074,
+   "saturated": false,
+   "illuminated_13C": 0.011971609747586709,
+   "margin": 2.0284748230794634,
+   "break_even": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "back-action variance x0.01 (e.g. a protected nuclear-pair encoding)"
+   ]
+  },
+  {
+   "code": "five_qubit",
+   "collection": "10x",
+   "init": "improved",
+   "plus_one_decoupling": true,
+   "backaction_scale": 0.0,
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.0,
+   "eps_round_upper": 0.0,
+   "saturated": false,
+   "illuminated_13C": 0.011971609747586709,
+   "margin": Infinity,
+   "break_even": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "back-action variance x0 (e.g. a protected nuclear-pair encoding)"
+   ]
+  },
+  {
+   "code": "phase_flip_3",
+   "collection": "100x",
+   "init": "computed",
+   "plus_one_decoupling": false,
+   "backaction_scale": 1.0,
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.24480835611802515,
+   "eps_round_upper": 0.25082070346890895,
+   "saturated": false,
+   "illuminated_13C": 0.0006809430558268326,
+   "margin": 0.002781535183784909,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)"
+   ]
+  },
+  {
+   "code": "phase_flip_3",
+   "collection": "100x",
+   "init": "computed",
+   "plus_one_decoupling": false,
+   "backaction_scale": 0.01,
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.23118449428862198,
+   "eps_round_upper": 0.23657534002951913,
+   "saturated": false,
+   "illuminated_13C": 0.0006809430558268326,
+   "margin": 0.0029454529721907306,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "back-action variance x0.01 (e.g. a protected nuclear-pair encoding)"
+   ]
+  },
+  {
+   "code": "five_qubit",
+   "collection": "100x",
+   "init": "computed",
+   "plus_one_decoupling": false,
+   "backaction_scale": 1.0,
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.35254375623469647,
+   "eps_round_upper": 0.3605409611800556,
+   "saturated": false,
+   "illuminated_13C": 0.0014383852773286465,
+   "margin": 0.004080019151923599,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "code": "five_qubit",
+   "collection": "100x",
+   "init": "computed",
+   "plus_one_decoupling": false,
+   "backaction_scale": 0.01,
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.3070424641148324,
+   "eps_round_upper": 0.3128759448038908,
+   "saturated": false,
+   "illuminated_13C": 0.0014383852773286465,
+   "margin": 0.004684646084623323,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "five weakly coupled data nuclei with selective CROTs",
+    "back-action variance x0.01 (e.g. a protected nuclear-pair encoding)"
+   ]
+  },
+  {
+   "code": "phase_flip_3",
+   "collection": "10x",
+   "init": "computed",
+   "plus_one_decoupling": false,
+   "backaction_scale": 1.0,
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.2865053805671195,
+   "eps_round_upper": 0.2922297846682314,
+   "saturated": false,
+   "illuminated_13C": 0.005983714348889224,
+   "margin": 0.02088517268696607,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)"
+   ]
+  },
+  {
+   "code": "phase_flip_3",
+   "collection": "10x",
+   "init": "computed",
+   "plus_one_decoupling": false,
+   "backaction_scale": 0.01,
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.23242399771077576,
+   "eps_round_upper": 0.2378689443765481,
+   "saturated": false,
+   "illuminated_13C": 0.005983714348889224,
+   "margin": 0.02574482156672673,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "back-action variance x0.01 (e.g. a protected nuclear-pair encoding)"
+   ]
+  },
+  {
+   "code": "five_qubit",
+   "collection": "10x",
+   "init": "computed",
+   "plus_one_decoupling": false,
+   "backaction_scale": 1.0,
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "illuminated_13C": 0.011971609747586709,
+   "margin": 0.0,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "code": "five_qubit",
+   "collection": "10x",
+   "init": "computed",
+   "plus_one_decoupling": false,
+   "backaction_scale": 0.01,
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.31256204658266507,
+   "eps_round_upper": 0.3186126883735271,
+   "saturated": false,
+   "illuminated_13C": 0.011971609747586709,
+   "margin": 0.038301546456058634,
+   "break_even": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "five weakly coupled data nuclei with selective CROTs",
+    "back-action variance x0.01 (e.g. a protected nuclear-pair encoding)"
+   ]
+  }
+ ],
+ "shots": {
+  "train_shots": 120000,
+  "test_shots": 60000
+ },
+ "seed": 20261014,
+ "runtime_s": 60.52968907356262
+}

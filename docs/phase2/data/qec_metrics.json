@@ -1,0 +1,1311 @@
+{
+ "definitions": "alphaqchip.phase2.metrics (docstring); Lambda is always eps_L(d)/eps_L(d+2), never p_th/p_eff",
+ "seed": 20261015,
+ "shots": {
+  "3": 150000,
+  "5": 100000,
+  "7": 64000,
+  "9": 32000
+ },
+ "candidate_C_5K_island": {
+  "island_params": {
+   "t2dd": 0.00209,
+   "quasi_rms_hz": 12600.0,
+   "tracking": 1.0,
+   "t_cz": 6.26e-07,
+   "cz_coherent": 0.00145,
+   "t_1q": 9.1e-07,
+   "pitch_nm": 4.3,
+   "n_classes": 2,
+   "r_excl_nm": 25.0,
+   "window_s": 2e-06,
+   "n_act": 1,
+   "swap": 0.0012,
+   "t_ro": 0.000206,
+   "p_meas": 0.0049,
+   "t2n": 0.1,
+   "t_exit_storage": 0.227,
+   "lru": 0.5,
+   "p_leak_cz": 7.2e-05,
+   "p_zz": 0.0001
+  },
+  "break_even_status": "model-internal: the matched physical memory (one 15N, electron shelved) uses the same unmeasured T2n (H2) and storage channel as the code; genuine break-even needs a measured single-molecule memory",
+  "refined_pairs": {
+   "baseline (plausible, LRU 0.5)": {
+    "1_physical_error_matched_time": 0.0023271290203226635,
+    "2_logical_error_per_cycle": {
+     "5": 0.002952667655816643,
+     "7": 0.0013456372654367388
+    },
+    "3_logical_error_rate_per_s": {
+     "5": 9.138733325078784,
+     "7": 4.16485075687037
+    },
+    "t_cycle_s": 0.00032309375389189275,
+    "6_stationary_leaked_fraction": 0.0005740352833019421,
+    "6_correlated_fault_share": null,
+    "4_suppression_ratio": {
+     "5->7": {
+      "Lambda": 2.1942522934353548,
+      "lo": 1.9960915972016422,
+      "hi": 2.4120852640210457
+     }
+    },
+    "5_statistics": {
+     "5": {
+      "errors": 1459,
+      "shots": 100000,
+      "rounds": 5,
+      "effective_sample_size": 100000,
+      "ci95_per_round": [
+       0.002804331211108513,
+       0.0031088282925331723
+      ]
+     },
+     "7": {
+      "errors": 598,
+      "shots": 64000,
+      "rounds": 7,
+      "effective_sample_size": 64000,
+      "ci95_per_round": [
+       0.0012416756088165504,
+       0.0014582916996999096
+      ]
+     }
+    },
+    "7_break_even": {
+     "best_distance": 7,
+     "best_logical_per_cycle": 0.0013456372654367388,
+     "best_logical_upper95": 0.0014582916996999096,
+     "physical_same_time": 0.0023271290203226635,
+     "achieved": true,
+     "achieved_at_95": true
+    },
+    "8_predicted_scaling": {
+     "C": 0.0311942285368552,
+     "Lambda_fit": 2.1942522934353557,
+     "fitted_distances": [
+      5,
+      7
+     ],
+     "d_for_break_even": 7.0,
+     "d_for_1e-6": 27.0,
+     "status": "prediction from a fit, not a demonstration"
+    }
+   },
+   "no LRU": {
+    "1_physical_error_matched_time": 0.0023271290203226635,
+    "2_logical_error_per_cycle": {
+     "5": 0.21914417420274834,
+     "7": 0.23866402111318852
+    },
+    "3_logical_error_rate_per_s": {
+     "5": 678.2680617096487,
+     "7": 738.6834881154823
+    },
+    "t_cycle_s": 0.00032309375389189275,
+    "6_stationary_leaked_fraction": 0.1682910943388233,
+    "6_correlated_fault_share": null,
+    "4_suppression_ratio": {
+     "5->7": {
+      "Lambda": 0.9182120253425936,
+      "lo": 0.9088829571250142,
+      "hi": 0.9276368501294056
+     }
+    },
+    "5_statistics": {
+     "5": {
+      "errors": 47204,
+      "shots": 100000,
+      "rounds": 5,
+      "effective_sample_size": 100000,
+      "ci95_per_round": [
+       0.21318830583234966,
+       0.2256575546076524
+      ]
+     },
+     "7": {
+      "errors": 31659,
+      "shots": 64000,
+      "rounds": 7,
+      "effective_sample_size": 64000,
+      "ci95_per_round": [
+       0.2174499900658753,
+       0.2829092426908918
+      ]
+     }
+    },
+    "7_break_even": {
+     "best_distance": 5,
+     "best_logical_per_cycle": 0.21914417420274834,
+     "best_logical_upper95": 0.2256575546076524,
+     "physical_same_time": 0.0023271290203226635,
+     "achieved": false,
+     "achieved_at_95": false
+    },
+    "8_predicted_scaling": {
+     "C": 0.16965195096284405,
+     "Lambda_fit": 0.9182120253425936,
+     "fitted_distances": [
+      5,
+      7
+     ],
+     "d_for_break_even": Infinity,
+     "d_for_1e-6": Infinity,
+     "status": "prediction from a fit, not a demonstration"
+    }
+   },
+   "ideal LRU": {
+    "1_physical_error_matched_time": 0.0023271290203226635,
+    "2_logical_error_per_cycle": {
+     "5": 0.0027357744894730973,
+     "7": 0.0011236182280145446
+    },
+    "3_logical_error_rate_per_s": {
+     "5": 8.467432305696903,
+     "7": 3.477684772545951
+    },
+    "t_cycle_s": 0.00032309375389189275,
+    "6_stationary_leaked_fraction": 0.00028750798169651276,
+    "6_correlated_fault_share": null,
+    "4_suppression_ratio": {
+     "5->7": {
+      "Lambda": 2.434790057034999,
+      "lo": 2.198471079208302,
+      "hi": 2.6965115338116323
+     }
+    },
+    "5_statistics": {
+     "5": {
+      "errors": 1353,
+      "shots": 100000,
+      "rounds": 5,
+      "effective_sample_size": 100000,
+      "ci95_per_round": [
+       0.0025932407535556035,
+       0.0028861217139366513
+      ]
+     },
+     "7": {
+      "errors": 500,
+      "shots": 64000,
+      "rounds": 7,
+      "effective_sample_size": 64000,
+      "ci95_per_round": [
+       0.0010290905885046442,
+       0.0012268188585878859
+      ]
+     }
+    },
+    "7_break_even": {
+     "best_distance": 7,
+     "best_logical_per_cycle": 0.0011236182280145446,
+     "best_logical_upper95": 0.0012268188585878859,
+     "physical_same_time": 0.0023271290203226635,
+     "achieved": true,
+     "achieved_at_95": true
+    },
+    "8_predicted_scaling": {
+     "C": 0.039487974193189626,
+     "Lambda_fit": 2.4347900570349985,
+     "fitted_distances": [
+      5,
+      7
+     ],
+     "d_for_break_even": 7.0,
+     "d_for_1e-6": 23.0,
+     "status": "prediction from a fit, not a demonstration"
+    }
+   },
+   "pessimistic joint": {
+    "1_physical_error_matched_time": 0.010214417718271808,
+    "2_logical_error_per_cycle": {
+     "5": 0.03883912933842493,
+     "7": 0.04053227971201817
+    },
+    "3_logical_error_rate_per_s": {
+     "5": 120.21009032387704,
+     "7": 125.45052085897112
+    },
+    "t_cycle_s": 0.00032309375389189275,
+    "6_stationary_leaked_fraction": 0.002831543220354824,
+    "6_correlated_fault_share": null,
+    "4_suppression_ratio": {
+     "5->7": {
+      "Lambda": 0.9582271121776748,
+      "lo": 0.9392208983779503,
+      "hi": 0.9776179385468435
+     }
+    },
+    "5_statistics": {
+     "5": {
+      "errors": 16628,
+      "shots": 100000,
+      "rounds": 5,
+      "effective_sample_size": 100000,
+      "ci95_per_round": [
+       0.03820660952063876,
+       0.039482264084027774
+      ]
+     },
+     "7": {
+      "errors": 14293,
+      "shots": 64000,
+      "rounds": 7,
+      "effective_sample_size": 64000,
+      "ci95_per_round": [
+       0.039774486136202825,
+       0.04130560626914215
+      ]
+     }
+    },
+    "7_break_even": {
+     "best_distance": 5,
+     "best_logical_per_cycle": 0.03883912933842493,
+     "best_logical_upper95": 0.039482264084027774,
+     "physical_same_time": 0.010214417718271808,
+     "achieved": false,
+     "achieved_at_95": false
+    },
+    "8_predicted_scaling": {
+     "C": 0.03417235030494577,
+     "Lambda_fit": 0.958227112177675,
+     "fitted_distances": [
+      5,
+      7
+     ],
+     "d_for_break_even": Infinity,
+     "d_for_1e-6": Infinity,
+     "status": "prediction from a fit, not a demonstration"
+    }
+   },
+   "best plausible joint": {
+    "1_physical_error_matched_time": 0.0007677195830034543,
+    "2_logical_error_per_cycle": {
+     "5": 0.0011997437416031431,
+     "7": 0.00038705844086561747
+    },
+    "3_logical_error_rate_per_s": {
+     "5": 4.223520283898149,
+     "7": 1.3625819575983065
+    },
+    "t_cycle_s": 0.00028406250259459514,
+    "6_stationary_leaked_fraction": 0.0002875573409399641,
+    "6_correlated_fault_share": null,
+    "4_suppression_ratio": {
+     "5->7": {
+      "Lambda": 3.0996449500494974,
+      "lo": 2.6178235375791554,
+      "hi": 3.670147616310383
+     }
+    },
+    "5_statistics": {
+     "5": {
+      "errors": 597,
+      "shots": 100000,
+      "rounds": 5,
+      "effective_sample_size": 100000,
+      "ci95_per_round": [
+       0.0011071207203414701,
+       0.0013001060168362777
+      ]
+     },
+     "7": {
+      "errors": 173,
+      "shots": 64000,
+      "rounds": 7,
+      "effective_sample_size": 64000,
+      "ci95_per_round": [
+       0.0003334686703506673,
+       0.00044925653143473854
+      ]
+     }
+    },
+    "7_break_even": {
+     "best_distance": 7,
+     "best_logical_per_cycle": 0.00038705844086561747,
+     "best_logical_upper95": 0.00044925653143473854,
+     "physical_same_time": 0.0007677195830034543,
+     "achieved": true,
+     "achieved_at_95": true
+    },
+    "8_predicted_scaling": {
+     "C": 0.03572928652757633,
+     "Lambda_fit": 3.099644950049496,
+     "fitted_distances": [
+      5,
+      7
+     ],
+     "d_for_break_even": 7.0,
+     "d_for_1e-6": 19.0,
+     "status": "prediction from a fit, not a demonstration"
+    }
+   }
+  },
+  "baseline_d3_to_d9": {
+   "runs": {
+    "3": {
+     "d": 3,
+     "rounds": 3,
+     "shots": 150000,
+     "errors": 8154,
+     "per_round": 0.01881945681090963,
+     "stationary_leaked_fraction": 0.0005740352833019421,
+     "mean_leaked_fraction": 0.0002240534506474527,
+     "runtime_s": 5.563476800918579
+    },
+    "5": {
+     "d": 5,
+     "rounds": 5,
+     "shots": 100000,
+     "errors": 1436,
+     "per_round": 0.002905573765990599,
+     "stationary_leaked_fraction": 0.0005740352833019421,
+     "mean_leaked_fraction": 0.00021725589603839766,
+     "runtime_s": 22.639193058013916
+    },
+    "7": {
+     "d": 7,
+     "rounds": 7,
+     "shots": 64000,
+     "errors": 654,
+     "per_round": 0.001472772071327788,
+     "stationary_leaked_fraction": 0.0005740352833019421,
+     "mean_leaked_fraction": 0.00023586467161016951,
+     "runtime_s": 55.14880299568176
+    },
+    "9": {
+     "d": 9,
+     "rounds": 9,
+     "shots": 32000,
+     "errors": 197,
+     "per_round": 0.0006878002084121926,
+     "stationary_leaked_fraction": 0.0005740352833019421,
+     "mean_leaked_fraction": 0.00023312038845486107,
+     "runtime_s": 77.51243805885315
+    }
+   },
+   "report": {
+    "1_physical_error_matched_time": 0.0023271290203226635,
+    "2_logical_error_per_cycle": {
+     "3": 0.01881945681090963,
+     "5": 0.002905573765990599,
+     "7": 0.001472772071327788,
+     "9": 0.0006878002084121926
+    },
+    "3_logical_error_rate_per_s": {
+     "3": 58.24766521858118,
+     "5": 8.992974116617571,
+     "7": 4.558342752180155,
+     "9": 2.1287945066320617
+    },
+    "t_cycle_s": 0.00032309375389189275,
+    "6_stationary_leaked_fraction": 0.0005740352833019421,
+    "6_correlated_fault_share": null,
+    "4_suppression_ratio": {
+     "3->5": {
+      "Lambda": 6.477019111057916,
+      "lo": 6.127224097642837,
+      "hi": 6.846783453072732
+     },
+     "5->7": {
+      "Lambda": 1.9728604463357717,
+      "lo": 1.7995855730579482,
+      "hi": 2.1628192618272615
+     },
+     "7->9": {
+      "Lambda": 2.141278896567546,
+      "lo": 1.827000780148996,
+      "hi": 2.50961869458622
+     }
+    },
+    "5_statistics": {
+     "3": {
+      "errors": 8154,
+      "shots": 150000,
+      "rounds": 3,
+      "effective_sample_size": 150000,
+      "ci95_per_round": [
+       0.018410928939148863,
+       0.019236909044471895
+      ]
+     },
+     "5": {
+      "errors": 1436,
+      "shots": 100000,
+      "rounds": 5,
+      "effective_sample_size": 100000,
+      "ci95_per_round": [
+       0.0027584797808387074,
+       0.0030604896144016402
+      ]
+     },
+     "7": {
+      "errors": 654,
+      "shots": 64000,
+      "rounds": 7,
+      "effective_sample_size": 64000,
+      "ci95_per_round": [
+       0.0013637427672341662,
+       0.0015905055452352657
+      ]
+     },
+     "9": {
+      "errors": 197,
+      "shots": 32000,
+      "rounds": 9,
+      "effective_sample_size": 32000,
+      "ci95_per_round": [
+       0.0005980195032799229,
+       0.0007910498151755818
+      ]
+     }
+    },
+    "7_break_even": {
+     "best_distance": 9,
+     "best_logical_per_cycle": 0.0006878002084121926,
+     "best_logical_upper95": 0.0007910498151755818,
+     "physical_same_time": 0.0023271290203226635,
+     "achieved": true,
+     "achieved_at_95": true
+    },
+    "8_predicted_scaling": {
+     "C": 0.025575008579433133,
+     "Lambda_fit": 2.0553453334200595,
+     "fitted_distances": [
+      5,
+      7,
+      9
+     ],
+     "d_for_break_even": 7.0,
+     "d_for_1e-6": 29.0,
+     "status": "prediction from a fit, not a demonstration"
+    }
+   },
+   "scaling_test": {
+    "fit_from_d5_d7": {
+     "C": 0.022311101040178423,
+     "Lambda_fit": 1.972860446335771
+    },
+    "predicted_d9_per_round": 0.0007465160924398855,
+    "simulated_d9_per_round": 0.0006878002084121926,
+    "simulated_d9_shot_ci95": [
+     0.005356498092946175,
+     0.007074559558582758
+    ],
+    "status": "a check of the fitted law one distance beyond the fit, not a proof of scaling"
+   }
+  },
+  "baseline_pooled_5_7": {
+   "errors": {
+    "5": 2895,
+    "7": 1252
+   },
+   "shots": {
+    "5": 200000,
+    "7": 128000
+   },
+   "per_round": {
+    "5": 0.0029291184799999925,
+    "7": 0.001409180354971673
+   },
+   "Lambda_5_7": {
+    "Lambda": 2.078597299249799,
+    "lo": 1.945984704530088,
+    "hi": 2.2202470155035874
+   },
+   "Lambda_7_9": {
+    "Lambda": 2.141278896567546,
+    "lo": 1.827000780148996,
+    "hi": 2.50961869458622
+   }
+  },
+  "ablations": {
+   "no leakage (no CZ leakage)": {
+    "runs": {
+     "5": {
+      "d": 5,
+      "rounds": 5,
+      "shots": 100000,
+      "errors": 1269,
+      "per_round": 0.002564165245171557,
+      "stationary_leaked_fraction": 0.0,
+      "mean_leaked_fraction": 0.0,
+      "runtime_s": 15.600543022155762
+     },
+     "7": {
+      "d": 7,
+      "rounds": 7,
+      "shots": 64000,
+      "errors": 468,
+      "per_round": 0.001051250435487372,
+      "stationary_leaked_fraction": 0.0,
+      "mean_leaked_fraction": 0.0,
+      "runtime_s": 28.266413927078247
+     }
+    },
+    "report": {
+     "1_physical_error_matched_time": 0.0023271290203226635,
+     "2_logical_error_per_cycle": {
+      "5": 0.002564165245171557,
+      "7": 0.001051250435487372
+     },
+     "3_logical_error_rate_per_s": {
+      "5": 7.93628850537769,
+      "7": 3.253700892772816
+     },
+     "t_cycle_s": 0.00032309375389189275,
+     "6_stationary_leaked_fraction": 0.0,
+     "6_correlated_fault_share": null,
+     "4_suppression_ratio": {
+      "5->7": {
+       "Lambda": 2.4391573678471583,
+       "lo": 2.19486138125712,
+       "hi": 2.710644378696696
+      }
+     },
+     "5_statistics": {
+      "5": {
+       "errors": 1269,
+       "shots": 100000,
+       "rounds": 5,
+       "effective_sample_size": 100000,
+       "ci95_per_round": [
+        0.0024263779527605722,
+        0.00270975759657488
+       ]
+      },
+      "7": {
+       "errors": 468,
+       "shots": 64000,
+       "rounds": 7,
+       "effective_sample_size": 64000,
+       "ci95_per_round": [
+        0.0009599884137573289,
+        0.0011511790283083023
+       ]
+      }
+     },
+     "7_break_even": {
+      "best_distance": 7,
+      "best_logical_per_cycle": 0.001051250435487372,
+      "best_logical_upper95": 0.0011511790283083023,
+      "physical_same_time": 0.0023271290203226635,
+      "achieved": true,
+      "achieved_at_95": true
+     },
+     "8_predicted_scaling": {
+      "C": 0.03721049707916181,
+      "Lambda_fit": 2.439157367847158,
+      "fitted_distances": [
+       5,
+       7
+      ],
+      "d_for_break_even": 7.0,
+      "d_for_1e-6": 23.0,
+      "status": "prediction from a fit, not a demonstration"
+     }
+    }
+   },
+   "no correlated ZZ": {
+    "runs": {
+     "5": {
+      "d": 5,
+      "rounds": 5,
+      "shots": 100000,
+      "errors": 1195,
+      "per_round": 0.0024131816290829944,
+      "stationary_leaked_fraction": 0.0005740352833019421,
+      "mean_leaked_fraction": 0.00021873242037086062,
+      "runtime_s": 21.483229875564575
+     },
+     "7": {
+      "d": 7,
+      "rounds": 7,
+      "shots": 64000,
+      "errors": 470,
+      "per_round": 0.0010557715778475307,
+      "stationary_leaked_fraction": 0.0005740352833019421,
+      "mean_leaked_fraction": 0.00022215762380826273,
+      "runtime_s": 51.103623151779175
+     }
+    },
+    "report": {
+     "1_physical_error_matched_time": 0.0023271290203226635,
+     "2_logical_error_per_cycle": {
+      "5": 0.0024131816290829944,
+      "7": 0.0010557715778475307
+     },
+     "3_logical_error_rate_per_s": {
+      "5": 7.468982609581631,
+      "7": 3.267694175854579
+     },
+     "t_cycle_s": 0.00032309375389189275,
+     "6_stationary_leaked_fraction": 0.0,
+     "6_correlated_fault_share": null,
+     "4_suppression_ratio": {
+      "5->7": {
+       "Lambda": 2.2857042941077297,
+       "lo": 2.0552967505082753,
+       "hi": 2.541941507381116
+      }
+     },
+     "5_statistics": {
+      "5": {
+       "errors": 1195,
+       "shots": 100000,
+       "rounds": 5,
+       "effective_sample_size": 100000,
+       "ci95_per_round": [
+        0.0022796960559365864,
+        0.002554464873329554
+       ]
+      },
+      "7": {
+       "errors": 470,
+       "shots": 64000,
+       "rounds": 7,
+       "effective_sample_size": 64000,
+       "ci95_per_round": [
+        0.0009643024273509049,
+        0.0011559077000958817
+       ]
+      }
+     },
+     "7_break_even": {
+      "best_distance": 7,
+      "best_logical_per_cycle": 0.0010557715778475307,
+      "best_logical_upper95": 0.0011559077000958817,
+      "physical_same_time": 0.0023271290203226635,
+      "achieved": true,
+      "achieved_at_95": true
+     },
+     "8_predicted_scaling": {
+      "C": 0.028817091339756743,
+      "Lambda_fit": 2.2857042941077297,
+      "fitted_distances": [
+       5,
+       7
+      ],
+      "d_for_break_even": 7.0,
+      "d_for_1e-6": 25.0,
+      "status": "prediction from a fit, not a demonstration"
+     }
+    }
+   },
+   "quasi-static gate term x2.5 (trajectory correction)": {
+    "runs": {
+     "5": {
+      "d": 5,
+      "rounds": 5,
+      "shots": 100000,
+      "errors": 1899,
+      "per_round": 0.0038570500629992455,
+      "stationary_leaked_fraction": 0.0005740352833019421,
+      "mean_leaked_fraction": 0.00021873242037086062,
+      "runtime_s": 23.324437856674194
+     },
+     "7": {
+      "d": 7,
+      "rounds": 7,
+      "shots": 64000,
+      "errors": 987,
+      "per_round": 0.002232816167078988,
+      "stationary_leaked_fraction": 0.0005740352833019421,
+      "mean_leaked_fraction": 0.00022215762380826273,
+      "runtime_s": 56.086101055145264
+     }
+    },
+    "report": {
+     "1_physical_error_matched_time": 0.0023271290203226635,
+     "2_logical_error_per_cycle": {
+      "5": 0.0038570500629992455,
+      "7": 0.002232816167078988
+     },
+     "3_logical_error_rate_per_s": {
+      "5": 11.937866382554134,
+      "7": 6.9107376425051195
+     },
+     "t_cycle_s": 0.00032309375389189275,
+     "6_stationary_leaked_fraction": 0.0,
+     "6_correlated_fault_share": null,
+     "4_suppression_ratio": {
+      "5->7": {
+       "Lambda": 1.7274373590930732,
+       "lo": 1.6005888778551598,
+       "hi": 1.8643387261250743
+      }
+     },
+     "5_statistics": {
+      "5": {
+       "errors": 1899,
+       "shots": 100000,
+       "rounds": 5,
+       "effective_sample_size": 100000,
+       "ci95_per_round": [
+        0.003686423908728309,
+        0.004035545641483285
+       ]
+      },
+      "7": {
+       "errors": 987,
+       "shots": 64000,
+       "rounds": 7,
+       "effective_sample_size": 64000,
+       "ci95_per_round": [
+        0.002097039127374911,
+        0.002377366430825756
+       ]
+      }
+     },
+     "7_break_even": {
+      "best_distance": 7,
+      "best_logical_per_cycle": 0.002232816167078988,
+      "best_logical_upper95": 0.002377366430825756,
+      "physical_same_time": 0.0023271290203226635,
+      "achieved": true,
+      "achieved_at_95": false
+     },
+     "8_predicted_scaling": {
+      "C": 0.019882097503244208,
+      "Lambda_fit": 1.7274373590930727,
+      "fitted_distances": [
+       5,
+       7
+      ],
+      "d_for_break_even": 7.0,
+      "d_for_1e-6": 37.0,
+      "status": "prediction from a fit, not a demonstration"
+     }
+    }
+   }
+  },
+  "metric6_shares": {
+   "5": {
+    "leakage_share": 0.11750124013893193,
+    "correlated_zz_share": 0.16946468290394034
+   },
+   "7": {
+    "leakage_share": 0.28620968855037443,
+    "correlated_zz_share": 0.28313987045144573
+   }
+  }
+ },
+ "candidate_B_NV_best": [
+  {
+   "source": "archsearch.json",
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "1_physical_error_matched_time": 0.0006809430558268326,
+   "2_logical_error_per_cycle": 0.002152999934378952,
+   "2_upper_95": 0.0022361833953662424,
+   "3_logical_error_rate_per_s": 0.7808987121226316,
+   "t_cycle_s": 0.00275707963267949,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": false,
+    "margin": 0.3162763941389787,
+    "saturated": false
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  },
+  {
+   "source": "archsearch.json",
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "1_physical_error_matched_time": 0.0006809430558268326,
+   "2_logical_error_per_cycle": 0.002745821048982411,
+   "2_upper_95": 0.002846787064916867,
+   "3_logical_error_rate_per_s": 0.9959164822213941,
+   "t_cycle_s": 0.00275707963267949,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": false,
+    "margin": 0.24799251068425857,
+    "saturated": false
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  },
+  {
+   "source": "archsearch.json",
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "1_physical_error_matched_time": 0.0006809430558268326,
+   "2_logical_error_per_cycle": 0.003016336041790413,
+   "2_upper_95": 0.0031284039327960644,
+   "3_logical_error_rate_per_s": 1.0940329782418952,
+   "t_cycle_s": 0.00275707963267949,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": false,
+    "margin": 0.22575172208685468,
+    "saturated": false
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  },
+  {
+   "source": "archsearch.json",
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "1_physical_error_matched_time": 0.0006809430558268326,
+   "2_logical_error_per_cycle": 0.0032918097637305577,
+   "2_upper_95": 0.0034117140876786523,
+   "3_logical_error_rate_per_s": 1.1939480182991253,
+   "t_cycle_s": 0.00275707963267949,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": false,
+    "margin": 0.20685978373644842,
+    "saturated": false
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  },
+  {
+   "source": "archsearch.json",
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "1_physical_error_matched_time": 0.0006809430558268326,
+   "2_logical_error_per_cycle": 0.004337249586017999,
+   "2_upper_95": 0.004480859262187942,
+   "3_logical_error_rate_per_s": 1.5731317784981091,
+   "t_cycle_s": 0.00275707963267949,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": false,
+    "margin": 0.15699881741230437,
+    "saturated": false
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  },
+  {
+   "source": "archsearch.json",
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "1_physical_error_matched_time": 0.005983714348889224,
+   "2_logical_error_per_cycle": 0.05101225576142282,
+   "2_upper_95": 0.051809715102692444,
+   "3_logical_error_rate_per_s": 2.0943502476783187,
+   "t_cycle_s": 0.02435707963267949,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": false,
+    "margin": 0.11729954418942418,
+    "saturated": false
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  }
+ ],
+ "candidate_A_PL6": [
+  {
+   "source": "candidates_ab_grid.json (NV back-action proxy)",
+   "design": "PL6 strong 10 MHz, 1 reps, NV back-action proxy",
+   "1_physical_error_matched_time": 0.024607759579740818,
+   "2_logical_error_per_cycle": 0.5,
+   "2_upper_95": 0.5,
+   "3_logical_error_rate_per_s": 40603.665197554525,
+   "t_cycle_s": 1.2314159265358979e-05,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": false,
+    "margin": 0.0,
+    "saturated": true
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  },
+  {
+   "source": "candidates_ab_grid.json (NV back-action proxy)",
+   "design": "PL6 strong 10 MHz, 30 reps, NV back-action proxy",
+   "1_physical_error_matched_time": 0.38580463332411397,
+   "2_logical_error_per_cycle": 0.5,
+   "2_upper_95": 0.5,
+   "3_logical_error_rate_per_s": 1387.677911463277,
+   "t_cycle_s": 0.000360314159265359,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": false,
+    "margin": 0.0,
+    "saturated": true
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  },
+  {
+   "source": "candidates_ab_grid.json (NV back-action proxy)",
+   "design": "PL6 strong 10 MHz, 300 reps, NV back-action proxy",
+   "1_physical_error_matched_time": 0.4999998046617331,
+   "2_logical_error_per_cycle": 0.5,
+   "2_upper_95": 0.5,
+   "3_logical_error_rate_per_s": 138.87676960446822,
+   "t_cycle_s": 0.003600314159265359,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": false,
+    "margin": 0.0,
+    "saturated": true
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  },
+  {
+   "source": "candidates_ab_grid.json (NV back-action proxy)",
+   "design": "PL6 weak 50 kHz, 1 reps, NV back-action proxy",
+   "1_physical_error_matched_time": 0.1320598916051685,
+   "2_logical_error_per_cycle": 0.061576853568290735,
+   "2_upper_95": 0.062437091711544934,
+   "3_logical_error_rate_per_s": 822.8695540816304,
+   "t_cycle_s": 7.483185307179585e-05,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": true,
+    "margin": 2.1446352639423156,
+    "saturated": false
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  },
+  {
+   "source": "candidates_ab_grid.json (NV back-action proxy)",
+   "design": "PL6 weak 50 kHz, 30 reps, NV back-action proxy",
+   "1_physical_error_matched_time": 0.4116160256301852,
+   "2_logical_error_per_cycle": 0.06669074172891482,
+   "2_upper_95": 0.06760676088658191,
+   "3_logical_error_rate_per_s": 157.72402491538614,
+   "t_cycle_s": 0.00042283185307179585,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": true,
+    "margin": 6.1720115110329115,
+    "saturated": false
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  },
+  {
+   "source": "candidates_ab_grid.json (NV back-action proxy)",
+   "design": "PL6 weak 50 kHz, 300 reps, NV back-action proxy",
+   "1_physical_error_matched_time": 0.49999984881372267,
+   "2_logical_error_per_cycle": 0.11160368934461218,
+   "2_upper_95": 0.11315915083622036,
+   "3_logical_error_rate_per_s": 30.46923632353391,
+   "t_cycle_s": 0.0036628318530717956,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": true,
+    "margin": 4.480137276374554,
+    "saturated": false
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  }
+ ],
+ "candidate_A_PL6_zero_backaction_conditional": [
+  {
+   "source": "candidates_ab.json (zero back-action: unphysical for strong coupling)",
+   "design": "PL6 strong 10 MHz (29Si-like), r=0, readout 1x6us",
+   "1_physical_error_matched_time": 0.024607759579740818,
+   "2_logical_error_per_cycle": 0.0001800684318415957,
+   "2_upper_95": 0.0002148154482818354,
+   "3_logical_error_rate_per_s": 14.622876638289638,
+   "t_cycle_s": 1.2314159265358979e-05,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": true,
+    "margin": 136.65782129645024,
+    "saturated": false
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  },
+  {
+   "source": "candidates_ab.json (zero back-action: unphysical for strong coupling)",
+   "design": "PL6 strong 10 MHz (29Si-like), r=0, readout 300x6us",
+   "1_physical_error_matched_time": 0.4999998046617331,
+   "2_logical_error_per_cycle": 0.0001800684318415957,
+   "2_upper_95": 0.0002148154482818354,
+   "3_logical_error_rate_per_s": 0.050014644243806354,
+   "t_cycle_s": 0.003600314159265359,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": true,
+    "margin": 2776.7210473714663,
+    "saturated": false
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  },
+  {
+   "source": "candidates_ab.json (zero back-action: unphysical for strong coupling)",
+   "design": "PL6 strong 10 MHz (29Si-like), r=1, readout 1x6us",
+   "1_physical_error_matched_time": 0.024607759579740818,
+   "2_logical_error_per_cycle": 0.00028028030230442535,
+   "2_upper_95": 0.0003152767058557382,
+   "3_logical_error_rate_per_s": 22.760815112476514,
+   "t_cycle_s": 1.2314159265358979e-05,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": true,
+    "margin": 87.79696388729164,
+    "saturated": false
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  },
+  {
+   "source": "candidates_ab.json (zero back-action: unphysical for strong coupling)",
+   "design": "PL6 strong 10 MHz (29Si-like), r=1, readout 300x6us",
+   "1_physical_error_matched_time": 0.4999998046617331,
+   "2_logical_error_per_cycle": 0.00028028030230442535,
+   "2_upper_95": 0.0003152767058557382,
+   "3_logical_error_rate_per_s": 0.07784884593560477,
+   "t_cycle_s": 0.003600314159265359,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": true,
+    "margin": 1783.9277343102772,
+    "saturated": false
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  },
+  {
+   "source": "candidates_ab.json (zero back-action: unphysical for strong coupling)",
+   "design": "PL6 weak 50 kHz, r=0, readout 1x6us",
+   "1_physical_error_matched_time": 0.1320598916051685,
+   "2_logical_error_per_cycle": 0.03294912364188668,
+   "2_upper_95": 0.0334277616980731,
+   "3_logical_error_rate_per_s": 440.3088028606526,
+   "t_cycle_s": 7.483185307179585e-05,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": true,
+    "margin": 4.007994052906675,
+    "saturated": false
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  },
+  {
+   "source": "candidates_ab.json (zero back-action: unphysical for strong coupling)",
+   "design": "PL6 weak 50 kHz, r=0, readout 300x6us",
+   "1_physical_error_matched_time": 0.49999984881372267,
+   "2_logical_error_per_cycle": 0.03294912364188668,
+   "2_upper_95": 0.0334277616980731,
+   "3_logical_error_rate_per_s": 8.995532681702066,
+   "t_cycle_s": 0.0036628318530717956,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": true,
+    "margin": 15.174905841140378,
+    "saturated": false
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  },
+  {
+   "source": "candidates_ab.json (zero back-action: unphysical for strong coupling)",
+   "design": "PL6 weak 50 kHz, r=1, readout 1x6us",
+   "1_physical_error_matched_time": 0.1320598916051685,
+   "2_logical_error_per_cycle": 0.06433529653649417,
+   "2_upper_95": 0.06511200116518612,
+   "3_logical_error_rate_per_s": 859.7314364882695,
+   "t_cycle_s": 7.483185307179585e-05,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": true,
+    "margin": 2.052681789229923,
+    "saturated": false
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  },
+  {
+   "source": "candidates_ab.json (zero back-action: unphysical for strong coupling)",
+   "design": "PL6 weak 50 kHz, r=1, readout 300x6us",
+   "1_physical_error_matched_time": 0.49999984881372267,
+   "2_logical_error_per_cycle": 0.06433529653649417,
+   "2_upper_95": 0.06511200116518612,
+   "3_logical_error_rate_per_s": 17.564359795151407,
+   "t_cycle_s": 0.0036628318530717956,
+   "4_suppression_ratio": "undefined: one distance only",
+   "5_statistics": "fit over 1-3 rounds; upper bound from Wilson intervals",
+   "6_leakage": "electron +1 leakage sampled per shot (init and thermal); readout back-action is correlated across all data (one electron)",
+   "7_break_even": {
+    "achieved": true,
+    "margin": 7.771781210802347,
+    "saturated": false
+   },
+   "8_predicted_scaling": "undefined: no distance family (inter-register links unspecified)"
+  }
+ ],
+ "trajectory_vs_twirl": [
+  {
+   "case": "3.5 nm, sigma 0 (coherent gate errors only)",
+   "rounds": 1,
+   "trajectories": 0.0003333333333333333,
+   "trajectories_sd": 0.0003333333333333333,
+   "twirled_stim": 0.001255,
+   "leak_2q": 0.0013550800594104295,
+   "leak_1q": 8.055450724242519e-07,
+   "ratio": 0.2656042496679947
+  },
+  {
+   "case": "3.5 nm, sigma 0 (coherent gate errors only)",
+   "rounds": 3,
+   "trajectories": 0.016,
+   "trajectories_sd": 0.0023094010767585028,
+   "twirled_stim": 0.010245,
+   "leak_2q": 0.0013550800594104295,
+   "leak_1q": 8.055450724242519e-07,
+   "ratio": 1.5617374328940947
+  },
+  {
+   "case": "4.3 nm, sigma 0",
+   "rounds": 1,
+   "trajectories": 0.0003333333333333333,
+   "trajectories_sd": 0.0003333333333333333,
+   "twirled_stim": 0.000265,
+   "leak_2q": 0.0008487061965107845,
+   "leak_1q": 8.055450724242519e-07,
+   "ratio": 1.2578616352201257
+  },
+  {
+   "case": "4.3 nm, sigma 0",
+   "rounds": 3,
+   "trajectories": 0.0016666666666666668,
+   "trajectories_sd": 0.00074535599249993,
+   "twirled_stim": 0.0020075,
+   "leak_2q": 0.0008487061965107845,
+   "leak_1q": 8.055450724242519e-07,
+   "ratio": 0.8302200083022001
+  },
+  {
+   "case": "4.3 nm, sigma 150 kHz, no idle",
+   "rounds": 1,
+   "trajectories": 0.017333333333333333,
+   "trajectories_sd": 0.002403700850309326,
+   "twirled_stim": 0.006665,
+   "leak_2q": 0.0007840844059583533,
+   "leak_1q": 7.981828739445085e-07,
+   "ratio": 2.600650162540635
+  },
+  {
+   "case": "4.3 nm, sigma 150 kHz, no idle",
+   "rounds": 3,
+   "trajectories": 0.07933333333333334,
+   "trajectories_sd": 0.005142416206847172,
+   "twirled_stim": 0.032825,
+   "leak_2q": 0.0007840844059583533,
+   "leak_1q": 7.981828739445085e-07,
+   "ratio": 2.416857070322417
+  },
+  {
+   "case": "4.3 nm, sigma 150 kHz",
+   "rounds": 1,
+   "trajectories": 0.013333333333333334,
+   "trajectories_sd": 0.0021081851067789197,
+   "twirled_stim": 0.006715,
+   "leak_2q": 0.0007840844059583533,
+   "leak_1q": 7.981828739445085e-07,
+   "ratio": 1.9856043683296105
+  },
+  {
+   "case": "4.3 nm, sigma 150 kHz",
+   "rounds": 3,
+   "trajectories": 0.062,
+   "trajectories_sd": 0.0045460605656619515,
+   "twirled_stim": 0.0327775,
+   "leak_2q": 0.0007840844059583533,
+   "leak_1q": 7.981828739445085e-07,
+   "ratio": 1.8915414537411332
+  },
+  {
+   "case": "3.5 nm, sigma 60 kHz",
+   "rounds": 1,
+   "trajectories": 0.0026666666666666666,
+   "trajectories_sd": 0.0009428090415820634,
+   "twirled_stim": 0.002215,
+   "leak_2q": 0.001361411375664588,
+   "leak_1q": 8.043516632905146e-07,
+   "ratio": 1.2039127163280663
+  },
+  {
+   "case": "3.5 nm, sigma 60 kHz",
+   "rounds": 3,
+   "trajectories": 0.038,
+   "trajectories_sd": 0.003559026084010437,
+   "twirled_stim": 0.01513,
+   "leak_2q": 0.001361411375664588,
+   "leak_1q": 8.043516632905146e-07,
+   "ratio": 2.511566424322538
+  }
+ ],
+ "runtime_s": 356.7359371185303
+}

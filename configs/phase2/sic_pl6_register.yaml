@@ -1,0 +1,39 @@
+# Phase II SiC benchmark: the Ren 2026 PL6 three-spin register at room temperature.
+# Every number points to an evidence record in configs/evidence/sic.yaml, or is marked
+# "assumption" or "unmeasured". Used by scripts/phase2_sic_benchmark.py and the unit tests.
+# PL6 is not to be equated with the bulk hh/kk/hk/kh divacancies (PL1-PL4): the microscopic
+# assignment is tentative (sic.pl6.assignment).
+register:
+  name: pl6_ren2026_29si_pair
+  reference: "Ren et al., Phys. Rev. Lett. 137, 100803 (2026); arXiv:2609.13744v1 (full text, no SM)"
+  temperature_K: 295
+  field_T: 0.033                       # sic.pl6.shallow.zfs_D (330 G along c)
+  electron:
+    spin: 1
+    zfs_D_MHz: 1351                    # sic.pl6.shallow.zfs_D
+    qubit_levels: [0, -1]
+    T2_star_us: {value: 1.75, sd: 0.29, record: sic.pl6.shallow.T2_star}
+    T1_us:
+      value: 149                       # sic.pl6.T1.rt (Li 2022, bulk, another centre)
+      range: [146, 188]                # sic.pl6.sicoi.T1, sic.pl6.waveguide.T1 (other centres)
+      status: "this centre's T1 is in the unretrieved Supplemental Material"
+      convention: "assumption: T1 = 1/(3 Omega), the NV convention"
+    r_double_quantum: {value: 1.0, range: [0.0, 2.0], status: unmeasured}
+  nuclei:
+    - {name: n1, isotope: 29Si, site: SiIIb, A_zz_MHz: 9.6, A_perp_MHz: unmeasured, record: sic.pl6.29Si.SiIIb.A_par}
+    - {name: n2, isotope: 29Si, site: SiIIa, A_zz_MHz: 12.5, A_perp_MHz: unmeasured, record: sic.pl6.29Si.SiIIa.A_par}
+  readout: "ensemble-averaged photon counting only; no single-shot or QND readout at 295 K (sic.pl6.readout.averaged)"
+
+# Measured coherence times the benchmark must reproduce: [value, 1-sigma] in us.
+targets:
+  - {state: "e-n1 Bell (|000> + |110>)/sqrt2", a: [0, 0, 0], b: [-1, 1, 0], electron_coherence: true,
+     coherence_us: [1.06, 0.05], fidelity: [0.945, 0.015], record: sic.pl6.en_bell}
+  - {state: "GHZ (|001> + |110>)/sqrt2", a: [0, 0, 1], b: [-1, 1, 0], electron_coherence: true,
+     coherence_us: [0.75, 0.07], fidelity: [0.89, 0.04], record: sic.pl6.ghz}
+  - {state: "n1-n2 Bell (|101> + |110>)/sqrt2, electron in -1", a: [-1, 0, 1], b: [-1, 1, 0], electron_coherence: false,
+     coherence_us: [296, 21], fidelity: [0.94, 0.02], record: sic.pl6.29Si.bell}
+  - {state: "stored n1-n2 Bell after the SWAP, electron in -1", a: [-1, 0, 1], b: [-1, 1, 0], electron_coherence: false,
+     coherence_us: [244, 17], fidelity: [0.925, 0.025], record: sic.pl6.swap_storage.lifetime}
+
+# A model value counts as reproduced when it lies within 2 sigma (target and T1 range combined).
+tolerance_sigma: 2.0

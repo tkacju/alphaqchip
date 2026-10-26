@@ -1,0 +1,1851 @@
+{
+ "nc60": {
+  "295 K": {
+   "T1_s": 0.000174,
+   "rows": [
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 0.5,
+     "protocol": "passive",
+     "T2n_s": 4.971294383324077e-05,
+     "exit_time_s": 4.9714285714285705e-05,
+     "T2n_over_T1": 0.2857065737542573,
+     "at_206us": {
+      "coherence": 0.013123971828724636,
+      "herald": 0.270854150593235,
+      "conditional_coherence": 0.048437669521628715
+     },
+     "at_1100us": {
+      "coherence": 4.921355581016005e-09,
+      "herald": 0.2500894754565819,
+      "conditional_coherence": 9.69684414389487e-10
+     },
+     "at_2200us": {
+      "coherence": 5.308817508838202e-13,
+      "herald": 0.2500002088346853,
+      "conditional_coherence": 1.3059058635318405e-16
+     }
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 0.5,
+     "protocol": "echo",
+     "T2n_s": 4.9723499769352873e-05,
+     "exit_time_s": 4.9714285714285705e-05,
+     "T2n_over_T1": 0.28576724005375215
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 1.5,
+     "protocol": "passive",
+     "T2n_s": 0.00011600081068978103,
+     "exit_time_s": 0.00011599999999999999,
+     "T2n_over_T1": 0.6666713258033392,
+     "at_206us": {
+      "coherence": 0.15609681072256534,
+      "herald": 0.3865810300077826,
+      "conditional_coherence": 0.40378708717312367
+     },
+     "at_1100us": {
+      "coherence": 7.569697097885079e-05,
+      "herald": 0.2508052727845636,
+      "conditional_coherence": 0.0003018157066073639
+     },
+     "at_2200us": {
+      "coherence": 8.589143262505342e-09,
+      "herald": 0.250001886479996,
+      "conditional_coherence": 3.435631364680054e-08
+     }
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 1.5,
+     "protocol": "echo",
+     "T2n_s": 0.00011599271498708437,
+     "exit_time_s": 0.00011599999999999999,
+     "T2n_over_T1": 0.666624798776347
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 0.5,
+     "protocol": "passive",
+     "T2n_s": 0.00010707518813094388,
+     "exit_time_s": 0.000107076923076923,
+     "T2n_over_T1": 0.6153746444307119,
+     "at_206us": {
+      "coherence": 0.13371784710595624,
+      "herald": 0.30766483751161017,
+      "conditional_coherence": 0.4346060093744647
+     },
+     "at_1100us": {
+      "coherence": 3.4336979679808494e-05,
+      "herald": 0.25008993066085994,
+      "conditional_coherence": 0.00013727275949824974
+     },
+     "at_2200us": {
+      "coherence": 1.8540457992864663e-09,
+      "herald": 0.25000020983791094,
+      "conditional_coherence": 7.3094399579014186e-09
+     }
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 0.5,
+     "protocol": "echo",
+     "T2n_s": 0.0001070704340661724,
+     "exit_time_s": 0.000107076923076923,
+     "T2n_over_T1": 0.6153473222193816
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 1.5,
+     "protocol": "passive",
+     "T2n_s": 0.00015466720620590775,
+     "exit_time_s": 0.00015466666666666659,
+     "T2n_over_T1": 0.888891989689125,
+     "at_206us": {
+      "coherence": 0.24833900909229506,
+      "herald": 0.39896043221912936,
+      "conditional_coherence": 0.6224647439665476
+     },
+     "at_1100us": {
+      "coherence": 0.0008115486875538709,
+      "herald": 0.25080545385218633,
+      "conditional_coherence": 0.0032357656442693213
+     },
+     "at_2200us": {
+      "coherence": 8.922218275644187e-07,
+      "herald": 0.25000188727001577,
+      "conditional_coherence": 3.568860186268943e-06
+     }
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 1.5,
+     "protocol": "echo",
+     "T2n_s": 0.00015466668973246821,
+     "exit_time_s": 0.00015466666666666659,
+     "T2n_over_T1": 0.8888890214509667
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "protocol": "driven",
+     "omega_MHz": 30.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 8.306877839263145e-09,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "protocol": "driven",
+     "omega_MHz": 30.0,
+     "detuning_rms_kHz": 124.0,
+     "T2n_s": 8.30687963664984e-09,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "protocol": "driven",
+     "omega_MHz": 100.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 0.004523562153758709,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "protocol": "driven",
+     "omega_MHz": 100.0,
+     "detuning_rms_kHz": 124.0,
+     "T2n_s": 3.734260418246634e-06,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "protocol": "driven",
+     "omega_MHz": 300.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 0.04959410801661411,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "protocol": "driven",
+     "omega_MHz": 300.0,
+     "detuning_rms_kHz": 124.0,
+     "T2n_s": 1.4896055885247298e-05,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "protocol": "driven",
+     "omega_MHz": 1000.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 0.5613883673933524,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "protocol": "driven",
+     "omega_MHz": 1000.0,
+     "detuning_rms_kHz": 124.0,
+     "T2n_s": 5.762619427258355e-05,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 0.5,
+     "protocol": "passive",
+     "T2n_s": 4.9707469993806606e-05,
+     "exit_time_s": 4.9714285714285705e-05,
+     "T2n_over_T1": 0.28567511490693454,
+     "at_206us": {
+      "coherence": 0.013107444308383722,
+      "herald": 0.2708545549836524,
+      "conditional_coherence": 0.04843862945453618
+     },
+     "at_1100us": {
+      "coherence": 6.492584598505125e-09,
+      "herald": 0.25008965122344523,
+      "conditional_coherence": 9.722029505644574e-10
+     },
+     "at_2200us": {
+      "coherence": 7.424507337945719e-13,
+      "herald": 0.25000038482681197,
+      "conditional_coherence": 2.559293697176418e-16
+     }
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 0.5,
+     "protocol": "echo",
+     "T2n_s": 4.9706654691804365e-05,
+     "exit_time_s": 4.9714285714285705e-05,
+     "T2n_over_T1": 0.2856704292632435
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 1.5,
+     "protocol": "passive",
+     "T2n_s": 0.0001160010720061407,
+     "exit_time_s": 0.00011599999999999999,
+     "T2n_over_T1": 0.6666728276214983,
+     "at_206us": {
+      "coherence": 0.1560953192176819,
+      "herald": 0.38658195783070987,
+      "conditional_coherence": 0.4037861385001657
+     },
+     "at_1100us": {
+      "coherence": 7.569692583775904e-05,
+      "herald": 0.25080579660080615,
+      "conditional_coherence": 0.000301814895065814
+     },
+     "at_2200us": {
+      "coherence": 8.589133850329958e-09,
+      "herald": 0.25000240522922845,
+      "conditional_coherence": 3.4356204563813345e-08
+     }
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 1.5,
+     "protocol": "echo",
+     "T2n_s": 0.00011599554702014759,
+     "exit_time_s": 0.00011599999999999999,
+     "T2n_over_T1": 0.6666410748284345
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 0.5,
+     "protocol": "passive",
+     "T2n_s": 0.00010707717440327222,
+     "exit_time_s": 0.000107076923076923,
+     "T2n_over_T1": 0.6153860597889208,
+     "at_206us": {
+      "coherence": 0.13371109519027724,
+      "herald": 0.3076664276187529,
+      "conditional_coherence": 0.43460746538182266
+     },
+     "at_1100us": {
+      "coherence": 3.432238998644034e-05,
+      "herald": 0.2500904505243462,
+      "conditional_coherence": 0.0001372744744410325
+     },
+     "at_2200us": {
+      "coherence": 1.8114829830272185e-09,
+      "herald": 0.2500007317253018,
+      "conditional_coherence": 7.309266593467378e-09
+     }
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 0.5,
+     "protocol": "echo",
+     "T2n_s": 0.00010707475526426413,
+     "exit_time_s": 0.000107076923076923,
+     "T2n_over_T1": 0.6153721566911732
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 1.5,
+     "protocol": "passive",
+     "T2n_s": 0.00015466374597559757,
+     "exit_time_s": 0.00015466666666666659,
+     "T2n_over_T1": 0.888872103308032,
+     "at_206us": {
+      "coherence": 0.24833410778840576,
+      "herald": 0.3989607195660955,
+      "conditional_coherence": 0.6224645968035283
+     },
+     "at_1100us": {
+      "coherence": 0.0008115478611114217,
+      "herald": 0.25080539213497555,
+      "conditional_coherence": 0.0032357662561670903
+     },
+     "at_2200us": {
+      "coherence": 8.922211798426226e-07,
+      "herald": 0.25000182717302954,
+      "conditional_coherence": 3.5688589385912143e-06
+     }
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 1.5,
+     "protocol": "echo",
+     "T2n_s": 0.00015466742222790245,
+     "exit_time_s": 0.00015466666666666659,
+     "T2n_over_T1": 0.8888932311948416
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 30.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 1.122268734978756e-08,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 30.0,
+     "detuning_rms_kHz": 124.0,
+     "T2n_s": 1.1222685374310751e-08,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 100.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 0.0002499573186832544,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 100.0,
+     "detuning_rms_kHz": 124.0,
+     "T2n_s": 5.214444940900433e-06,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 300.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 0.0002442505765235667,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 300.0,
+     "detuning_rms_kHz": 124.0,
+     "T2n_s": 1.955342237194772e-05,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 1000.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 0.00023592558424601694,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 1000.0,
+     "detuning_rms_kHz": 124.0,
+     "T2n_s": 6.291892011450468e-05,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 0.5,
+     "protocol": "passive",
+     "T2n_s": 4.971571449363735e-05,
+     "exit_time_s": 4.9714285714285705e-05,
+     "T2n_over_T1": 0.28572249708986985,
+     "at_206us": {
+      "coherence": 0.013125867389377988,
+      "herald": 0.27085422484534183,
+      "conditional_coherence": 0.04843792624845011
+     },
+     "at_1100us": {
+      "coherence": 3.4191705188632426e-09,
+      "herald": 0.2500894743520785,
+      "conditional_coherence": 9.69706375527375e-10
+     },
+     "at_2200us": {
+      "coherence": 3.708878913791271e-13,
+      "herald": 0.2500002089094009,
+      "conditional_coherence": 6.449823837065386e-17
+     }
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 0.5,
+     "protocol": "echo",
+     "T2n_s": 4.971696395367029e-05,
+     "exit_time_s": 4.9714285714285705e-05,
+     "T2n_over_T1": 0.28572967789465686
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 1.5,
+     "protocol": "passive",
+     "T2n_s": 0.0001160003494150288,
+     "exit_time_s": 0.00011599999999999999,
+     "T2n_over_T1": 0.666668674799016,
+     "at_206us": {
+      "coherence": 0.15609727061939502,
+      "herald": 0.3865813374045594,
+      "conditional_coherence": 0.4037874851588087
+     },
+     "at_1100us": {
+      "coherence": 7.569691108930127e-05,
+      "herald": 0.2508052705649413,
+      "conditional_coherence": 0.000301815471213693
+     },
+     "at_2200us": {
+      "coherence": 8.589130945829094e-09,
+      "herald": 0.2500018852706692,
+      "conditional_coherence": 3.435626462517814e-08
+     }
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 1.5,
+     "protocol": "echo",
+     "T2n_s": 0.00011599527199735624,
+     "exit_time_s": 0.00011599999999999999,
+     "T2n_over_T1": 0.6666394942376795
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 0.5,
+     "protocol": "passive",
+     "T2n_s": 0.00010707801656630693,
+     "exit_time_s": 0.000107076923076923,
+     "T2n_over_T1": 0.6153908998063616,
+     "at_206us": {
+      "coherence": 0.1337167838306216,
+      "herald": 0.3076653522877645,
+      "conditional_coherence": 0.4346069478217572
+     },
+     "at_1100us": {
+      "coherence": 3.43394390577631e-05,
+      "herald": 0.250089928887251,
+      "conditional_coherence": 0.00013727449955334373
+     },
+     "at_2200us": {
+      "coherence": 1.8264679094534224e-09,
+      "herald": 0.25000020727580624,
+      "conditional_coherence": 7.3086052207527235e-09
+     }
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 0.5,
+     "protocol": "echo",
+     "T2n_s": 0.00010707225058813716,
+     "exit_time_s": 0.000107076923076923,
+     "T2n_over_T1": 0.6153577620007883
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 1.5,
+     "protocol": "passive",
+     "T2n_s": 0.00015466539105174365,
+     "exit_time_s": 0.00015466666666666659,
+     "T2n_over_T1": 0.8888815577686416,
+     "at_206us": {
+      "coherence": 0.24834253351179922,
+      "herald": 0.39896167776653946,
+      "conditional_coherence": 0.6224658934785251
+     },
+     "at_1100us": {
+      "coherence": 0.000811547865724066,
+      "herald": 0.25080545319676123,
+      "conditional_coherence": 0.0032357640723591945
+     },
+     "at_2200us": {
+      "coherence": 8.922215056999323e-07,
+      "herald": 0.2500018868678409,
+      "conditional_coherence": 3.5688589512548495e-06
+     }
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 1.5,
+     "protocol": "echo",
+     "T2n_s": 0.0001546617572513414,
+     "exit_time_s": 0.00015466666666666659,
+     "T2n_over_T1": 0.8888606738582838
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 30.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 6.290418494456927e-09,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 30.0,
+     "detuning_rms_kHz": 124.0,
+     "T2n_s": 6.29041893701402e-09,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 100.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 0.002037584994820664,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 100.0,
+     "detuning_rms_kHz": 124.0,
+     "T2n_s": 2.4640433173658707e-06,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 300.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 0.024287639568770735,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 300.0,
+     "detuning_rms_kHz": 124.0,
+     "T2n_s": 1.027725439043445e-05,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 1000.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 0.2761349108947723,
+     "T1_s": 0.000174
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 1000.0,
+     "detuning_rms_kHz": 124.0,
+     "T2n_s": 3.922935061784117e-05,
+     "T1_s": 0.000174
+    }
+   ]
+  },
+  "5 K": {
+   "T1_s": 0.34,
+   "rows": [
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 0.5,
+     "protocol": "passive",
+     "T2n_s": 0.0971416384469624,
+     "exit_time_s": 0.09714285714285711,
+     "T2n_over_T1": 0.28571070131459525,
+     "at_206us": {
+      "coherence": 0.9977689481525391,
+      "herald": 0.9977701996109577,
+      "conditional_coherence": 0.9999987354274139
+     },
+     "at_1100us": {
+      "coherence": 0.9887202853214714,
+      "herald": 0.9887527334679115,
+      "conditional_coherence": 0.9999671674581857
+     },
+     "at_2200us": {
+      "coherence": 0.9780559830822981,
+      "herald": 0.9781789352555803,
+      "conditional_coherence": 0.9998742361785472
+     }
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 0.5,
+     "protocol": "echo",
+     "T2n_s": 0.09714024486162974,
+     "exit_time_s": 0.09714285714285711,
+     "T2n_over_T1": 0.2857066025342051
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 1.5,
+     "protocol": "passive",
+     "T2n_s": 0.22666526671455295,
+     "exit_time_s": 0.22666666666666666,
+     "T2n_over_T1": 0.6666625491604498,
+     "at_206us": {
+      "coherence": 0.9990424497046849,
+      "herald": 0.9990428914480056,
+      "conditional_coherence": 0.9999995429541142
+     },
+     "at_1100us": {
+      "coherence": 0.9951524873887727,
+      "herald": 0.9951642024952583,
+      "conditional_coherence": 0.9999881965402061
+     },
+     "at_2200us": {
+      "coherence": 0.9905382332802715,
+      "herald": 0.9905828373898317,
+      "conditional_coherence": 0.9999549411946466
+     }
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 1.5,
+     "protocol": "echo",
+     "T2n_s": 0.22666341844383328,
+     "exit_time_s": 0.22666666666666666,
+     "T2n_over_T1": 0.6666571130700978
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 0.5,
+     "protocol": "passive",
+     "T2n_s": 0.20922768416088502,
+     "exit_time_s": 0.2092307692307691,
+     "T2n_over_T1": 0.6153755416496618,
+     "at_206us": {
+      "coherence": 0.9989551067455595,
+      "herald": 0.9989552919638802,
+      "conditional_coherence": 0.9999998051010172
+     },
+     "at_1100us": {
+      "coherence": 0.9947400490122377,
+      "herald": 0.9947450329273151,
+      "conditional_coherence": 0.9999949896491369
+     },
+     "at_2200us": {
+      "coherence": 0.9897455733527469,
+      "herald": 0.9897645512829544,
+      "conditional_coherence": 0.9999808011336735
+     }
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 0.5,
+     "protocol": "echo",
+     "T2n_s": 0.20922634228552034,
+     "exit_time_s": 0.2092307692307691,
+     "T2n_over_T1": 0.6153715949574127
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 1.5,
+     "protocol": "passive",
+     "T2n_s": 0.30222003189617924,
+     "exit_time_s": 0.30222222222222206,
+     "T2n_over_T1": 0.8888824467534683,
+     "at_206us": {
+      "coherence": 0.999279856832724,
+      "herald": 0.9992799988913634,
+      "conditional_coherence": 0.9999998570509275
+     },
+     "at_1100us": {
+      "coherence": 0.9963613314831707,
+      "herald": 0.9963650022353006,
+      "conditional_coherence": 0.9999963007267424
+     },
+     "at_2200us": {
+      "coherence": 0.9928947749628562,
+      "herald": 0.992908786876605,
+      "conditional_coherence": 0.999985875405029
+     }
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 1.5,
+     "protocol": "echo",
+     "T2n_s": 0.30221914325794336,
+     "exit_time_s": 0.30222222222222206,
+     "T2n_over_T1": 0.888879833111598
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "protocol": "driven",
+     "omega_MHz": 30.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 8.306834146135016e-09,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "protocol": "driven",
+     "omega_MHz": 30.0,
+     "detuning_rms_kHz": 12.6,
+     "T2n_s": 8.306834164691901e-09,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "protocol": "driven",
+     "omega_MHz": 100.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 8.839140304137954,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "protocol": "driven",
+     "omega_MHz": 100.0,
+     "detuning_rms_kHz": 12.6,
+     "T2n_s": 3.6894749880886494e-05,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "protocol": "driven",
+     "omega_MHz": 300.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": "inf",
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "protocol": "driven",
+     "omega_MHz": 300.0,
+     "detuning_rms_kHz": 12.6,
+     "T2n_s": 0.00014252721052035144,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "protocol": "driven",
+     "omega_MHz": 1000.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": "inf",
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "15N",
+     "pair": [
+      0.5,
+      -0.5
+     ],
+     "protocol": "driven",
+     "omega_MHz": 1000.0,
+     "detuning_rms_kHz": 12.6,
+     "T2n_s": 0.000516978675867743,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 0.5,
+     "protocol": "passive",
+     "T2n_s": 0.0971414215825863,
+     "exit_time_s": 0.09714285714285711,
+     "T2n_over_T1": 0.285710063478195,
+     "at_206us": {
+      "coherence": 0.9977745762945314,
+      "herald": 0.9977758539178794,
+      "conditional_coherence": 0.9999987272222958
+     },
+     "at_1100us": {
+      "coherence": 0.9887262199890312,
+      "herald": 0.9887587342948347,
+      "conditional_coherence": 0.9999671461145623
+     },
+     "at_2200us": {
+      "coherence": 0.9780492880068126,
+      "herald": 0.9781724000471356,
+      "conditional_coherence": 0.9998741698800316
+     }
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 0.5,
+     "protocol": "echo",
+     "T2n_s": 0.097139211965565,
+     "exit_time_s": 0.09714285714285711,
+     "T2n_over_T1": 0.28570356460460294
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 1.5,
+     "protocol": "passive",
+     "T2n_s": 0.22666537400843195,
+     "exit_time_s": 0.22666666666666666,
+     "T2n_over_T1": 0.6666628647306821,
+     "at_206us": {
+      "coherence": 0.9990431179882876,
+      "herald": 0.9990436246319844,
+      "conditional_coherence": 0.9999995364271068
+     },
+     "at_1100us": {
+      "coherence": 0.9951531930774786,
+      "herald": 0.9951649718037849,
+      "conditional_coherence": 0.9999881739366617
+     },
+     "at_2200us": {
+      "coherence": 0.9905330746740416,
+      "herald": 0.9905778036543293,
+      "conditional_coherence": 0.9999548889734954
+     }
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 1.5,
+     "protocol": "echo",
+     "T2n_s": 0.22666523318895157,
+     "exit_time_s": 0.22666666666666666,
+     "T2n_over_T1": 0.6666624505557399
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 0.5,
+     "protocol": "passive",
+     "T2n_s": 0.20922927659080243,
+     "exit_time_s": 0.2092307692307691,
+     "T2n_over_T1": 0.6153802252670659,
+     "at_206us": {
+      "coherence": 0.9989607459127181,
+      "herald": 0.9989609433912313,
+      "conditional_coherence": 0.9999998044162135
+     },
+     "at_1100us": {
+      "coherence": 0.9947460369522871,
+      "herald": 0.9947510433270415,
+      "conditional_coherence": 0.9999949774776489
+     },
+     "at_2200us": {
+      "coherence": 0.9897388388539281,
+      "herald": 0.9897578761757921,
+      "conditional_coherence": 0.9999807709896016
+     }
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 0.5,
+     "protocol": "echo",
+     "T2n_s": 0.20922231615217418,
+     "exit_time_s": 0.2092307692307691,
+     "T2n_over_T1": 0.6153597533887476
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 1.5,
+     "protocol": "passive",
+     "T2n_s": 0.30222102534072265,
+     "exit_time_s": 0.30222222222222206,
+     "T2n_over_T1": 0.8888853686491842,
+     "at_206us": {
+      "coherence": 0.9992805663309569,
+      "herald": 0.9992807297570627,
+      "conditional_coherence": 0.9999998548808627
+     },
+     "at_1100us": {
+      "coherence": 0.9963620704068317,
+      "herald": 0.9963657540145,
+      "conditional_coherence": 0.9999962994458869
+     },
+     "at_2200us": {
+      "coherence": 0.9928896431240457,
+      "herald": 0.9929036900078003,
+      "conditional_coherence": 0.9999858739467086
+     }
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 1.5,
+     "protocol": "echo",
+     "T2n_s": 0.3022205281791417,
+     "exit_time_s": 0.30222222222222206,
+     "T2n_over_T1": 0.8888839064092402
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 30.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 1.1222512898776159e-08,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 30.0,
+     "detuning_rms_kHz": 12.6,
+     "T2n_s": 1.1222512878391598e-08,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 100.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 0.48960667070455355,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 100.0,
+     "detuning_rms_kHz": 12.6,
+     "T2n_s": 5.3091601640996256e-05,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 300.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 0.4767254959922793,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 300.0,
+     "detuning_rms_kHz": 12.6,
+     "T2n_s": 0.0002007296573633042,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 1000.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 0.4609827275515033,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      0.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 1000.0,
+     "detuning_rms_kHz": 12.6,
+     "T2n_s": 0.0007239751990419377,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 0.5,
+     "protocol": "passive",
+     "T2n_s": 0.09714203275701898,
+     "exit_time_s": 0.09714285714285711,
+     "T2n_over_T1": 0.2857118610500558,
+     "at_206us": {
+      "coherence": 0.9977724437522935,
+      "herald": 0.9977737042234807,
+      "conditional_coherence": 0.9999987327402021
+     },
+     "at_1100us": {
+      "coherence": 0.9887294872525424,
+      "herald": 0.9887619125249547,
+      "conditional_coherence": 0.9999671675564087
+     },
+     "at_2200us": {
+      "coherence": 0.9780484373867729,
+      "herald": 0.97817146481935,
+      "conditional_coherence": 0.9998742184005704
+     }
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 0.5,
+     "protocol": "echo",
+     "T2n_s": 0.09714042839455717,
+     "exit_time_s": 0.09714285714285711,
+     "T2n_over_T1": 0.28570714233693284
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 1.5,
+     "protocol": "passive",
+     "T2n_s": 0.2266652986502855,
+     "exit_time_s": 0.22666666666666666,
+     "T2n_over_T1": 0.666662643089075,
+     "at_206us": {
+      "coherence": 0.9990492966972669,
+      "herald": 0.9990497324701988,
+      "conditional_coherence": 0.9999995418306338
+     },
+     "at_1100us": {
+      "coherence": 0.995151268350585,
+      "herald": 0.9951630080967433,
+      "conditional_coherence": 0.9999881900373391
+     },
+     "at_2200us": {
+      "coherence": 0.9905397451013188,
+      "herald": 0.9905843711827776,
+      "conditional_coherence": 0.9999549326636392
+     }
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "g2_over_g1": 0.0,
+     "m_s": 1.5,
+     "protocol": "echo",
+     "T2n_s": 0.2266639402799986,
+     "exit_time_s": 0.22666666666666666,
+     "T2n_over_T1": 0.6666586478823487
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 0.5,
+     "protocol": "passive",
+     "T2n_s": 0.20922886992986198,
+     "exit_time_s": 0.2092307692307691,
+     "T2n_over_T1": 0.6153790292054764,
+     "at_206us": {
+      "coherence": 0.9989586091778015,
+      "herald": 0.9989587987383647,
+      "conditional_coherence": 0.9999998055555215
+     },
+     "at_1100us": {
+      "coherence": 0.9947492888294382,
+      "herald": 0.9947542690354677,
+      "conditional_coherence": 0.9999949821227808
+     },
+     "at_2200us": {
+      "coherence": 0.9897380024013024,
+      "herald": 0.9897570143160406,
+      "conditional_coherence": 0.9999807939354582
+     }
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 0.5,
+     "protocol": "echo",
+     "T2n_s": 0.2092270508117589,
+     "exit_time_s": 0.2092307692307691,
+     "T2n_over_T1": 0.6153736788581143
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 1.5,
+     "protocol": "passive",
+     "T2n_s": 0.302220904995991,
+     "exit_time_s": 0.30222222222222206,
+     "T2n_over_T1": 0.8888850146940912,
+     "at_206us": {
+      "coherence": 0.9992867106735788,
+      "herald": 0.9992868435674631,
+      "conditional_coherence": 0.999999857460237
+     },
+     "at_1100us": {
+      "coherence": 0.9963601286476296,
+      "herald": 0.996363801754391,
+      "conditional_coherence": 0.9999963046916606
+     },
+     "at_2200us": {
+      "coherence": 0.9928963085679716,
+      "herald": 0.9929103344669538,
+      "conditional_coherence": 0.9999858645017488
+     }
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "g2_over_g1": 0.5,
+     "m_s": 1.5,
+     "protocol": "echo",
+     "T2n_s": 0.3022211530283524,
+     "exit_time_s": 0.30222222222222206,
+     "T2n_over_T1": 0.8888857442010364
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 30.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 6.290408851721074e-09,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 30.0,
+     "detuning_rms_kHz": 12.6,
+     "T2n_s": 6.290408856290461e-09,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 100.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": 3.9814872462526947,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 100.0,
+     "detuning_rms_kHz": 12.6,
+     "T2n_s": 2.122199850136072e-05,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 300.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": "inf",
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 300.0,
+     "detuning_rms_kHz": 12.6,
+     "T2n_s": 0.00010063089360397969,
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 1000.0,
+     "detuning_rms_kHz": 0.0,
+     "T2n_s": "inf",
+     "T1_s": 0.34
+    },
+    {
+     "isotope": "14N",
+     "pair": [
+      1.0,
+      -1.0
+     ],
+     "protocol": "driven",
+     "omega_MHz": 1000.0,
+     "detuning_rms_kHz": 12.6,
+     "T2n_s": 0.000362195921928376,
+     "T1_s": 0.34
+    }
+   ]
+  }
+ },
+ "pl6": {
+  "measured_storage_lifetime_s": [
+   0.000244,
+   1.7e-05
+  ],
+  "source": "Ren et al., arXiv:2609.13744 / PRL 137, 100803 (2026); T1 from Hu et al., Nat. Commun. 15, 10256 (2024), other centres",
+  "rows": [
+   {
+    "a_perp_MHz": 0.0,
+    "T1_s": 0.000146,
+    "r_gamma_over_omega": 0.0,
+    "m_s": -1.0,
+    "T2n_s": 0.00043800273499911094,
+    "exit_time_s": 0.00043799999999999997
+   },
+   {
+    "a_perp_MHz": 0.0,
+    "T1_s": 0.000146,
+    "r_gamma_over_omega": 0.0,
+    "m_s": 0.0,
+    "T2n_s": 0.00021900820071439966,
+    "exit_time_s": 0.00021899999999999998
+   },
+   {
+    "a_perp_MHz": 0.0,
+    "T1_s": 0.000146,
+    "r_gamma_over_omega": 1.0,
+    "m_s": -1.0,
+    "T2n_s": 0.0002190040432427228,
+    "exit_time_s": 0.00021899999999999998
+   },
+   {
+    "a_perp_MHz": 0.0,
+    "T1_s": 0.000146,
+    "r_gamma_over_omega": 1.0,
+    "m_s": 0.0,
+    "T2n_s": 0.00021900490959216807,
+    "exit_time_s": 0.00021899999999999998
+   },
+   {
+    "a_perp_MHz": 0.0,
+    "T1_s": 0.000146,
+    "r_gamma_over_omega": 2.0,
+    "m_s": -1.0,
+    "T2n_s": 0.00014599403102751136,
+    "exit_time_s": 0.00014599999999999997
+   },
+   {
+    "a_perp_MHz": 0.0,
+    "T1_s": 0.000146,
+    "r_gamma_over_omega": 2.0,
+    "m_s": 0.0,
+    "T2n_s": 0.00021900294215011927,
+    "exit_time_s": 0.00021899999999999998
+   },
+   {
+    "a_perp_MHz": 0.0,
+    "T1_s": 0.000188,
+    "r_gamma_over_omega": 0.0,
+    "m_s": -1.0,
+    "T2n_s": 0.0005640045912280846,
+    "exit_time_s": 0.0005639999999999998
+   },
+   {
+    "a_perp_MHz": 0.0,
+    "T1_s": 0.000188,
+    "r_gamma_over_omega": 0.0,
+    "m_s": 0.0,
+    "T2n_s": 0.0002820129681167823,
+    "exit_time_s": 0.0002819999999999999
+   },
+   {
+    "a_perp_MHz": 0.0,
+    "T1_s": 0.000188,
+    "r_gamma_over_omega": 1.0,
+    "m_s": -1.0,
+    "T2n_s": 0.00028200483690855903,
+    "exit_time_s": 0.0002819999999999999
+   },
+   {
+    "a_perp_MHz": 0.0,
+    "T1_s": 0.000188,
+    "r_gamma_over_omega": 1.0,
+    "m_s": 0.0,
+    "T2n_s": 0.00028200767794790227,
+    "exit_time_s": 0.0002819999999999999
+   },
+   {
+    "a_perp_MHz": 0.0,
+    "T1_s": 0.000188,
+    "r_gamma_over_omega": 2.0,
+    "m_s": -1.0,
+    "T2n_s": 0.00018799507004072004,
+    "exit_time_s": 0.0001879999999999999
+   },
+   {
+    "a_perp_MHz": 0.0,
+    "T1_s": 0.000188,
+    "r_gamma_over_omega": 2.0,
+    "m_s": 0.0,
+    "T2n_s": 0.0002820045434012989,
+    "exit_time_s": 0.0002819999999999999
+   },
+   {
+    "a_perp_MHz": 1.0,
+    "T1_s": 0.000146,
+    "r_gamma_over_omega": 0.0,
+    "m_s": -1.0,
+    "T2n_s": 0.00043799872818113235,
+    "exit_time_s": 0.00043799999999999997
+   },
+   {
+    "a_perp_MHz": 1.0,
+    "T1_s": 0.000146,
+    "r_gamma_over_omega": 0.0,
+    "m_s": 0.0,
+    "T2n_s": 0.00021899183020456005,
+    "exit_time_s": 0.00021899999999999998
+   },
+   {
+    "a_perp_MHz": 1.0,
+    "T1_s": 0.000146,
+    "r_gamma_over_omega": 1.0,
+    "m_s": -1.0,
+    "T2n_s": 0.0002189979636202508,
+    "exit_time_s": 0.00021899999999999998
+   },
+   {
+    "a_perp_MHz": 1.0,
+    "T1_s": 0.000146,
+    "r_gamma_over_omega": 1.0,
+    "m_s": 0.0,
+    "T2n_s": 0.00021899466590073809,
+    "exit_time_s": 0.00021899999999999998
+   },
+   {
+    "a_perp_MHz": 1.0,
+    "T1_s": 0.000146,
+    "r_gamma_over_omega": 2.0,
+    "m_s": -1.0,
+    "T2n_s": 0.0001459980131919458,
+    "exit_time_s": 0.00014599999999999997
+   },
+   {
+    "a_perp_MHz": 1.0,
+    "T1_s": 0.000146,
+    "r_gamma_over_omega": 2.0,
+    "m_s": 0.0,
+    "T2n_s": 0.000218996340798324,
+    "exit_time_s": 0.00021899999999999998
+   },
+   {
+    "a_perp_MHz": 1.0,
+    "T1_s": 0.000188,
+    "r_gamma_over_omega": 0.0,
+    "m_s": -1.0,
+    "T2n_s": 0.000564000357791757,
+    "exit_time_s": 0.0005639999999999998
+   },
+   {
+    "a_perp_MHz": 1.0,
+    "T1_s": 0.000188,
+    "r_gamma_over_omega": 0.0,
+    "m_s": 0.0,
+    "T2n_s": 0.0002820009156478704,
+    "exit_time_s": 0.0002819999999999999
+   },
+   {
+    "a_perp_MHz": 1.0,
+    "T1_s": 0.000188,
+    "r_gamma_over_omega": 1.0,
+    "m_s": -1.0,
+    "T2n_s": 0.00028200349769552744,
+    "exit_time_s": 0.0002819999999999999
+   },
+   {
+    "a_perp_MHz": 1.0,
+    "T1_s": 0.000188,
+    "r_gamma_over_omega": 1.0,
+    "m_s": 0.0,
+    "T2n_s": 0.00028200005761356086,
+    "exit_time_s": 0.0002819999999999999
+   },
+   {
+    "a_perp_MHz": 1.0,
+    "T1_s": 0.000188,
+    "r_gamma_over_omega": 2.0,
+    "m_s": -1.0,
+    "T2n_s": 0.00018799628550070232,
+    "exit_time_s": 0.0001879999999999999
+   },
+   {
+    "a_perp_MHz": 1.0,
+    "T1_s": 0.000188,
+    "r_gamma_over_omega": 2.0,
+    "m_s": 0.0,
+    "T2n_s": 0.0002819994692369871,
+    "exit_time_s": 0.0002819999999999999
+   }
+  ]
+ },
+ "nv": {
+  "rows": [
+   {
+    "A_zz_kHz": 20.0,
+    "regime": "dark, T1 = 6 ms (300 K)",
+    "T1_eff_s": 0.006,
+    "T2n_s": 0.008996174432216416,
+    "exit_time_s": 0.009
+   },
+   {
+    "A_zz_kHz": 20.0,
+    "regime": "fast dynamics 1 us",
+    "T1_eff_s": 1e-06,
+    "T2n_s": 0.00015981863261138308,
+    "exit_time_s": 1.4999999999999998e-06
+   },
+   {
+    "A_zz_kHz": 20.0,
+    "regime": "fast dynamics 10 ns",
+    "T1_eff_s": 1e-08,
+    "T2n_s": 0.01583144996911338,
+    "exit_time_s": 1.5e-08
+   },
+   {
+    "A_zz_kHz": 200.0,
+    "regime": "dark, T1 = 6 ms (300 K)",
+    "T1_eff_s": 0.006,
+    "T2n_s": 0.009000046445333358,
+    "exit_time_s": 0.009
+   },
+   {
+    "A_zz_kHz": 200.0,
+    "regime": "fast dynamics 1 us",
+    "T1_eff_s": 1e-06,
+    "T2n_s": 3.167663440388879e-06,
+    "exit_time_s": 1.4999999999999998e-06
+   },
+   {
+    "A_zz_kHz": 200.0,
+    "regime": "fast dynamics 10 ns",
+    "T1_eff_s": 1e-08,
+    "T2n_s": 0.00015832934987656538,
+    "exit_time_s": 1.5e-08
+   },
+   {
+    "A_zz_kHz": 2000.0,
+    "regime": "dark, T1 = 6 ms (300 K)",
+    "T1_eff_s": 0.006,
+    "T2n_s": 0.009000037233416348,
+    "exit_time_s": 0.009
+   },
+   {
+    "A_zz_kHz": 2000.0,
+    "regime": "fast dynamics 1 us",
+    "T1_eff_s": 1e-06,
+    "T2n_s": 1.5022499755322168e-06,
+    "exit_time_s": 1.4999999999999998e-06
+   },
+   {
+    "A_zz_kHz": 2000.0,
+    "regime": "fast dynamics 10 ns",
+    "T1_eff_s": 1e-08,
+    "T2n_s": 1.5981863261146514e-06,
+    "exit_time_s": 1.5e-08
+   }
+  ],
+  "note": "r = gamma/Omega = 2 (Cambria 2023); the fast-dynamics rows model the motional-narrowing regime of an illuminated NV (Maurer 2012 measured > 1 s with RF decoupling of the 13C bath; the bath is not modelled here)"
+ },
+ "times_grid": {
+  "start_s": 1e-09,
+  "stop_s": 10.0,
+  "points": 241,
+  "spacing": "log"
+ },
+ "quadrature": "41-point Gauss-Hermite over a quasi-static Gaussian detuning",
+ "runtime_s": 1969.1944470405579
+}

@@ -1,0 +1,6929 @@
+{
+ "space_size": 384,
+ "rejected": [
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature",
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature",
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature",
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature",
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature",
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature",
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature",
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature",
+    "F3: 1x collection saturates the memory at >= 250 K"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 250.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 200.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 137.0,
+    "coupling_hz": 2000000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "why": [
+    "F1: strongly coupled data scrambled by the optical readout",
+    "F2: PL6 T1(T) unmeasured below room temperature"
+   ]
+  }
+ ],
+ "evaluated": [
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.2865053805671195,
+   "eps_round_upper": 0.2922297846682314,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.02088517268696607,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.08793255955420476,
+   "eps_round_upper": 0.08925013280368,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.06804890451529105,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.0692110449959587,
+   "eps_round_upper": 0.07026124830879438,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.08645606130117843,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.1926003622035931,
+   "eps_round_upper": 0.19690046197511207,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.062157773799676526,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.053229507196998704,
+   "eps_round_upper": 0.0540544390882336,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.11241348387359502,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.15306159597285224,
+   "eps_round_upper": 0.15617799896690254,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.07821432718962405,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.24480835611802515,
+   "eps_round_upper": 0.25082070346890895,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.002781535183784909,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.35254375623469647,
+   "eps_round_upper": 0.3605409611800556,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.004080019151923599,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.009948723851349817,
+   "eps_round_upper": 0.010255870550653412,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.06844526654887943,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.10560491439003017,
+   "eps_round_upper": 0.10717359994601594,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.013620438836930112,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.021447656280932648,
+   "eps_round_upper": 0.021893606881933092,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.03174906604747313,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.07286941111478412,
+   "eps_round_upper": 0.07397575546551294,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.01973921917748035,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.0032918097637305577,
+   "eps_round_upper": 0.0034117140876786523,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.20685978373644842,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.024983715371450055,
+   "eps_round_upper": 0.02539580709778866,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.05757291323340763,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.28135657446002255,
+   "eps_round_upper": 0.2867997196199331,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.02126736992150663,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "operation at 250 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 250 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.08926167287401676,
+   "eps_round_upper": 0.09059799219899434,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.06703565098241653,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 250 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 250 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.059833827146251795,
+   "eps_round_upper": 0.0607540286392384,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.1000055425881957,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "operation at 250 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.16975521901063123,
+   "eps_round_upper": 0.17313525970891414,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.07052277872432873,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 250 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.05101225576142282,
+   "eps_round_upper": 0.051809715102692444,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.11729954418942418,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 250 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.14857277737867486,
+   "eps_round_upper": 0.15140394923108091,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.08057741100897689,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 250 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.23784345585157185,
+   "eps_round_upper": 0.24349717404407772,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.0028629884029762022,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "operation at 250 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.3438328062227539,
+   "eps_round_upper": 0.3512045410163991,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.0041833857947713715,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 250 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.009894485647924167,
+   "eps_round_upper": 0.010197764120666974,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.06882046020954029,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 250 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.10249504450820723,
+   "eps_round_upper": 0.10401953291928884,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.01403370557308718,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 250 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.012430688023618963,
+   "eps_round_upper": 0.012736040634985513,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.05477919279552385,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "operation at 250 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.047420166720823165,
+   "eps_round_upper": 0.0481628792497672,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.030332775626809895,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 250 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.003016336041790413,
+   "eps_round_upper": 0.0031284039327960644,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.22575172208685468,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 250 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.01875130209163145,
+   "eps_round_upper": 0.01907208214921452,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.07670855444063193,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 250 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.24035707963267952,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.056010693342434414,
+    "dark_13C": 0.4999999999999069
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.48102831853071804,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.10580820906444521,
+    "dark_13C": 0.5
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.24035707963267952,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.056010693342434414,
+    "dark_13C": 0.4999999999999069
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.48102831853071804,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.10580820906444521,
+    "dark_13C": 0.5
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.24035707963267952,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.056010693342434414,
+    "dark_13C": 0.4999999999999069
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.48102831853071804,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.10580820906444521,
+    "dark_13C": 0.5
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.24035707963267952,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.056010693342434414,
+    "dark_13C": 0.4999999999999069
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.48102831853071804,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.10580820906444521,
+    "dark_13C": 0.5
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.2871235333682086,
+   "eps_round_upper": 0.2926001160235556,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.020840208668007995,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.08857398978248943,
+   "eps_round_upper": 0.08990023940608227,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.06755611171613013,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.056180960184539996,
+   "eps_round_upper": 0.05705471005275625,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.10650786902242793,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.14937571349560314,
+   "eps_round_upper": 0.15220286974797342,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.08014428495391986,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.05163572241778691,
+   "eps_round_upper": 0.05244634935646919,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.11588323100187747,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.1394336158850319,
+   "eps_round_upper": 0.14202368883668953,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.08585884882636723,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.23366432635604845,
+   "eps_round_upper": 0.23908576070269066,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.0029141934776523762,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.32814066154360155,
+   "eps_round_upper": 0.3350386173495637,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.004383441145520826,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.009819156527897943,
+   "eps_round_upper": 0.010130125433131743,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.06934842660794276,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.10363388768578552,
+   "eps_round_upper": 0.10517518015579957,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.013879487776139236,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.008480549953927052,
+   "eps_round_upper": 0.008719453387053544,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.08029468130324628,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.028370138407843637,
+   "eps_round_upper": 0.02885018394812361,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.05070067888463205,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.002745821048982411,
+   "eps_round_upper": 0.002846787064916867,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.24799251068425857,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.015364255860996323,
+   "eps_round_upper": 0.01564282746104423,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.09361893542661764,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.24035707963267952,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.056010693342434414,
+    "dark_13C": 0.4999999999999069
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.48102831853071804,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.10580820906444521,
+    "dark_13C": 0.5
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.24035707963267952,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.056010693342434414,
+    "dark_13C": 0.4999999999999069
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.48102831853071804,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.10580820906444521,
+    "dark_13C": 0.5
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.24035707963267952,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.056010693342434414,
+    "dark_13C": 0.4999999999999069
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.48102831853071804,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.10580820906444521,
+    "dark_13C": 0.5
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.24035707963267952,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.056010693342434414,
+    "dark_13C": 0.4999999999999069
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "1x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.48102831853071804,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.10580820906444521,
+    "dark_13C": 0.5
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.27320320095729544,
+   "eps_round_upper": 0.2784335704010718,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.02190206530495425,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.08750620804869907,
+   "eps_round_upper": 0.0888171446032992,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.06838045531077246,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.05439459597449986,
+   "eps_round_upper": 0.055247904225953215,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.1100056768818429,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.14117937608971082,
+   "eps_round_upper": 0.1437356678831369,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.08479715719935954,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.0524340899053487,
+   "eps_round_upper": 0.053260377198194986,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.1141187795895898,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.13809810441884718,
+   "eps_round_upper": 0.14058434987975593,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.08668916780549858,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.23114517708742366,
+   "eps_round_upper": 0.23647282775956618,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.002945953986179372,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.32915113871635604,
+   "eps_round_upper": 0.3360123962728072,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.004369984205244285,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.00931359089377326,
+   "eps_round_upper": 0.009605940178156247,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.07311283731413275,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.10091657302830909,
+   "eps_round_upper": 0.10241869879803545,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.0142532116793656,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.004337249586017999,
+   "eps_round_upper": 0.004480859262187942,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.15699881741230437,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.016769412077263512,
+   "eps_round_upper": 0.01707961946762665,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.08577434144389914,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.002152999934378952,
+   "eps_round_upper": 0.0022361833953662424,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.3162763941389787,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.012521974187432505,
+   "eps_round_upper": 0.012760415494627975,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.11486889014451576,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "five weakly coupled data nuclei with selective CROTs",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "room-temperature QND readout of a PL6 readout nucleus",
+    "PL6 optical-cycle back-action (NV proxy used)",
+    "weakly coupled data nuclei near PL6 (uncharacterised at 295 K)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "room-temperature QND readout of a PL6 readout nucleus",
+    "PL6 optical-cycle back-action (NV proxy used)",
+    "weakly coupled data nuclei near PL6 (uncharacterised at 295 K)",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.09272429473182664,
+   "eps_round_upper": 0.0941099573006437,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.06453232527888268,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "room-temperature QND readout of a PL6 readout nucleus",
+    "PL6 optical-cycle back-action (NV proxy used)",
+    "weakly coupled data nuclei near PL6 (uncharacterised at 295 K)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "room-temperature QND readout of a PL6 readout nucleus",
+    "PL6 optical-cycle back-action (NV proxy used)",
+    "weakly coupled data nuclei near PL6 (uncharacterised at 295 K)",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.31507343003874205,
+   "eps_round_upper": 0.32221349184535836,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.018991491437895778,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "room-temperature QND readout of a PL6 readout nucleus",
+    "PL6 optical-cycle back-action (NV proxy used)",
+    "weakly coupled data nuclei near PL6 (uncharacterised at 295 K)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "room-temperature QND readout of a PL6 readout nucleus",
+    "PL6 optical-cycle back-action (NV proxy used)",
+    "weakly coupled data nuclei near PL6 (uncharacterised at 295 K)",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.0900527603267477,
+   "eps_round_upper": 0.09140006553747404,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.06644676217783772,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "room-temperature QND readout of a PL6 readout nucleus",
+    "PL6 optical-cycle back-action (NV proxy used)",
+    "weakly coupled data nuclei near PL6 (uncharacterised at 295 K)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.04902831853071796,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.011971609747586709,
+    "dark_13C": 0.49873440184152573
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "room-temperature QND readout of a PL6 readout nucleus",
+    "PL6 optical-cycle back-action (NV proxy used)",
+    "weakly coupled data nuclei near PL6 (uncharacterised at 295 K)",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "room-temperature QND readout of a PL6 readout nucleus",
+    "PL6 optical-cycle back-action (NV proxy used)",
+    "weakly coupled data nuclei near PL6 (uncharacterised at 295 K)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "room-temperature QND readout of a PL6 readout nucleus",
+    "PL6 optical-cycle back-action (NV proxy used)",
+    "weakly coupled data nuclei near PL6 (uncharacterised at 295 K)",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.009874759645268294,
+   "eps_round_upper": 0.010178472291461238,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.06895793723476816,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "room-temperature QND readout of a PL6 readout nucleus",
+    "PL6 optical-cycle back-action (NV proxy used)",
+    "weakly coupled data nuclei near PL6 (uncharacterised at 295 K)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "computed",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.12937728721082004,
+   "eps_round_upper": 0.13129244642913762,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.011117757284435873,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "room-temperature QND readout of a PL6 readout nucleus",
+    "PL6 optical-cycle back-action (NV proxy used)",
+    "weakly coupled data nuclei near PL6 (uncharacterised at 295 K)",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.2828631452581032,
+   "eps_round_upper": 0.2882832402230169,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.002407323354923084,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "room-temperature QND readout of a PL6 readout nucleus",
+    "PL6 optical-cycle back-action (NV proxy used)",
+    "weakly coupled data nuclei near PL6 (uncharacterised at 295 K)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.0,
+   "break_even_illuminated": false,
+   "beats_dark_13C": false,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "room-temperature QND readout of a PL6 readout nucleus",
+    "PL6 optical-cycle back-action (NV proxy used)",
+    "weakly coupled data nuclei near PL6 (uncharacterised at 295 K)",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.009829137639237706,
+   "eps_round_upper": 0.010129252386707643,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.06927800594718732,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "room-temperature QND readout of a PL6 readout nucleus",
+    "PL6 optical-cycle back-action (NV proxy used)",
+    "weakly coupled data nuclei near PL6 (uncharacterised at 295 K)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "PL6",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "five_qubit"
+   },
+   "round_time_s": 0.005828318530717959,
+   "eps_round": 0.12235032334766721,
+   "eps_round_upper": 0.12416168423846913,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0014383852773286465,
+    "dark_13C": 0.2543672471489419
+   },
+   "margin_vs_illuminated": 0.011756285050766655,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "room-temperature QND readout of a PL6 readout nucleus",
+    "PL6 optical-cycle back-action (NV proxy used)",
+    "weakly coupled data nuclei near PL6 (uncharacterised at 295 K)",
+    "five weakly coupled data nuclei with selective CROTs"
+   ]
+  }
+ ],
+ "pareto": [
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "computed",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.2865053805671195,
+   "eps_round_upper": 0.2922297846682314,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.02088517268696607,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "10x",
+    "init": "improved",
+    "plus_one_decoupling": false,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.02435707963267949,
+   "eps_round": 0.0692110449959587,
+   "eps_round_upper": 0.07026124830879438,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.005983714348889224,
+    "dark_13C": 0.47435797688806597
+   },
+   "margin_vs_illuminated": 0.08645606130117843,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 10x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 300.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.0032918097637305577,
+   "eps_round_upper": 0.0034117140876786523,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.20685978373644842,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 250.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.003016336041790413,
+   "eps_round_upper": 0.0031284039327960644,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.22575172208685468,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 250 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 200.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.002745821048982411,
+   "eps_round_upper": 0.002846787064916867,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.24799251068425857,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 200 K (cryostat or cold stage)"
+   ]
+  },
+  {
+   "design": {
+    "platform": "NV",
+    "temperature_k": 137.0,
+    "coupling_hz": 20000.0,
+    "collection": "100x",
+    "init": "improved",
+    "plus_one_decoupling": true,
+    "code": "phase_flip_3"
+   },
+   "round_time_s": 0.00275707963267949,
+   "eps_round": 0.002152999934378952,
+   "eps_round_upper": 0.0022361833953662424,
+   "saturated": false,
+   "baseline": {
+    "illuminated_13C": 0.0006809430558268326,
+    "dark_13C": 0.14277034190935878
+   },
+   "margin_vs_illuminated": 0.3162763941389787,
+   "break_even_illuminated": false,
+   "beats_dark_13C": true,
+   "unmeasured": [
+    "photon collection 100x Dreau (nanophotonics)",
+    "initialisation leakage into +1 <= 1e-3 (heralded or improved pumping)",
+    "spin-1 decoupling of +1 sojourns during CROT gates",
+    "operation at 137 K (cryostat or cold stage)"
+   ]
+  }
+ ],
+ "shots": {
+  "train_shots": 120000,
+  "test_shots": 60000
+ },
+ "seed": 20261014,
+ "runtime_s": 227.35379004478455
+}
