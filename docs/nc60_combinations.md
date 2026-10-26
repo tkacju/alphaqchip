@@ -266,6 +266,43 @@ in the project folder).
 The grids, target maps and distance sweeps above were computed before the fixes. Their values
 are optimistic, by factors of 1.5–4 for V_B⁻ partners.
 
+## Deep simulation of R4 (2026-10-11)
+
+The one result left above threshold, R4 (the divacancy at 1 nm with a gradient, bound 1.43), was
+simulated below the two-level abstraction. Code: `alphaqchip.spin.device_sim`,
+`scripts/deep_simulation_r4.py`, `scripts/deep_simulation_qec.py`. Report:
+`outputs/2026-10-11_deep-simulation-R4.md` in the project folder.
+
+**Device physics.** Exact multi-level dynamics: S = 3/2 molecule, S = 1 partner, every
+always-on coupling, the global drive.
+- The N@C₆₀ lines are degenerate. A qubit pulse leaks (X/2 19 %, X 55 %) unless a static
+  splitting D′ exists. Measured static values are ≤ ~15 MHz.
+- The always-on couplings spread every line by 7.0 MHz (standard deviation), up to 24 MHz. The
+  library's 6.25 MHz pulses then fail: X/2 2.6 %, X 34 %.
+- With the neighbours included, X/2 meets the budget only for D′ ≈ 65–75 MHz and X only for
+  ≈ 0.7–0.8 GHz.
+- An unknown ¹⁵N state costs 46–67 %.
+- A linear gradient leaves equal-frequency pairs (1–11 rad per round). Removing them needs
+  9.4 mT/nm and 0.89 T across a d = 25 patch.
+- The model's swap fails (57 %). A selective conditional pulse resets in 1×10⁻³ alone, but
+  18 % in the array.
+
+**Spin statistics.** The S = 3/2 relaxation is fitted to the measured T₂/T₁ ratios (Morton
+2006). Per round:
+- leakage 0.23–0.51 %;
+- neighbour-flip dephasing 0.046–0.060 (the model has 0.0165);
+- idle error 0.058–0.072 (0.027).
+
+**Logical qubit.**
+- The bound arithmetic holds at large distance: the crossing settles at about 1.5.
+- Correlated flips, sampled exactly, lower Λ from about 1.5 to 1.26 (CSS).
+- XZZX cuts cells about 5× under independent noise. With S = 3/2 statistics and correlations
+  together, it reaches only Λ ≈ 1.02–1.19, i.e. 36,000 to 3.9 million cells for 10⁻⁶ per
+  round. CSS is at threshold.
+
+R4 is no longer reported as a threshold candidate. The multiplicity and crowding problems apply
+to every design here that gates through the N@C₆₀ electron.
+
 ## Limits of this study
 
 - **The cell designs are fixed** (four), as are the abstraction "one qubit per cell" and the
@@ -280,10 +317,10 @@ are optimistic, by factors of 1.5–4 for V_B⁻ partners.
   | 20 | 0.32 | 0.38 |
 
   A smaller factor tolerates larger residual couplings. The bound counts those as zero.
-- **Neighbour flips are counted as independent errors.** One flip dephasing several neighbours
-  is a correlated error, which the circuit model lacks, so this is optimistic.
-- **Crosstalk of always-on couplings** (refocusable in principle) is an unknown slot, not
-  computed.
+- **Neighbour flips are counted as independent errors, with spin-1/2 statistics.** Both are
+  optimistic. The deep simulation of R4 quantifies them (section above).
+- **Crosstalk of always-on couplings** is an unknown slot in the strict evaluation. The deep
+  simulation shows it is not small at 2 nm pitch (section above).
 - **Transferred values carry the largest uncertainty.** They are listed per result: N@C₆₀ T₂
   from CS₂; V_B⁻ and pentacene coherence from ensembles; NV values from bulk; the 10 K transfer
   error.
