@@ -1,0 +1,58 @@
+# Pre-registered verification gate (research-program Phase 7), version 1.
+# Written 2026-10-11 BEFORE the platform slices were scored with it. A threshold may never be
+# edited after results are seen: a change needs a new file (gate_v2.yaml) that states why, and
+# results must name the gate version they were scored with.
+version: 1
+statuses: [pass, conditional, fail, insufficient_evidence]
+
+# Two parameter sets are evaluated for every design:
+#  realistic: measured central values; demonstrated operation durations; unknowns at stated,
+#             plausible values (each listed in the result with its provenance).
+#  bound:     every unknown or undemonstrated error source set to zero (the strict "bound");
+#             measured values are kept. Failing the bound is a robust fail.
+parameter_sets: [realistic, bound]
+
+criteria:
+  C1_initialization:
+    quantity: "eps_prep: logical preparation error (intercept of the logical-error-vs-rounds fit, worst of X and Z bases), noisy encoding by stabilizer measurement"
+    pass: "eps_prep < 0.10 in the realistic set, and every encoding operation has usable provenance"
+    conditional: "eps_prep < 0.10 only in the bound set, or an encoding operation is a design/what-if value"
+    fail: "eps_prep >= 0.10 in the bound set"
+    insufficient_evidence: "an indispensable encoding operation has unknown provenance"
+    threshold: 0.10
+  C2_repeated_stabilizers:
+    quantity: "eps_round: logical error per round (worst basis), from rounds R = 1..4"
+    pass: "eps_round < 0.05 in the realistic set, with a syndrome readout of measured provenance at the operating temperature"
+    conditional: "eps_round < 0.05 only in the bound set, or the readout is transferred/what-if"
+    fail: "eps_round >= 0.05 in the bound set"
+    insufficient_evidence: "no demonstrated single-shot syndrome readout mechanism at the operating temperature"
+    threshold: 0.05
+  C3_decoding_feedback:
+    quantity: "decoder latency vs round time; whether the correction is a Pauli-frame update or needs a physical operation"
+    pass: "a decoder exists, its latency is below the round time, and corrections are frame updates or available operations"
+    fail: "the correction requires an operation that does not exist on the device"
+  C4_break_even:
+    quantity: "eps_round (95 % upper Wilson bound) vs the error of the best demonstrated unencoded memory of the same platform and temperature over the same elapsed time (worst basis)"
+    pass: "upper bound below the baseline in the realistic set"
+    conditional: "only in the bound set, or only against a weaker baseline than the best demonstrated one"
+    fail: "not even in the bound set against the weakest version (1-sigma toward worse) of the best baseline"
+  C5_distance_scaling:
+    quantity: "eps_round at d = 3 and d = 5 on the same architecture and noise model"
+    pass: "eps_round(d=5) < eps_round(d=3) in the realistic set"
+    conditional: "only in the bound set"
+    fail: "eps_round(d=5) >= eps_round(d=3) in the bound set, or no physically specified d = 5 layout"
+    insufficient_evidence: "the d = 5 layout needs an interface with unknown provenance"
+
+claims:
+  threshold_crossing: "eps_round below the per-round error of the code's own data qubits under the same schedule (pseudo-threshold)"
+  below_threshold_scaling: "C5 pass"
+  break_even: "C4 pass"
+  fault_tolerant_computation: "not assessed: requires logical gates and fault-tolerant measurement; never claimed from memory experiments"
+
+statistics:
+  confidence: 0.95
+  interval: wilson
+  min_test_shots: 100000
+  seeds: "fixed, recorded with every result"
+
+decision_rule: "build candidate iff C1-C5 all pass and no device screen fails; otherwise report the closest candidate, the blocking quantity, its required value and the cheapest experiment"

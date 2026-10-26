@@ -1,0 +1,295 @@
+# Evidence: N@C60 and derivatives near room temperature (alphaqchip.evidence).
+records:
+  - id: nc60.T1.crystal.300K
+    platform: nc60
+    system: "N@C60 in crystalline C60"
+    quantity: T1
+    value: 120
+    unit: us
+    temperature_K: 300
+    host: "crystalline C60 (N@C60:C60)"
+    method: "ESR"
+    basis: ensemble
+    reference: "Toth et al., Phys. Rev. B 77, 214409 (2008)"
+    doi: "10.1103/PhysRevB.77.214409"
+    arxiv: "0801.4783"
+    provenance: measured
+    verified_from: library
+    validity: "single value, no error bar"
+  - id: nc60.T2_hahn.cs2.300K
+    platform: nc60
+    system: "pristine N@C60 in CS2 solution"
+    quantity: T2_hahn
+    value: 80
+    unit: us
+    temperature_K: 300
+    host: "CS2 solution"
+    method: "Hahn echo"
+    basis: ensemble
+    reference: "Morton et al., J. Chem. Phys. 124, 014508 (2006)"
+    doi: "10.1063/1.2147262"
+    arxiv: "cond-mat/0510610"
+    provenance: measured
+    verified_from: library
+    validity: "solution; T2 ~ (2/3) T1 over 160-300 K; solid-state values are concentration-limited"
+  - id: nc60.degenerate_lines
+    platform: nc60
+    system: "N@C60 (S = 3/2), CS2 solution and crystalline C60"
+    quantity: zfs_D
+    value: 0.0
+    unit: MHz
+    temperature_K: 300
+    method: "ESR / ESEEM: the three Delta mS = 1 lines are degenerate (second-order hyperfine only)"
+    basis: ensemble
+    reference: "Morton et al., J. Chem. Phys. 124, 014508 (2006); Toth et al., Phys. Rev. B 77, 214409 (2008)"
+    doi: "10.1063/1.2147262"
+    provenance: measured
+    verified_from: full_text
+    validity: "pristine N@C60 in rotating or cubic environments; the crystal splitting is 'small, seen only in spin echo'"
+  - id: nc60.coherence_ratios
+    platform: nc60
+    system: "N@C60 in CS2"
+    quantity: T2_inner_over_T1
+    value: 0.667
+    unit: ""
+    temperature_K: 300
+    method: "inversion recovery and ESEEM-resolved inner/outer coherences"
+    basis: ensemble
+    reference: "Morton et al., J. Chem. Phys. 124, 014508 (2006)"
+    doi: "10.1063/1.2147262"
+    arxiv: "cond-mat/0510610"
+    provenance: measured
+    verified_from: full_text
+    validity: "Orbach regime 160-300 K; T2,outer ~ (2/3) T2,inner"
+  - id: nc60.15N.hyperfine
+    platform: nc60
+    system: "15N@C60"
+    quantity: hyperfine_A_iso
+    value: 22
+    unit: MHz
+    uncertainty: 0.5
+    isotope: "15N"
+    method: "ESR"
+    basis: ensemble
+    reference: "Brown et al., Phys. Rev. Lett. 106, 110504 (2011)"
+    doi: "10.1103/PhysRevLett.106.110504"
+    arxiv: "1011.5157"
+    provenance: measured
+    verified_from: library
+    validity: "isotropic"
+  - id: nc60.cocrystal.addressable
+    platform: nc60_derivative
+    system: "14N@C60 in the cocrystal PdF20TPP.C60/N@C60.8Benzene (ENF-PdTPP)"
+    quantity: T2_hahn
+    value: 5.47
+    unit: us
+    temperature_K: 250
+    host: "cocrystal with a Pd porphyrin"
+    method: "pulsed EPR (sequence not verified from the full text)"
+    basis: ensemble
+    reference: "Xiong et al., J. Phys. Chem. Lett. 16, 7710 (2025)"
+    doi: "10.1021/acs.jpclett.5c01611"
+    provenance: measured
+    verified_from: abstract
+    validity: "'distinct transition addressability in the frequency domain' (a static splitting, value not in the abstract); three-level superposition and a C-phase gate ('23.5 MHz') at 250 K"
+  - id: nc60.buckycatcher.zfs
+    platform: nc60_derivative
+    system: "N@C60 in the buckycatcher complex C60H28"
+    quantity: zfs_D
+    value: 14.8
+    unit: MHz
+    method: "continuous-wave EPR"
+    basis: ensemble
+    reference: "Yang et al., Phys. Lett. A 376, 1748 (2012)"
+    doi: "10.1016/j.physleta.2012.04.014"
+    provenance: measured
+    verified_from: abstract
+    validity: "'about 14.8 MHz'; temperature and coherence at room temperature not verified"
+  - id: nc60.single_molecule_readout
+    platform: nc60
+    system: "single N@C60 molecule"
+    quantity: readout_fidelity
+    unit: ""
+    temperature_K: 295
+    method: "none demonstrated at room temperature"
+    basis: single
+    reference: "no source (absence of evidence recorded deliberately); NV-based detection of single N@C60 reported at 4.7 K (Pinto et al. 2020)"
+    provenance: unknown
+    verified_from: secondary
+    validity: "no single-molecule spin readout of N@C60 at room temperature"
+  # ----------------- N@C60-C9H8O: full text supplied by the user 2026-10-12 (preprint, not peer reviewed)
+  - id: nc60.c9h8o.zfs_D
+    platform: nc60_derivative
+    system: "14N@C60-C9H8O (indano[60]fullerene ketone adduct), S = 3/2, made by gas-phase N-ion implantation"
+    host: "powder of the C60-C9H8O precursor, about 7e-3 % N@C60-C9H8O, flame-sealed under N2"
+    sample_form: "powder (ensemble, random orientations)"
+    basis: ensemble
+    quantity: zfs_D
+    value: 17.17
+    unit: MHz
+    temperature_K: 295
+    method: "field-swept echo-detected EPR spectrum + EasySpin fit; sign D > 0 from room-temperature ENDOR"
+    reference: "Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits"
+    doi: "10.26434/chemrxiv.15006604/v1"
+    provenance: measured
+    verified_from: full_text
+    validity: "ZFS principal axis along the addend; powder: the satellite (+-3/2 <-> +-1/2) lines spread with orientation, central line orientation-independent"
+  - id: nc60.c9h8o.zfs_E
+    platform: nc60_derivative
+    system: "14N@C60-C9H8O (indano[60]fullerene ketone adduct), S = 3/2, made by gas-phase N-ion implantation"
+    host: "powder of the C60-C9H8O precursor, about 7e-3 % N@C60-C9H8O, flame-sealed under N2"
+    sample_form: "powder (ensemble, random orientations)"
+    basis: ensemble
+    quantity: zfs_E
+    value: 0.39
+    unit: MHz
+    temperature_K: 295
+    method: "spectral fit (as nc60.c9h8o.zfs_D)"
+    reference: "Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits"
+    doi: "10.26434/chemrxiv.15006604/v1"
+    provenance: measured
+    verified_from: full_text
+    validity: "small rhombicity"
+  - id: nc60.c9h8o.14N.hyperfine
+    platform: nc60_derivative
+    system: "14N@C60-C9H8O (indano[60]fullerene ketone adduct), S = 3/2, made by gas-phase N-ion implantation"
+    host: "powder of the C60-C9H8O precursor, about 7e-3 % N@C60-C9H8O, flame-sealed under N2"
+    sample_form: "powder (ensemble, random orientations)"
+    basis: ensemble
+    quantity: hyperfine_A_iso
+    value: 15.86
+    unit: MHz
+    isotope: "14N"
+    temperature_K: 295
+    method: "EPR spectrum (three 14N lines) and ENDOR at 3441 and 3463 G: 6.8, 9.0, 22.8, 24.9 MHz for mS = +1/2, -1/2, +3/2, -3/2"
+    reference: "Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits"
+    doi: "10.26434/chemrxiv.15006604/v1"
+    provenance: measured
+    verified_from: full_text
+    validity: "same as pristine N@C60; isotropic"
+  - id: nc60.c9h8o.g
+    platform: nc60_derivative
+    system: "14N@C60-C9H8O (indano[60]fullerene ketone adduct), S = 3/2, made by gas-phase N-ion implantation"
+    host: "powder of the C60-C9H8O precursor, about 7e-3 % N@C60-C9H8O, flame-sealed under N2"
+    sample_form: "powder (ensemble, random orientations)"
+    basis: ensemble
+    quantity: g
+    value: 2.00165
+    temperature_K: 295
+    method: "EPR"
+    reference: "Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits"
+    doi: "10.26434/chemrxiv.15006604/v1"
+    provenance: measured
+    verified_from: full_text
+    validity: "isotropic"
+  - id: nc60.c9h8o.T1.rt
+    platform: nc60_derivative
+    system: "14N@C60-C9H8O (indano[60]fullerene ketone adduct), S = 3/2, made by gas-phase N-ion implantation"
+    host: "powder of the C60-C9H8O precursor, about 7e-3 % N@C60-C9H8O, flame-sealed under N2"
+    sample_form: "powder (ensemble, random orientations)"
+    basis: ensemble
+    quantity: T1
+    value: 174
+    unit: us
+    temperature_K: 295
+    method: "inversion recovery, biexponential fit, slow component; four single-quantum transitions"
+    pulse_sequence: "pi - t_inv - pi/2 - tau - pi - tau - echo, two-step phase cycle"
+    reference: "Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits"
+    doi: "10.26434/chemrxiv.15006604/v1"
+    provenance: measured
+    verified_from: full_text
+    validity: "174-273 us across the four transitions at room temperature (lower end stored); 0.34-1.19 s at 5 K; 1/T1 ~ T^1.3 below 20 K, T^2.2 above (Raman)"
+  - id: nc60.c9h8o.T2_hahn.rt
+    platform: nc60_derivative
+    system: "14N@C60-C9H8O (indano[60]fullerene ketone adduct), S = 3/2, made by gas-phase N-ion implantation"
+    host: "powder of the C60-C9H8O precursor, about 7e-3 % N@C60-C9H8O, flame-sealed under N2"
+    sample_form: "powder (ensemble, random orientations)"
+    basis: ensemble
+    quantity: T2_hahn
+    value: 7.63
+    unit: us
+    temperature_K: 295
+    method: "Hahn echo decay, single exponential"
+    pulse_sequence: "pi/2 - dtau - pi - tau - echo"
+    reference: "Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits"
+    doi: "10.26434/chemrxiv.15006604/v1"
+    provenance: measured
+    verified_from: full_text
+    validity: "solid state; far below the T1 limit (2/3 T1 ~ 116 us); above 20 K T2 follows the temperature dependence of T1"
+  - id: nc60.c9h8o.T2_dd.rt
+    platform: nc60_derivative
+    system: "14N@C60-C9H8O (indano[60]fullerene ketone adduct), S = 3/2, made by gas-phase N-ion implantation"
+    host: "powder of the C60-C9H8O precursor, about 7e-3 % N@C60-C9H8O, flame-sealed under N2"
+    sample_form: "powder (ensemble, random orientations)"
+    basis: ensemble
+    quantity: T2_dd
+    value: 38.2
+    unit: us
+    temperature_K: 295
+    method: "CPMG dynamical decoupling, T2 ~ n^0.62 with the number of refocusing pulses"
+    pulse_sequence: "(pi/2)x - tau - [(pi)y - 2 tau]^n - (pi)y - tau - echo"
+    reference: "Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits"
+    doi: "10.26434/chemrxiv.15006604/v1"
+    provenance: measured
+    verified_from: full_text
+    validity: "this is the '~38 us' of the abstract: a decoupled coherence, not the Hahn T2"
+  - id: nc60.c9h8o.T2_double_quantum.rt
+    platform: nc60_derivative
+    system: "14N@C60-C9H8O (indano[60]fullerene ketone adduct), S = 3/2, made by gas-phase N-ion implantation"
+    host: "powder of the C60-C9H8O precursor, about 7e-3 % N@C60-C9H8O, flame-sealed under N2"
+    sample_form: "powder (ensemble, random orientations)"
+    basis: ensemble
+    quantity: T2_multiquantum
+    value: 3.68
+    unit: us
+    temperature_K: 295
+    method: "double-quantum coherence, envelope decay (2D FFT of phase interferograms)"
+    reference: "Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits"
+    doi: "10.26434/chemrxiv.15006604/v1"
+    provenance: measured
+    verified_from: full_text
+    validity: "Delta mS = 2 coherence within the mI = +1 manifold"
+  - id: nc60.c9h8o.T2_triple_quantum.rt
+    platform: nc60_derivative
+    system: "14N@C60-C9H8O (indano[60]fullerene ketone adduct), S = 3/2, made by gas-phase N-ion implantation"
+    host: "powder of the C60-C9H8O precursor, about 7e-3 % N@C60-C9H8O, flame-sealed under N2"
+    sample_form: "powder (ensemble, random orientations)"
+    basis: ensemble
+    quantity: T2_multiquantum
+    value: 2.27
+    unit: us
+    temperature_K: 295
+    method: "spin cat state (|-3/2> + |+3/2>)/sqrt2 (Delta mS = 3), envelope decay of the phase interferogram"
+    reference: "Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits"
+    doi: "10.26434/chemrxiv.15006604/v1"
+    provenance: measured
+    verified_from: full_text
+    validity: "Delta mS = 3 coherence; the multi-quantum T2s scale with order roughly as 1/Delta mS"
+  - id: nc60.c9h8o.qudit_control
+    platform: nc60_derivative
+    system: "14N@C60-C9H8O (indano[60]fullerene ketone adduct), S = 3/2, made by gas-phase N-ion implantation"
+    host: "powder of the C60-C9H8O precursor, about 7e-3 % N@C60-C9H8O, flame-sealed under N2"
+    sample_form: "powder (ensemble, random orientations)"
+    basis: ensemble
+    quantity: coherent_control
+    temperature_K: 295
+    method: "multi-frequency AWG pulses (Gaussian, 0-200 MHz IF on 9.5 GHz LO): four-level nutation, triple-quantum cat state, phase interferometry; Rabi ratio sqrt3:2 (satellite:central)"
+    reference: "Chen, Fu, Yuan, Zhang, Wang, Zhou, ChemRxiv (2026), Room-Temperature Quantum Sensing based on Endohedral Fullerene Spin Qudits"
+    doi: "10.26434/chemrxiv.15006604/v1"
+    provenance: measured
+    verified_from: full_text
+    validity: "ensemble, thermal (Boltzmann) polarisation; no gate fidelity or randomized benchmarking reported; nine transitions partly overlap in the powder"
+  - id: nc60.c9h8o.readout
+    platform: nc60_derivative
+    system: "14N@C60-C9H8O (indano[60]fullerene ketone adduct), S = 3/2, made by gas-phase N-ion implantation"
+    host: "powder of the C60-C9H8O precursor, about 7e-3 % N@C60-C9H8O, flame-sealed under N2"
+    sample_form: "powder (ensemble, random orientations)"
+    basis: ensemble
+    quantity: readout_fidelity
+    temperature_K: 295
+    method: "inductive pulsed EPR (X band, 9.6 GHz) on a spin ensemble; no single-molecule or single-shot readout"
+    reference: "Chen et al., ChemRxiv (2026) (absence recorded deliberately)"
+    doi: "10.26434/chemrxiv.15006604/v1"
+    provenance: unknown
+    verified_from: full_text
+    validity: "no single-molecule readout and no initialisation beyond thermal polarisation (~1.5e-3 at X band and 295 K)"

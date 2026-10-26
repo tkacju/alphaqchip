@@ -1,0 +1,726 @@
+# Evidence: NV- centres in diamond near room temperature (alphaqchip.evidence).
+# Read 2026-10-11 from the primary texts named in verified_from (full_text: the paper itself;
+# library: configs/strict/nc60_library.yaml, verified from full texts on 2026-10-09;
+# abstract: the abstract or a bibliographic record only, never a simulator parameter).
+records:
+  # ---------------------------------------------------------------- spin Hamiltonian
+  - id: nv.zfs_D
+    platform: nv_diamond
+    system: "NV- ground state, 3A2"
+    quantity: zfs_D
+    value: 2.872
+    unit: GHz
+    uncertainty: 0.002
+    temperature_K: 295
+    host: "diamond"
+    sample_form: "bulk single crystal (HPHT and CVD)"
+    method: "EPR"
+    basis: ensemble
+    reference: "Felton et al., Phys. Rev. B 79, 075203 (2009)"
+    doi: "10.1103/PhysRevB.79.075203"
+    provenance: measured
+    verified_from: full_text
+    validity: "room temperature; D falls with temperature (about -74 kHz/K, not taken from this record)"
+  - id: nv.g
+    platform: nv_diamond
+    system: "NV- ground state"
+    quantity: g
+    value: 2.0030
+    uncertainty: 0.0002
+    temperature_K: 295
+    host: "diamond"
+    method: "EPR"
+    basis: ensemble
+    reference: "Felton et al., Phys. Rev. B 79, 075203 (2009)"
+    doi: "10.1103/PhysRevB.79.075203"
+    provenance: measured
+    verified_from: library
+    validity: "isotropic average of g_par = 2.0029(2), g_perp = 2.0031(2)"
+  - id: nv.14N.A_par
+    platform: nv_diamond
+    system: "NV- with 14N"
+    quantity: hyperfine_A_par
+    value: -2.14
+    unit: MHz
+    uncertainty: 0.07
+    temperature_K: 295
+    isotope: "14N"
+    host: "diamond"
+    method: "EPR fit (Table II)"
+    basis: ensemble
+    reference: "Felton et al., Phys. Rev. B 79, 075203 (2009), Table II"
+    doi: "10.1103/PhysRevB.79.075203"
+    provenance: measured
+    verified_from: full_text
+    validity: "axially symmetric about the NV axis; room temperature"
+  - id: nv.14N.A_perp
+    platform: nv_diamond
+    system: "NV- with 14N"
+    quantity: hyperfine_A_perp
+    value: -2.70
+    unit: MHz
+    uncertainty: 0.07
+    temperature_K: 295
+    isotope: "14N"
+    host: "diamond"
+    method: "EPR fit (Table II)"
+    basis: ensemble
+    reference: "Felton et al., Phys. Rev. B 79, 075203 (2009), Table II"
+    doi: "10.1103/PhysRevB.79.075203"
+    provenance: measured
+    verified_from: full_text
+    validity: "room temperature"
+  - id: nv.14N.P_par
+    platform: nv_diamond
+    system: "NV- with 14N"
+    quantity: quadrupole_P
+    value: -5.01
+    unit: MHz
+    temperature_K: 295
+    isotope: "14N"
+    host: "diamond"
+    method: "EPR fit (Table II)"
+    basis: ensemble
+    reference: "Felton et al., Phys. Rev. B 79, 075203 (2009), Table II"
+    doi: "10.1103/PhysRevB.79.075203"
+    provenance: measured
+    verified_from: full_text
+    validity: "room temperature; uncertainty not legible in the extracted table"
+  - id: nv.15N.A_par
+    platform: nv_diamond
+    system: "NV- with 15N"
+    quantity: hyperfine_A_par
+    value: 3.03
+    unit: MHz
+    uncertainty: 0.03
+    temperature_K: 295
+    isotope: "15N"
+    host: "diamond"
+    method: "EPR fit (Table II)"
+    basis: ensemble
+    reference: "Felton et al., Phys. Rev. B 79, 075203 (2009), Table II"
+    doi: "10.1103/PhysRevB.79.075203"
+    provenance: measured
+    verified_from: full_text
+    validity: "room temperature"
+  - id: nv.15N.A_perp
+    platform: nv_diamond
+    system: "NV- with 15N"
+    quantity: hyperfine_A_perp
+    value: 3.65
+    unit: MHz
+    uncertainty: 0.03
+    temperature_K: 295
+    isotope: "15N"
+    host: "diamond"
+    method: "EPR fit (Table II)"
+    basis: ensemble
+    reference: "Felton et al., Phys. Rev. B 79, 075203 (2009), Table II"
+    doi: "10.1103/PhysRevB.79.075203"
+    provenance: measured
+    verified_from: full_text
+    validity: "room temperature"
+  - id: nv.13Ca.A_par
+    platform: nv_diamond
+    system: "NV- with a first-shell 13C (C_a)"
+    quantity: hyperfine_A_par
+    value: 198.2
+    unit: MHz
+    uncertainty: 0.3
+    temperature_K: 295
+    isotope: "13C"
+    host: "diamond"
+    geometry: "principal axis along [125.26 deg, 45 deg] (theta from [001], phi from [100])"
+    method: "EPR fit (Table III)"
+    basis: ensemble
+    reference: "Felton et al., Phys. Rev. B 79, 075203 (2009), Table III"
+    doi: "10.1103/PhysRevB.79.075203"
+    provenance: measured
+    verified_from: full_text
+    validity: "15NV-, room temperature; nearest-neighbour carbon of the vacancy"
+  - id: nv.13Ca.A_perp
+    platform: nv_diamond
+    system: "NV- with a first-shell 13C (C_a)"
+    quantity: hyperfine_A_perp
+    value: 120.8
+    unit: MHz
+    temperature_K: 295
+    isotope: "13C"
+    host: "diamond"
+    method: "EPR fit (Table III)"
+    basis: ensemble
+    reference: "Felton et al., Phys. Rev. B 79, 075203 (2009), Table III"
+    doi: "10.1103/PhysRevB.79.075203"
+    provenance: measured
+    verified_from: full_text
+    validity: "15NV-, room temperature"
+  - id: nv.13C_register.splitting_1
+    platform: nv_diamond
+    system: "single NV- (14N) with two nearby 13C (register of Waldherr 2014)"
+    quantity: hyperfine_splitting
+    value: 413
+    unit: kHz
+    temperature_K: 295
+    field_T: 0.62
+    isotope: "13C"
+    host: "CVD diamond, ~0.2 % 13C"
+    method: "ODMR line splitting of the mS = 0 <-> -1 transition"
+    basis: single
+    reference: "Waldherr et al., Nature 506, 204 (2014)"
+    doi: "10.1038/nature12919"
+    arxiv: "1309.6424"
+    provenance: measured
+    verified_from: full_text
+    validity: "one specific 13C site of one NV; an mS-conditional splitting (|A_zz| for mS = -1), A_perp not given"
+  - id: nv.13C_register.splitting_2
+    platform: nv_diamond
+    system: "single NV- (14N) with two nearby 13C (register of Waldherr 2014)"
+    quantity: hyperfine_splitting
+    value: 89
+    unit: kHz
+    temperature_K: 295
+    field_T: 0.62
+    isotope: "13C"
+    host: "CVD diamond, ~0.2 % 13C"
+    method: "ODMR line splitting of the mS = 0 <-> -1 transition"
+    basis: single
+    reference: "Waldherr et al., Nature 506, 204 (2014)"
+    doi: "10.1038/nature12919"
+    arxiv: "1309.6424"
+    provenance: measured
+    verified_from: full_text
+    validity: "one specific 13C site of one NV; A_perp not given"
+  # ------------------------------------------------------------------- coherence
+  - id: nv.T1.rt
+    platform: nv_diamond
+    system: "NV- electron spin"
+    quantity: T1
+    value: 6.0
+    unit: ms
+    temperature_K: 300
+    host: "bulk diamond, [NV] <= 0.3 ppm"
+    method: "population relaxation"
+    basis: ensemble
+    reference: "Jarmola et al., Phys. Rev. Lett. 108, 197601 (2012)"
+    doi: "10.1103/PhysRevLett.108.197601"
+    provenance: measured
+    verified_from: library
+    validity: "bulk NVs; shallow NVs (< ~5 nm) relax up to 30x faster"
+  - id: nv.T2_hahn.rt.p_doped
+    platform: nv_diamond
+    system: "single NV- electron spin"
+    quantity: T2_hahn
+    value: 2.4
+    unit: ms
+    temperature_K: 295
+    host: "phosphorus-doped n-type single-crystal diamond"
+    method: "Hahn echo"
+    pulse_sequence: "pi/2 - tau - pi - tau - pi/2"
+    basis: single
+    reference: "Herbschleb et al., Nat. Commun. 10, 3766 (2019)"
+    doi: "10.1038/s41467-019-11776-8"
+    provenance: measured
+    verified_from: abstract
+    validity: "best reported room-temperature single NV; isotope content and field not verified from the full text"
+  - id: nv.T2_star.rt.p_doped
+    platform: nv_diamond
+    system: "single NV- electron spin"
+    quantity: T2_star
+    value: 1.5
+    unit: ms
+    temperature_K: 295
+    host: "phosphorus-doped n-type single-crystal diamond"
+    method: "Ramsey"
+    basis: single
+    reference: "Herbschleb et al., Nat. Commun. 10, 3766 (2019)"
+    doi: "10.1038/s41467-019-11776-8"
+    provenance: measured
+    verified_from: abstract
+    validity: "as nv.T2_hahn.rt.p_doped"
+  - id: nv.T2_hahn.rt.natural
+    platform: nv_diamond
+    system: "single NV- electron spin, natural 13C"
+    quantity: T2_hahn
+    value: 0.65
+    unit: ms
+    uncertainty: 0.05
+    temperature_K: 293
+    host: "diamond, natural 13C (1.1 %)"
+    method: "Hahn echo"
+    basis: single
+    reference: "Mizuochi et al., Phys. Rev. B 80, 041201(R) (2009)"
+    doi: "10.1103/PhysRevB.80.041201"
+    provenance: measured
+    verified_from: library
+    validity: "natural-abundance diamond"
+  - id: nv.T2_star.rt.natural
+    platform: nv_diamond
+    system: "single NV- electron spin, natural 13C"
+    quantity: T2_star
+    value: 1.72
+    unit: us
+    temperature_K: 295
+    field_T: 0.0513
+    host: "diamond, natural 13C, N < 5 ppb"
+    method: "Ramsey (FID): Gaussian detuning distribution sigma = 0.131(5) MHz; T2* = sqrt(2)/(2 pi sigma)"
+    basis: single
+    reference: "Rong et al., Nat. Commun. 6, 8748 (2015)"
+    doi: "10.1038/ncomms9748"
+    arxiv: "1506.08627"
+    provenance: measured
+    verified_from: full_text
+    assumptions: "T2* derived from the quoted sigma with a Gaussian decay exp(-(t/T2*)^2)"
+    validity: "natural-abundance diamond"
+  - id: nv.T2_dd.shallow
+    platform: nv_diamond
+    system: "single NV- 9 nm below the surface"
+    quantity: T2_dd
+    value: 190
+    unit: us
+    uncertainty: 10
+    temperature_K: 295
+    geometry: "9 nm deep"
+    host: "diamond"
+    method: "CPMG-16"
+    basis: single
+    reference: "Myers et al., Phys. Rev. Lett. 113, 027602 (2014)"
+    doi: "10.1103/PhysRevLett.113.027602"
+    provenance: measured
+    verified_from: library
+    validity: "shallow NVs; bulk NVs are longer"
+  # ------------------------------------------------------------------------- gates
+  - id: nv.gate1q.error.rt
+    platform: nv_diamond
+    system: "single NV- electron spin"
+    quantity: gate_error_1q
+    value: 4.8e-5
+    unit: ""
+    uncertainty: 0.6e-5
+    temperature_K: 295
+    field_T: 0.0513
+    host: "diamond, natural 13C"
+    method: "randomized benchmarking"
+    pulse_sequence: "BB1inC composite pulses at 10 MHz Rabi frequency"
+    basis: single
+    reference: "Rong et al., Nat. Commun. 6, 8748 (2015)"
+    doi: "10.1038/ncomms9748"
+    arxiv: "1506.08627"
+    provenance: measured
+    verified_from: full_text
+    validity: "average Clifford fidelity 0.999952(6)"
+  - id: nv.cnot.14N_e.fidelity
+    platform: nv_diamond
+    system: "single NV-: 14N (control) and electron (target)"
+    quantity: gate_fidelity_2q
+    value: 0.9920
+    uncertainty: 0.0001
+    temperature_K: 295
+    field_T: 0.0513
+    host: "diamond, natural 13C"
+    method: "fit of up to 192 repeated CNOTs with a Hamiltonian + noise model (not RB, not tomography)"
+    pulse_sequence: "12 equal-length optimised microwave pulses, 696 ns"
+    basis: single
+    reference: "Rong et al., Nat. Commun. 6, 8748 (2015)"
+    doi: "10.1038/ncomms9748"
+    arxiv: "1506.08627"
+    provenance: measured
+    verified_from: full_text
+    validity: "an electron-flip CNOT conditioned on the 14N; model-dependent fidelity"
+  - id: nv.cnot.14N_e.duration
+    platform: nv_diamond
+    system: "single NV-: 14N (control) and electron (target)"
+    quantity: gate_duration_2q
+    value: 696
+    unit: ns
+    temperature_K: 295
+    field_T: 0.0513
+    method: "optimised composite microwave pulse"
+    basis: single
+    reference: "Rong et al., Nat. Commun. 6, 8748 (2015)"
+    doi: "10.1038/ncomms9748"
+    arxiv: "1506.08627"
+    provenance: measured
+    verified_from: full_text
+    validity: "as nv.cnot.14N_e.fidelity"
+  - id: nv.14N.pi_time
+    platform: nv_diamond
+    system: "single NV- 14N nuclear spin"
+    quantity: nuclear_pi_time
+    value: 50
+    unit: us
+    temperature_K: 295
+    field_T: 0.0513
+    method: "RF drive"
+    basis: single
+    reference: "Rong et al., Nat. Commun. 6, 8748 (2015)"
+    doi: "10.1038/ncomms9748"
+    arxiv: "1506.08627"
+    provenance: measured
+    verified_from: full_text
+    validity: "'about 50 us for a pi rotation' (text); nuclear Rabi depends on RF power and the hyperfine enhancement"
+  # -------------------------------------------------- initialisation and readout
+  - id: nv.readout.14N.ssr
+    platform: nv_diamond
+    system: "single NV-: 14N nuclear spin"
+    quantity: readout_fidelity
+    value: 0.958
+    temperature_K: 295
+    field_T: 0.62
+    host: "CVD diamond, ~0.2 % 13C"
+    method: "repetitive QND readout: nuclear-state-selective CNOT onto the electron + optical readout, repeated"
+    basis: single
+    reference: "Waldherr et al., Nature 506, 204 (2014)"
+    doi: "10.1038/nature12919"
+    arxiv: "1309.6424"
+    provenance: measured
+    verified_from: full_text
+    validity: "high field (0.62 T) along the NV axis; readout duration not given in the text"
+  - id: nv.readout.13C1.ssr
+    platform: nv_diamond
+    system: "single NV-: 13C with 413 kHz splitting"
+    quantity: readout_fidelity
+    value: 0.969
+    temperature_K: 295
+    field_T: 0.62
+    host: "CVD diamond, ~0.2 % 13C"
+    method: "repetitive QND readout via the electron"
+    basis: single
+    reference: "Waldherr et al., Nature 506, 204 (2014)"
+    doi: "10.1038/nature12919"
+    arxiv: "1309.6424"
+    provenance: measured
+    verified_from: full_text
+    validity: "as nv.readout.14N.ssr"
+  - id: nv.readout.13C2.ssr
+    platform: nv_diamond
+    system: "single NV-: 13C with 89 kHz splitting"
+    quantity: readout_fidelity
+    value: 0.996
+    temperature_K: 295
+    field_T: 0.62
+    host: "CVD diamond, ~0.2 % 13C"
+    method: "repetitive QND readout via the electron"
+    basis: single
+    reference: "Waldherr et al., Nature 506, 204 (2014)"
+    doi: "10.1038/nature12919"
+    arxiv: "1309.6424"
+    provenance: measured
+    verified_from: full_text
+    validity: "as nv.readout.14N.ssr"
+  - id: nv.readout.electron.scc
+    platform: nv_diamond
+    system: "single NV- electron spin"
+    quantity: readout_noise
+    value: 2.76
+    unit: "x spin-projection limit"
+    uncertainty: 0.09
+    temperature_K: 295
+    host: "diamond nanobeam"
+    method: "spin-to-charge conversion"
+    basis: single
+    reference: "Shields et al., Phys. Rev. Lett. 114, 136402 (2015)"
+    doi: "10.1103/PhysRevLett.114.136402"
+    arxiv: "1410.0370"
+    provenance: measured
+    verified_from: library
+    validity: "the electron is NOT read in a single shot at room temperature (single-shot error ~0.32)"
+  - id: nv.init.register
+    platform: nv_diamond
+    system: "single NV- with 14N and two 13C"
+    quantity: init_fidelity
+    value: 0.99
+    temperature_K: 295
+    field_T: 0.62
+    method: "measurement-based initialisation + electron-to-nuclear polarisation transfer"
+    basis: single
+    reference: "Waldherr et al., Nature 506, 204 (2014)"
+    doi: "10.1038/nature12919"
+    arxiv: "1309.6424"
+    provenance: measured
+    verified_from: full_text
+    validity: "'up to 99 %'; charge-state post-selection contributes ~97 %"
+  - id: nv.charge.nv_minus.steady
+    platform: nv_diamond
+    system: "single NV- under 532 nm illumination"
+    quantity: charge_population
+    value: 0.753
+    temperature_K: 295
+    field_T: 0.0115
+    host: "bulk electronics-grade diamond"
+    method: "single-shot charge readout"
+    basis: single
+    reference: "Hopper et al., Phys. Rev. Applied 13, 024016 (2020)"
+    doi: "10.1103/PhysRevApplied.13.024016"
+    arxiv: "1907.08741"
+    provenance: measured
+    verified_from: library
+    validity: "steady state under green light; real-time charge initialisation reaches 0.994 in ~7 ms"
+  # ------------------------------------------------------------ multi-qubit and QEC
+  - id: nv.ghz.3nuclear
+    platform: nv_diamond
+    system: "single NV- with 14N and two 13C"
+    quantity: state_fidelity
+    value: 0.88
+    uncertainty: 0.01
+    temperature_K: 295
+    field_T: 0.62
+    method: "tomography of a GHZ-like nuclear state, corrected for readout fidelity (89 %)"
+    basis: single
+    reference: "Waldherr et al., Nature 506, 204 (2014)"
+    doi: "10.1038/nature12919"
+    arxiv: "1309.6424"
+    provenance: measured
+    verified_from: full_text
+    validity: "readout-corrected"
+  - id: nv.qec.rt.phase_flip
+    platform: nv_diamond
+    system: "single NV- with 14N and two 13C"
+    quantity: qec_demonstration
+    temperature_K: 295
+    field_T: 0.62
+    method: "three-qubit phase-flip code, coherent correction (no syndrome measurement, no repetition)"
+    basis: single
+    reference: "Waldherr et al., Nature 506, 204 (2014)"
+    doi: "10.1038/nature12919"
+    arxiv: "1309.6424"
+    provenance: measured
+    verified_from: full_text
+    validity: "corrects one phase flip; beats no correction only above an error probability; not arbitrary-error correction, not repeated"
+  - id: nv.pair.entanglement
+    platform: nv_diamond
+    system: "two NV- (15N) about 25 nm apart, magnetically dipole-coupled"
+    quantity: entanglement_fidelity
+    value: 0.67
+    uncertainty: 0.04
+    temperature_K: 295
+    host: "diamond, 99.99 % 12C"
+    geometry: "25 +- 2 nm (super-resolution); coupling implies <= 29.6 +- 1.4 nm"
+    method: "dipolar evolution with refocusing; state tomography"
+    basis: single
+    reference: "Dolde et al., Nat. Phys. 9, 139 (2013)"
+    doi: "10.1038/nphys2545"
+    arxiv: "1212.2804"
+    provenance: measured
+    verified_from: full_text
+    validity: "the coupling constant (kHz) is in equation images not legible in the text; it is not used as a parameter"
+  - id: nv.pair.yield
+    platform: nv_diamond
+    system: "NV pairs < 20 nm apart by 15N implantation (1 MeV) through a mica nano-aperture mask"
+    quantity: pair_yield
+    value: 0.02
+    temperature_K: 295
+    method: "implantation statistics"
+    basis: ensemble
+    reference: "Dolde et al., Nat. Phys. 9, 139 (2013)"
+    doi: "10.1038/nphys2545"
+    arxiv: "1212.2804"
+    provenance: measured
+    verified_from: full_text
+    validity: "success rate 2 %; the authors project ~100 % at 10 keV (a projection, not a measurement)"
+  - id: nv.pair.nuclear_storage
+    platform: nv_diamond
+    system: "two NV- 15N nuclear spins holding swapped electron entanglement"
+    quantity: storage_time
+    value: 1.0
+    unit: ms
+    temperature_K: 295
+    method: "entanglement swap to 15N with a nonaligned field and selective gates"
+    basis: single
+    reference: "Dolde et al., Nat. Phys. 9, 139 (2013)"
+    doi: "10.1038/nphys2545"
+    arxiv: "1212.2804"
+    provenance: measured
+    verified_from: full_text
+    validity: "'over one ms', limited by the electron T1; storage + retrieval efficiency about 41 %"
+  # ------------------------------------------- read 2026-10-11 (second pass, full texts)
+  - id: nv.relaxation.gamma_over_omega.rt
+    platform: nv_diamond
+    system: "NV- ground-state triplet, high-purity CVD diamond"
+    quantity: gamma_over_omega
+    value: 2.0
+    temperature_K: 295
+    host: "high-purity CVD diamond (ensemble sample A, single NVs in sample B)"
+    method: "state-resolved population relaxation; Omega: |0> <-> |+-1>, gamma: |-1> <-> |+1>; T1 = 1/(3 Omega)"
+    basis: ensemble
+    reference: "Cambria et al., Phys. Rev. Lett. 130, 256903 (2023)"
+    doi: "10.1103/PhysRevLett.130.256903"
+    arxiv: "2209.14446"
+    provenance: measured
+    verified_from: full_text
+    validity: "'gamma ~ 2 Omega at room temperature' (text, citing the authors' earlier measurement); the ratio falls from 2.5 to 1.8 between 200 and 474 K"
+  - id: nv.13C.T2star.dark.rt
+    platform: nv_diamond
+    system: "single 13C (A_par = 2.66 kHz, ~1.7 nm) next to a single NV-, electron in the dark"
+    quantity: T2_star
+    value: 8.2
+    unit: ms
+    uncertainty: 1.3
+    temperature_K: 295
+    field_T: 0.024442
+    isotope: "13C (I = 1/2)"
+    host: "isotopically purified diamond, 99.99 % 12C"
+    method: "NMR Ramsey with repetitive single-shot readout"
+    basis: single
+    reference: "Maurer et al., Science 336, 1283 (2012)"
+    doi: "10.1126/science.1220513"
+    provenance: measured
+    verified_from: full_text
+    validity: "'limited to about 8.2 ms ... direct correspondence with the population lifetime of the electronic spin T1e = 7.5 ms'; one random electron flip dephases the nucleus because A_par > 1/T1e"
+  - id: nv.T1.rt.population_lifetime
+    platform: nv_diamond
+    system: "single NV- electron spin (the Maurer 2012 device)"
+    quantity: T1
+    value: 7.5
+    unit: ms
+    uncertainty: 0.8
+    temperature_K: 295
+    host: "isotopically purified diamond, 99.99 % 12C"
+    method: "population lifetime"
+    basis: single
+    reference: "Maurer et al., Science 336, 1283 (2012)"
+    doi: "10.1126/science.1220513"
+    provenance: measured
+    verified_from: full_text
+    validity: "single NV; definition of the lifetime (1/(2 Omega) or 1/(3 Omega)) not stated in the main text"
+  - id: nv.13C.A_par.maurer
+    platform: nv_diamond
+    system: "single weakly coupled 13C next to a single NV-"
+    quantity: hyperfine_A_par
+    value: 2.66
+    unit: kHz
+    uncertainty: 0.08
+    temperature_K: 295
+    field_T: 0.024442
+    isotope: "13C"
+    host: "isotopically purified diamond, 99.99 % 12C"
+    method: "NMR spectrum: lines at 258.86, 261.52, 264.18 kHz for mS = +1, 0, -1"
+    basis: single
+    reference: "Maurer et al., Science 336, 1283 (2012)"
+    doi: "10.1126/science.1220513"
+    provenance: measured
+    verified_from: full_text
+    validity: "'projected hyperfine interaction'; separation 'roughly 1.7 nm'; about 10 % of NVs in that sample had such a nucleus"
+  - id: nv.13C.T2star.illuminated.rt
+    platform: nv_diamond
+    system: "the same 13C, NV under continuous green illumination (dissipative decoupling)"
+    quantity: T2_star
+    value: 0.53
+    unit: s
+    uncertainty: 0.14
+    temperature_K: 295
+    field_T: 0.024442
+    host: "isotopically purified diamond, 99.99 % 12C"
+    method: "NMR Ramsey under 10 mW of 532 nm light"
+    basis: single
+    reference: "Maurer et al., Science 336, 1283 (2012)"
+    doi: "10.1126/science.1220513"
+    provenance: measured
+    verified_from: full_text
+    validity: "requires continuous strong green illumination; saturates around 1 s, limited by 13C-13C dipolar coupling and laser heating"
+  - id: nv.13C.memory_fidelity.1s.rt
+    platform: nv_diamond
+    system: "the same 13C, green illumination + homonuclear (MREV) RF decoupling, 1 s storage"
+    quantity: average_fidelity
+    value: 0.87
+    uncertainty: 0.05
+    temperature_K: 295
+    field_T: 0.024442
+    host: "isotopically purified diamond, 99.99 % 12C"
+    method: "quantum process tomography after 1 s storage, 30 mW green"
+    basis: single
+    reference: "Maurer et al., Science 336, 1283 (2012)"
+    doi: "10.1126/science.1220513"
+    provenance: measured
+    verified_from: full_text
+    validity: "coherence 'beyond 1 s'; fidelity above the classical 2/3 up to 2.11 s; the best demonstrated room-temperature single-qubit memory in this database"
+  - id: nv.readout.13C.weak.maurer
+    platform: nv_diamond
+    system: "the same weakly coupled 13C (2.66 kHz)"
+    quantity: readout_fidelity
+    value: 0.919
+    uncertainty: 0.025
+    temperature_K: 295
+    field_T: 0.024442
+    method: "repetitive readout: electron Ramsey CnNOTe (free precession pi/A_par) + optical readout, repeated"
+    basis: single
+    reference: "Maurer et al., Science 336, 1283 (2012)"
+    doi: "10.1126/science.1220513"
+    provenance: measured
+    verified_from: full_text
+    validity: "20,000 repetitions per point of the time trace; initialisation > 97 % by post-selection; seconds-long readout"
+  - id: nv.readout.13C.dreau
+    platform: nv_diamond
+    system: "single NV-: 13C with A_zz = 258 kHz"
+    quantity: readout_fidelity
+    value: 0.96
+    uncertainty: 0.012
+    temperature_K: 295
+    field_T: 0.161
+    host: "diamond, natural 13C abundance (1.1 %)"
+    method: "repetitive readout: nuclear-state-selective 4 us MW pi + 300 ns laser pulse, about 20,000 repetitions (120 ms)"
+    basis: single
+    reference: "Dréau et al., Phys. Rev. Lett. 110, 060502 (2013)"
+    doi: "10.1103/PhysRevLett.110.060502"
+    arxiv: "1210.6195"
+    provenance: measured
+    verified_from: full_text
+    validity: "the only room-temperature nuclear single-shot readout in this database with both fidelity and duration stated; nuclear T1 under readout 2.4 s / 1.5 s; initialisation > 99 % by post-selection"
+  - id: nv.readout.13C.dreau.duration
+    platform: nv_diamond
+    system: "as nv.readout.13C.dreau"
+    quantity: readout_duration
+    value: 120
+    unit: ms
+    temperature_K: 295
+    field_T: 0.161
+    method: "photoluminescence accumulated for tau_b = 120 ms, about 20,000 repetitions of the readout sequence"
+    basis: single
+    reference: "Dréau et al., Phys. Rev. Lett. 110, 060502 (2013)"
+    doi: "10.1103/PhysRevLett.110.060502"
+    arxiv: "1210.6195"
+    provenance: measured
+    verified_from: full_text
+    validity: "6 us per repetition; collection efficiency of a standard confocal set-up (no photonic structure)"
+  - id: nv.readout.14N_13C.dreau
+    platform: nv_diamond
+    system: "single NV-: 14N + weakly coupled 13C register"
+    quantity: readout_fidelity
+    value: 0.83
+    uncertainty: 0.02
+    temperature_K: 295
+    field_T: 0.528
+    method: "repetitive readout, about 3000 repetitions (20 ms)"
+    basis: single
+    reference: "Dréau et al., Phys. Rev. Lett. 110, 060502 (2013)"
+    doi: "10.1103/PhysRevLett.110.060502"
+    arxiv: "1210.6195"
+    provenance: measured
+    verified_from: full_text
+    validity: "limited by the 14N relaxation time (tens of ms) at 0.528 T"
+  # ------------------------------------------------ architecture C (photonic links)
+  - id: nv.remote_entanglement.lowT
+    platform: nv_diamond
+    system: "two NV- centres in separate diamonds, 3 m apart, heralded by two-photon interference of ZPL photons"
+    quantity: entanglement_fidelity
+    value: 0.73
+    uncertainty: 0.04
+    host: "diamond with microfabricated solid-immersion lenses and Stark-tuning electrodes"
+    method: "Barrett-Kok two-round protocol on the spin-selective Ey transition; lower bound 0.69 +- 0.05 (psi-)"
+    basis: single
+    reference: "Bernien et al., Nature 497, 86 (2013)"
+    doi: "10.1038/nature12016"
+    arxiv: "1212.6136"
+    provenance: measured
+    verified_from: full_text
+    validity: "'two independent low-temperature confocal microscope setups': cryogenic only; success probability ~1e-7 per attempt, one event per 10 minutes; only ~3 % of the emission is in the ZPL; two-photon interference visibility 0.80 +- 0.05; the text names phonon-mediated excited-state mixing as a reason to go colder"
+  - id: nv.remote_entanglement.rt
+    platform: nv_diamond
+    system: "photonic spin-spin entanglement of NV- centres at room temperature"
+    quantity: entanglement_fidelity
+    temperature_K: 295
+    method: "none demonstrated: the protocols use spin-selective resonant optical transitions and indistinguishable ZPL photons, demonstrated only in low-temperature set-ups"
+    basis: single
+    reference: "no source (absence recorded deliberately); see nv.remote_entanglement.lowT"
+    provenance: unknown
+    verified_from: secondary
+    validity: "architecture C at 300 K has no demonstrated entangling link"

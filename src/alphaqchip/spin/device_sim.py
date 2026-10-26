@@ -464,8 +464,10 @@ class NC60Relaxation:
 
     @property
     def max_rank1(self) -> float:
-        """Largest rank-1 fraction the inner ratio allows (0.2 for N@C60)."""
-        return max(0.0, (1.0 / self.inner_ratio - 1.0) / 2.5)
+        """Largest rank-1 fraction the inner ratio allows (0.2 for N@C60). A fraction, so at
+        most 1: below an inner ratio of 2/7 the ratio no longer bounds it, and the extra
+        dephasing goes to S_z (gamma_phi)."""
+        return min(1.0, max(0.0, (1.0 / self.inner_ratio - 1.0) / 2.5))
 
     @property
     def gamma1(self) -> float:

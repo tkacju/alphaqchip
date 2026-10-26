@@ -1,0 +1,252 @@
+{
+ "reproduction": {
+  "R1": {
+   "documented": {
+    "bound": 0.25
+   },
+   "walltime_s": 6.874642848968506,
+   "bound": 0.2535592083111475,
+   "requirement": null,
+   "reproduced": true,
+   "screens": {
+    "level structure": "fail",
+    "spectral crowding": "fail",
+    "frequency plan": "fail",
+    "device QEC": "not applicable"
+   },
+   "candidate_status": "below threshold"
+  },
+  "R2": {
+   "documented": {
+    "bound": 0.57
+   },
+   "walltime_s": 6.564151048660278,
+   "bound": 0.5660336010392811,
+   "requirement": null,
+   "reproduced": true,
+   "screens": {
+    "level structure": "fail",
+    "spectral crowding": "fail",
+    "frequency plan": "fail",
+    "device QEC": "not applicable"
+   },
+   "candidate_status": "below threshold"
+  },
+  "R3": {
+   "documented": {
+    "bound": 0.86
+   },
+   "walltime_s": 6.123608112335205,
+   "bound": 0.8580823439950434,
+   "requirement": null,
+   "reproduced": true,
+   "screens": {
+    "level structure": "fail",
+    "spectral crowding": "fail",
+    "frequency plan": "fail",
+    "device QEC": "not applicable"
+   },
+   "candidate_status": "below threshold"
+  },
+  "R4": {
+   "documented": {
+    "bound": 1.43,
+    "requirement": 0.0024
+   },
+   "walltime_s": 16.70887589454651,
+   "bound": 1.4296128056761481,
+   "requirement": 0.0023823004324442505,
+   "reproduced": true,
+   "screens": {
+    "level structure": "fail",
+    "spectral crowding": "fail",
+    "frequency plan": "fail",
+    "device QEC": "not applicable"
+   },
+   "candidate_status": "fails device screens"
+  },
+  "R5": {
+   "documented": {
+    "invalid": true
+   },
+   "walltime_s": 0.0276641845703125,
+   "invalid": "partner and molecule detuned by 3.433 MHz at 0.35 T, less than 10 x their coupling 5.561 MHz: the secular (CZ) approximation fails",
+   "reproduced": true
+  }
+ },
+ "durations_R4": {
+  "operations[init_p].duration": 1.5166293661417978e-07,
+  "operations[readout_e].duration": 3.1957696611090405e-07,
+  "operations[pulse_p].duration": 9.891854969510368e-08
+ },
+ "leakage_R4": {
+  "outer, f_rank1 0": {
+   "leak_per_round": 0.002302285810345084,
+   "idle": 0.05967543383829825,
+   "rows": [
+    {
+     "d": 3,
+     "basis": "x",
+     "mode": "correlated",
+     "scale": 1.0,
+     "tailored": false,
+     "shots": 40000,
+     "errors": 7331,
+     "p_round": 0.07058805822017095,
+     "z_from_events": 0.05358072916666666,
+     "leaked_data_fraction_at_end": 0.0,
+     "leakage_reduction": true
+    },
+    {
+     "d": 3,
+     "basis": "x",
+     "mode": "correlated",
+     "scale": 1.0,
+     "tailored": false,
+     "shots": 40000,
+     "errors": 7233,
+     "p_round": 0.06948367413348677,
+     "z_from_events": 0.05335105613425926,
+     "leaked_data_fraction_at_end": 0.006768120659722222,
+     "leakage_reduction": false
+    },
+    {
+     "d": 5,
+     "basis": "x",
+     "mode": "correlated",
+     "scale": 1.0,
+     "tailored": false,
+     "shots": 30000,
+     "errors": 7628,
+     "p_round": 0.06622070574699129,
+     "z_from_events": 0.05357694627192982,
+     "leaked_data_fraction_at_end": 0.0,
+     "leakage_reduction": true
+    },
+    {
+     "d": 5,
+     "basis": "x",
+     "mode": "correlated",
+     "scale": 1.0,
+     "tailored": false,
+     "shots": 30000,
+     "errors": 7801,
+     "p_round": 0.06827600495600311,
+     "z_from_events": 0.054795367324561396,
+     "leaked_data_fraction_at_end": 0.011657140899122809,
+     "leakage_reduction": false
+    },
+    {
+     "d": 7,
+     "basis": "x",
+     "mode": "correlated",
+     "scale": 1.0,
+     "tailored": false,
+     "shots": 20000,
+     "errors": 6195,
+     "p_round": 0.06446739767110049,
+     "z_from_events": 0.05325119445099469,
+     "leaked_data_fraction_at_end": 0.0,
+     "leakage_reduction": true
+    },
+    {
+     "d": 7,
+     "basis": "x",
+     "mode": "correlated",
+     "scale": 1.0,
+     "tailored": false,
+     "shots": 20000,
+     "errors": 6287,
+     "p_round": 0.0659875978106868,
+     "z_from_events": 0.055638739870948375,
+     "leaked_data_fraction_at_end": 0.016120784251200483,
+     "leakage_reduction": false
+    }
+   ]
+  },
+  "inner, f_rank1 0": {
+   "leak_per_round": 0.004593970580785145,
+   "idle": 0.057692460002929775,
+   "rows": [
+    {
+     "d": 3,
+     "basis": "x",
+     "mode": "correlated",
+     "scale": 1.0,
+     "tailored": false,
+     "shots": 40000,
+     "errors": 7125,
+     "p_round": 0.0682731243162687,
+     "z_from_events": 0.053670247395833336,
+     "leaked_data_fraction_at_end": 0.0,
+     "leakage_reduction": true
+    },
+    {
+     "d": 3,
+     "basis": "x",
+     "mode": "correlated",
+     "scale": 1.0,
+     "tailored": false,
+     "shots": 40000,
+     "errors": 7148,
+     "p_round": 0.0685303576329751,
+     "z_from_events": 0.0528148509837963,
+     "leaked_data_fraction_at_end": 0.0134521484375,
+     "leakage_reduction": false
+    },
+    {
+     "d": 5,
+     "basis": "x",
+     "mode": "correlated",
+     "scale": 1.0,
+     "tailored": false,
+     "shots": 30000,
+     "errors": 7485,
+     "p_round": 0.0645507473604568,
+     "z_from_events": 0.05383560855263158,
+     "leaked_data_fraction_at_end": 0.0,
+     "leakage_reduction": true
+    },
+    {
+     "d": 5,
+     "basis": "x",
+     "mode": "correlated",
+     "scale": 1.0,
+     "tailored": false,
+     "shots": 30000,
+     "errors": 7702,
+     "p_round": 0.0670950773117105,
+     "z_from_events": 0.05565275493421053,
+     "leaked_data_fraction_at_end": 0.023027069627192982,
+     "leakage_reduction": false
+    },
+    {
+     "d": 7,
+     "basis": "x",
+     "mode": "correlated",
+     "scale": 1.0,
+     "tailored": false,
+     "shots": 20000,
+     "errors": 6041,
+     "p_round": 0.06199182237292222,
+     "z_from_events": 0.05350381782177156,
+     "leaked_data_fraction_at_end": 0.0,
+     "leakage_reduction": true
+    },
+    {
+     "d": 7,
+     "basis": "x",
+     "mode": "correlated",
+     "scale": 1.0,
+     "tailored": false,
+     "shots": 20000,
+     "errors": 6249,
+     "p_round": 0.06535581803783619,
+     "z_from_events": 0.05763151521769423,
+     "leaked_data_fraction_at_end": 0.031759735144057624,
+     "leakage_reduction": false
+    }
+   ]
+  }
+ }
+}

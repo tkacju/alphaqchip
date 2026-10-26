@@ -1,0 +1,6491 @@
+{
+ "environment": {
+  "python": "3.12.4",
+  "platform": "macOS-15.2-arm64-arm-64bit",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "qutip": "5.3.1",
+  "commit": "2969254cf636449e76bf44519d7fd77aa7f34841"
+ },
+ "gate_version": 1,
+ "seed": 20261011,
+ "shots": {
+  "train": 1500000,
+  "test": 200000,
+  "css": 200000
+ },
+ "init_populations": {
+  "excitation_50_per_us": [
+   0.6751177937126548,
+   0.1624411031436726,
+   0.1624411031436726
+  ],
+  "excitation_10_per_us": [
+   0.7516241579566055,
+   0.12418792102169723,
+   0.12418792102169723
+  ],
+  "provenance": "computed (Robledo 2011 rate model)"
+ },
+ "computed_register": {
+  "selected": {
+   "ok": true,
+   "seed": 3,
+   "n_13c_within_radius": 81,
+   "candidates": 48,
+   "positions_nm": [
+    [
+     0.12610542335680894,
+     0.5096490008492773,
+     0.5663055585400283
+    ],
+    [
+     -0.25221084671361776,
+     -0.7280700012132533,
+     -0.41185858802911146
+    ],
+    [
+     -0.5044216934272355,
+     0.5824560009706027,
+     0.20592929401455573
+    ],
+    [
+     0.6305271167840444,
+     -0.21842100036397605,
+     0.772234852554584
+    ],
+    [
+     0.25221084671361776,
+     -0.873684001455904,
+     -0.4633409115327504
+    ]
+   ],
+   "a_par_hz": [
+    26492.41019561921,
+    -9942.341892035687,
+    -31366.914789292066,
+    13426.611170255777,
+    -7141.81445226371
+   ],
+   "a_perp_hz": [
+    64606.020958488436,
+    37200.836982167355,
+    29341.062105415855,
+    27770.548548757724,
+    22706.927061867827
+   ],
+   "field_t": 0.62,
+   "timing_resolution_s": 1e-10,
+   "gates": [
+    {
+     "order": 5,
+     "tau": 3.396e-07,
+     "units": 82,
+     "duration": 0.0001113888,
+     "target_error": 4.652763448156146e-05,
+     "spectator_error": [
+      0.0,
+      0.0004817191028048118,
+      0.0008442460145333675,
+      0.0069256570311848065,
+      9.282696871076856e-05
+     ]
+    },
+    {
+     "order": 9,
+     "tau": 6.396e-07,
+     "units": 188,
+     "duration": 0.0004809792,
+     "target_error": 0.00688006199964588,
+     "spectator_error": [
+      1.6314993916410885e-06,
+      0.0,
+      0.00037874115087316307,
+      0.0001580434129748731,
+      0.00029125490313530733
+     ]
+    },
+    {
+     "order": 7,
+     "tau": 4.884000000000001e-07,
+     "units": 199,
+     "duration": 0.00038876640000000005,
+     "target_error": 2.264204089088476e-05,
+     "spectator_error": [
+      5.713669394280529e-07,
+      0.000106383883462402,
+      0.0,
+      0.0008496907936839104,
+      0.0021423948564818223
+     ]
+    },
+    {
+     "order": 5,
+     "tau": 3.392e-07,
+     "units": 199,
+     "duration": 0.0002700032,
+     "target_error": 0.0005266524440970499,
+     "spectator_error": [
+      0.00048824004796904635,
+      3.367095010320398e-05,
+      0.0004649627747129181,
+      0.0,
+      0.0067743481181581355
+     ]
+    },
+    {
+     "order": 9,
+     "tau": 6.398e-07,
+     "units": 233,
+     "duration": 0.0005962936,
+     "target_error": 2.54222839379144e-05,
+     "spectator_error": [
+      0.00033331728770114033,
+      1.0001480026333718e-05,
+      0.0014076038029007258,
+      0.00013620783952716933,
+      0.0
+     ]
+    }
+   ]
+  },
+  "tried": [
+   {
+    "seed": 1,
+    "ok": true,
+    "gate_time_per_round_s": 0.0110468856
+   },
+   {
+    "seed": 2,
+    "ok": true,
+    "gate_time_per_round_s": 0.0112571348
+   },
+   {
+    "seed": 3,
+    "ok": true,
+    "gate_time_per_round_s": 0.0058122968
+   },
+   {
+    "seed": 4,
+    "ok": true,
+    "gate_time_per_round_s": 0.0110087112
+   },
+   {
+    "seed": 5,
+    "ok": true,
+    "gate_time_per_round_s": 0.0064153392
+   },
+   {
+    "seed": 6,
+    "ok": true,
+    "gate_time_per_round_s": 0.009226096800000002
+   },
+   {
+    "seed": 7,
+    "ok": true,
+    "gate_time_per_round_s": 0.0091930824
+   },
+   {
+    "seed": 8,
+    "ok": true,
+    "gate_time_per_round_s": 0.0091481644
+   },
+   {
+    "seed": 9,
+    "ok": true,
+    "gate_time_per_round_s": 0.013697646400000001
+   },
+   {
+    "seed": 10,
+    "ok": true,
+    "gate_time_per_round_s": 0.0131684344
+   }
+  ]
+ },
+ "best_bound_coupling_hz": 30000.0,
+ "t1_scan": {
+  "x1": {
+   "t1_s": 0.006,
+   "by_coupling": {
+    "1kHz": {
+     "eps_round": 0.5,
+     "eps_round_upper": 0.5,
+     "round_time_s": 0.020166370614359174,
+     "saturated": true,
+     "B2_weakest": 0.00776889537167863,
+     "B2_central": 0.004959322676670652
+    },
+    "2kHz": {
+     "eps_round": 0.221852201743705,
+     "eps_round_upper": 0.22545931097955207,
+     "round_time_s": 0.013883185307179587,
+     "saturated": false,
+     "B2_weakest": 0.005361394837868572,
+     "B2_central": 0.003419457441862561
+    },
+    "3kHz": {
+     "eps_round": 0.16271367999640513,
+     "eps_round_upper": 0.16481977268003967,
+     "round_time_s": 0.011788790204786391,
+     "saturated": false,
+     "B2_weakest": 0.004556280814568325,
+     "B2_central": 0.0029051053475224187
+    },
+    "5kHz": {
+     "eps_round": 0.11342492473496768,
+     "eps_round_upper": 0.11475196807171784,
+     "round_time_s": 0.010113274122871834,
+     "saturated": false,
+     "B2_weakest": 0.003911246160536452,
+     "B2_central": 0.0024932401115803637
+    },
+    "10kHz": {
+     "eps_round": 0.06901318048512722,
+     "eps_round_upper": 0.06982324773698251,
+     "round_time_s": 0.008856637061435918,
+     "saturated": false,
+     "B2_weakest": 0.003426919116237215,
+     "B2_central": 0.002184117255641327
+    },
+    "20kHz": {
+     "eps_round": 0.049535541457820076,
+     "eps_round_upper": 0.05012574884276533,
+     "round_time_s": 0.00822831853071796,
+     "saturated": false,
+     "B2_weakest": 0.003184578306357211,
+     "B2_central": 0.0020294838082633437
+    }
+   },
+   "best": "20kHz",
+   "break_even_vs_weakest": false
+  },
+  "x3": {
+   "t1_s": 0.018000000000000002,
+   "by_coupling": {
+    "1kHz": {
+     "eps_round": 0.15517458339450313,
+     "eps_round_upper": 0.15715304423841397,
+     "round_time_s": 0.020166370614359174,
+     "saturated": false,
+     "B2_weakest": 0.00776889537167863,
+     "B2_central": 0.004959322676670652
+    },
+    "2kHz": {
+     "eps_round": 0.08573560802899272,
+     "eps_round_upper": 0.0867299010605167,
+     "round_time_s": 0.013883185307179587,
+     "saturated": false,
+     "B2_weakest": 0.005361394837868572,
+     "B2_central": 0.003419457441862561
+    },
+    "3kHz": {
+     "eps_round": 0.06122015865540764,
+     "eps_round_upper": 0.06196137621595155,
+     "round_time_s": 0.011788790204786391,
+     "saturated": false,
+     "B2_weakest": 0.004556280814568325,
+     "B2_central": 0.0029051053475224187
+    },
+    "5kHz": {
+     "eps_round": 0.04113911411502724,
+     "eps_round_upper": 0.0416816465680806,
+     "round_time_s": 0.010113274122871834,
+     "saturated": false,
+     "B2_weakest": 0.003911246160536452,
+     "B2_central": 0.0024932401115803637
+    },
+    "10kHz": {
+     "eps_round": 0.02506087672365276,
+     "eps_round_upper": 0.02540639666110711,
+     "round_time_s": 0.008856637061435918,
+     "saturated": false,
+     "B2_weakest": 0.003426919116237215,
+     "B2_central": 0.002184117255641327
+    },
+    "20kHz": {
+     "eps_round": 0.020267321222212142,
+     "eps_round_upper": 0.02054308407396921,
+     "round_time_s": 0.00822831853071796,
+     "saturated": false,
+     "B2_weakest": 0.003184578306357211,
+     "B2_central": 0.0020294838082633437
+    }
+   },
+   "best": "20kHz",
+   "break_even_vs_weakest": false
+  },
+  "x10": {
+   "t1_s": 0.06,
+   "by_coupling": {
+    "1kHz": {
+     "eps_round": 0.05341952750913581,
+     "eps_round_upper": 0.054088890833698056,
+     "round_time_s": 0.020166370614359174,
+     "saturated": false,
+     "B2_weakest": 0.00776889537167863,
+     "B2_central": 0.004959322676670652
+    },
+    "2kHz": {
+     "eps_round": 0.02660855723728056,
+     "eps_round_upper": 0.027016324400491842,
+     "round_time_s": 0.013883185307179587,
+     "saturated": false,
+     "B2_weakest": 0.005361394837868572,
+     "B2_central": 0.003419457441862561
+    },
+    "3kHz": {
+     "eps_round": 0.019092974162636556,
+     "eps_round_upper": 0.019423451499002542,
+     "round_time_s": 0.011788790204786391,
+     "saturated": false,
+     "B2_weakest": 0.004556280814568325,
+     "B2_central": 0.0029051053475224187
+    },
+    "5kHz": {
+     "eps_round": 0.013212759902317572,
+     "eps_round_upper": 0.013461938312047672,
+     "round_time_s": 0.010113274122871834,
+     "saturated": false,
+     "B2_weakest": 0.003911246160536452,
+     "B2_central": 0.0024932401115803637
+    },
+    "10kHz": {
+     "eps_round": 0.007153504834235491,
+     "eps_round_upper": 0.007293567879872842,
+     "round_time_s": 0.008856637061435918,
+     "saturated": false,
+     "B2_weakest": 0.003426919116237215,
+     "B2_central": 0.002184117255641327
+    },
+    "20kHz": {
+     "eps_round": 0.008722743530679922,
+     "eps_round_upper": 0.008863782300893686,
+     "round_time_s": 0.00822831853071796,
+     "saturated": false,
+     "B2_weakest": 0.003184578306357211,
+     "B2_central": 0.0020294838082633437
+    }
+   },
+   "best": "10kHz",
+   "break_even_vs_weakest": false
+  },
+  "x30": {
+   "t1_s": 0.18,
+   "by_coupling": {
+    "1kHz": {
+     "eps_round": 0.018284976102761474,
+     "eps_round_upper": 0.01861589957274612,
+     "round_time_s": 0.020166370614359174,
+     "saturated": false,
+     "B2_weakest": 0.00776889537167863,
+     "B2_central": 0.004959322676670652
+    },
+    "2kHz": {
+     "eps_round": 0.009440410801256738,
+     "eps_round_upper": 0.009660866934100454,
+     "round_time_s": 0.013883185307179587,
+     "saturated": false,
+     "B2_weakest": 0.005361394837868572,
+     "B2_central": 0.003419457441862561
+    },
+    "3kHz": {
+     "eps_round": 0.006076730280900111,
+     "eps_round_upper": 0.006238585373557148,
+     "round_time_s": 0.011788790204786391,
+     "saturated": false,
+     "B2_weakest": 0.004556280814568325,
+     "B2_central": 0.0029051053475224187
+    },
+    "5kHz": {
+     "eps_round": 0.004496812374474468,
+     "eps_round_upper": 0.004617302910627785,
+     "round_time_s": 0.010113274122871834,
+     "saturated": false,
+     "B2_weakest": 0.003911246160536452,
+     "B2_central": 0.0024932401115803637
+    },
+    "10kHz": {
+     "eps_round": 0.0028756417971769754,
+     "eps_round_upper": 0.002950437497459546,
+     "round_time_s": 0.008856637061435918,
+     "saturated": false,
+     "B2_weakest": 0.003426919116237215,
+     "B2_central": 0.002184117255641327
+    },
+    "20kHz": {
+     "eps_round": 0.0041413257438839834,
+     "eps_round_upper": 0.004214625127686944,
+     "round_time_s": 0.00822831853071796,
+     "saturated": false,
+     "B2_weakest": 0.003184578306357211,
+     "B2_central": 0.0020294838082633437
+    }
+   },
+   "best": "10kHz",
+   "break_even_vs_weakest": true
+  },
+  "x100": {
+   "t1_s": 0.6,
+   "by_coupling": {
+    "1kHz": {
+     "eps_round": 0.005823859849006907,
+     "eps_round_upper": 0.005999700864186219,
+     "round_time_s": 0.020166370614359174,
+     "saturated": false,
+     "B2_weakest": 0.00776889537167863,
+     "B2_central": 0.004959322676670652
+    },
+    "2kHz": {
+     "eps_round": 0.002947730473253918,
+     "eps_round_upper": 0.0030610036069639857,
+     "round_time_s": 0.013883185307179587,
+     "saturated": false,
+     "B2_weakest": 0.005361394837868572,
+     "B2_central": 0.003419457441862561
+    },
+    "3kHz": {
+     "eps_round": 0.0021306304068744453,
+     "eps_round_upper": 0.00221132958501441,
+     "round_time_s": 0.011788790204786391,
+     "saturated": false,
+     "B2_weakest": 0.004556280814568325,
+     "B2_central": 0.0029051053475224187
+    },
+    "5kHz": {
+     "eps_round": 0.0011170487511396598,
+     "eps_round_upper": 0.0011627688999457098,
+     "round_time_s": 0.010113274122871834,
+     "saturated": false,
+     "B2_weakest": 0.003911246160536452,
+     "B2_central": 0.0024932401115803637
+    },
+    "10kHz": {
+     "eps_round": 0.0008047680049475536,
+     "eps_round_upper": 0.0008309036648199708,
+     "round_time_s": 0.008856637061435918,
+     "saturated": false,
+     "B2_weakest": 0.003426919116237215,
+     "B2_central": 0.002184117255641327
+    },
+    "20kHz": {
+     "eps_round": 0.0030868620506531164,
+     "eps_round_upper": 0.0031433997387415036,
+     "round_time_s": 0.00822831853071796,
+     "saturated": false,
+     "B2_weakest": 0.003184578306357211,
+     "B2_central": 0.0020294838082633437
+    }
+   },
+   "best": "5kHz",
+   "break_even_vs_weakest": true
+  },
+  "x300": {
+   "t1_s": 1.8,
+   "by_coupling": {
+    "1kHz": {
+     "eps_round": 0.001887758503136494,
+     "eps_round_upper": 0.001979830975243957,
+     "round_time_s": 0.020166370614359174,
+     "saturated": false,
+     "B2_weakest": 0.00776889537167863,
+     "B2_central": 0.004959322676670652
+    },
+    "2kHz": {
+     "eps_round": 0.0009250329673021196,
+     "eps_round_upper": 0.0009767267772151644,
+     "round_time_s": 0.013883185307179587,
+     "saturated": false,
+     "B2_weakest": 0.005361394837868572,
+     "B2_central": 0.003419457441862561
+    },
+    "3kHz": {
+     "eps_round": 0.0007034472380971213,
+     "eps_round_upper": 0.0007451863994685781,
+     "round_time_s": 0.011788790204786391,
+     "saturated": false,
+     "B2_weakest": 0.004556280814568325,
+     "B2_central": 0.0029051053475224187
+    },
+    "5kHz": {
+     "eps_round": 0.0006337074416929434,
+     "eps_round_upper": 0.0006686038574336695,
+     "round_time_s": 0.010113274122871834,
+     "saturated": false,
+     "B2_weakest": 0.003911246160536452,
+     "B2_central": 0.0024932401115803637
+    },
+    "10kHz": {
+     "eps_round": 0.00028972986395991995,
+     "eps_round_upper": 0.0002997949640483055,
+     "round_time_s": 0.008856637061435918,
+     "saturated": false,
+     "B2_weakest": 0.003426919116237215,
+     "B2_central": 0.002184117255641327
+    },
+    "20kHz": {
+     "eps_round": 0.00362662281473608,
+     "eps_round_upper": 0.003693440133966497,
+     "round_time_s": 0.00822831853071796,
+     "saturated": false,
+     "B2_weakest": 0.003184578306357211,
+     "B2_central": 0.0020294838082633437
+    }
+   },
+   "best": "1kHz",
+   "break_even_vs_weakest": true
+  },
+  "x1000": {
+   "t1_s": 6.0,
+   "by_coupling": {
+    "1kHz": {
+     "eps_round": 0.0007168318731006207,
+     "eps_round_upper": 0.0007732273063892903,
+     "round_time_s": 0.020166370614359174,
+     "saturated": false,
+     "B2_weakest": 0.00776889537167863,
+     "B2_central": 0.004959322676670652
+    },
+    "2kHz": {
+     "eps_round": 0.0002405918698955567,
+     "eps_round_upper": 0.000260964995751789,
+     "round_time_s": 0.013883185307179587,
+     "saturated": false,
+     "B2_weakest": 0.005361394837868572,
+     "B2_central": 0.003419457441862561
+    },
+    "3kHz": {
+     "eps_round": 0.00024058704628798777,
+     "eps_round_upper": 0.00026103576046809795,
+     "round_time_s": 0.011788790204786391,
+     "saturated": false,
+     "B2_weakest": 0.004556280814568325,
+     "B2_central": 0.0029051053475224187
+    },
+    "5kHz": {
+     "eps_round": 0.0001356068431057622,
+     "eps_round_upper": 0.00014440037465868194,
+     "round_time_s": 0.010113274122871834,
+     "saturated": false,
+     "B2_weakest": 0.003911246160536452,
+     "B2_central": 0.0024932401115803637
+    },
+    "10kHz": {
+     "eps_round": 0.0003503979223675735,
+     "eps_round_upper": 0.0003628844335755721,
+     "round_time_s": 0.008856637061435918,
+     "saturated": false,
+     "B2_weakest": 0.003426919116237215,
+     "B2_central": 0.002184117255641327
+    },
+    "20kHz": {
+     "eps_round": 0.00354335804471978,
+     "eps_round_upper": 0.003608445303898311,
+     "round_time_s": 0.00822831853071796,
+     "saturated": false,
+     "B2_weakest": 0.003184578306357211,
+     "B2_central": 0.0020294838082633437
+    }
+   },
+   "best": "1kHz",
+   "break_even_vs_weakest": true
+  }
+ },
+ "surface": {
+  "bound/d3": {
+   "code": "surface_d3",
+   "round_time_s": 0.01582831853071796,
+   "x": {
+    "points": [
+     {
+      "code": "surface_d3",
+      "rounds": 1,
+      "basis": "x",
+      "shots": 200000,
+      "errors": 37153,
+      "p": 0.185765,
+      "ci95": [
+       0.18406656895709864,
+       0.18747550201936622
+      ],
+      "seed": 20261028
+     },
+     {
+      "code": "surface_d3",
+      "rounds": 2,
+      "basis": "x",
+      "shots": 200000,
+      "errors": 68223,
+      "p": 0.341115,
+      "ci95": [
+       0.33904034320798465,
+       0.3431957601767294
+      ],
+      "seed": 20261045
+     },
+     {
+      "code": "surface_d3",
+      "rounds": 3,
+      "basis": "x",
+      "shots": 200000,
+      "errors": 83521,
+      "p": 0.417605,
+      "ci95": [
+       0.4154452544237261,
+       0.41976791068552594
+      ],
+      "seed": 20261062
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.24396864451655204,
+    "saturated": false
+   },
+   "z": {
+    "points": [
+     {
+      "code": "surface_d3",
+      "rounds": 1,
+      "basis": "z",
+      "shots": 200000,
+      "errors": 0,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ],
+      "seed": 20261028
+     },
+     {
+      "code": "surface_d3",
+      "rounds": 2,
+      "basis": "z",
+      "shots": 200000,
+      "errors": 0,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ],
+      "seed": 20261045
+     },
+     {
+      "code": "surface_d3",
+      "rounds": 3,
+      "basis": "z",
+      "shots": 200000,
+      "errors": 0,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ],
+      "seed": 20261062
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "saturated": false
+   },
+   "eps_round": 0.24396864451655204
+  },
+  "bound/d5": {
+   "code": "surface_d5",
+   "round_time_s": 0.04769439510239318,
+   "x": {
+    "points": [
+     {
+      "code": "surface_d5",
+      "rounds": 1,
+      "basis": "x",
+      "shots": 200000,
+      "errors": 92582,
+      "p": 0.46291,
+      "ci95": [
+       0.4607254642236401,
+       0.465095960546093
+      ],
+      "seed": 20261028
+     },
+     {
+      "code": "surface_d5",
+      "rounds": 2,
+      "basis": "x",
+      "shots": 200000,
+      "errors": 99568,
+      "p": 0.49784,
+      "ci95": [
+       0.4956487766094873,
+       0.5000313063644308
+      ],
+      "seed": 20261045
+     },
+     {
+      "code": "surface_d5",
+      "rounds": 3,
+      "basis": "x",
+      "shots": 200000,
+      "errors": 100111,
+      "p": 0.500555,
+      "ci95": [
+       0.49836370536557606,
+       0.5027462733147365
+      ],
+      "seed": 20261062
+     }
+    ],
+    "eps_prep": 0.46291,
+    "eps_round": 0.5,
+    "saturated": true
+   },
+   "z": {
+    "points": [
+     {
+      "code": "surface_d5",
+      "rounds": 1,
+      "basis": "z",
+      "shots": 200000,
+      "errors": 0,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ],
+      "seed": 20261028
+     },
+     {
+      "code": "surface_d5",
+      "rounds": 2,
+      "basis": "z",
+      "shots": 200000,
+      "errors": 0,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ],
+      "seed": 20261045
+     },
+     {
+      "code": "surface_d5",
+      "rounds": 3,
+      "basis": "z",
+      "shots": 200000,
+      "errors": 0,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ],
+      "seed": 20261062
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "saturated": false
+   },
+   "eps_round": 0.5
+  },
+  "realistic_noise_ideal_gates/d3": {
+   "code": "surface_d3",
+   "round_time_s": 0.961428318530718,
+   "x": {
+    "points": [
+     {
+      "code": "surface_d3",
+      "rounds": 1,
+      "basis": "x",
+      "shots": 200000,
+      "errors": 100011,
+      "p": 0.500055,
+      "ci95": [
+       0.49786371363238013,
+       0.5022462842548582
+      ],
+      "seed": 20261028
+     },
+     {
+      "code": "surface_d3",
+      "rounds": 2,
+      "basis": "x",
+      "shots": 200000,
+      "errors": 100306,
+      "p": 0.50153,
+      "ci95": [
+       0.4993386955478945,
+       0.5037212456789134
+      ],
+      "seed": 20261045
+     },
+     {
+      "code": "surface_d3",
+      "rounds": 3,
+      "basis": "x",
+      "shots": 200000,
+      "errors": 99526,
+      "p": 0.49763,
+      "ci95": [
+       0.4954387848120439,
+       0.499821306228783
+      ],
+      "seed": 20261062
+     }
+    ],
+    "eps_prep": 0.500055,
+    "eps_round": 0.5,
+    "saturated": true
+   },
+   "z": {
+    "points": [
+     {
+      "code": "surface_d3",
+      "rounds": 1,
+      "basis": "z",
+      "shots": 200000,
+      "errors": 0,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ],
+      "seed": 20261028
+     },
+     {
+      "code": "surface_d3",
+      "rounds": 2,
+      "basis": "z",
+      "shots": 200000,
+      "errors": 0,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ],
+      "seed": 20261045
+     },
+     {
+      "code": "surface_d3",
+      "rounds": 3,
+      "basis": "z",
+      "shots": 200000,
+      "errors": 0,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ],
+      "seed": 20261062
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "saturated": false
+   },
+   "eps_round": 0.5
+  },
+  "realistic_noise_ideal_gates/d5": {
+   "code": "surface_d5",
+   "round_time_s": 2.8844943951023936,
+   "x": {
+    "points": [
+     {
+      "code": "surface_d5",
+      "rounds": 1,
+      "basis": "x",
+      "shots": 200000,
+      "errors": 99929,
+      "p": 0.499645,
+      "ci95": [
+       0.4974537220462654,
+       0.5018362915906517
+      ],
+      "seed": 20261028
+     },
+     {
+      "code": "surface_d5",
+      "rounds": 2,
+      "basis": "x",
+      "shots": 200000,
+      "errors": 100602,
+      "p": 0.50301,
+      "ci95": [
+       0.5008186965687836,
+       0.5052011878055248
+      ],
+      "seed": 20261045
+     },
+     {
+      "code": "surface_d5",
+      "rounds": 3,
+      "basis": "x",
+      "shots": 200000,
+      "errors": 99674,
+      "p": 0.49837,
+      "ci95": [
+       0.4961787576266517,
+       0.5005613049879254
+      ],
+      "seed": 20261062
+     }
+    ],
+    "eps_prep": 0.499645,
+    "eps_round": 0.5,
+    "saturated": true
+   },
+   "z": {
+    "points": [
+     {
+      "code": "surface_d5",
+      "rounds": 1,
+      "basis": "z",
+      "shots": 200000,
+      "errors": 0,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ],
+      "seed": 20261028
+     },
+     {
+      "code": "surface_d5",
+      "rounds": 2,
+      "basis": "z",
+      "shots": 200000,
+      "errors": 0,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ],
+      "seed": 20261045
+     },
+     {
+      "code": "surface_d5",
+      "rounds": 3,
+      "basis": "z",
+      "shots": 200000,
+      "errors": 0,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ],
+      "seed": 20261062
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "saturated": false
+   },
+   "eps_round": 0.5
+  }
+ },
+ "verdict_five_qubit": {
+  "gate_version": 1,
+  "criteria": [
+   {
+    "criterion": "C1",
+    "status": "conditional",
+    "reason": "only the bound set reaches eps_prep 0.0848 < 0.1",
+    "numbers": {
+     "eps_prep_bound": 0.08480154995598338
+    }
+   },
+   {
+    "criterion": "C2",
+    "status": "conditional",
+    "reason": "only the bound set: eps_round 0.0469 < 0.05",
+    "numbers": {
+     "eps_round_bound": 0.04692720808594142
+    }
+   },
+   {
+    "criterion": "C3",
+    "status": "pass",
+    "reason": "lookup/matching latency 1e-05 s < round 0.486 s; corrections are Pauli-frame updates",
+    "numbers": {}
+   },
+   {
+    "criterion": "C4",
+    "status": "fail",
+    "reason": "the bound set does not beat even the weakest version of the best demonstrated physical memory over the same time",
+    "numbers": {
+     "eps_round_upper_bound": 0.047323427133573515,
+     "baseline_weakest": 0.0031037717573066947,
+     "dark_13C_B1": 0.31195223066638655
+    }
+   },
+   {
+    "criterion": "C5",
+    "status": "fail",
+    "reason": "logical error does not fall from d = 3 to d = 5 even in the bound set",
+    "numbers": {
+     "eps_round_d3_bound": 0.24396864451655204,
+     "eps_round_d5_bound": 0.5
+    }
+   }
+  ],
+  "build_candidate": false,
+  "claims": {
+   "threshold_crossing": {
+    "realistic": false,
+    "bound": true,
+    "definition": "eps_round below the per-round Z error of one data qubit under the same schedule"
+   },
+   "below_threshold_scaling": false,
+   "break_even": false,
+   "fault_tolerant_computation": false
+  }
+ },
+ "results": {
+  "phase_flip_3/realistic": {
+   "code": "phase_flip_3",
+   "arbitrary_error_code": false,
+   "params": {
+    "readout": {
+     "label": "dreau_2013",
+     "error": 0.04,
+     "repetitions": 20000,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "measured (both fidelity and duration)"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.1624411031436726,
+    "p_minus": 0.1624411031436726,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "realistic",
+    "notes": {}
+   },
+   "register": {
+    "label": "lattice_seed3[:3]",
+    "a_par": [
+     26492.41019561921,
+     -9942.341892035687,
+     -31366.914789292066
+    ],
+    "a_perp": [
+     64606.020958488436,
+     37200.836982167355,
+     29341.062105415855
+    ],
+    "gate_time": [
+     0.0001113888,
+     0.0004809792,
+     0.00038876640000000005
+    ],
+    "gate_target_error": [
+     4.652763448156146e-05,
+     0.00688006199964588,
+     2.264204089088476e-05
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0004817191028048118,
+      0.0008442460145333675
+     ],
+     [
+      1.6314993916410885e-06,
+      0.0,
+      0.00037874115087316307
+     ],
+     [
+      5.713669394280529e-07,
+      0.000106383883462402,
+      0.0
+     ]
+    ],
+    "provenance": "computed: natural-abundance lattice, point-dipole couplings, DD CROTs at 0.62 T with 0.1 ns timing (alphaqchip.spin.nv_dd_gates); bath 13C not spectators"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.2416621136,
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 84666,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.42333,
+      "ci95": [
+       0.42116610202970317,
+       0.42549684316025194
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 95907,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.479535,
+      "ci95": [
+       0.4773459439710237,
+       0.4817248421684367
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 99307,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.496535,
+      "ci95": [
+       0.49434383384525116,
+       0.49872629925874257
+      ]
+     }
+    ],
+    "eps_prep": 0.42333,
+    "eps_round": 0.5,
+    "eps_round_upper": 0.5,
+    "saturated": true
+   },
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 3215,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.016075,
+      "ci95": [
+       0.015533046544637462,
+       0.016635542878201327
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 6220,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.0311,
+      "ci95": [
+       0.03034819119404,
+       0.03186982106068771
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 8963,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.044815,
+      "ci95": [
+       0.043916957219993565,
+       0.04573052818876786
+      ]
+     }
+    ],
+    "eps_prep": 0.001185739210115111,
+    "eps_round": 0.015074585164692345,
+    "eps_round_upper": 0.015281691413531251,
+    "saturated": false
+   },
+   "eps_prep": 0.42333,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.2808,
+     "data_z_dark": 0.16077,
+     "data_z_readout": 0.3272116666666667,
+     "burst_any_two": 0.45554
+    },
+    {
+     "syndrome_flip": 0.290995,
+     "data_z_dark": 0.1727,
+     "data_z_readout": 0.32660833333333333,
+     "burst_any_two": 0.4596
+    }
+   ],
+   "data_error_per_round": 0.473837882354411,
+   "baselines": {
+    "B1_dark": 0.49999999999992056,
+    "B2_best_central": 0.05629700671744137,
+    "B2_best_weakest": 0.0855507585078416
+   }
+  },
+  "phase_flip_3/realistic_init10": {
+   "code": "phase_flip_3",
+   "arbitrary_error_code": false,
+   "params": {
+    "readout": {
+     "label": "dreau_2013",
+     "error": 0.04,
+     "repetitions": 20000,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "measured (both fidelity and duration)"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.12418792102169723,
+    "p_minus": 0.12418792102169723,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "realistic",
+    "notes": {}
+   },
+   "register": {
+    "label": "lattice_seed3[:3]",
+    "a_par": [
+     26492.41019561921,
+     -9942.341892035687,
+     -31366.914789292066
+    ],
+    "a_perp": [
+     64606.020958488436,
+     37200.836982167355,
+     29341.062105415855
+    ],
+    "gate_time": [
+     0.0001113888,
+     0.0004809792,
+     0.00038876640000000005
+    ],
+    "gate_target_error": [
+     4.652763448156146e-05,
+     0.00688006199964588,
+     2.264204089088476e-05
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0004817191028048118,
+      0.0008442460145333675
+     ],
+     [
+      1.6314993916410885e-06,
+      0.0,
+      0.00037874115087316307
+     ],
+     [
+      5.713669394280529e-07,
+      0.000106383883462402,
+      0.0
+     ]
+    ],
+    "provenance": "computed: natural-abundance lattice, point-dipole couplings, DD CROTs at 0.62 T with 0.1 ns timing (alphaqchip.spin.nv_dd_gates); bath 13C not spectators"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.2416621136,
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 79399,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.396995,
+      "ci95": [
+       0.3948526954916272,
+       0.39914126132709365
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 92738,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.46369,
+      "ci95": [
+       0.4615051976574291,
+       0.4658761971495002
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 98082,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.49041,
+      "ci95": [
+       0.4882193019559474,
+       0.4926010664328836
+      ]
+     }
+    ],
+    "eps_prep": 0.396995,
+    "eps_round": 0.5,
+    "eps_round_upper": 0.5,
+    "saturated": true
+   },
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 3222,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.01611,
+      "ci95": [
+       0.015567456078218198,
+       0.016671132000135803
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 6208,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.03104,
+      "ci95": [
+       0.030288902958584645,
+       0.03180911160097413
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 8991,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.044955,
+      "ci95": [
+       0.044055605967786245,
+       0.04587187406303605
+      ]
+     }
+    ],
+    "eps_prep": 0.0011102681412664683,
+    "eps_round": 0.015131630056729795,
+    "eps_round_upper": 0.015339264682364906,
+    "saturated": false
+   },
+   "eps_prep": 0.396995,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.230525,
+     "data_z_dark": 0.12956833333333334,
+     "data_z_readout": 0.32660833333333333,
+     "burst_any_two": 0.43268
+    },
+    {
+     "syndrome_flip": 0.244095,
+     "data_z_dark": 0.14076333333333332,
+     "data_z_readout": 0.32600833333333334,
+     "burst_any_two": 0.43672
+    }
+   ],
+   "data_error_per_round": 0.46817710896570175,
+   "baselines": {
+    "B1_dark": 0.49999999999992056,
+    "B2_best_central": 0.05629700671744137,
+    "B2_best_weakest": 0.0855507585078416
+   }
+  },
+  "phase_flip_3/bound_2kHz": {
+   "code": "phase_flip_3",
+   "arbitrary_error_code": false,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_2k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_2kHz[:3]",
+    "a_par": [
+     2000.0,
+     2000.0,
+     2000.0
+    ],
+    "a_perp": [
+     2000.0,
+     2000.0,
+     2000.0
+    ],
+    "gate_time": [
+     0.00039269908169872416,
+     0.00039269908169872416,
+     0.00039269908169872416
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.005370796326794896,
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 14247,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.071235,
+      "ci95": [
+       0.07011593358981129,
+       0.0723705369250071
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 26907,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.134535,
+      "ci95": [
+       0.13304655496482254,
+       0.1360374839532283
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 37665,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.188325,
+      "ci95": [
+       0.1866175157497774,
+       0.1900444568872289
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.07370393382662921,
+    "eps_round_upper": 0.07431740036078571,
+    "saturated": false
+   },
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.0,
+   "eps_round": 0.07370393382662921,
+   "eps_round_upper": 0.07431740036078571,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.08705,
+     "data_z_dark": 0.03635,
+     "data_z_readout": 8.666666666666667e-05,
+     "burst_any_two": 0.036395
+    },
+    {
+     "syndrome_flip": 0.088545,
+     "data_z_dark": 0.03736333333333333,
+     "data_z_readout": 8.333333333333333e-05,
+     "burst_any_two": 0.03751
+    }
+   ],
+   "data_error_per_round": 0.07188567749113045,
+   "baselines": {
+    "B1_dark": 0.24027251762454543,
+    "B2_best_central": 0.0013256220487955495,
+    "B2_best_weakest": 0.002080946593852273
+   }
+  },
+  "phase_flip_3/bound_3kHz": {
+   "code": "phase_flip_3",
+   "arbitrary_error_code": false,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_3k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_3kHz[:3]",
+    "a_par": [
+     3000.0,
+     3000.0,
+     3000.0
+    ],
+    "a_perp": [
+     3000.0,
+     3000.0,
+     3000.0
+    ],
+    "gate_time": [
+     0.0002617993877991494,
+     0.0002617993877991494,
+     0.0002617993877991494
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.004847197551196598,
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 10383,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.051915,
+      "ci95": [
+       0.05095127114099265,
+       0.052895941529426775
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 19724,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.09862,
+      "ci95": [
+       0.09732101814778066,
+       0.09993440040372845
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 28154,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.14077,
+      "ci95": [
+       0.13925269552886488,
+       0.1423011038788251
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.052311333010228556,
+    "eps_round_upper": 0.05277662137037087,
+    "saturated": false
+   },
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.0,
+   "eps_round": 0.052311333010228556,
+   "eps_round_upper": 0.05277662137037087,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.062965,
+     "data_z_dark": 0.026,
+     "data_z_readout": 0.00016833333333333332,
+     "burst_any_two": 0.026295
+    },
+    {
+     "syndrome_flip": 0.06381,
+     "data_z_dark": 0.026506666666666668,
+     "data_z_readout": 0.000185,
+     "burst_any_two": 0.026675
+    }
+   ],
+   "data_error_per_round": 0.05107165572206179,
+   "baselines": {
+    "B1_dark": 0.22314706466341494,
+    "B2_best_central": 0.0011965419594258675,
+    "B2_best_weakest": 0.0018784567609040348
+   }
+  },
+  "phase_flip_3/bound_5kHz": {
+   "code": "phase_flip_3",
+   "arbitrary_error_code": false,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_5k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_5kHz[:3]",
+    "a_par": [
+     5000.0,
+     5000.0,
+     5000.0
+    ],
+    "a_perp": [
+     5000.0,
+     5000.0,
+     5000.0
+    ],
+    "gate_time": [
+     0.00015707963267948965,
+     0.00015707963267948965,
+     0.00015707963267948965
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.004428318530717959,
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 6663,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.033315,
+      "ci95": [
+       0.03253742591232538,
+       0.03411050125572239
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 12922,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.06461,
+      "ci95": [
+       0.06354093454879439,
+       0.06569579045778676
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 18514,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.09257,
+      "ci95": [
+       0.09130760571282047,
+       0.09384804524248709
+      ]
+     }
+    ],
+    "eps_prep": 0.0007831101262615325,
+    "eps_round": 0.03281963116275688,
+    "eps_round_upper": 0.03315488637268421,
+    "saturated": false
+   },
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.0007831101262615325,
+   "eps_round": 0.03281963116275688,
+   "eps_round_upper": 0.03315488637268421,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.04228,
+     "data_z_dark": 0.016298333333333335,
+     "data_z_readout": 0.0004383333333333333,
+     "burst_any_two": 0.016275
+    },
+    {
+     "syndrome_flip": 0.042775,
+     "data_z_dark": 0.016383333333333333,
+     "data_z_readout": 0.0004516666666666667,
+     "burst_any_two": 0.01644
+    }
+   ],
+   "data_error_per_round": 0.03309050516303197,
+   "baselines": {
+    "B1_dark": 0.2086371920821502,
+    "B2_best_central": 0.0010932538317613427,
+    "B2_best_weakest": 0.001716405606324023
+   }
+  },
+  "phase_flip_3/bound_7kHz": {
+   "code": "phase_flip_3",
+   "arbitrary_error_code": false,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_7k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_7kHz[:3]",
+    "a_par": [
+     7000.0,
+     7000.0,
+     7000.0
+    ],
+    "a_perp": [
+     7000.0,
+     7000.0,
+     7000.0
+    ],
+    "gate_time": [
+     0.0001121997376282069,
+     0.0001121997376282069,
+     0.0001121997376282069
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.004248798950512828,
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 5468,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.02734,
+      "ci95": [
+       0.026634345492382607,
+       0.028063811198424816
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 10512,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.05256,
+      "ci95": [
+       0.05159057058368473,
+       0.053546617309800815
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 15040,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0752,
+      "ci95": [
+       0.07405238601171667,
+       0.07636393219218256
+      ]
+     }
+    ],
+    "eps_prep": 0.0016661392642072226,
+    "eps_round": 0.025989640751933996,
+    "eps_round_upper": 0.026276610539745116,
+    "saturated": false
+   },
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.0016661392642072226,
+   "eps_round": 0.025989640751933996,
+   "eps_round_upper": 0.026276610539745116,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.033375,
+     "data_z_dark": 0.012871666666666667,
+     "data_z_readout": 0.0009,
+     "burst_any_two": 0.012955
+    },
+    {
+     "syndrome_flip": 0.03378,
+     "data_z_dark": 0.013006666666666666,
+     "data_z_readout": 0.0008983333333333333,
+     "burst_any_two": 0.013005
+    }
+   ],
+   "data_error_per_round": 0.026982403008850853,
+   "baselines": {
+    "B1_dark": 0.2021881578383481,
+    "B2_best_central": 0.0010489809442271736,
+    "B2_best_weakest": 0.0016469389739687812
+   }
+  },
+  "phase_flip_3/bound_10kHz": {
+   "code": "phase_flip_3",
+   "arbitrary_error_code": false,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_10k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_10kHz[:3]",
+    "a_par": [
+     10000.0,
+     10000.0,
+     10000.0
+    ],
+    "a_perp": [
+     10000.0,
+     10000.0,
+     10000.0
+    ],
+    "gate_time": [
+     7.853981633974483e-05,
+     7.853981633974483e-05,
+     7.853981633974483e-05
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.00411415926535898,
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 5162,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.02581,
+      "ci95": [
+       0.025124112129720575,
+       0.026514103334278855
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 9380,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.0469,
+      "ci95": [
+       0.04598207824831681,
+       0.04783532706756531
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 13263,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.066315,
+      "ci95": [
+       0.06523277450621587,
+       0.06741388500474935
+      ]
+     }
+    ],
+    "eps_prep": 0.004300735388924781,
+    "eps_round": 0.0218314488267195,
+    "eps_round_upper": 0.022082681749052535,
+    "saturated": false
+   },
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.004300735388924781,
+   "eps_round": 0.0218314488267195,
+   "eps_round_upper": 0.022082681749052535,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.026445,
+     "data_z_dark": 0.01081,
+     "data_z_readout": 0.0018033333333333334,
+     "burst_any_two": 0.011015
+    },
+    {
+     "syndrome_flip": 0.02642,
+     "data_z_dark": 0.010943333333333333,
+     "data_z_readout": 0.00174,
+     "burst_any_two": 0.011
+    }
+   ],
+   "data_error_per_round": 0.025362434430361513,
+   "baselines": {
+    "B1_dark": 0.19725787856930965,
+    "B2_best_central": 0.0010157737003420042,
+    "B2_best_weakest": 0.0015948326443420702
+   }
+  },
+  "phase_flip_3/bound_15kHz": {
+   "code": "phase_flip_3",
+   "arbitrary_error_code": false,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_15k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_15kHz[:3]",
+    "a_par": [
+     15000.0,
+     15000.0,
+     15000.0
+    ],
+    "a_perp": [
+     15000.0,
+     15000.0,
+     15000.0
+    ],
+    "gate_time": [
+     5.235987755982988e-05,
+     5.235987755982988e-05,
+     5.235987755982988e-05
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.00400943951023932,
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 5073,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.025365,
+      "ci95": [
+       0.024684979603219446,
+       0.026063252954943678
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 8424,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.04212,
+      "ci95": [
+       0.041248454677262666,
+       0.04300913425682716
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 11959,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 255,
+      "p": 0.059795,
+      "ci95": [
+       0.058764283993864214,
+       0.06084262597540943
+      ]
+     }
+    ],
+    "eps_prep": 0.006871324293666103,
+    "eps_round": 0.018476363963408127,
+    "eps_round_upper": 0.01869552189282614,
+    "saturated": false
+   },
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 255,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.006871324293666103,
+   "eps_round": 0.018476363963408127,
+   "eps_round_upper": 0.01869552189282614,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.020935,
+     "data_z_dark": 0.008515,
+     "data_z_readout": 0.004208333333333333,
+     "burst_any_two": 0.00869
+    },
+    {
+     "syndrome_flip": 0.020315,
+     "data_z_dark": 0.00831,
+     "data_z_readout": 0.004076666666666667,
+     "burst_any_two": 0.008475
+    }
+   ],
+   "data_error_per_round": 0.025296446939570116,
+   "baselines": {
+    "B1_dark": 0.1933668565422082,
+    "B2_best_central": 0.0009899443160387156,
+    "B2_best_weakest": 0.0015543017325290731
+   }
+  },
+  "phase_flip_3/bound_20kHz": {
+   "code": "phase_flip_3",
+   "arbitrary_error_code": false,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_20k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_20kHz[:3]",
+    "a_par": [
+     20000.0,
+     20000.0,
+     20000.0
+    ],
+    "a_perp": [
+     20000.0,
+     20000.0,
+     20000.0
+    ],
+    "gate_time": [
+     3.9269908169872414e-05,
+     3.9269908169872414e-05,
+     3.9269908169872414e-05
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.00395707963267949,
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 5701,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.028505,
+      "ci95": [
+       0.027784693835629475,
+       0.029243418103041548
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 8779,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.043895,
+      "ci95": [
+       0.04300589769528561,
+       0.04480162305421874
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 11949,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.059745,
+      "ci95": [
+       0.0587146918630941,
+       0.06079222002687209
+      ]
+     }
+    ],
+    "eps_prep": 0.011885695409825148,
+    "eps_round": 0.01684819425114248,
+    "eps_round_upper": 0.017044833751856225,
+    "saturated": false
+   },
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.011885695409825148,
+   "eps_round": 0.01684819425114248,
+   "eps_round_upper": 0.017044833751856225,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.01807,
+     "data_z_dark": 0.00685,
+     "data_z_readout": 0.0073416666666666665,
+     "burst_any_two": 0.00729
+    },
+    {
+     "syndrome_flip": 0.01751,
+     "data_z_dark": 0.006933333333333333,
+     "data_z_readout": 0.007141666666666667,
+     "burst_any_two": 0.007365
+    }
+   ],
+   "data_error_per_round": 0.029105527855362745,
+   "baselines": {
+    "B1_dark": 0.19140263185888107,
+    "B2_best_central": 0.0009770291225049688,
+    "B2_best_weakest": 0.0015340350406308212
+   }
+  },
+  "phase_flip_3/bound_30kHz": {
+   "code": "phase_flip_3",
+   "arbitrary_error_code": false,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_30k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_30kHz[:3]",
+    "a_par": [
+     30000.0,
+     30000.0,
+     30000.0
+    ],
+    "a_perp": [
+     30000.0,
+     30000.0,
+     30000.0
+    ],
+    "gate_time": [
+     2.617993877991494e-05,
+     2.617993877991494e-05,
+     2.617993877991494e-05
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.0039047197551196596,
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 7958,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.03979,
+      "ci95": [
+       0.038942152318550846,
+       0.04065552611981178
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 11609,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.058045,
+      "ci95": [
+       0.05702868342008391,
+       0.059078293773428964
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 15184,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.07592,
+      "ci95": [
+       0.07476730490470804,
+       0.07708898564121847
+      ]
+     }
+    ],
+    "eps_prep": 0.02052177219382384,
+    "eps_round": 0.020028031500150534,
+    "eps_round_upper": 0.020238653851104238,
+    "saturated": false
+   },
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.02052177219382384,
+   "eps_round": 0.020028031500150534,
+   "eps_round_upper": 0.020238653851104238,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.015255,
+     "data_z_dark": 0.006073333333333333,
+     "data_z_readout": 0.016533333333333334,
+     "burst_any_two": 0.00834
+    },
+    {
+     "syndrome_flip": 0.014905,
+     "data_z_dark": 0.006091666666666666,
+     "data_z_readout": 0.016385,
+     "burst_any_two": 0.008445
+    }
+   ],
+   "data_error_per_round": 0.04484744832166487,
+   "baselines": {
+    "B1_dark": 0.1894258247829167,
+    "B2_best_central": 0.0009641135947049961,
+    "B2_best_weakest": 0.001513767524693288
+   }
+  },
+  "phase_flip_3/bound_50kHz": {
+   "code": "phase_flip_3",
+   "arbitrary_error_code": false,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_50k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_50kHz[:3]",
+    "a_par": [
+     50000.0,
+     50000.0,
+     50000.0
+    ],
+    "a_perp": [
+     50000.0,
+     50000.0,
+     50000.0
+    ],
+    "gate_time": [
+     1.5707963267948964e-05,
+     1.5707963267948964e-05,
+     1.5707963267948964e-05
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.003862831853071796,
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 15019,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.075095,
+      "ci95": [
+       0.07394812958410542,
+       0.07625819265324814
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 23331,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.116655,
+      "ci95": [
+       0.11525550013098837,
+       0.11806922562671818
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 31236,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.15618,
+      "ci95": [
+       0.15459560334463976,
+       0.1577776041056065
+      ]
+     }
+    ],
+    "eps_prep": 0.027177321192571102,
+    "eps_round": 0.050230862444705426,
+    "eps_round_upper": 0.050661572874210636,
+    "saturated": false
+   },
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 16,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 64,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.027177321192571102,
+   "eps_round": 0.050230862444705426,
+   "eps_round_upper": 0.050661572874210636,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.01292,
+     "data_z_dark": 0.0052183333333333335,
+     "data_z_readout": 0.04482166666666667,
+     "burst_any_two": 0.01985
+    },
+    {
+     "syndrome_flip": 0.01282,
+     "data_z_dark": 0.005231666666666667,
+     "data_z_readout": 0.044456666666666665,
+     "burst_any_two": 0.01997
+    }
+   ],
+   "data_error_per_round": 0.09454733563331708,
+   "baselines": {
+    "B1_dark": 0.1878352656535351,
+    "B2_best_central": 0.0009537809317874957,
+    "B2_best_weakest": 0.0014975529186125325
+   }
+  },
+  "five_qubit/realistic": {
+   "code": "five_qubit",
+   "arbitrary_error_code": true,
+   "params": {
+    "readout": {
+     "label": "dreau_2013",
+     "error": 0.04,
+     "repetitions": 20000,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "measured (both fidelity and duration)"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.1624411031436726,
+    "p_minus": 0.1624411031436726,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "realistic",
+    "notes": {}
+   },
+   "register": {
+    "label": "lattice_seed3",
+    "a_par": [
+     26492.41019561921,
+     -9942.341892035687,
+     -31366.914789292066,
+     13426.611170255777,
+     -7141.81445226371
+    ],
+    "a_perp": [
+     64606.020958488436,
+     37200.836982167355,
+     29341.062105415855,
+     27770.548548757724,
+     22706.927061867827
+    ],
+    "gate_time": [
+     0.0001113888,
+     0.0004809792,
+     0.00038876640000000005,
+     0.0002700032,
+     0.0005962936
+    ],
+    "gate_target_error": [
+     4.652763448156146e-05,
+     0.00688006199964588,
+     2.264204089088476e-05,
+     0.0005266524440970499,
+     2.54222839379144e-05
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0004817191028048118,
+      0.0008442460145333675,
+      0.0069256570311848065,
+      9.282696871076856e-05
+     ],
+     [
+      1.6314993916410885e-06,
+      0.0,
+      0.00037874115087316307,
+      0.0001580434129748731,
+      0.00029125490313530733
+     ],
+     [
+      5.713669394280529e-07,
+      0.000106383883462402,
+      0.0,
+      0.0008496907936839104,
+      0.0021423948564818223
+     ],
+     [
+      0.00048824004796904635,
+      3.367095010320398e-05,
+      0.0004649627747129181,
+      0.0,
+      0.0067743481181581355
+     ],
+     [
+      0.00033331728770114033,
+      1.0001480026333718e-05,
+      0.0014076038029007258,
+      0.00013620783952716933,
+      0.0
+     ]
+    ],
+    "provenance": "computed: natural-abundance lattice, point-dipole couplings, DD CROTs at 0.62 T with 0.1 ns timing (alphaqchip.spin.nv_dd_gates); bath 13C not spectators"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.4862122968,
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 100000,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.5,
+      "ci95": [
+       0.4978087146755039,
+       0.5021912853244961
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 99594,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 4096,
+      "p": 0.49797,
+      "ci95": [
+       0.4957787717254256,
+       0.5001613062546919
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 100371,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 65536,
+      "p": 0.501855,
+      "ci95": [
+       0.4996636941269546,
+       0.5040462346153519
+      ]
+     }
+    ],
+    "eps_prep": 0.5,
+    "eps_round": 0.5,
+    "eps_round_upper": 0.5,
+    "saturated": true
+   },
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 17550,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.08775,
+      "ci95": [
+       0.08651792778051232,
+       0.08899790832955698
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 32355,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 4096,
+      "p": 0.161775,
+      "ci95": [
+       0.1601676266167748,
+       0.1633953659079752
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 44639,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 65536,
+      "p": 0.223195,
+      "ci95": [
+       0.22137545886706958,
+       0.22502517427895283
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.09028993078932795,
+    "eps_round_upper": 0.0910271706654805,
+    "saturated": false
+   },
+   "eps_prep": 0.5,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.31208,
+     "data_z_dark": 0.143862,
+     "data_z_readout": 0.245032,
+     "burst_any_two": 0.53314
+    },
+    {
+     "syndrome_flip": 0.32904,
+     "data_z_dark": 0.142004,
+     "data_z_readout": 0.244294,
+     "burst_any_two": 0.54553
+    },
+    {
+     "syndrome_flip": 0.313855,
+     "data_z_dark": 0.125974,
+     "data_z_readout": 0.244206,
+     "burst_any_two": 0.53098
+    },
+    {
+     "syndrome_flip": 0.31737,
+     "data_z_dark": 0.140347,
+     "data_z_readout": 0.245023,
+     "burst_any_two": 0.537265
+    }
+   ],
+   "data_error_per_round": 0.49063312741709586,
+   "baselines": {
+    "B1_dark": 0.5,
+    "B2_best_central": 0.10681700151399165,
+    "B2_best_weakest": 0.1572332275618561
+   }
+  },
+  "five_qubit/realistic_init10": {
+   "code": "five_qubit",
+   "arbitrary_error_code": true,
+   "params": {
+    "readout": {
+     "label": "dreau_2013",
+     "error": 0.04,
+     "repetitions": 20000,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "measured (both fidelity and duration)"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.12418792102169723,
+    "p_minus": 0.12418792102169723,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "realistic",
+    "notes": {}
+   },
+   "register": {
+    "label": "lattice_seed3",
+    "a_par": [
+     26492.41019561921,
+     -9942.341892035687,
+     -31366.914789292066,
+     13426.611170255777,
+     -7141.81445226371
+    ],
+    "a_perp": [
+     64606.020958488436,
+     37200.836982167355,
+     29341.062105415855,
+     27770.548548757724,
+     22706.927061867827
+    ],
+    "gate_time": [
+     0.0001113888,
+     0.0004809792,
+     0.00038876640000000005,
+     0.0002700032,
+     0.0005962936
+    ],
+    "gate_target_error": [
+     4.652763448156146e-05,
+     0.00688006199964588,
+     2.264204089088476e-05,
+     0.0005266524440970499,
+     2.54222839379144e-05
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0004817191028048118,
+      0.0008442460145333675,
+      0.0069256570311848065,
+      9.282696871076856e-05
+     ],
+     [
+      1.6314993916410885e-06,
+      0.0,
+      0.00037874115087316307,
+      0.0001580434129748731,
+      0.00029125490313530733
+     ],
+     [
+      5.713669394280529e-07,
+      0.000106383883462402,
+      0.0,
+      0.0008496907936839104,
+      0.0021423948564818223
+     ],
+     [
+      0.00048824004796904635,
+      3.367095010320398e-05,
+      0.0004649627747129181,
+      0.0,
+      0.0067743481181581355
+     ],
+     [
+      0.00033331728770114033,
+      1.0001480026333718e-05,
+      0.0014076038029007258,
+      0.00013620783952716933,
+      0.0
+     ]
+    ],
+    "provenance": "computed: natural-abundance lattice, point-dipole couplings, DD CROTs at 0.62 T with 0.1 ns timing (alphaqchip.spin.nv_dd_gates); bath 13C not spectators"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.4862122968,
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 99551,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.497755,
+      "ci95": [
+       0.4955637798830044,
+       0.49994630635609105
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 99808,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 4096,
+      "p": 0.49904,
+      "ci95": [
+       0.49684873715305566,
+       0.5012312997242413
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 100160,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 65536,
+      "p": 0.5008,
+      "ci95": [
+       0.4986087021147567,
+       0.5029912671541625
+      ]
+     }
+    ],
+    "eps_prep": 0.497755,
+    "eps_round": 0.5,
+    "eps_round_upper": 0.5,
+    "saturated": true
+   },
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 17680,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0884,
+      "ci95": [
+       0.08716377493431401,
+       0.08965203620675219
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 32279,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 4096,
+      "p": 0.161395,
+      "ci95": [
+       0.1597891650745264,
+       0.16301384204748698
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 44289,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 65536,
+      "p": 0.221445,
+      "ci95": [
+       0.21963061416616586,
+       0.22327008620409572
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0886724483901985,
+    "eps_round_upper": 0.08939719029329268,
+    "saturated": false
+   },
+   "eps_prep": 0.497755,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.26924,
+     "data_z_dark": 0.122384,
+     "data_z_readout": 0.2446,
+     "burst_any_two": 0.513
+    },
+    {
+     "syndrome_flip": 0.2911,
+     "data_z_dark": 0.125238,
+     "data_z_readout": 0.244796,
+     "burst_any_two": 0.52708
+    },
+    {
+     "syndrome_flip": 0.273055,
+     "data_z_dark": 0.109506,
+     "data_z_readout": 0.244504,
+     "burst_any_two": 0.51156
+    },
+    {
+     "syndrome_flip": 0.27709,
+     "data_z_dark": 0.121712,
+     "data_z_readout": 0.244905,
+     "burst_any_two": 0.517745
+    }
+   ],
+   "data_error_per_round": 0.4885065484742119,
+   "baselines": {
+    "B1_dark": 0.5,
+    "B2_best_central": 0.10681700151399165,
+    "B2_best_weakest": 0.1572332275618561
+   }
+  },
+  "five_qubit/bound_2kHz": {
+   "code": "five_qubit",
+   "arbitrary_error_code": true,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_2k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_2kHz",
+    "a_par": [
+     2000.0,
+     2000.0,
+     2000.0,
+     2000.0,
+     2000.0
+    ],
+    "a_perp": [
+     2000.0,
+     2000.0,
+     2000.0,
+     2000.0,
+     2000.0
+    ],
+    "gate_time": [
+     0.00039269908169872416,
+     0.00039269908169872416,
+     0.00039269908169872416,
+     0.00039269908169872416,
+     0.00039269908169872416
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.013883185307179587,
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 42645,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.213225,
+      "ci95": [
+       0.21143546320081016,
+       0.21502555293130657
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 67678,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 4096,
+      "p": 0.33839,
+      "ci95": [
+       0.33631943614040255,
+       0.3404667719220555
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 81880,
+      "shots": 200000,
+      "unseen_fraction": 0.005155,
+      "patterns": 59293,
+      "p": 0.4094,
+      "ci95": [
+       0.40724672807265244,
+       0.4115567522222469
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.21896302709211773,
+    "eps_round_upper": 0.22145242263137416,
+    "saturated": false
+   },
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 4096,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.00535,
+      "patterns": 59267,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.0,
+   "eps_round": 0.21896302709211773,
+   "eps_round_upper": 0.22145242263137416,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.15384,
+     "data_z_dark": 0.064382,
+     "data_z_readout": 5.8e-05,
+     "burst_any_two": 0.079715
+    },
+    {
+     "syndrome_flip": 0.153475,
+     "data_z_dark": 0.064778,
+     "data_z_readout": 6.6e-05,
+     "burst_any_two": 0.079495
+    },
+    {
+     "syndrome_flip": 0.153575,
+     "data_z_dark": 0.064517,
+     "data_z_readout": 6.9e-05,
+     "burst_any_two": 0.079535
+    },
+    {
+     "syndrome_flip": 0.155705,
+     "data_z_dark": 0.065607,
+     "data_z_readout": 9.3e-05,
+     "burst_any_two": 0.081045
+    }
+   ],
+   "data_error_per_round": 0.21479946496783509,
+   "baselines": {
+    "B1_dark": 0.40802316797707183,
+    "B2_best_central": 0.003419457441862561,
+    "B2_best_weakest": 0.005361394837868572
+   }
+  },
+  "five_qubit/bound_3kHz": {
+   "code": "five_qubit",
+   "arbitrary_error_code": true,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_3k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_3kHz",
+    "a_par": [
+     3000.0,
+     3000.0,
+     3000.0,
+     3000.0,
+     3000.0
+    ],
+    "a_perp": [
+     3000.0,
+     3000.0,
+     3000.0,
+     3000.0,
+     3000.0
+    ],
+    "gate_time": [
+     0.0002617993877991494,
+     0.0002617993877991494,
+     0.0002617993877991494,
+     0.0002617993877991494,
+     0.0002617993877991494
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.011788790204786391,
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 31863,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.159315,
+      "ci95": [
+       0.15771764263991403,
+       0.16092544438290943
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 53702,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 4096,
+      "p": 0.26851,
+      "ci95": [
+       0.26657215433931664,
+       0.2704567380830483
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 68842,
+      "shots": 200000,
+      "unseen_fraction": 0.007555,
+      "patterns": 50187,
+      "p": 0.34421,
+      "ci95": [
+       0.3421307871228249,
+       0.3462951973710204
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.16188589632981265,
+    "eps_round_upper": 0.1633596865575222,
+    "saturated": false
+   },
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 4094,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0074,
+      "patterns": 50175,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.0,
+   "eps_round": 0.16188589632981265,
+   "eps_round_upper": 0.1633596865575222,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.111915,
+     "data_z_dark": 0.044701,
+     "data_z_readout": 0.000159,
+     "burst_any_two": 0.054835
+    },
+    {
+     "syndrome_flip": 0.1121,
+     "data_z_dark": 0.045048,
+     "data_z_readout": 0.000171,
+     "burst_any_two": 0.055605
+    },
+    {
+     "syndrome_flip": 0.112515,
+     "data_z_dark": 0.045379,
+     "data_z_readout": 0.000182,
+     "burst_any_two": 0.05575
+    },
+    {
+     "syndrome_flip": 0.111905,
+     "data_z_dark": 0.044755,
+     "data_z_readout": 0.000174,
+     "burst_any_two": 0.05503
+    }
+   ],
+   "data_error_per_round": 0.15782848446869657,
+   "baselines": {
+    "B1_dark": 0.38125827498825593,
+    "B2_best_central": 0.0029051053475224187,
+    "B2_best_weakest": 0.004556280814568325
+   }
+  },
+  "five_qubit/bound_5kHz": {
+   "code": "five_qubit",
+   "arbitrary_error_code": true,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_5k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_5kHz",
+    "a_par": [
+     5000.0,
+     5000.0,
+     5000.0,
+     5000.0,
+     5000.0
+    ],
+    "a_perp": [
+     5000.0,
+     5000.0,
+     5000.0,
+     5000.0,
+     5000.0
+    ],
+    "gate_time": [
+     0.00015707963267948965,
+     0.00015707963267948965,
+     0.00015707963267948965,
+     0.00015707963267948965,
+     0.00015707963267948965
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.010113274122871834,
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 22756,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.11378,
+      "ci95": [
+       0.11239573986839456,
+       0.11517909632913358
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 40464,
+      "shots": 200000,
+      "unseen_fraction": 8e-05,
+      "patterns": 4066,
+      "p": 0.20232,
+      "ci95": [
+       0.2005651001741801,
+       0.2040863348609816
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 53520,
+      "shots": 200000,
+      "unseen_fraction": 0.00767,
+      "patterns": 37968,
+      "p": 0.2676,
+      "ci95": [
+       0.26566426012757716,
+       0.26954466725139226
+      ]
+     }
+    ],
+    "eps_prep": 0.0031726647497262173,
+    "eps_round": 0.11214384619590517,
+    "eps_round_upper": 0.11306852592662603,
+    "saturated": false
+   },
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 4e-05,
+      "patterns": 4069,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.00777,
+      "patterns": 37994,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.0031726647497262173,
+   "eps_round": 0.11214384619590517,
+   "eps_round_upper": 0.11306852592662603,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.07305,
+     "data_z_dark": 0.02891,
+     "data_z_readout": 0.00043,
+     "burst_any_two": 0.035945
+    },
+    {
+     "syndrome_flip": 0.072675,
+     "data_z_dark": 0.029443,
+     "data_z_readout": 0.000441,
+     "burst_any_two": 0.036305
+    },
+    {
+     "syndrome_flip": 0.0733,
+     "data_z_dark": 0.02922,
+     "data_z_readout": 0.000446,
+     "burst_any_two": 0.036235
+    },
+    {
+     "syndrome_flip": 0.07239,
+     "data_z_dark": 0.028971,
+     "data_z_readout": 0.000422,
+     "burst_any_two": 0.03585
+    }
+   ],
+   "data_error_per_round": 0.10789559111666264,
+   "baselines": {
+    "B1_dark": 0.3543390026498819,
+    "B2_best_central": 0.0024932401115803637,
+    "B2_best_weakest": 0.003911246160536452
+   }
+  },
+  "five_qubit/bound_7kHz": {
+   "code": "five_qubit",
+   "arbitrary_error_code": true,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_7k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_7kHz",
+    "a_par": [
+     7000.0,
+     7000.0,
+     7000.0,
+     7000.0,
+     7000.0
+    ],
+    "a_perp": [
+     7000.0,
+     7000.0,
+     7000.0,
+     7000.0,
+     7000.0
+    ],
+    "gate_time": [
+     0.0001121997376282069,
+     0.0001121997376282069,
+     0.0001121997376282069,
+     0.0001121997376282069,
+     0.0001121997376282069
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.009395195802051311,
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 19855,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.099275,
+      "ci95": [
+       0.09797215008364836,
+       0.10059324330678833
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 34409,
+      "shots": 200000,
+      "unseen_fraction": 0.000105,
+      "patterns": 3976,
+      "p": 0.172045,
+      "ci95": [
+       0.17039721916392098,
+       0.1737053788505794
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 45957,
+      "shots": 200000,
+      "unseen_fraction": 0.007175,
+      "patterns": 31166,
+      "p": 0.229785,
+      "ci95": [
+       0.22794645937124722,
+       0.23163392062749713
+      ]
+     }
+    ],
+    "eps_prep": 0.012553413789842816,
+    "eps_round": 0.08941648123908341,
+    "eps_round_upper": 0.09014889403214199,
+    "saturated": false
+   },
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 7e-05,
+      "patterns": 3980,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.007025,
+      "patterns": 31145,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.012553413789842816,
+   "eps_round": 0.08941648123908341,
+   "eps_round_upper": 0.09014889403214199,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.0558,
+     "data_z_dark": 0.022574,
+     "data_z_readout": 0.000953,
+     "burst_any_two": 0.028055
+    },
+    {
+     "syndrome_flip": 0.05571,
+     "data_z_dark": 0.023082,
+     "data_z_readout": 0.000907,
+     "burst_any_two": 0.02855
+    },
+    {
+     "syndrome_flip": 0.05643,
+     "data_z_dark": 0.022745,
+     "data_z_readout": 0.000937,
+     "burst_any_two": 0.02822
+    },
+    {
+     "syndrome_flip": 0.05497,
+     "data_z_dark": 0.022133,
+     "data_z_readout": 0.000916,
+     "burst_any_two": 0.027605
+    }
+   ],
+   "data_error_per_round": 0.08831174103970746,
+   "baselines": {
+    "B1_dark": 0.3410082184044304,
+    "B2_best_central": 0.00231662199163557,
+    "B2_best_weakest": 0.0036345457218956434
+   }
+  },
+  "five_qubit/bound_10kHz": {
+   "code": "five_qubit",
+   "arbitrary_error_code": true,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_10k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_10kHz",
+    "a_par": [
+     10000.0,
+     10000.0,
+     10000.0,
+     10000.0,
+     10000.0
+    ],
+    "a_perp": [
+     10000.0,
+     10000.0,
+     10000.0,
+     10000.0,
+     10000.0
+    ],
+    "gate_time": [
+     7.853981633974483e-05,
+     7.853981633974483e-05,
+     7.853981633974483e-05,
+     7.853981633974483e-05,
+     7.853981633974483e-05
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.008856637061435918,
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 18092,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.09046,
+      "ci95": [
+       0.08921074633611883,
+       0.0917249856724143
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 29668,
+      "shots": 200000,
+      "unseen_fraction": 0.00013,
+      "patterns": 3878,
+      "p": 0.14834,
+      "ci95": [
+       0.14678901323552968,
+       0.14990449537930833
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 38820,
+      "shots": 200000,
+      "unseen_fraction": 0.006545,
+      "patterns": 26399,
+      "p": 0.1941,
+      "ci95": [
+       0.19237253137901034,
+       0.19583921941800647
+      ]
+     }
+    ],
+    "eps_prep": 0.027157570031514866,
+    "eps_round": 0.06787282361915731,
+    "eps_round_upper": 0.0684359997412633,
+    "saturated": false
+   },
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.00019,
+      "patterns": 3868,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.00662,
+      "patterns": 26411,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.027157570031514866,
+   "eps_round": 0.06787282361915731,
+   "eps_round_upper": 0.0684359997412633,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.04228,
+     "data_z_dark": 0.016124,
+     "data_z_readout": 0.001857,
+     "burst_any_two": 0.019905
+    },
+    {
+     "syndrome_flip": 0.04224,
+     "data_z_dark": 0.016659,
+     "data_z_readout": 0.001803,
+     "burst_any_two": 0.02065
+    },
+    {
+     "syndrome_flip": 0.043105,
+     "data_z_dark": 0.016351,
+     "data_z_readout": 0.001866,
+     "burst_any_two": 0.02051
+    },
+    {
+     "syndrome_flip": 0.042325,
+     "data_z_dark": 0.016259,
+     "data_z_readout": 0.001826,
+     "burst_any_two": 0.020415
+    }
+   ],
+   "data_error_per_round": 0.06930772262363805,
+   "baselines": {
+    "B1_dark": 0.3302154283244523,
+    "B2_best_central": 0.002184117255641327,
+    "B2_best_weakest": 0.003426919116237215
+   }
+  },
+  "five_qubit/bound_15kHz": {
+   "code": "five_qubit",
+   "arbitrary_error_code": true,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_15k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_15kHz",
+    "a_par": [
+     15000.0,
+     15000.0,
+     15000.0,
+     15000.0,
+     15000.0
+    ],
+    "a_perp": [
+     15000.0,
+     15000.0,
+     15000.0,
+     15000.0,
+     15000.0
+    ],
+    "gate_time": [
+     5.235987755982988e-05,
+     5.235987755982988e-05,
+     5.235987755982988e-05,
+     5.235987755982988e-05,
+     5.235987755982988e-05
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.008437758040957278,
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 21015,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.105075,
+      "ci95": [
+       0.10373864844302191,
+       0.10642652214707907
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 30062,
+      "shots": 200000,
+      "unseen_fraction": 0.00024,
+      "patterns": 3798,
+      "p": 0.15031,
+      "ci95": [
+       0.14875048080155012,
+       0.1518829521380014
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 37333,
+      "shots": 200000,
+      "unseen_fraction": 0.005975,
+      "patterns": 25092,
+      "p": 0.186665,
+      "ci95": [
+       0.18496337237554683,
+       0.1883786640284521
+      ]
+     }
+    ],
+    "eps_prep": 0.05750540779834912,
+    "eps_round": 0.05463391158223513,
+    "eps_round_upper": 0.05509151883982505,
+    "saturated": false
+   },
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0002,
+      "patterns": 3793,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.00583,
+      "patterns": 25134,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.05750540779834912,
+   "eps_round": 0.05463391158223513,
+   "eps_round_upper": 0.05509151883982505,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.031415,
+     "data_z_dark": 0.012638,
+     "data_z_readout": 0.0043,
+     "burst_any_two": 0.01626
+    },
+    {
+     "syndrome_flip": 0.032105,
+     "data_z_dark": 0.012794,
+     "data_z_readout": 0.004144,
+     "burst_any_two": 0.016555
+    },
+    {
+     "syndrome_flip": 0.03243,
+     "data_z_dark": 0.012728,
+     "data_z_readout": 0.004205,
+     "burst_any_two": 0.016215
+    },
+    {
+     "syndrome_flip": 0.031685,
+     "data_z_dark": 0.012784,
+     "data_z_readout": 0.004153,
+     "burst_any_two": 0.016315
+    }
+   ],
+   "data_error_per_round": 0.06425809259713627,
+   "baselines": {
+    "B1_dark": 0.3213170126429218,
+    "B2_best_central": 0.002081033626966544,
+    "B2_best_weakest": 0.003265371714437859
+   }
+  },
+  "five_qubit/bound_20kHz": {
+   "code": "five_qubit",
+   "arbitrary_error_code": true,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_20k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_20kHz",
+    "a_par": [
+     20000.0,
+     20000.0,
+     20000.0,
+     20000.0,
+     20000.0
+    ],
+    "a_perp": [
+     20000.0,
+     20000.0,
+     20000.0,
+     20000.0,
+     20000.0
+    ],
+    "gate_time": [
+     3.9269908169872414e-05,
+     3.9269908169872414e-05,
+     3.9269908169872414e-05,
+     3.9269908169872414e-05,
+     3.9269908169872414e-05
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.00822831853071796,
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 21342,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.10671,
+      "ci95": [
+       0.10536443957386596,
+       0.10807066820958866
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 29079,
+      "shots": 200000,
+      "unseen_fraction": 0.00015,
+      "patterns": 3834,
+      "p": 0.145395,
+      "ci95": [
+       0.14385694564742957,
+       0.1469466760961996
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 35484,
+      "shots": 200000,
+      "unseen_fraction": 0.006315,
+      "patterns": 26614,
+      "p": 0.17742,
+      "ci95": [
+       0.17575193824322768,
+       0.1791004532968236
+      ]
+     }
+    ],
+    "eps_prep": 0.06638210329581212,
+    "eps_round": 0.04717304461943178,
+    "eps_round_upper": 0.047570752208546396,
+    "saturated": false
+   },
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0002,
+      "patterns": 3822,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.00621,
+      "patterns": 26640,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.06638210329581212,
+   "eps_round": 0.04717304461943178,
+   "eps_round_upper": 0.047570752208546396,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.026445,
+     "data_z_dark": 0.010633,
+     "data_z_readout": 0.007439,
+     "burst_any_two": 0.014715
+    },
+    {
+     "syndrome_flip": 0.02633,
+     "data_z_dark": 0.010981,
+     "data_z_readout": 0.007452,
+     "burst_any_two": 0.01528
+    },
+    {
+     "syndrome_flip": 0.02627,
+     "data_z_dark": 0.010688,
+     "data_z_readout": 0.007484,
+     "burst_any_two": 0.01475
+    },
+    {
+     "syndrome_flip": 0.02601,
+     "data_z_dark": 0.01071,
+     "data_z_readout": 0.007625,
+     "burst_any_two": 0.01482
+    }
+   ],
+   "data_error_per_round": 0.06915855149438371,
+   "baselines": {
+    "B1_dark": 0.3166944158232903,
+    "B2_best_central": 0.0020294838082633437,
+    "B2_best_weakest": 0.003184578306357211
+   }
+  },
+  "five_qubit/bound_30kHz": {
+   "code": "five_qubit",
+   "arbitrary_error_code": true,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_30k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_30kHz",
+    "a_par": [
+     30000.0,
+     30000.0,
+     30000.0,
+     30000.0,
+     30000.0
+    ],
+    "a_perp": [
+     30000.0,
+     30000.0,
+     30000.0,
+     30000.0,
+     30000.0
+    ],
+    "gate_time": [
+     2.617993877991494e-05,
+     2.617993877991494e-05,
+     2.617993877991494e-05,
+     2.617993877991494e-05,
+     2.617993877991494e-05
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.00801887902047864,
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 24824,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.12412,
+      "ci95": [
+       0.1226821872668701,
+       0.12557225173143882
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 31689,
+      "shots": 200000,
+      "unseen_fraction": 7e-05,
+      "patterns": 4005,
+      "p": 0.158445,
+      "ci95": [
+       0.15685121714041442,
+       0.16005190330245936
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 38273,
+      "shots": 200000,
+      "unseen_fraction": 0.007235,
+      "patterns": 34785,
+      "p": 0.191365,
+      "ci95": [
+       0.18964692096658545,
+       0.19309493489231386
+      ]
+     }
+    ],
+    "eps_prep": 0.08480154995598338,
+    "eps_round": 0.04692720808594142,
+    "eps_round_upper": 0.047323427133573515,
+    "saturated": false
+   },
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 9e-05,
+      "patterns": 3987,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.00741,
+      "patterns": 34691,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.08480154995598338,
+   "eps_round": 0.04692720808594142,
+   "eps_round_upper": 0.047323427133573515,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.020935,
+     "data_z_dark": 0.008248,
+     "data_z_readout": 0.016537,
+     "burst_any_two": 0.017065
+    },
+    {
+     "syndrome_flip": 0.02116,
+     "data_z_dark": 0.008116,
+     "data_z_readout": 0.016694,
+     "burst_any_two": 0.01723
+    },
+    {
+     "syndrome_flip": 0.020435,
+     "data_z_dark": 0.008467,
+     "data_z_readout": 0.016605,
+     "burst_any_two": 0.017375
+    },
+    {
+     "syndrome_flip": 0.02115,
+     "data_z_dark": 0.008292,
+     "data_z_readout": 0.016763,
+     "burst_any_two": 0.017565
+    }
+   ],
+   "data_error_per_round": 0.09145138980282758,
+   "baselines": {
+    "B1_dark": 0.31195223066638655,
+    "B2_best_central": 0.0019779286525796747,
+    "B2_best_weakest": 0.0031037717573066947
+   }
+  },
+  "five_qubit/bound_50kHz": {
+   "code": "five_qubit",
+   "arbitrary_error_code": true,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_50k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_50kHz",
+    "a_par": [
+     50000.0,
+     50000.0,
+     50000.0,
+     50000.0,
+     50000.0
+    ],
+    "a_perp": [
+     50000.0,
+     50000.0,
+     50000.0,
+     50000.0,
+     50000.0
+    ],
+    "gate_time": [
+     1.5707963267948964e-05,
+     1.5707963267948964e-05,
+     1.5707963267948964e-05,
+     1.5707963267948964e-05,
+     1.5707963267948964e-05
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.007851327412287184,
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 41035,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.205175,
+      "ci95": [
+       0.2034108425567398,
+       0.20695048280687733
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 53152,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 4096,
+      "p": 0.26576,
+      "ci95": [
+       0.2638285499673343,
+       0.2677004480931209
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 63167,
+      "shots": 200000,
+      "unseen_fraction": 0.006305,
+      "patterns": 55016,
+      "p": 0.315835,
+      "ci95": [
+       0.31380130690581487,
+       0.31787576758105207
+      ]
+     }
+    ],
+    "eps_prep": 0.12631870055327554,
+    "eps_round": 0.10482323707089214,
+    "eps_round_upper": 0.10583018235751962,
+    "saturated": false
+   },
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 4096,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.006165,
+      "patterns": 55012,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.12631870055327554,
+   "eps_round": 0.10482323707089214,
+   "eps_round_upper": 0.10583018235751962,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.016235,
+     "data_z_dark": 0.006339,
+     "data_z_readout": 0.044757,
+     "burst_any_two": 0.045765
+    },
+    {
+     "syndrome_flip": 0.016455,
+     "data_z_dark": 0.006593,
+     "data_z_readout": 0.044761,
+     "burst_any_two": 0.046325
+    },
+    {
+     "syndrome_flip": 0.016395,
+     "data_z_dark": 0.006716,
+     "data_z_readout": 0.044365,
+     "burst_any_two": 0.04572
+    },
+    {
+     "syndrome_flip": 0.016895,
+     "data_z_dark": 0.006899,
+     "data_z_readout": 0.045219,
+     "burst_any_two": 0.047265
+    }
+   ],
+   "data_error_per_round": 0.17394423251790336,
+   "baselines": {
+    "B1_dark": 0.308070302580006,
+    "B2_best_central": 0.0019366806850354967,
+    "B2_best_weakest": 0.003039117055131657
+   }
+  },
+  "five_qubit/ladder/realistic": {
+   "code": "five_qubit",
+   "arbitrary_error_code": true,
+   "params": {
+    "readout": {
+     "label": "dreau_2013",
+     "error": 0.04,
+     "repetitions": 20000,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "measured (both fidelity and duration)"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.1624411031436726,
+    "p_minus": 0.1624411031436726,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "realistic",
+    "notes": {}
+   },
+   "register": {
+    "label": "lattice_seed3",
+    "a_par": [
+     26492.41019561921,
+     -9942.341892035687,
+     -31366.914789292066,
+     13426.611170255777,
+     -7141.81445226371
+    ],
+    "a_perp": [
+     64606.020958488436,
+     37200.836982167355,
+     29341.062105415855,
+     27770.548548757724,
+     22706.927061867827
+    ],
+    "gate_time": [
+     0.0001113888,
+     0.0004809792,
+     0.00038876640000000005,
+     0.0002700032,
+     0.0005962936
+    ],
+    "gate_target_error": [
+     4.652763448156146e-05,
+     0.00688006199964588,
+     2.264204089088476e-05,
+     0.0005266524440970499,
+     2.54222839379144e-05
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0004817191028048118,
+      0.0008442460145333675,
+      0.0069256570311848065,
+      9.282696871076856e-05
+     ],
+     [
+      1.6314993916410885e-06,
+      0.0,
+      0.00037874115087316307,
+      0.0001580434129748731,
+      0.00029125490313530733
+     ],
+     [
+      5.713669394280529e-07,
+      0.000106383883462402,
+      0.0,
+      0.0008496907936839104,
+      0.0021423948564818223
+     ],
+     [
+      0.00048824004796904635,
+      3.367095010320398e-05,
+      0.0004649627747129181,
+      0.0,
+      0.0067743481181581355
+     ],
+     [
+      0.00033331728770114033,
+      1.0001480026333718e-05,
+      0.0014076038029007258,
+      0.00013620783952716933,
+      0.0
+     ]
+    ],
+    "provenance": "computed: natural-abundance lattice, point-dipole couplings, DD CROTs at 0.62 T with 0.1 ns timing (alphaqchip.spin.nv_dd_gates); bath 13C not spectators"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.4862122968,
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 100000,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.5,
+      "ci95": [
+       0.4978087146755039,
+       0.5021912853244961
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 99594,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 4096,
+      "p": 0.49797,
+      "ci95": [
+       0.4957787717254256,
+       0.5001613062546919
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 100371,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 65536,
+      "p": 0.501855,
+      "ci95": [
+       0.4996636941269546,
+       0.5040462346153519
+      ]
+     }
+    ],
+    "eps_prep": 0.5,
+    "eps_round": 0.5,
+    "eps_round_upper": 0.5,
+    "saturated": true
+   },
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 17550,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.08775,
+      "ci95": [
+       0.08651792778051232,
+       0.08899790832955698
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 32355,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 4096,
+      "p": 0.161775,
+      "ci95": [
+       0.1601676266167748,
+       0.1633953659079752
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 44639,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 65536,
+      "p": 0.223195,
+      "ci95": [
+       0.22137545886706958,
+       0.22502517427895283
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.09028993078932795,
+    "eps_round_upper": 0.0910271706654805,
+    "saturated": false
+   },
+   "eps_prep": 0.5,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.31208,
+     "data_z_dark": 0.143862,
+     "data_z_readout": 0.245032,
+     "burst_any_two": 0.53314
+    },
+    {
+     "syndrome_flip": 0.32904,
+     "data_z_dark": 0.142004,
+     "data_z_readout": 0.244294,
+     "burst_any_two": 0.54553
+    },
+    {
+     "syndrome_flip": 0.313855,
+     "data_z_dark": 0.125974,
+     "data_z_readout": 0.244206,
+     "burst_any_two": 0.53098
+    },
+    {
+     "syndrome_flip": 0.31737,
+     "data_z_dark": 0.140347,
+     "data_z_readout": 0.245023,
+     "burst_any_two": 0.537265
+    }
+   ],
+   "data_error_per_round": 0.49063312741709586,
+   "baselines": {
+    "B1_dark": 0.5,
+    "B2_best_central": 0.10681700151399165,
+    "B2_best_weakest": 0.1572332275618561
+   }
+  },
+  "five_qubit/ladder/+ perfect init": {
+   "code": "five_qubit",
+   "arbitrary_error_code": true,
+   "params": {
+    "readout": {
+     "label": "dreau_2013",
+     "error": 0.04,
+     "repetitions": 20000,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "measured (both fidelity and duration)"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "realistic",
+    "notes": {}
+   },
+   "register": {
+    "label": "lattice_seed3",
+    "a_par": [
+     26492.41019561921,
+     -9942.341892035687,
+     -31366.914789292066,
+     13426.611170255777,
+     -7141.81445226371
+    ],
+    "a_perp": [
+     64606.020958488436,
+     37200.836982167355,
+     29341.062105415855,
+     27770.548548757724,
+     22706.927061867827
+    ],
+    "gate_time": [
+     0.0001113888,
+     0.0004809792,
+     0.00038876640000000005,
+     0.0002700032,
+     0.0005962936
+    ],
+    "gate_target_error": [
+     4.652763448156146e-05,
+     0.00688006199964588,
+     2.264204089088476e-05,
+     0.0005266524440970499,
+     2.54222839379144e-05
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0004817191028048118,
+      0.0008442460145333675,
+      0.0069256570311848065,
+      9.282696871076856e-05
+     ],
+     [
+      1.6314993916410885e-06,
+      0.0,
+      0.00037874115087316307,
+      0.0001580434129748731,
+      0.00029125490313530733
+     ],
+     [
+      5.713669394280529e-07,
+      0.000106383883462402,
+      0.0,
+      0.0008496907936839104,
+      0.0021423948564818223
+     ],
+     [
+      0.00048824004796904635,
+      3.367095010320398e-05,
+      0.0004649627747129181,
+      0.0,
+      0.0067743481181581355
+     ],
+     [
+      0.00033331728770114033,
+      1.0001480026333718e-05,
+      0.0014076038029007258,
+      0.00013620783952716933,
+      0.0
+     ]
+    ],
+    "provenance": "computed: natural-abundance lattice, point-dipole couplings, DD CROTs at 0.62 T with 0.1 ns timing (alphaqchip.spin.nv_dd_gates); bath 13C not spectators"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.4862122968,
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 98653,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.493265,
+      "ci95": [
+       0.49107404283373746,
+       0.49545621588354893
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 100172,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 4096,
+      "p": 0.50086,
+      "ci95": [
+       0.4986687013988374,
+       0.5030512655652507
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 99801,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 65536,
+      "p": 0.499005,
+      "ci95": [
+       0.49681373812517027,
+       0.5011963000966114
+      ]
+     }
+    ],
+    "eps_prep": 0.493265,
+    "eps_round": 0.5,
+    "eps_round_upper": 0.5,
+    "saturated": true
+   },
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 17494,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.08747,
+      "ci95": [
+       0.08623972298495979,
+       0.08871612388098783
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 32263,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 4096,
+      "p": 0.161315,
+      "ci95": [
+       0.15970948936491766,
+       0.16293352083020377
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 44527,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 65536,
+      "p": 0.222635,
+      "ci95": [
+       0.22081710348735092,
+       0.22446355117042802
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.09001490827773528,
+    "eps_round_upper": 0.09074999742029877,
+    "saturated": false
+   },
+   "eps_prep": 0.493265,
+   "eps_round": 0.5,
+   "eps_round_upper": 0.5,
+   "saturated": true,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.129485,
+     "data_z_dark": 0.053025,
+     "data_z_readout": 0.244974,
+     "burst_any_two": 0.447935
+    },
+    {
+     "syndrome_flip": 0.16779,
+     "data_z_dark": 0.071893,
+     "data_z_readout": 0.245481,
+     "burst_any_two": 0.46761
+    },
+    {
+     "syndrome_flip": 0.1378,
+     "data_z_dark": 0.057865,
+     "data_z_readout": 0.243937,
+     "burst_any_two": 0.450345
+    },
+    {
+     "syndrome_flip": 0.14512,
+     "data_z_dark": 0.061273,
+     "data_z_readout": 0.24473,
+     "burst_any_two": 0.45525
+    }
+   ],
+   "data_error_per_round": 0.4796012508577824,
+   "baselines": {
+    "B1_dark": 0.5,
+    "B2_best_central": 0.10681700151399165,
+    "B2_best_weakest": 0.1572332275618561
+   }
+  },
+  "five_qubit/ladder/+ perfect init + bound readout": {
+   "code": "five_qubit",
+   "arbitrary_error_code": true,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "realistic",
+    "notes": {}
+   },
+   "register": {
+    "label": "lattice_seed3",
+    "a_par": [
+     26492.41019561921,
+     -9942.341892035687,
+     -31366.914789292066,
+     13426.611170255777,
+     -7141.81445226371
+    ],
+    "a_perp": [
+     64606.020958488436,
+     37200.836982167355,
+     29341.062105415855,
+     27770.548548757724,
+     22706.927061867827
+    ],
+    "gate_time": [
+     0.0001113888,
+     0.0004809792,
+     0.00038876640000000005,
+     0.0002700032,
+     0.0005962936
+    ],
+    "gate_target_error": [
+     4.652763448156146e-05,
+     0.00688006199964588,
+     2.264204089088476e-05,
+     0.0005266524440970499,
+     2.54222839379144e-05
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0004817191028048118,
+      0.0008442460145333675,
+      0.0069256570311848065,
+      9.282696871076856e-05
+     ],
+     [
+      1.6314993916410885e-06,
+      0.0,
+      0.00037874115087316307,
+      0.0001580434129748731,
+      0.00029125490313530733
+     ],
+     [
+      5.713669394280529e-07,
+      0.000106383883462402,
+      0.0,
+      0.0008496907936839104,
+      0.0021423948564818223
+     ],
+     [
+      0.00048824004796904635,
+      3.367095010320398e-05,
+      0.0004649627747129181,
+      0.0,
+      0.0067743481181581355
+     ],
+     [
+      0.00033331728770114033,
+      1.0001480026333718e-05,
+      0.0014076038029007258,
+      0.00013620783952716933,
+      0.0
+     ]
+    ],
+    "provenance": "computed: natural-abundance lattice, point-dipole couplings, DD CROTs at 0.62 T with 0.1 ns timing (alphaqchip.spin.nv_dd_gates); bath 13C not spectators"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.013412296800000003,
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 54311,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.271555,
+      "ci95": [
+       0.26961018364804856,
+       0.2735085918041401
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 77195,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 4096,
+      "p": 0.385975,
+      "ci95": [
+       0.3838436452553938,
+       0.388110734883965
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 88854,
+      "shots": 200000,
+      "unseen_fraction": 0.001755,
+      "patterns": 64621,
+      "p": 0.44427,
+      "ci95": [
+       0.44209343888629515,
+       0.4464487019176203
+      ]
+     }
+    ],
+    "eps_prep": 0.0358594196016937,
+    "eps_round": 0.25304165994896166,
+    "eps_round_upper": 0.25687526817004214,
+    "saturated": false
+   },
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 17743,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.088715,
+      "ci95": [
+       0.08747676969245083,
+       0.0899690293482523
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 32275,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 4096,
+      "p": 0.161375,
+      "ci95": [
+       0.1597692461339192,
+       0.16299376175637117
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 45684,
+      "shots": 200000,
+      "unseen_fraction": 0.0018,
+      "patterns": 64591,
+      "p": 0.22842,
+      "ci95": [
+       0.2265853416513182,
+       0.2302650907823328
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.09369940247721786,
+    "eps_round_upper": 0.09446321670404634,
+    "saturated": false
+   },
+   "eps_prep": 0.0358594196016937,
+   "eps_round": 0.25304165994896166,
+   "eps_round_upper": 0.25687526817004214,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.129485,
+     "data_z_dark": 0.053025,
+     "data_z_readout": 0.007575,
+     "burst_any_two": 0.08761
+    },
+    {
+     "syndrome_flip": 0.16779,
+     "data_z_dark": 0.071893,
+     "data_z_readout": 0.007517,
+     "burst_any_two": 0.118255
+    },
+    {
+     "syndrome_flip": 0.1378,
+     "data_z_dark": 0.057865,
+     "data_z_readout": 0.007477,
+     "burst_any_two": 0.095065
+    },
+    {
+     "syndrome_flip": 0.14512,
+     "data_z_dark": 0.061273,
+     "data_z_readout": 0.007379,
+     "burst_any_two": 0.101145
+    }
+   ],
+   "data_error_per_round": 0.22063693805340046,
+   "baselines": {
+    "B1_dark": 0.40258675887966616,
+    "B2_best_central": 0.00330386066841748,
+    "B2_best_weakest": 0.0051804929639976405
+   }
+  },
+  "five_qubit/ladder/+ ... + ideal gates (bound)": {
+   "code": "five_qubit",
+   "arbitrary_error_code": true,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.006,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.012,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_30k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_30kHz",
+    "a_par": [
+     30000.0,
+     30000.0,
+     30000.0,
+     30000.0,
+     30000.0
+    ],
+    "a_perp": [
+     30000.0,
+     30000.0,
+     30000.0,
+     30000.0,
+     30000.0
+    ],
+    "gate_time": [
+     2.617993877991494e-05,
+     2.617993877991494e-05,
+     2.617993877991494e-05,
+     2.617993877991494e-05,
+     2.617993877991494e-05
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.00801887902047864,
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 24824,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.12412,
+      "ci95": [
+       0.1226821872668701,
+       0.12557225173143882
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 31689,
+      "shots": 200000,
+      "unseen_fraction": 7e-05,
+      "patterns": 4005,
+      "p": 0.158445,
+      "ci95": [
+       0.15685121714041442,
+       0.16005190330245936
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 38273,
+      "shots": 200000,
+      "unseen_fraction": 0.007235,
+      "patterns": 34785,
+      "p": 0.191365,
+      "ci95": [
+       0.18964692096658545,
+       0.19309493489231386
+      ]
+     }
+    ],
+    "eps_prep": 0.08480154995598338,
+    "eps_round": 0.04692720808594142,
+    "eps_round_upper": 0.047323427133573515,
+    "saturated": false
+   },
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 9e-05,
+      "patterns": 3987,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.00741,
+      "patterns": 34691,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.08480154995598338,
+   "eps_round": 0.04692720808594142,
+   "eps_round_upper": 0.047323427133573515,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.020935,
+     "data_z_dark": 0.008248,
+     "data_z_readout": 0.016537,
+     "burst_any_two": 0.017065
+    },
+    {
+     "syndrome_flip": 0.02116,
+     "data_z_dark": 0.008116,
+     "data_z_readout": 0.016694,
+     "burst_any_two": 0.01723
+    },
+    {
+     "syndrome_flip": 0.020435,
+     "data_z_dark": 0.008467,
+     "data_z_readout": 0.016605,
+     "burst_any_two": 0.017375
+    },
+    {
+     "syndrome_flip": 0.02115,
+     "data_z_dark": 0.008292,
+     "data_z_readout": 0.016763,
+     "burst_any_two": 0.017565
+    }
+   ],
+   "data_error_per_round": 0.09145138980282758,
+   "baselines": {
+    "B1_dark": 0.31195223066638655,
+    "B2_best_central": 0.0019779286525796747,
+    "B2_best_weakest": 0.0031037717573066947
+   }
+  },
+  "five_qubit/ladder/bound x T1 10": {
+   "code": "five_qubit",
+   "arbitrary_error_code": true,
+   "params": {
+    "readout": {
+     "label": "bound_300_whatif",
+     "error": 0.0,
+     "repetitions": 300,
+     "repetition_time": 6e-06,
+     "reset": 1e-06,
+     "provenance": "what-if: error-free, 300 repetitions"
+    },
+    "t1": 0.06,
+    "gamma_over_omega": 2.0,
+    "p_plus": 0.0,
+    "p_minus": 0.0,
+    "t2_dd": 0.12,
+    "t_map": 5e-05,
+    "excitation": 50000000.0,
+    "label": "bound_30k",
+    "notes": {}
+   },
+   "register": {
+    "label": "ideal_30kHz",
+    "a_par": [
+     30000.0,
+     30000.0,
+     30000.0,
+     30000.0,
+     30000.0
+    ],
+    "a_perp": [
+     30000.0,
+     30000.0,
+     30000.0,
+     30000.0,
+     30000.0
+    ],
+    "gate_time": [
+     2.617993877991494e-05,
+     2.617993877991494e-05,
+     2.617993877991494e-05,
+     2.617993877991494e-05,
+     2.617993877991494e-05
+    ],
+    "gate_target_error": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_spectator_error": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "provenance": "bound: ideal selective first-resonance CROTs (design)"
+   },
+   "seed": 20261011,
+   "round_time_s": 0.00801887902047864,
+   "x": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 14519,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.072595,
+      "ci95": [
+       0.07146603149145045,
+       0.0737403867805306
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 16948,
+      "shots": 200000,
+      "unseen_fraction": 0.00019,
+      "patterns": 3686,
+      "p": 0.08474,
+      "ci95": [
+       0.08352742841210141,
+       0.08596852332365938
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 19462,
+      "shots": 200000,
+      "unseen_fraction": 0.0055,
+      "patterns": 24701,
+      "p": 0.09731,
+      "ci95": [
+       0.09601880763787932,
+       0.09861666123577456
+      ]
+     }
+    ],
+    "eps_prep": 0.05953412429303506,
+    "eps_round": 0.014671687322929505,
+    "eps_round_upper": 0.014809172851629193,
+    "saturated": false
+   },
+   "z": {
+    "points": [
+     {
+      "rounds": 1,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.0,
+      "patterns": 256,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 2,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.000215,
+      "patterns": 3687,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     },
+     {
+      "rounds": 3,
+      "errors": 0,
+      "shots": 200000,
+      "unseen_fraction": 0.005585,
+      "patterns": 24668,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       1.9206925493407404e-05
+      ]
+     }
+    ],
+    "eps_prep": 0.0,
+    "eps_round": 0.0,
+    "eps_round_upper": 0.0,
+    "saturated": false
+   },
+   "eps_prep": 0.05953412429303506,
+   "eps_round": 0.014671687322929505,
+   "eps_round_upper": 0.014809172851629193,
+   "saturated": false,
+   "marginals_per_stabilizer": [
+    {
+     "syndrome_flip": 0.00223,
+     "data_z_dark": 0.00089,
+     "data_z_readout": 0.016798,
+     "burst_any_two": 0.007885
+    },
+    {
+     "syndrome_flip": 0.002255,
+     "data_z_dark": 0.000876,
+     "data_z_readout": 0.016796,
+     "burst_any_two": 0.008095
+    },
+    {
+     "syndrome_flip": 0.00207,
+     "data_z_dark": 0.000816,
+     "data_z_readout": 0.016593,
+     "burst_any_two": 0.00772
+    },
+    {
+     "syndrome_flip": 0.002045,
+     "data_z_dark": 0.000779,
+     "data_z_readout": 0.016669,
+     "burst_any_two": 0.007835
+    }
+   ],
+   "data_error_per_round": 0.06550168505806109,
+   "baselines": {
+    "B1_dark": 0.31195223066638655,
+    "B2_best_central": 0.0019779286525796747,
+    "B2_best_weakest": 0.0031037717573066947
+   }
+  }
+ },
+ "runtime_s": 1072.5659000873566
+}

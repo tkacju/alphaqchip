@@ -1,0 +1,150 @@
+# Evidence: spin defects in 4H-SiC near room temperature (alphaqchip.evidence).
+# PL6 is kept as its own platform (sic_pl6): its microscopic identity (a divacancy near a
+# stacking fault, or another configuration) is not established as equal to the bulk
+# hh/kk/hk/kh divacancies (sic_divacancy).
+records:
+  - id: sic.pl6.T1.rt
+    platform: sic_pl6
+    system: "single PL6 centre in 4H-SiC"
+    quantity: T1
+    value: 149.1
+    unit: us
+    uncertainty: 12.4
+    temperature_K: 295
+    field_T: 0.022
+    host: "4H-SiC epilayer, C+ implanted (30 keV)"
+    method: "spin population relaxation (optical readout)"
+    basis: single
+    reference: "Li et al., Natl. Sci. Rev. 9, nwab122 (2022)"
+    doi: "10.1093/nsr/nwab122"
+    provenance: measured
+    verified_from: library
+    validity: "single PL6, room temperature, 220 G"
+  - id: sic.pl6.T2_hahn.rt
+    platform: sic_pl6
+    system: "single PL6 centre in 4H-SiC"
+    quantity: T2_hahn
+    value: 23.2
+    unit: us
+    uncertainty: 2.5
+    temperature_K: 295
+    field_T: 0.033
+    host: "4H-SiC epilayer, natural isotopes"
+    method: "Hahn echo"
+    basis: single
+    reference: "Li et al., Natl. Sci. Rev. 9, nwab122 (2022)"
+    doi: "10.1093/nsr/nwab122"
+    provenance: measured
+    verified_from: library
+    validity: "330 G; T2* = 463(35) ns, CPMG-2 41 us in the same work"
+  - id: sic.pl6.T2_star.rt
+    platform: sic_pl6
+    system: "single PL6 centre in 4H-SiC"
+    quantity: T2_star
+    value: 463
+    unit: ns
+    uncertainty: 35
+    temperature_K: 295
+    method: "Ramsey"
+    basis: single
+    reference: "Li et al., Natl. Sci. Rev. 9, nwab122 (2022)"
+    doi: "10.1093/nsr/nwab122"
+    provenance: measured
+    verified_from: library
+    validity: "as sic.pl6.T2_hahn.rt"
+  - id: sic.pl6.zfs_D
+    platform: sic_pl6
+    system: "single PL6 centre in 4H-SiC"
+    quantity: zfs_D
+    value: 1.3514
+    unit: GHz
+    temperature_K: 295
+    method: "zero-field ODMR, ms = 0 <-> +-1"
+    basis: single
+    reference: "Li et al., Natl. Sci. Rev. 9, nwab122 (2022)"
+    doi: "10.1093/nsr/nwab122"
+    provenance: measured
+    verified_from: library
+    validity: "room temperature"
+  - id: sic.pl6.contrast.rt
+    platform: sic_pl6
+    system: "single PL6 centre in 4H-SiC"
+    quantity: contrast
+    value: 0.28
+    temperature_K: 295
+    method: "ODMR contrast"
+    basis: single
+    reference: "Li et al., Natl. Sci. Rev. 9, nwab122 (2022)"
+    doi: "10.1093/nsr/nwab122"
+    provenance: measured
+    verified_from: library
+    validity: "'~26-30 %' with 150 kcps; spin polarisation assumed, not measured; no single-shot readout at room temperature"
+  - id: sic.pl6.nearsurface.T1
+    platform: sic_pl6
+    system: "single PL6 ~2 nm below an alkene-terminated 4H-SiC surface"
+    quantity: T1
+    value: 85
+    unit: us
+    temperature_K: 295
+    field_T: 0.018
+    geometry: "~2 nm deep (1 keV implantation), C12 alkene chain ~1 nm"
+    method: "spin relaxation"
+    basis: single
+    reference: "Li et al., Nat. Mater. 24, 1913 (2025)"
+    provenance: measured
+    verified_from: library
+    validity: "near-surface; 3.91 us under an oxide surface"
+  - id: sic.pl6.nearsurface.T2_star
+    platform: sic_pl6
+    system: "single PL6 ~2 nm below an alkene-terminated 4H-SiC surface"
+    quantity: T2_star
+    value: 1.0
+    unit: us
+    temperature_K: 295
+    field_T: 0.018
+    method: "Ramsey"
+    basis: single
+    reference: "Li et al., Nat. Mater. 24, 1913 (2025)"
+    provenance: measured
+    verified_from: library
+    validity: "no echo T2 reported"
+  - id: sic.divacancy.rt_control
+    platform: sic_divacancy
+    system: "defect spin ensembles in 4H-SiC (six types, including divacancies)"
+    quantity: coherent_control_temperature_range
+    value: 300
+    unit: K
+    temperature_K: 300
+    method: "optically detected coherent control (infrared initialisation, microwave control, PL readout)"
+    basis: ensemble
+    reference: "Koehl et al., Nature 479, 84 (2011)"
+    doi: "10.1038/nature10562"
+    provenance: measured
+    verified_from: abstract
+    validity: "ensembles; which defect types persist to 300 K (PL5/PL6) not verified from the full text here"
+  - id: sic.divacancy.ensemble_bell
+    platform: sic_divacancy
+    system: "electron-nuclear spin-pair registers at colour centres in commercial SiC (ensemble of ~10^3)"
+    quantity: entanglement_fidelity
+    value: 0.88
+    uncertainty: 0.07
+    temperature_K: 295
+    method: "optical initialisation (0.95) + deterministic Bell-state preparation; register-specific tomography"
+    basis: ensemble
+    reference: "Klimov et al., Sci. Adv. 1, e1501015 (2015)"
+    doi: "10.1126/sciadv.1501015"
+    provenance: measured
+    verified_from: abstract
+    validity: "ensemble Bell states, 40 um^3; defect identity and nuclear isotope not verified from the full text here"
+  - id: sic.single_shot_readout.rt
+    platform: sic_divacancy
+    system: "single divacancy in 4H-SiC"
+    quantity: readout_fidelity
+    unit: ""
+    temperature_K: 295
+    method: "none demonstrated at room temperature"
+    basis: single
+    reference: "no source (absence of evidence recorded deliberately)"
+    provenance: unknown
+    verified_from: secondary
+    validity: "single-shot readout of SiC divacancies is reported at cryogenic temperature only (not a room-temperature value)"

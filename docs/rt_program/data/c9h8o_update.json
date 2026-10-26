@@ -1,0 +1,343 @@
+{
+ "source": "ChemRxiv 10.26434/chemrxiv.15006604/v1 (preprint, full text)",
+ "benchmark": {
+  "paper_endor_MHz": [
+   6.8,
+   9.0,
+   22.8,
+   24.9
+  ],
+  "paper_satellite_span_G": 22.0,
+  "model_endor_MHz": [
+   6.8,
+   9.0,
+   22.7,
+   24.8,
+   24.9
+  ],
+  "model_satellite_span_G": {
+   "theta_0": {
+    "n_lines": 9,
+    "span_G": 35.837266831855686
+   },
+   "theta_90": {
+    "n_lines": 9,
+    "span_G": 22.74435348294901
+   }
+  }
+ },
+ "orientation": {
+  "D_MHz": 17.17,
+  "E_MHz": 0.39,
+  "max_D_prime_MHz": 17.169985827692766,
+  "requirement_10.8MHz": {
+   "powder_fraction_meeting_it": 0.132361,
+   "cone_half_angle_deg_(E=0)": 29.823078401613454
+  },
+  "requirement_12.4MHz": {
+   "powder_fraction_meeting_it": 0.097475,
+   "cone_half_angle_deg_(E=0)": 25.490189519744874
+  },
+  "median_D_prime_MHz": 6.682315820882883
+ },
+ "qudit_code": {
+  "knill_laflamme_{I,Sz}": true,
+  "measured_T2_us_by_order": [
+   7.63,
+   3.68,
+   2.27
+  ],
+  "fitted_exponent_T2_vs_order": -1.0979432822407031,
+  "cauchy_model": [
+   {
+    "t_over_T2": 0.01,
+    "code_entanglement_infidelity": 0.003911899327257116,
+    "bare_entanglement_infidelity": 0.005095031287618938,
+    "ratio_code_over_bare": 0.7677871059915051
+   },
+   {
+    "t_over_T2": 0.03,
+    "code_entanglement_infidelity": 0.010693724042796973,
+    "bare_entanglement_infidelity": 0.014252995876995186,
+    "ratio_code_over_bare": 0.7502790385323133
+   },
+   {
+    "t_over_T2": 0.1,
+    "code_entanglement_infidelity": 0.0379031386595648,
+    "bare_entanglement_infidelity": 0.048074325847423334,
+    "ratio_code_over_bare": 0.7884278768642643
+   },
+   {
+    "t_over_T2": 0.3,
+    "code_entanglement_infidelity": 0.10867532841486013,
+    "bare_entanglement_infidelity": 0.12952313391406584,
+    "ratio_code_over_bare": 0.8390418385565199
+   }
+  ],
+  "gaussian_model_for_contrast": [
+   {
+    "t_over_T2": 0.01,
+    "code": 0.00022363909943370856,
+    "bare": 0.0050301860468538705,
+    "ratio": 0.04445940912535106
+   },
+   {
+    "t_over_T2": 0.03,
+    "code": 0.0018371853362835818,
+    "bare": 0.014850589946306001,
+    "ratio": 0.12371126958094826
+   },
+   {
+    "t_over_T2": 0.1,
+    "code": 0.016331494700080263,
+    "bare": 0.04739728142694816,
+    "ratio": 0.34456606388388433
+   },
+   {
+    "t_over_T2": 0.3,
+    "code": 0.08706955713036944,
+    "bare": 0.12909304747119185,
+    "ratio": 0.6744713122509538
+   }
+  ],
+  "note": "code capacity: ideal, instantaneous syndrome measurement and recovery"
+ },
+ "screens": [
+  {
+   "name": "R4",
+   "title": "R4 as published (15N@C60, D' = 0)",
+   "bound": 1.4296128056761481,
+   "requirement": 0.0023823004324442505,
+   "candidate_status": "fails device screens",
+   "screens": {
+    "level structure": {
+     "status": "fail",
+     "value": 0.675688358025863,
+     "requirement": "a static splitting D' >= 10.8 MHz of the N@C60 lines (lines degenerate up to the second-order hyperfine shift (24.7 kHz)); every 15N polarised and known (wrong state <= budget): no measured route; partner pulses selective against its other line 2.7 GHz away (partner drive not measured)"
+    },
+    "spectral crowding": {
+     "status": "fail",
+     "value": 0.42699644666899406,
+     "requirement": "molecule round gates: Rabi frequency >= 36.4 MHz; molecule swap pulses (partner state random): Rabi frequency >= 62.9 MHz; partner drive robust to a 11.5 MHz (std) line spread"
+    },
+    "frequency plan": {
+     "status": "fail",
+     "value": 0.013737027553266463,
+     "requirement": "a 2D frequency plan with no pair inside the coupling range that selective echoes cannot separate (more frequencies than a hyperfine pair or a linear gradient give), or dipolar decoupling"
+    },
+    "device QEC": {
+     "status": "fail",
+     "value": 0.897130924028965,
+     "requirement": "fewer or slower spin flips (T1), or leakage reduction, or a shorter round"
+    }
+   },
+   "walltime_s": 47.60813307762146
+  },
+  {
+   "name": "R4-C1",
+   "title": "R4 + N@C60-C9H8O ZFS, addend axis along B0 (D' = 17.17 MHz)",
+   "bound": 1.4296128056761481,
+   "requirement": 0.0023823004324442505,
+   "candidate_status": "fails device screens",
+   "screens": {
+    "level structure": {
+     "status": "requirement",
+     "value": 3.57616710869868e-05,
+     "requirement": "every 15N polarised and known (wrong state <= budget): no measured route; partner pulses selective against its other line 2.7 GHz away (partner drive not measured)"
+    },
+    "spectral crowding": {
+     "status": "fail",
+     "value": 0.42699644666899406,
+     "requirement": "molecule round gates: Rabi frequency >= 36.4 MHz; molecule swap pulses (partner state random): Rabi frequency >= 62.9 MHz; partner drive robust to a 11.5 MHz (std) line spread"
+    },
+    "frequency plan": {
+     "status": "fail",
+     "value": 0.013737027553266463,
+     "requirement": "a 2D frequency plan with no pair inside the coupling range that selective echoes cannot separate (more frequencies than a hyperfine pair or a linear gradient give), or dipolar decoupling"
+    },
+    "device QEC": {
+     "status": "fail",
+     "value": 0.897130924028965,
+     "requirement": "fewer or slower spin flips (T1), or leakage reduction, or a shorter round"
+    }
+   },
+   "walltime_s": 7.598811864852905
+  },
+  {
+   "name": "R4-C1p",
+   "title": "R4 + N@C60-C9H8O ZFS, addend axis perpendicular (|D'| = 8.59 MHz)",
+   "bound": 1.4296128056761481,
+   "requirement": 0.0023823004324442505,
+   "candidate_status": "fails device screens",
+   "screens": {
+    "level structure": {
+     "status": "fail",
+     "value": 0.013139440590685503,
+     "requirement": "a static splitting D' >= 10.8 MHz of the N@C60 lines (measured static splitting 8.59 MHz); every 15N polarised and known (wrong state <= budget): no measured route; partner pulses selective against its other line 2.7 GHz away (partner drive not measured)"
+    },
+    "spectral crowding": {
+     "status": "fail",
+     "value": 0.42699644666899406,
+     "requirement": "molecule round gates: Rabi frequency >= 36.4 MHz; molecule swap pulses (partner state random): Rabi frequency >= 62.9 MHz; partner drive robust to a 11.5 MHz (std) line spread"
+    },
+    "frequency plan": {
+     "status": "fail",
+     "value": 0.013737027553266463,
+     "requirement": "a 2D frequency plan with no pair inside the coupling range that selective echoes cannot separate (more frequencies than a hyperfine pair or a linear gradient give), or dipolar decoupling"
+    },
+    "device QEC": {
+     "status": "fail",
+     "value": 0.897130924028965,
+     "requirement": "fewer or slower spin flips (T1), or leakage reduction, or a shorter round"
+    }
+   },
+   "walltime_s": 6.1951003074646
+  },
+  {
+   "name": "R4-C2",
+   "title": "R4-C1 + derivative T1 174 us, Hahn T2 7.63 us (295 K)",
+   "bound": 0.6124995642204394,
+   "requirement": null,
+   "candidate_status": "below threshold",
+   "screens": {
+    "level structure": {
+     "status": "requirement",
+     "value": 3.57616710869868e-05,
+     "requirement": "every 15N polarised and known (wrong state <= budget): no measured route; partner pulses selective against its other line 2.7 GHz away (partner drive not measured)"
+    },
+    "spectral crowding": {
+     "status": "fail",
+     "value": 0.42699644666899406,
+     "requirement": "molecule round gates: Rabi frequency >= 43 MHz; molecule swap pulses (partner state random): Rabi frequency >= 73.5 MHz; partner drive robust to a 11.5 MHz (std) line spread"
+    },
+    "frequency plan": {
+     "status": "fail",
+     "value": 0.013737027553266463,
+     "requirement": "a 2D frequency plan with no pair inside the coupling range that selective echoes cannot separate (more frequencies than a hyperfine pair or a linear gradient give), or dipolar decoupling"
+    },
+    "device QEC": {
+     "status": "fail",
+     "value": 0.4430010905018141,
+     "requirement": "fewer or slower spin flips (T1), or leakage reduction, or a shorter round"
+    }
+   },
+   "walltime_s": 27.527122020721436
+  },
+  {
+   "name": "R4-C2p",
+   "title": "R4-C1p + derivative T1 174 us, Hahn T2 7.63 us (295 K)",
+   "bound": 0.6124995642204394,
+   "requirement": null,
+   "candidate_status": "below threshold",
+   "screens": {
+    "level structure": {
+     "status": "fail",
+     "value": 0.013139440590685503,
+     "requirement": "a static splitting D' >= 12.4 MHz of the N@C60 lines (measured static splitting 8.59 MHz); every 15N polarised and known (wrong state <= budget): no measured route; partner pulses selective against its other line 2.7 GHz away (partner drive not measured)"
+    },
+    "spectral crowding": {
+     "status": "fail",
+     "value": 0.42699644666899406,
+     "requirement": "molecule round gates: Rabi frequency >= 43 MHz; molecule swap pulses (partner state random): Rabi frequency >= 73.5 MHz; partner drive robust to a 11.5 MHz (std) line spread"
+    },
+    "frequency plan": {
+     "status": "fail",
+     "value": 0.013737027553266463,
+     "requirement": "a 2D frequency plan with no pair inside the coupling range that selective echoes cannot separate (more frequencies than a hyperfine pair or a linear gradient give), or dipolar decoupling"
+    },
+    "device QEC": {
+     "status": "fail",
+     "value": 0.4430010905018141,
+     "requirement": "fewer or slower spin flips (T1), or leakage reduction, or a shorter round"
+    }
+   },
+   "walltime_s": 0.04430890083312988
+  }
+ ],
+ "t2_scan_R4_C1": [
+  {
+   "T1_us": 174.0,
+   "T2_hahn_us": 7.63,
+   "bound": 0.6124995642204394,
+   "requirement": null
+  },
+  {
+   "T1_us": 273.0,
+   "T2_hahn_us": 7.63,
+   "bound": 0.6253450537154813,
+   "requirement": null
+  },
+  {
+   "T1_us": 174.0,
+   "T2_hahn_us": 15.0,
+   "bound": 0.8091010439565809,
+   "requirement": null
+  },
+  {
+   "T1_us": 273.0,
+   "T2_hahn_us": 15.0,
+   "bound": 1.0264506085485157,
+   "requirement": 0.0005
+  },
+  {
+   "T1_us": 174.0,
+   "T2_hahn_us": 25.0,
+   "bound": 1.120703078377105,
+   "requirement": 0.0013145821095416894
+  },
+  {
+   "T1_us": 273.0,
+   "T2_hahn_us": 25.0,
+   "bound": 1.1867498975195296,
+   "requirement": 0.0019767238852862823
+  },
+  {
+   "T1_us": 174.0,
+   "T2_hahn_us": 38.2,
+   "bound": 1.323951249284755,
+   "requirement": 0.002101153726075548
+  },
+  {
+   "T1_us": 273.0,
+   "T2_hahn_us": 38.2,
+   "bound": 1.6840133180215506,
+   "requirement": 0.003387214362878506
+  },
+  {
+   "T1_us": 174.0,
+   "T2_hahn_us": 60.0,
+   "bound": 1.7946319317788504,
+   "requirement": 0.0032626327091576195
+  },
+  {
+   "T1_us": 273.0,
+   "T2_hahn_us": 60.0,
+   "bound": 1.8588252687206526,
+   "requirement": 0.004122138768373238
+  },
+  {
+   "T1_us": 174.0,
+   "T2_hahn_us": 80.0,
+   "bound": 1.9037179454562552,
+   "requirement": 0.003363990261389223
+  },
+  {
+   "T1_us": 273.0,
+   "T2_hahn_us": 80.0,
+   "bound": 2.0244022403762174,
+   "requirement": 0.004230080921435514
+  },
+  {
+   "T1_us": 174.0,
+   "T2_hahn_us": 116.0,
+   "bound": 2.087439863867018,
+   "requirement": 0.003979993443477961
+  },
+  {
+   "T1_us": 273.0,
+   "T2_hahn_us": 116.0,
+   "bound": 2.257403959259259,
+   "requirement": 0.004797960072561411
+  }
+ ]
+}

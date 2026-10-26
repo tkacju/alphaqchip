@@ -1,0 +1,1567 @@
+{
+ "gate_version": 1,
+ "seed": 20261011,
+ "pl6": {
+  "parameters": {
+   "t1_s": 0.0001491,
+   "t2_hahn_s": 2.3199999999999998e-05,
+   "gamma_over_omega": "unknown -> 0 (bound)",
+   "t_map": "unknown -> 0 (bound)",
+   "readout": "unknown -> error 0, 300 repetitions, no back-action",
+   "init": "unknown -> perfect"
+  },
+  "evidence_status": {
+   "single_shot_readout_rt": "unknown",
+   "register_rt": "no room-temperature nuclear register in the evidence base",
+   "ensemble_vs_single": "T1, T2, T2*, contrast are single-defect PL6 values (Li 2022)"
+  },
+  "bound_by_coupling": {
+   "50kHz": {
+    "code": "five_qubit",
+    "arbitrary_error_code": true,
+    "params": {
+     "readout": {
+      "label": "bound_300_whatif",
+      "error": 0.0,
+      "repetitions": 300,
+      "repetition_time": 6e-06,
+      "reset": 1e-06,
+      "provenance": "what-if: no RT single-shot readout known"
+     },
+     "t1": 0.0001491,
+     "gamma_over_omega": 0.0,
+     "p_plus": 0.0,
+     "p_minus": 0.0,
+     "t2_dd": 0.0002982,
+     "t_map": 0.0,
+     "excitation": 50000000.0,
+     "readout_backaction": false,
+     "label": "pl6_bound_50kHz",
+     "notes": {}
+    },
+    "register": {
+     "label": "ideal_50kHz",
+     "a_par": [
+      50000.0,
+      50000.0,
+      50000.0,
+      50000.0,
+      50000.0
+     ],
+     "a_perp": [
+      50000.0,
+      50000.0,
+      50000.0,
+      50000.0,
+      50000.0
+     ],
+     "gate_time": [
+      1.5707963267948964e-05,
+      1.5707963267948964e-05,
+      1.5707963267948964e-05,
+      1.5707963267948964e-05,
+      1.5707963267948964e-05
+     ],
+     "gate_target_error": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gate_spectator_error": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "provenance": "bound: ideal selective first-resonance CROTs (design)"
+    },
+    "seed": 20261011,
+    "round_time_s": 0.0074513274122871825,
+    "x": {
+     "points": [
+      {
+       "rounds": 1,
+       "errors": 24989,
+       "shots": 200000,
+       "unseen_fraction": 0.0,
+       "patterns": 256,
+       "p": 0.124945,
+       "ci95": [
+        0.1235030601047589,
+        0.12640134720212298
+       ]
+      },
+      {
+       "rounds": 2,
+       "errors": 43725,
+       "shots": 200000,
+       "unseen_fraction": 0.0,
+       "patterns": 4096,
+       "p": 0.218625,
+       "ci95": [
+        0.2168190203540506,
+        0.22044178834327083
+       ]
+      },
+      {
+       "rounds": 3,
+       "errors": 59357,
+       "shots": 200000,
+       "unseen_fraction": 0.011465,
+       "patterns": 52571,
+       "p": 0.296785,
+       "ci95": [
+        0.29478676154327,
+        0.2987910447274583
+       ]
+      }
+     ],
+     "eps_prep": 0.0,
+     "eps_round": 0.13195543792988623,
+     "eps_round_upper": 0.13306342185762404,
+     "saturated": false
+    },
+    "z": {
+     "points": [
+      {
+       "rounds": 1,
+       "errors": 0,
+       "shots": 200000,
+       "unseen_fraction": 0.0,
+       "patterns": 256,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ]
+      },
+      {
+       "rounds": 2,
+       "errors": 0,
+       "shots": 200000,
+       "unseen_fraction": 0.0,
+       "patterns": 4096,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ]
+      },
+      {
+       "rounds": 3,
+       "errors": 0,
+       "shots": 200000,
+       "unseen_fraction": 0.011625,
+       "patterns": 52562,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ]
+      }
+     ],
+     "eps_prep": 0.0,
+     "eps_round": 0.0,
+     "eps_round_upper": 0.0,
+     "saturated": false
+    },
+    "eps_prep": 0.0,
+    "eps_round": 0.13195543792988623,
+    "eps_round_upper": 0.13306342185762404,
+    "saturated": false,
+    "marginals_per_stabilizer": [
+     {
+      "syndrome_flip": 0.17141,
+      "data_z_dark": 0.035094,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.042975
+     },
+     {
+      "syndrome_flip": 0.171095,
+      "data_z_dark": 0.035049,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.043015
+     },
+     {
+      "syndrome_flip": 0.17179,
+      "data_z_dark": 0.035469,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.04358
+     },
+     {
+      "syndrome_flip": 0.17151,
+      "data_z_dark": 0.035163,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.043045
+     }
+    ],
+    "baseline_electron_hahn": 0.5
+   },
+   "100kHz": {
+    "code": "five_qubit",
+    "arbitrary_error_code": true,
+    "params": {
+     "readout": {
+      "label": "bound_300_whatif",
+      "error": 0.0,
+      "repetitions": 300,
+      "repetition_time": 6e-06,
+      "reset": 1e-06,
+      "provenance": "what-if: no RT single-shot readout known"
+     },
+     "t1": 0.0001491,
+     "gamma_over_omega": 0.0,
+     "p_plus": 0.0,
+     "p_minus": 0.0,
+     "t2_dd": 0.0002982,
+     "t_map": 0.0,
+     "excitation": 50000000.0,
+     "readout_backaction": false,
+     "label": "pl6_bound_100kHz",
+     "notes": {}
+    },
+    "register": {
+     "label": "ideal_100kHz",
+     "a_par": [
+      100000.0,
+      100000.0,
+      100000.0,
+      100000.0,
+      100000.0
+     ],
+     "a_perp": [
+      100000.0,
+      100000.0,
+      100000.0,
+      100000.0,
+      100000.0
+     ],
+     "gate_time": [
+      7.853981633974482e-06,
+      7.853981633974482e-06,
+      7.853981633974482e-06,
+      7.853981633974482e-06,
+      7.853981633974482e-06
+     ],
+     "gate_target_error": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gate_spectator_error": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "provenance": "bound: ideal selective first-resonance CROTs (design)"
+    },
+    "seed": 20261011,
+    "round_time_s": 0.007325663706143591,
+    "x": {
+     "points": [
+      {
+       "rounds": 1,
+       "errors": 13576,
+       "shots": 200000,
+       "unseen_fraction": 0.0,
+       "patterns": 256,
+       "p": 0.06788,
+       "ci95": [
+        0.0667858772075686,
+        0.06899072218571983
+       ]
+      },
+      {
+       "rounds": 2,
+       "errors": 25177,
+       "shots": 200000,
+       "unseen_fraction": 0.00013,
+       "patterns": 4010,
+       "p": 0.125885,
+       "ci95": [
+        0.12443838277112883,
+        0.1273459884267331
+       ]
+      },
+      {
+       "rounds": 3,
+       "errors": 35502,
+       "shots": 200000,
+       "unseen_fraction": 0.01102,
+       "patterns": 32351,
+       "p": 0.17751,
+       "ci95": [
+        0.17584160354589284,
+        0.17919078453691184
+       ]
+      }
+     ],
+     "eps_prep": 0.0,
+     "eps_round": 0.06805749085752727,
+     "eps_round_upper": 0.06862982706562593,
+     "saturated": false
+    },
+    "z": {
+     "points": [
+      {
+       "rounds": 1,
+       "errors": 0,
+       "shots": 200000,
+       "unseen_fraction": 0.0,
+       "patterns": 256,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ]
+      },
+      {
+       "rounds": 2,
+       "errors": 0,
+       "shots": 200000,
+       "unseen_fraction": 0.00023,
+       "patterns": 4005,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ]
+      },
+      {
+       "rounds": 3,
+       "errors": 0,
+       "shots": 200000,
+       "unseen_fraction": 0.01102,
+       "patterns": 32371,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ]
+      }
+     ],
+     "eps_prep": 0.0,
+     "eps_round": 0.0,
+     "eps_round_upper": 0.0,
+     "saturated": false
+    },
+    "eps_prep": 0.0,
+    "eps_round": 0.06805749085752727,
+    "eps_round_upper": 0.06862982706562593,
+    "saturated": false,
+    "marginals_per_stabilizer": [
+     {
+      "syndrome_flip": 0.093345,
+      "data_z_dark": 0.017618,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.021675
+     },
+     {
+      "syndrome_flip": 0.093925,
+      "data_z_dark": 0.01769,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.02183
+     },
+     {
+      "syndrome_flip": 0.09489,
+      "data_z_dark": 0.017728,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.021865
+     },
+     {
+      "syndrome_flip": 0.095325,
+      "data_z_dark": 0.018184,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.02232
+     }
+    ],
+    "baseline_electron_hahn": 0.5
+   },
+   "300kHz": {
+    "code": "five_qubit",
+    "arbitrary_error_code": true,
+    "params": {
+     "readout": {
+      "label": "bound_300_whatif",
+      "error": 0.0,
+      "repetitions": 300,
+      "repetition_time": 6e-06,
+      "reset": 1e-06,
+      "provenance": "what-if: no RT single-shot readout known"
+     },
+     "t1": 0.0001491,
+     "gamma_over_omega": 0.0,
+     "p_plus": 0.0,
+     "p_minus": 0.0,
+     "t2_dd": 0.0002982,
+     "t_map": 0.0,
+     "excitation": 50000000.0,
+     "readout_backaction": false,
+     "label": "pl6_bound_300kHz",
+     "notes": {}
+    },
+    "register": {
+     "label": "ideal_300kHz",
+     "a_par": [
+      300000.0,
+      300000.0,
+      300000.0,
+      300000.0,
+      300000.0
+     ],
+     "a_perp": [
+      300000.0,
+      300000.0,
+      300000.0,
+      300000.0,
+      300000.0
+     ],
+     "gate_time": [
+      2.6179938779914943e-06,
+      2.6179938779914943e-06,
+      2.6179938779914943e-06,
+      2.6179938779914943e-06,
+      2.6179938779914943e-06
+     ],
+     "gate_target_error": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gate_spectator_error": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "provenance": "bound: ideal selective first-resonance CROTs (design)"
+    },
+    "seed": 20261011,
+    "round_time_s": 0.007241887902047864,
+    "x": {
+     "points": [
+      {
+       "rounds": 1,
+       "errors": 4581,
+       "shots": 200000,
+       "unseen_fraction": 0.0,
+       "patterns": 256,
+       "p": 0.022905,
+       "ci95": [
+        0.022258463981061877,
+        0.02356986307517467
+       ]
+      },
+      {
+       "rounds": 2,
+       "errors": 9218,
+       "shots": 200000,
+       "unseen_fraction": 0.000625,
+       "patterns": 2971,
+       "p": 0.04609,
+       "ci95": [
+        0.04517973934745291,
+        0.0470176970836485
+       ]
+      },
+      {
+       "rounds": 3,
+       "errors": 13475,
+       "shots": 200000,
+       "unseen_fraction": 0.00529,
+       "patterns": 12114,
+       "p": 0.067375,
+       "ci95": [
+        0.06628469758405203,
+        0.06848192120823116
+       ]
+      }
+     ],
+     "eps_prep": 0.0,
+     "eps_round": 0.023872377325242666,
+     "eps_round_upper": 0.02415020180488725,
+     "saturated": false
+    },
+    "z": {
+     "points": [
+      {
+       "rounds": 1,
+       "errors": 0,
+       "shots": 200000,
+       "unseen_fraction": 0.0,
+       "patterns": 256,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ]
+      },
+      {
+       "rounds": 2,
+       "errors": 0,
+       "shots": 200000,
+       "unseen_fraction": 0.0006,
+       "patterns": 2948,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ]
+      },
+      {
+       "rounds": 3,
+       "errors": 0,
+       "shots": 200000,
+       "unseen_fraction": 0.00527,
+       "patterns": 12126,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ]
+      }
+     ],
+     "eps_prep": 0.0,
+     "eps_round": 0.0,
+     "eps_round_upper": 0.0,
+     "saturated": false
+    },
+    "eps_prep": 0.0,
+    "eps_round": 0.023872377325242666,
+    "eps_round_upper": 0.02415020180488725,
+    "saturated": false,
+    "marginals_per_stabilizer": [
+     {
+      "syndrome_flip": 0.034015,
+      "data_z_dark": 0.005631,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.00682
+     },
+     {
+      "syndrome_flip": 0.034045,
+      "data_z_dark": 0.006017,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.00735
+     },
+     {
+      "syndrome_flip": 0.033905,
+      "data_z_dark": 0.005902,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.007265
+     },
+     {
+      "syndrome_flip": 0.034045,
+      "data_z_dark": 0.005763,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.0072
+     }
+    ],
+    "baseline_electron_hahn": 0.5
+   },
+   "1000kHz": {
+    "code": "five_qubit",
+    "arbitrary_error_code": true,
+    "params": {
+     "readout": {
+      "label": "bound_300_whatif",
+      "error": 0.0,
+      "repetitions": 300,
+      "repetition_time": 6e-06,
+      "reset": 1e-06,
+      "provenance": "what-if: no RT single-shot readout known"
+     },
+     "t1": 0.0001491,
+     "gamma_over_omega": 0.0,
+     "p_plus": 0.0,
+     "p_minus": 0.0,
+     "t2_dd": 0.0002982,
+     "t_map": 0.0,
+     "excitation": 50000000.0,
+     "readout_backaction": false,
+     "label": "pl6_bound_1000kHz",
+     "notes": {}
+    },
+    "register": {
+     "label": "ideal_1000kHz",
+     "a_par": [
+      1000000.0,
+      1000000.0,
+      1000000.0,
+      1000000.0,
+      1000000.0
+     ],
+     "a_perp": [
+      1000000.0,
+      1000000.0,
+      1000000.0,
+      1000000.0,
+      1000000.0
+     ],
+     "gate_time": [
+      7.853981633974483e-07,
+      7.853981633974483e-07,
+      7.853981633974483e-07,
+      7.853981633974483e-07,
+      7.853981633974483e-07
+     ],
+     "gate_target_error": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gate_spectator_error": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "provenance": "bound: ideal selective first-resonance CROTs (design)"
+    },
+    "seed": 20261011,
+    "round_time_s": 0.007212566370614359,
+    "x": {
+     "points": [
+      {
+       "rounds": 1,
+       "errors": 1404,
+       "shots": 200000,
+       "unseen_fraction": 0.0,
+       "patterns": 256,
+       "p": 0.00702,
+       "ci95": [
+        0.006663441654417336,
+        0.007395495605842143
+       ]
+      },
+      {
+       "rounds": 2,
+       "errors": 2778,
+       "shots": 200000,
+       "unseen_fraction": 0.000405,
+       "patterns": 1698,
+       "p": 0.01389,
+       "ci95": [
+        0.013386339859653257,
+        0.01441233349744994
+       ]
+      },
+      {
+       "rounds": 3,
+       "errors": 4208,
+       "shots": 200000,
+       "unseen_fraction": 0.0014,
+       "patterns": 4335,
+       "p": 0.02104,
+       "ci95": [
+        0.020420155798955755,
+        0.021678242899112885
+       ]
+      }
+     ],
+     "eps_prep": 0.0,
+     "eps_round": 0.007161103299940963,
+     "eps_round_upper": 0.007301905260182595,
+     "saturated": false
+    },
+    "z": {
+     "points": [
+      {
+       "rounds": 1,
+       "errors": 0,
+       "shots": 200000,
+       "unseen_fraction": 0.0,
+       "patterns": 256,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ]
+      },
+      {
+       "rounds": 2,
+       "errors": 0,
+       "shots": 200000,
+       "unseen_fraction": 0.00036,
+       "patterns": 1710,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ]
+      },
+      {
+       "rounds": 3,
+       "errors": 0,
+       "shots": 200000,
+       "unseen_fraction": 0.001425,
+       "patterns": 4336,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ]
+      }
+     ],
+     "eps_prep": 0.0,
+     "eps_round": 0.0,
+     "eps_round_upper": 0.0,
+     "saturated": false
+    },
+    "eps_prep": 0.0,
+    "eps_round": 0.007161103299940963,
+    "eps_round_upper": 0.007301905260182595,
+    "saturated": false,
+    "marginals_per_stabilizer": [
+     {
+      "syndrome_flip": 0.01023,
+      "data_z_dark": 0.001682,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.002105
+     },
+     {
+      "syndrome_flip": 0.01049,
+      "data_z_dark": 0.001799,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.002245
+     },
+     {
+      "syndrome_flip": 0.01007,
+      "data_z_dark": 0.001763,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.002155
+     },
+     {
+      "syndrome_flip": 0.010425,
+      "data_z_dark": 0.001773,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.00217
+     }
+    ],
+    "baseline_electron_hahn": 0.5
+   },
+   "3000kHz": {
+    "code": "five_qubit",
+    "arbitrary_error_code": true,
+    "params": {
+     "readout": {
+      "label": "bound_300_whatif",
+      "error": 0.0,
+      "repetitions": 300,
+      "repetition_time": 6e-06,
+      "reset": 1e-06,
+      "provenance": "what-if: no RT single-shot readout known"
+     },
+     "t1": 0.0001491,
+     "gamma_over_omega": 0.0,
+     "p_plus": 0.0,
+     "p_minus": 0.0,
+     "t2_dd": 0.0002982,
+     "t_map": 0.0,
+     "excitation": 50000000.0,
+     "readout_backaction": false,
+     "label": "pl6_bound_3000kHz",
+     "notes": {}
+    },
+    "register": {
+     "label": "ideal_3000kHz",
+     "a_par": [
+      3000000.0,
+      3000000.0,
+      3000000.0,
+      3000000.0,
+      3000000.0
+     ],
+     "a_perp": [
+      3000000.0,
+      3000000.0,
+      3000000.0,
+      3000000.0,
+      3000000.0
+     ],
+     "gate_time": [
+      2.617993877991494e-07,
+      2.617993877991494e-07,
+      2.617993877991494e-07,
+      2.617993877991494e-07,
+      2.617993877991494e-07
+     ],
+     "gate_target_error": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gate_spectator_error": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "provenance": "bound: ideal selective first-resonance CROTs (design)"
+    },
+    "seed": 20261011,
+    "round_time_s": 0.0072041887902047855,
+    "x": {
+     "points": [
+      {
+       "rounds": 1,
+       "errors": 471,
+       "shots": 200000,
+       "unseen_fraction": 1e-05,
+       "patterns": 250,
+       "p": 0.002355,
+       "ci95": [
+        0.0021519149911439677,
+        0.002577201469730366
+       ]
+      },
+      {
+       "rounds": 2,
+       "errors": 931,
+       "shots": 200000,
+       "unseen_fraction": 0.00041,
+       "patterns": 1177,
+       "p": 0.004655,
+       "ci95": [
+        0.00436604703781102,
+        0.0049629810712060445
+       ]
+      },
+      {
+       "rounds": 3,
+       "errors": 1531,
+       "shots": 200000,
+       "unseen_fraction": 0.00094,
+       "patterns": 2428,
+       "p": 0.007655,
+       "ci95": [
+        0.007282366219667623,
+        0.008046546647796481
+       ]
+      }
+     ],
+     "eps_prep": 0.0,
+     "eps_round": 0.0026696676916500017,
+     "eps_round_upper": 0.0027564391812798794,
+     "saturated": false
+    },
+    "z": {
+     "points": [
+      {
+       "rounds": 1,
+       "errors": 0,
+       "shots": 200000,
+       "unseen_fraction": 5e-06,
+       "patterns": 251,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ]
+      },
+      {
+       "rounds": 2,
+       "errors": 0,
+       "shots": 200000,
+       "unseen_fraction": 0.00038,
+       "patterns": 1182,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ]
+      },
+      {
+       "rounds": 3,
+       "errors": 0,
+       "shots": 200000,
+       "unseen_fraction": 0.00092,
+       "patterns": 2434,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ]
+      }
+     ],
+     "eps_prep": 0.0,
+     "eps_round": 0.0,
+     "eps_round_upper": 0.0,
+     "saturated": false
+    },
+    "eps_prep": 0.0,
+    "eps_round": 0.0026696676916500017,
+    "eps_round_upper": 0.0027564391812798794,
+    "saturated": false,
+    "marginals_per_stabilizer": [
+     {
+      "syndrome_flip": 0.0037,
+      "data_z_dark": 0.000642,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.00079
+     },
+     {
+      "syndrome_flip": 0.003465,
+      "data_z_dark": 0.000671,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.000825
+     },
+     {
+      "syndrome_flip": 0.00349,
+      "data_z_dark": 0.000536,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.00067
+     },
+     {
+      "syndrome_flip": 0.003495,
+      "data_z_dark": 0.000582,
+      "data_z_readout": 0.0,
+      "burst_any_two": 0.000735
+     }
+    ],
+    "baseline_electron_hahn": 0.5
+   }
+  },
+  "best_coupling": "3000kHz",
+  "surface": {
+   "d3": {
+    "eps_round": 0.0034304942489415957,
+    "round_time_s": 0.014406283185307178,
+    "x": {
+     "points": [
+      {
+       "code": "surface_d3",
+       "rounds": 1,
+       "basis": "x",
+       "shots": 200000,
+       "errors": 694,
+       "p": 0.00347,
+       "ci95": [
+        0.0032216459199014406,
+        0.0037374277095290425
+       ],
+       "seed": 20261012
+      },
+      {
+       "code": "surface_d3",
+       "rounds": 2,
+       "basis": "x",
+       "shots": 200000,
+       "errors": 1314,
+       "p": 0.00657,
+       "ci95": [
+        0.006225287699456074,
+        0.006933666847036351
+       ],
+       "seed": 20261013
+      },
+      {
+       "code": "surface_d3",
+       "rounds": 3,
+       "basis": "x",
+       "shots": 200000,
+       "errors": 2052,
+       "p": 0.01026,
+       "ci95": [
+        0.00982767155958065,
+        0.010711141239801629
+       ],
+       "seed": 20261014
+      }
+     ],
+     "eps_round": 0.0034304942489415957,
+     "saturated": false
+    },
+    "z": {
+     "points": [
+      {
+       "code": "surface_d3",
+       "rounds": 1,
+       "basis": "z",
+       "shots": 200000,
+       "errors": 0,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ],
+       "seed": 20261012
+      },
+      {
+       "code": "surface_d3",
+       "rounds": 2,
+       "basis": "z",
+       "shots": 200000,
+       "errors": 0,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ],
+       "seed": 20261013
+      },
+      {
+       "code": "surface_d3",
+       "rounds": 3,
+       "basis": "z",
+       "shots": 200000,
+       "errors": 0,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ],
+       "seed": 20261014
+      }
+     ],
+     "eps_round": 0.0,
+     "saturated": false
+    }
+   },
+   "d5": {
+    "eps_round": 0.011581025338659345,
+    "round_time_s": 0.04322094395102395,
+    "x": {
+     "points": [
+      {
+       "code": "surface_d5",
+       "rounds": 1,
+       "basis": "x",
+       "shots": 200000,
+       "errors": 2288,
+       "p": 0.01144,
+       "ci95": [
+        0.010983227535675467,
+        0.011915539935362651
+       ],
+       "seed": 20261012
+      },
+      {
+       "code": "surface_d5",
+       "rounds": 2,
+       "basis": "x",
+       "shots": 200000,
+       "errors": 4536,
+       "p": 0.02268,
+       "ci95": [
+        0.022036620981454577,
+        0.02334171471789844
+       ],
+       "seed": 20261013
+      },
+      {
+       "code": "surface_d5",
+       "rounds": 3,
+       "basis": "x",
+       "shots": 200000,
+       "errors": 6762,
+       "p": 0.03381,
+       "ci95": [
+        0.03302679842228484,
+        0.0346111097309067
+       ],
+       "seed": 20261014
+      }
+     ],
+     "eps_round": 0.011581025338659345,
+     "saturated": false
+    },
+    "z": {
+     "points": [
+      {
+       "code": "surface_d5",
+       "rounds": 1,
+       "basis": "z",
+       "shots": 200000,
+       "errors": 0,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ],
+       "seed": 20261012
+      },
+      {
+       "code": "surface_d5",
+       "rounds": 2,
+       "basis": "z",
+       "shots": 200000,
+       "errors": 0,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ],
+       "seed": 20261013
+      },
+      {
+       "code": "surface_d5",
+       "rounds": 3,
+       "basis": "z",
+       "shots": 200000,
+       "errors": 0,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        1.9206925493407404e-05
+       ],
+       "seed": 20261014
+      }
+     ],
+     "eps_round": 0.0,
+     "saturated": false
+    }
+   }
+  },
+  "verdict": {
+   "gate_version": 1,
+   "criteria": [
+    {
+     "criterion": "C1",
+     "status": "insufficient_evidence",
+     "reason": "encoding operations without provenance",
+     "numbers": {}
+    },
+    {
+     "criterion": "C2",
+     "status": "insufficient_evidence",
+     "reason": "no demonstrated single-shot syndrome readout at the operating temperature",
+     "numbers": {}
+    },
+    {
+     "criterion": "C3",
+     "status": "pass",
+     "reason": "lookup/matching latency 1e-05 s < round 0.0072 s; corrections are Pauli-frame updates",
+     "numbers": {}
+    },
+    {
+     "criterion": "C4",
+     "status": "conditional",
+     "reason": "only the bound set beats (the weakest version of) the best physical memory",
+     "numbers": {
+      "eps_round_upper_bound": 0.0027564391812798794,
+      "baseline_weakest": 0.5
+     }
+    },
+    {
+     "criterion": "C5",
+     "status": "fail",
+     "reason": "logical error does not fall from d = 3 to d = 5 even in the bound set",
+     "numbers": {
+      "eps_round_d3_bound": 0.0034304942489415957,
+      "eps_round_d5_bound": 0.011581025338659345
+     }
+    }
+   ],
+   "build_candidate": false,
+   "claims": {
+    "threshold_crossing": null,
+    "below_threshold_scaling": false,
+    "break_even": false,
+    "fault_tolerant_computation": false
+   }
+  },
+  "note": "C4 compares with the PL6 electron's own Hahn memory (23.2 us), the only room-temperature PL6 memory in the evidence; beating it says little about a nuclear-memory baseline that has not been measured.",
+  "transferred_backaction_whatif": {
+   "provenance": "transferred: NV optical-cycle back-action (Robledo 2011 rates) applied to PL6; what-if",
+   "by_coupling": {
+    "10kHz": {
+     "eps_round": 0.5,
+     "eps_round_upper": 0.5,
+     "saturated": true,
+     "round_time_s": 0.008456637061435917,
+     "marginals": {
+      "syndrome_flip": 0.439315,
+      "data_z_dark": 0.150253,
+      "data_z_readout": 0.001909,
+      "burst_any_two": 0.18579
+     }
+    },
+    "30kHz": {
+     "eps_round": 0.32145578151556,
+     "eps_round_upper": 0.3275247533798664,
+     "saturated": false,
+     "round_time_s": 0.00761887902047864,
+     "marginals": {
+      "syndrome_flip": 0.251705,
+      "data_z_dark": 0.055852,
+      "data_z_readout": 0.016543,
+      "burst_any_two": 0.075825
+     }
+    },
+    "100kHz": {
+     "eps_round": 0.5,
+     "eps_round_upper": 0.5,
+     "saturated": true,
+     "round_time_s": 0.007325663706143591,
+     "marginals": {
+      "syndrome_flip": 0.093345,
+      "data_z_dark": 0.017618,
+      "data_z_readout": 0.156314,
+      "burst_any_two": 0.22605
+     }
+    },
+    "300kHz": {
+     "eps_round": 0.5,
+     "eps_round_upper": 0.5,
+     "saturated": true,
+     "round_time_s": 0.007241887902047864,
+     "marginals": {
+      "syndrome_flip": 0.034015,
+      "data_z_dark": 0.005631,
+      "data_z_readout": 0.483141,
+      "burst_any_two": 0.60245
+     }
+    },
+    "1000kHz": {
+     "eps_round": 0.5,
+     "eps_round_upper": 0.5,
+     "saturated": true,
+     "round_time_s": 0.007212566370614359,
+     "marginals": {
+      "syndrome_flip": 0.01023,
+      "data_z_dark": 0.001682,
+      "data_z_readout": 0.499807,
+      "burst_any_two": 0.61847
+     }
+    },
+    "3000kHz": {
+     "eps_round": 0.5,
+     "eps_round_upper": 0.5,
+     "saturated": true,
+     "round_time_s": 0.0072041887902047855,
+     "marginals": {
+      "syndrome_flip": 0.0037,
+      "data_z_dark": 0.000642,
+      "data_z_readout": 0.499871,
+      "burst_any_two": 0.61727
+     }
+    }
+   }
+  }
+ },
+ "nc60": {
+  "R1_R5": {
+   "R1": {
+    "documented": {
+     "bound": 0.25
+    },
+    "walltime_s": 6.874642848968506,
+    "bound": 0.2535592083111475,
+    "requirement": null,
+    "reproduced": true,
+    "screens": {
+     "level structure": "fail",
+     "spectral crowding": "fail",
+     "frequency plan": "fail",
+     "device QEC": "not applicable"
+    },
+    "candidate_status": "below threshold"
+   },
+   "R2": {
+    "documented": {
+     "bound": 0.57
+    },
+    "walltime_s": 6.564151048660278,
+    "bound": 0.5660336010392811,
+    "requirement": null,
+    "reproduced": true,
+    "screens": {
+     "level structure": "fail",
+     "spectral crowding": "fail",
+     "frequency plan": "fail",
+     "device QEC": "not applicable"
+    },
+    "candidate_status": "below threshold"
+   },
+   "R3": {
+    "documented": {
+     "bound": 0.86
+    },
+    "walltime_s": 6.123608112335205,
+    "bound": 0.8580823439950434,
+    "requirement": null,
+    "reproduced": true,
+    "screens": {
+     "level structure": "fail",
+     "spectral crowding": "fail",
+     "frequency plan": "fail",
+     "device QEC": "not applicable"
+    },
+    "candidate_status": "below threshold"
+   },
+   "R4": {
+    "documented": {
+     "bound": 1.43,
+     "requirement": 0.0024
+    },
+    "walltime_s": 16.70887589454651,
+    "bound": 1.4296128056761481,
+    "requirement": 0.0023823004324442505,
+    "reproduced": true,
+    "screens": {
+     "level structure": "fail",
+     "spectral crowding": "fail",
+     "frequency plan": "fail",
+     "device QEC": "not applicable"
+    },
+    "candidate_status": "fails device screens"
+   },
+   "R5": {
+    "documented": {
+     "invalid": true
+    },
+    "walltime_s": 0.0276641845703125,
+    "invalid": "partner and molecule detuned by 3.433 MHz at 0.35 T, less than 10 x their coupling 5.561 MHz: the secular (CZ) approximation fails",
+    "reproduced": true
+   }
+  },
+  "R4_device_qec_p_round_by_distance": {
+   "3": 0.0682731243162687,
+   "5": 0.0645507473604568,
+   "7": 0.06199182237292222
+  },
+  "R4_round_time_s": 7.729417713604043e-07,
+  "R4_durations_requirement_s": {
+   "operations[init_p].duration": 1.5166293661417978e-07,
+   "operations[readout_e].duration": 3.1957696611090405e-07,
+   "operations[pulse_p].duration": 9.891854969510368e-08
+  },
+  "baseline": {
+   "memory": "N@C60 electron Hahn T2 80 us (CS2 solution, transferred to the solid)",
+   "error_over_round": 0.004807623589983767
+  },
+  "verdict": {
+   "gate_version": 1,
+   "criteria": [
+    {
+     "criterion": "C1",
+     "status": "insufficient_evidence",
+     "reason": "encoding operations without provenance",
+     "numbers": {}
+    },
+    {
+     "criterion": "C2",
+     "status": "insufficient_evidence",
+     "reason": "no demonstrated single-shot syndrome readout at the operating temperature",
+     "numbers": {}
+    },
+    {
+     "criterion": "C3",
+     "status": "fail",
+     "reason": "decoder slower than a round",
+     "numbers": {}
+    },
+    {
+     "criterion": "C4",
+     "status": "fail",
+     "reason": "the bound set does not beat even the weakest version of the best demonstrated physical memory over the same time",
+     "numbers": {
+      "eps_round_upper_bound": 0.0682731243162687,
+      "baseline_weakest": 0.004807623589983767
+     }
+    },
+    {
+     "criterion": "C5",
+     "status": "conditional",
+     "reason": "only the bound set scales down with distance",
+     "numbers": {}
+    }
+   ],
+   "build_candidate": false,
+   "claims": {
+    "threshold_crossing": null,
+    "below_threshold_scaling": false,
+    "break_even": false,
+    "fault_tolerant_computation": false
+   }
+  },
+  "derivatives": {
+   "N@C60-C9H8O": {
+    "evidence": "abstract only (ChemRxiv 10.26434/chemrxiv.15006604/v1): T2 ~38 us, four-level control; not usable as parameters",
+    "status": "insufficient_evidence"
+   },
+   "cocrystal ENF-PdTPP": {
+    "evidence": "abstract only: T2 5.47 us at 250 K, addressable lines",
+    "status": "insufficient_evidence"
+   },
+   "buckycatcher C60H28": {
+    "evidence": "abstract only: D' ~14.8 MHz",
+    "status": "insufficient_evidence"
+   },
+   "requirements_from_screens": [
+    "static splitting D' >= 12.4 MHz (level-structure screen, R1-R4)",
+    "single-molecule spin readout at room temperature (none demonstrated)",
+    "a 2D frequency plan or dipolar decoupling (frequency-plan screen)",
+    "Rabi frequency >= 12.5-17 MHz robust to a 1-2 MHz line spread (crowding screen)"
+   ]
+  },
+  "note": "N@C60 rows are the strict pipeline's room-temperature designs (300 K library). Device-level p_round comes from the 2026-10-11 deep simulation with zero-duration readout and partner operations (Phase 0 audit), i.e. a bound."
+ },
+ "runtime_s": 147.527902841568
+}
