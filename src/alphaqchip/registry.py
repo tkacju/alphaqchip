@@ -48,7 +48,7 @@ REGISTRY = ROOT / "configs" / "registry" / "claims.yaml"
 REVIEWS = "docs/experimental_gate0/reviews/"
 
 Program = Literal["literature", "strict_program", "rt_program", "arch_program", "phase2",
-                  "phase3", "phase4", "gate0"]
+                  "phase3", "phase4", "gate0", "real_physics"]
 Kind = Literal["measurement", "simulation", "derivation", "assumption", "decision"]
 Status = Literal["valid", "conditional", "refined", "superseded", "refuted", "artefact",
                  "open"]

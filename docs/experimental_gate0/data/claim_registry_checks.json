@@ -1,5 +1,5 @@
 {
- "claims": 50,
+ "claims": 55,
  "parameters": 12,
  "evidence_records": 271,
  "validation_errors": [],
@@ -63,11 +63,6 @@
   "Dr\u00e9au et al., Phys. Rev. Lett. 110, 060502 (2013) (3 records)",
   "Eckardt, Wieczorek, Harneit, Carbon 95, 601 (2015) (1 records)",
   "Farrington, Hingston, Briggs, Sambrook, Porfyrakis, ECS Trans. 35, 113 (2011) (1 records)",
-  "Felton et al., Phys. Rev. B 79, 075203 (2009) (6 records)",
-  "Felton et al., Phys. Rev. B 79, 075203 (2009), Table II (6 records)",
-  "Felton et al., Phys. Rev. B 79, 075203 (2009), Table III (2 records)",
-  "Felton et al., Phys. Rev. B 79, 075203 (2009), doi:10.1103/PhysRevB.79.075203 (2 records)",
-  "Felton et al., Phys. Rev. B 79, 075203 (2009): 14N A_par = -2.14(7) MHz (1 records)",
   "Gao et al., Nature 643, 943 (2025) (2 records)",
   "Gao et al., Nature 643, 943 (2025), Fig. 3c (3 records)",
   "Gao et al., Nature 643, 943 (2025), Methods (2 records)",
@@ -162,11 +157,11 @@
  ],
  "status_counts": {
   "artefact": 3,
-  "conditional": 6,
+  "conditional": 9,
   "open": 2,
-  "refined": 5,
+  "refined": 8,
   "refuted": 1,
   "superseded": 11,
-  "valid": 22
+  "valid": 21
  }
 }

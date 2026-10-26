@@ -1,0 +1,37 @@
+{
+ "isotope": "14N",
+ "B0_T": 0.15,
+ "B1_mT": 6.0,
+ "rf_mode": "exact",
+ "polarization": "linear",
+ "t_rf_us": 2.3408112827515106,
+ "rf_rabi_kHz": 213.60115772010215,
+ "mw_length_us": 0.8999999999999999,
+ "t_swap_us": 3.2408112827515105,
+ "F_avg": 0.7274193128959979,
+ "F_pro": 0.591128969343997,
+ "error": 0.4088710306560031,
+ "leakage": 0.36626239842291775,
+ "noiseless_error": 0.3171359760299713,
+ "assumed_error_t_over_2T2": 0.0007753137040075385,
+ "seconds": 252.54740810394287,
+ "spec": {
+  "b1_t": 0.006,
+  "rf_mode": "exact",
+  "polarization": "linear",
+  "rf_scale": 1.0,
+  "mw_length": 9e-07,
+  "t2": 0.00209,
+  "sigma_qs_hz": 12600.0,
+  "qs_nodes": 3,
+  "wait": 0.0
+ },
+ "molecule": {
+  "isotope": "14N",
+  "b0_t": 0.15,
+  "g": 2.0021,
+  "d_hz": 17170000.0,
+  "e_hz": 390000.0,
+  "quad_hz": 0.0
+ }
+}
