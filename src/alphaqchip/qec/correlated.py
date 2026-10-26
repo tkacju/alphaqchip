@@ -188,14 +188,13 @@ def sample_memory(
     random state after the round it leaked in (an ideal reduction step each round); False
     leaves it leaked for the rest of the memory, where it scrambles its qubit every round
     (fully depolarising): no leakage reduction at all."""
-    import pymatching
     import stim
+
+    from alphaqchip.qec.dem_matching import matching_from_circuit
 
     ch_s = ch.scaled(scale)
     circ = build_memory(ch_s, d, basis, tailored=tailored, idle_on_measure=idle_on_measure)
-    matching = pymatching.Matching.from_detector_error_model(
-        circ.detector_error_model(decompose_errors=True)
-    )
+    matching = matching_from_circuit(circ)
     out: dict[str, Any] = {
         "d": d,
         "basis": basis,

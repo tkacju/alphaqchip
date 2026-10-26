@@ -697,14 +697,15 @@ def run_css(
 ) -> dict[str, Any]:
     """Logical error of a CSS memory with correlated per-shot noise, decoded by matching on
     the independent-marginal error model (as a decoder calibrated on marginals would)."""
-    import pymatching
     import stim
+
+    from alphaqchip.qec.dem_matching import matching_from_dem
 
     rng = np.random.default_rng(seed)
     sampler = NoiseSampler(prm, rng)
     pieces, indep = build_css(code, prm, rounds, basis, sampler)
     dem = indep.detector_error_model(decompose_errors=True, ignore_decomposition_failures=True)
-    matching = pymatching.Matching.from_detector_error_model(dem)
+    matching = matching_from_dem(dem)
     n_q = indep.num_qubits
     n = code.n
     errors = done = 0

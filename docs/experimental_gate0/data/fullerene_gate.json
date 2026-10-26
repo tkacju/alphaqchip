@@ -1,0 +1,398 @@
+{
+ "A_brown_decomposition": {
+  "inputs": {
+   "state_fidelity_two_way": {
+    "+X": 0.898,
+    "+Y": 0.893,
+    "+Z": 0.956,
+    "-X": 0.895,
+    "-Y": 0.899,
+    "-Z": 0.94,
+    "identity (mixed)": 0.998
+   },
+   "process_fidelity_chi_II": 0.88,
+   "bb1_plusX_state_fidelity": 0.937,
+   "t_rf_pi_s": 1e-05,
+   "t_mw_pi_s": 8e-08,
+   "t2e_hahn_10K_s": 0.00016,
+   "t2e_extrapolated_s": 0.0003,
+   "t2n_10K_s": 0.135
+  },
+  "average_fidelity_six_states": 0.9135,
+  "process_fidelity_from_states": 0.87025,
+  "process_fidelity_reported": 0.88,
+  "coherence_factor_two_way": 0.7925,
+  "population_error_two_way": 0.052000000000000046,
+  "one_way_process_infidelity_if_split_equally": 0.06712809025032807,
+  "electron_decoherence_floor": {
+   "hahn_160us": {
+    "c_T2_two_way": 0.8824969025845955,
+    "share_of_coherence_loss": 0.5662799875441182,
+    "one_way_process_infidelity_floor": 0.030293468593262096
+   },
+   "extrapolated_300us": {
+    "c_T2_two_way": 0.9355069850316178,
+    "share_of_coherence_loss": 0.31080971069099866,
+    "one_way_process_infidelity_floor": 0.01639194975899705
+   }
+  },
+  "bb1": {
+   "c_plusX_plain": 0.796,
+   "c_plusX_bb1": 0.8740000000000001,
+   "mw_pulse_share_of_plusX_coherence_loss": 0.382352941176471,
+   "remaining_after_bb1_two_way": 0.1259999999999999
+  },
+  "reading": "Electron decoherence during the two 10 us rf pulses explains 30-57 % of the transverse loss; BB1 microwave pulses remove ~38 % of the +X loss; the rest is rf-pulse error and other systematics. With perfect pulses the same sequence keeps a one-way floor of 1.6-3.0 % from T2e alone."
+ },
+ "B_island_swap_scaling": {
+  "t_swap_implied_s": 5.015999999999999e-06,
+  "rows": [
+   {
+    "coherence": "island H1 (T2_dd 2.09 ms, deuterated, assumed)",
+    "t2e_s": 0.00209,
+    "pulse_error": 0.0,
+    "swap_error": 0.0012
+   },
+   {
+    "coherence": "island H1 (T2_dd 2.09 ms, deuterated, assumed)",
+    "t2e_s": 0.00209,
+    "pulse_error": 0.0001,
+    "swap_error": 0.0013
+   },
+   {
+    "coherence": "island H1 (T2_dd 2.09 ms, deuterated, assumed)",
+    "t2e_s": 0.00209,
+    "pulse_error": 0.001,
+    "swap_error": 0.0021999999999999997
+   },
+   {
+    "coherence": "island H1 (T2_dd 2.09 ms, deuterated, assumed)",
+    "t2e_s": 0.00209,
+    "pulse_error": 0.01,
+    "swap_error": 0.0112
+   },
+   {
+    "coherence": "island H1 (T2_dd 2.09 ms, deuterated, assumed)",
+    "t2e_s": 0.00209,
+    "pulse_error": 0.03,
+    "swap_error": 0.0312
+   },
+   {
+    "coherence": "Brown pristine, extrapolated 300 us",
+    "t2e_s": 0.0003,
+    "pulse_error": 0.0,
+    "swap_error": 0.00836
+   },
+   {
+    "coherence": "Brown pristine, extrapolated 300 us",
+    "t2e_s": 0.0003,
+    "pulse_error": 0.0001,
+    "swap_error": 0.008459999999999999
+   },
+   {
+    "coherence": "Brown pristine, extrapolated 300 us",
+    "t2e_s": 0.0003,
+    "pulse_error": 0.001,
+    "swap_error": 0.00936
+   },
+   {
+    "coherence": "Brown pristine, extrapolated 300 us",
+    "t2e_s": 0.0003,
+    "pulse_error": 0.01,
+    "swap_error": 0.01836
+   },
+   {
+    "coherence": "Brown pristine, extrapolated 300 us",
+    "t2e_s": 0.0003,
+    "pulse_error": 0.03,
+    "swap_error": 0.03836
+   },
+   {
+    "coherence": "Brown pristine, Hahn 160 us at 10 K",
+    "t2e_s": 0.00016,
+    "pulse_error": 0.0,
+    "swap_error": 0.015674999999999994
+   },
+   {
+    "coherence": "Brown pristine, Hahn 160 us at 10 K",
+    "t2e_s": 0.00016,
+    "pulse_error": 0.0001,
+    "swap_error": 0.015774999999999994
+   },
+   {
+    "coherence": "Brown pristine, Hahn 160 us at 10 K",
+    "t2e_s": 0.00016,
+    "pulse_error": 0.001,
+    "swap_error": 0.016674999999999995
+   },
+   {
+    "coherence": "Brown pristine, Hahn 160 us at 10 K",
+    "t2e_s": 0.00016,
+    "pulse_error": 0.01,
+    "swap_error": 0.025674999999999996
+   },
+   {
+    "coherence": "Brown pristine, Hahn 160 us at 10 K",
+    "t2e_s": 0.00016,
+    "pulse_error": 0.03,
+    "swap_error": 0.04567499999999999
+   }
+  ],
+  "reading": "1.2e-3 holds only with T2e >= ~2 ms under the swap (7-13x the pristine ensemble value) and pulse errors <= ~1e-4; with Brown-like coherence the floor alone is 0.8-1.6 %."
+ },
+ "C_requirement_scan": [
+  {
+   "swap": 0.0012,
+   "t2n_s": 0.017,
+   "Lambda_5_7": {
+    "Lambda": 1.1228961523087342,
+    "lo": 1.0774681126150094,
+    "hi": 1.1702395218078172
+   },
+   "per_round": {
+    "5": 0.02587255316273096,
+    "7": 0.023040913542659858
+   },
+   "errors": {
+    "5": 4666,
+    "7": 3375
+   },
+   "matched_memory_per_round": 0.02086534494833953,
+   "eps7_over_matched": 1.1042670801612346,
+   "mean_round_us": 659.9948045544447,
+   "runtime_s": 99.86388993263245
+  },
+  {
+   "swap": 0.0012,
+   "t2n_s": 0.1,
+   "Lambda_5_7": {
+    "Lambda": 1.5525749780180687,
+    "lo": 1.4310215269318647,
+    "hi": 1.6844533901149181
+   },
+   "per_round": {
+    "5": 0.0081835321331572,
+    "7": 0.0052709416608039406
+   },
+   "errors": {
+    "5": 1584,
+    "7": 858
+   },
+   "matched_memory_per_round": 0.004753707072451617,
+   "eps7_over_matched": 1.1088065756827485,
+   "mean_round_us": 659.9948045544447,
+   "runtime_s": 99.54748201370239
+  },
+  {
+   "swap": 0.0012,
+   "t2n_s": 0.135,
+   "Lambda_5_7": {
+    "Lambda": 1.5465638147134946,
+    "lo": 1.4178826421814226,
+    "hi": 1.6869235589916407
+   },
+   "per_round": {
+    "5": 0.007194060809505853,
+    "7": 0.00465164174996463
+   },
+   "errors": {
+    "5": 1398,
+    "7": 760
+   },
+   "matched_memory_per_round": 0.0038981582517328916,
+   "eps7_over_matched": 1.1932921778885668,
+   "mean_round_us": 659.9948045544447,
+   "runtime_s": 100.0072021484375
+  },
+  {
+   "swap": 0.004,
+   "t2n_s": 0.017,
+   "Lambda_5_7": {
+    "Lambda": 1.0620770368182473,
+    "lo": 1.0244803064571542,
+    "hi": 1.101053504910691
+   },
+   "per_round": {
+    "5": 0.032846181391820495,
+    "7": 0.03092636433438062
+   },
+   "errors": {
+    "5": 5761,
+    "7": 4325
+   },
+   "matched_memory_per_round": 0.02086534494833953,
+   "eps7_over_matched": 1.4821880209002607,
+   "mean_round_us": 659.9948045544447,
+   "runtime_s": 100.70510601997375
+  },
+  {
+   "swap": 0.004,
+   "t2n_s": 0.1,
+   "Lambda_5_7": {
+    "Lambda": 1.354423681823914,
+    "lo": 1.2724679839621673,
+    "hi": 1.44165789081259
+   },
+   "per_round": {
+    "5": 0.012759845827991279,
+    "7": 0.009420867339537675
+   },
+   "errors": {
+    "5": 2425,
+    "7": 1496
+   },
+   "matched_memory_per_round": 0.004753707072451617,
+   "eps7_over_matched": 1.9817938286801242,
+   "mean_round_us": 659.9948045544447,
+   "runtime_s": 99.67164397239685
+  },
+  {
+   "swap": 0.004,
+   "t2n_s": 0.135,
+   "Lambda_5_7": {
+    "Lambda": 1.394301607506248,
+    "lo": 1.3066869981283813,
+    "hi": 1.487790859998672
+   },
+   "per_round": {
+    "5": 0.01202462345262939,
+    "7": 0.008624119335368052
+   },
+   "errors": {
+    "5": 2292,
+    "7": 1376
+   },
+   "matched_memory_per_round": 0.0038981582517328916,
+   "eps7_over_matched": 2.2123574207215104,
+   "mean_round_us": 659.9948045544447,
+   "runtime_s": 100.20894479751587
+  },
+  {
+   "swap": 0.01,
+   "t2n_s": 0.017,
+   "Lambda_5_7": {
+    "Lambda": 0.9866033575820952,
+    "lo": 0.9595183709616868,
+    "hi": 1.0144528907942405
+   },
+   "per_round": {
+    "5": 0.05301842672953411,
+    "7": 0.05373834005538791
+   },
+   "errors": {
+    "5": 8581,
+    "7": 6586
+   },
+   "matched_memory_per_round": 0.02086534494833953,
+   "eps7_over_matched": 2.5754829449711267,
+   "mean_round_us": 659.9948045544447,
+   "runtime_s": 100.5694808959961
+  },
+  {
+   "swap": 0.01,
+   "t2n_s": 0.1,
+   "Lambda_5_7": {
+    "Lambda": 1.1873200471734282,
+    "lo": 1.140009762090803,
+    "hi": 1.2365937041051633
+   },
+   "per_round": {
+    "5": 0.02755411938994179,
+    "7": 0.02320698572852198
+   },
+   "errors": {
+    "5": 4936,
+    "7": 3396
+   },
+   "matched_memory_per_round": 0.004753707072451617,
+   "eps7_over_matched": 4.8818712164680145,
+   "mean_round_us": 659.9948045544447,
+   "runtime_s": 92.39377498626709
+  },
+  {
+   "swap": 0.01,
+   "t2n_s": 0.135,
+   "Lambda_5_7": {
+    "Lambda": 1.1332806102260642,
+    "lo": 1.087192925658659,
+    "hi": 1.1813220185702293
+   },
+   "per_round": {
+    "5": 0.0257365831240694,
+    "7": 0.022709806284372525
+   },
+   "errors": {
+    "5": 4644,
+    "7": 3333
+   },
+   "matched_memory_per_round": 0.0038981582517328916,
+   "eps7_over_matched": 5.825778436336463,
+   "mean_round_us": 659.9948045544447,
+   "runtime_s": 91.67838907241821
+  },
+  {
+   "swap": 0.03,
+   "t2n_s": 0.017,
+   "Lambda_5_7": {
+    "Lambda": 0.838754168761864,
+    "lo": 0.8236452272315377,
+    "hi": 0.8541402685960564
+   },
+   "per_round": {
+    "5": 0.13398696983391206,
+    "7": 0.15974522073815545
+   },
+   "errors": {
+    "5": 15796,
+    "7": 11189
+   },
+   "matched_memory_per_round": 0.02086534494833953,
+   "eps7_over_matched": 7.656006700759962,
+   "mean_round_us": 659.9948045544447,
+   "runtime_s": 92.16953182220459
+  },
+  {
+   "swap": 0.03,
+   "t2n_s": 0.1,
+   "Lambda_5_7": {
+    "Lambda": 0.9317214288761791,
+    "lo": 0.9128930576415271,
+    "hi": 0.950938134275915
+   },
+   "per_round": {
+    "5": 0.10155749192695396,
+    "7": 0.10899984563996801
+   },
+   "errors": {
+    "5": 13573,
+    "7": 9854
+   },
+   "matched_memory_per_round": 0.004753707072451617,
+   "eps7_over_matched": 22.929440956014524,
+   "mean_round_us": 659.9948045544447,
+   "runtime_s": 91.97649598121643
+  },
+  {
+   "swap": 0.03,
+   "t2n_s": 0.135,
+   "Lambda_5_7": {
+    "Lambda": 0.9040347130905403,
+    "lo": 0.8856911442323477,
+    "hi": 0.9227581960086695
+   },
+   "per_round": {
+    "5": 0.09905960787551277,
+    "7": 0.10957500463324776
+   },
+   "errors": {
+    "5": 13369,
+    "7": 9876
+   },
+   "matched_memory_per_round": 0.0038981582517328916,
+   "eps7_over_matched": 28.109429519578168,
+   "mean_round_us": 659.9948045544447,
+   "runtime_s": 91.90907526016235
+  }
+ ],
+ "runtime_s": 192.96416306495667
+}

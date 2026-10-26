@@ -1,0 +1,106 @@
+"""Experimental Gate 0, WS5: a small, evidence-driven 300 K discovery watch.
+
+**What it is.** A table of every room-temperature spin system in the evidence library
+(``configs/strict/partner_candidates.yaml``), with its measured 300 K T1 and T2 and the
+evidence level. SiC PL6 and the other divacancies are separate families. Alongside it, a
+fixed list of mechanism triggers: published measurements that would reopen room-temperature
+QEC work for a family.
+
+**What it is not.** It is not a material search or optimisation. Without a measured or
+clearly hypothesised mechanism, nothing is optimised. The NV-pair no-go covers hyperfine-
+mediated control of NV-13C registers at 300 K only; it is not applied to other families.
+
+Output: docs/experimental_gate0/data/rt_watch.json and rt_watch_table.md.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+OUT = Path("docs/experimental_gate0")
+
+#: family -> (what blocks room-temperature QEC today, the trigger measurement)
+TRIGGERS: dict[str, tuple[str, str]] = {
+    "NV- in diamond (13C registers)": (
+        "Hyperfine-mediated entangling gates at 300 K cannot beat electron T1 (interaction "
+        "bound, P4-INTERACTION-BOUND), and readout back-action dephases stored nuclei.",
+        "a non-electron-mediated nuclear-nuclear gate, or a gate that heralds electron T1 "
+        "jumps as erasures; a measured 300 K electron T1 >= 30 ms (no known mechanism)"),
+    "SiC PL6 divacancy": (
+        "No room-temperature single-shot readout; registers (13C, 29Si) shown at cryogenic or "
+        "room temperature with averaged readout only (sic.* records).",
+        "single-shot readout of PL6 or its nuclear register at 300 K with >= 90 % fidelity "
+        "in <= 1 ms; a room-temperature entangling-gate fidelity measurement"),
+    "other 4H-SiC divacancies (PL1-PL5, PL7)": (
+        "Separate defects with their own spectra; room-temperature coherence and readout are "
+        "largely unreported in the library.",
+        "a full-text report of 300 K ODMR contrast, T1 and T2 for a named divacancy"),
+    "V_Si in 4H-SiC": (
+        "Room-temperature T1 and T2 measured; no room-temperature register QEC primitive.",
+        "300 K single-shot readout, or a 300 K nuclear register with entangling gates"),
+    "hBN defects (V_B-, carbon)": (
+        "Short 300 K coherence; single-spin control is recent (Guo 2023) and readout is "
+        "averaged.",
+        "a 300 K single-defect T2 >= 100 us together with a nuclear register"),
+    "molecular spins (radicals, triplets, metal complexes)": (
+        "Ensemble coherence at 300 K; no single-molecule readout at room temperature.",
+        "room-temperature single-molecule spin readout (any method)"),
+    "N@C60 and derivatives": (
+        "The 300 K signal is lost under the NV laser (Pinto 2020); no single-molecule readout.",
+        "a photostable host that keeps an N@C60 spin signal under 300 K NV readout"),
+}
+
+FAMILY_OF = {
+    "nv_diamond": "NV- in diamond (13C registers)",
+    "divacancy_pl6_4h_sic": "SiC PL6 divacancy",
+    "divacancy_pl6_alkene_surface": "SiC PL6 divacancy",
+    "v_si_4h_sic": "V_Si in 4H-SiC",
+    "v_b_hbn": "hBN defects (V_B-, carbon)",
+    "c_hbn": "hBN defects (V_B-, carbon)",
+    "c_hbn_13c": "hBN defects (V_B-, carbon)",
+    "hbn_single_spin_guo2023": "hBN defects (V_B-, carbon)",
+}
+
+
+def fmt(e: Any) -> str:
+    if not isinstance(e, dict) or "value" not in e:
+        return "-"
+    return f"{e['value']:g} {e.get('unit', '')}".strip()
+
+
+def main() -> None:
+    cands = yaml.safe_load(Path("configs/strict/partner_candidates.yaml").read_text())
+    rows = []
+    for key, c in cands["candidates"].items():
+        fam = FAMILY_OF.get(key, "molecular spins (radicals, triplets, metal complexes)"
+                            if c.get("family", "").startswith(("molecular", "photo", "metal",
+                                                                 "chromophore", "radical"))
+                            else c.get("family", "other"))
+        rows.append({"id": key, "label": c.get("label", key), "family": fam,
+                     "host": c.get("host", ""), "T1_300K": fmt(c.get("T1")),
+                     "T2_hahn_300K": fmt(c.get("T2_hahn")), "evidence": c.get("evidence", ""),
+                     "placement": c.get("placement", "")})
+    rows.sort(key=lambda r: (r["family"], r["id"]))
+    out = {"source": "configs/strict/partner_candidates.yaml", "systems": rows,
+           "families": {f: {"blocker": b, "trigger": t} for f, (b, t) in TRIGGERS.items()},
+           "rule": "watch for the trigger measurements; no optimisation without a mechanism"}
+    (OUT / "data").mkdir(parents=True, exist_ok=True)
+    (OUT / "data" / "rt_watch.json").write_text(json.dumps(out, indent=1))
+    lines = ["# Room-temperature spin systems in the evidence library (generated)", "",
+             "Generated by `scripts/gate0_rt_watch.py` from "
+             "`configs/strict/partner_candidates.yaml`. Values are at ~300 K as recorded "
+             "there.", "",
+             "| family | system | host | T1 | Hahn T2 | evidence |", "|---|---|---|---|---|---|"]
+    for r in rows:
+        lines.append(f"| {r['family']} | {r['label']} | {r['host']} | {r['T1_300K']} | "
+                     f"{r['T2_hahn_300K']} | {r['evidence']} |")
+    (OUT / "rt_watch_table.md").write_text("\n".join(lines) + "\n")
+    print(f"{len(rows)} systems in {len({r['family'] for r in rows})} families")
+
+
+if __name__ == "__main__":
+    main()

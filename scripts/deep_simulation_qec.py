@@ -111,14 +111,12 @@ def per_round(p_shot: float, rounds: int) -> float:
 
 def sample_job(args: tuple[Any, ...]) -> dict[str, Any]:
     """Logical error per round of one circuit (independent noise)."""
-    import pymatching
+    from alphaqchip.qec.dem_matching import matching_from_circuit
 
     ch, d, basis, tailored, target, max_shots, seed = args
     circ = build(ch, d, basis, tailored)
     sampler = circ.compile_detector_sampler(seed=seed)
-    matching = pymatching.Matching.from_detector_error_model(
-        circ.detector_error_model(decompose_errors=True)
-    )
+    matching = matching_from_circuit(circ)
     errors = shots = 0
     batch = 1024
     while errors < target and shots < max_shots:
@@ -256,8 +254,9 @@ def correlated_job(args: tuple[Any, ...]) -> dict[str, Any]:
     partner flips with q_p and gives its own molecule Z with 1/2 and the others Z with
     the cross-coupling model. Residual independent dephasing keeps the rest of T2.
     Decoding always uses the independent model's error model of the same variant."""
-    import pymatching
     import stim
+
+    from alphaqchip.qec.dem_matching import matching_from_circuit
 
     (ch, prm, d, basis, variant, mode, shots, seed, scale, *rest) = args
     stats: dict[str, float] | None = rest[0] if rest else None
@@ -265,9 +264,7 @@ def correlated_job(args: tuple[Any, ...]) -> dict[str, Any]:
     on_measure = variant == "all"
     ch_s = scaled(ch, scale)
     circ_rep = build(ch_s, d, basis, tailored=tailored, idle_on_measure=on_measure)
-    matching = pymatching.Matching.from_detector_error_model(
-        circ_rep.detector_error_model(decompose_errors=True)
-    )
+    matching = matching_from_circuit(circ_rep)
     rng = np.random.default_rng(seed)
     if mode == "independent":
         sampler = circ_rep.compile_detector_sampler(seed=seed)

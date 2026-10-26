@@ -1,5 +1,7 @@
 # M4a lab protocol: the nitrogen nuclear memory of N@C60-type molecules at 5-20 K
 
+> **Status note (Experimental Gate 0, 2026-10-13).** Brown 2011's "~94 % with BB1" is the +X state fidelity with BB1 microwave pulses, not a process fidelity (`docs/experimental_gate0/fullerene_gate.md` section 1). The specification is refined in `docs/experimental_gate0/m4a_specification.md`: storage-manifold 14N, a transfer error budget, a short rf pi, and swap-floor thresholds. The original text below is kept.
+
 Date: 2026-10-13.
 
 **Code:** `alphaqchip.phase4.m4a_model`. **Script:** `scripts/phase4_m4a.py`.

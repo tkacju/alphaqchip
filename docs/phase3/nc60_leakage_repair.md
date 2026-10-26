@@ -1,5 +1,7 @@
 # N@C60 leakage detection and repair (Phase III, Part B)
 
+> **Status note (Experimental Gate 0, 2026-10-13).** The "Lambda 3->5" column (3.8-5.4) is a decoder artefact. Corrected for the 25 nm, every-round scenario: 2.01 [1.89, 2.13] (`docs/experimental_gate0/decoder_correction.md`; claim P3-D3-LAMBDA35). Lambda 5->7 and 7->9 are unchanged. The island verdict here is superseded by Phase IV (Lambda 1.3-1.7; claim P4-ISLAND-LAMBDA). The original text below is kept.
+
 Date: 2026-10-12.
 
 **Code:**

@@ -1,0 +1,1629 @@
+{
+ "A_minimal_reproduction": {
+  "noise": {
+   "p2_depol": 0.0,
+   "p2_dephase": 0.0,
+   "p1": 0.0,
+   "data_z": 0.0066,
+   "data_x": 0.0,
+   "data_depol": 0.0,
+   "p_meas": 0.0,
+   "p_init": 0.0,
+   "p_zz": 0.0001,
+   "label": "minimal"
+  },
+  "d": 3,
+  "rounds": 1,
+  "conflicts": [
+   {
+    "detectors": [
+     0
+    ],
+    "mechanisms": [
+     [
+      0.0001,
+      0
+     ],
+     [
+      0.0066,
+      1
+     ]
+    ],
+    "p_edge": 0.00669868,
+    "legacy_label": 0,
+    "ml_label": 1,
+    "p_label_given_fire": {
+     "0": 0.014829787361092035,
+     "1": 0.985170212638908
+    },
+    "labels_differ": true
+   },
+   {
+    "detectors": [
+     1
+    ],
+    "mechanisms": [
+     [
+      0.00019998000000000002,
+      0
+     ],
+     [
+      0.013112879999999999,
+      1
+     ]
+    ],
+    "p_edge": 0.0133076153725152,
+    "legacy_label": 0,
+    "ml_label": 1,
+    "p_label_given_fire": {
+     "0": 0.014830432104703858,
+     "1": 0.9851695678952962
+    },
+    "labels_differ": true
+   },
+   {
+    "detectors": [
+     2
+    ],
+    "mechanisms": [
+     [
+      0.013112879999999999,
+      0
+     ],
+     [
+      0.00019998000000000002,
+      1
+     ]
+    ],
+    "p_edge": 0.0133076153725152,
+    "legacy_label": 0,
+    "ml_label": 0,
+    "p_label_given_fire": {
+     "0": 0.9851695678952962,
+     "1": 0.014830432104703858
+    },
+    "labels_differ": false
+   },
+   {
+    "detectors": [
+     3
+    ],
+    "mechanisms": [
+     [
+      0.0066,
+      0
+     ],
+     [
+      0.0001,
+      1
+     ]
+    ],
+    "p_edge": 0.00669868,
+    "legacy_label": 0,
+    "ml_label": 0,
+    "p_label_given_fire": {
+     "0": 0.985170212638908,
+     "1": 0.014829787361092035
+    },
+    "labels_differ": false
+   }
+  ],
+  "exact_failure_per_shot": {
+   "legacy (pymatching merge)": 0.019828008458628088,
+   "ml (corrected merge)": 0.001356595844664854,
+   "optimal (syndrome table)": 0.001356595844664854
+  }
+ },
+ "B_exact_three_decoders": [
+  {
+   "noise": "minimal",
+   "d": 3,
+   "rounds": 1,
+   "detectors": 8,
+   "optimal": 0.001356595844664854,
+   "ml": 0.001356595844664854,
+   "legacy": 0.019828008458628088,
+   "ml_over_optimal": 1.0,
+   "legacy_over_optimal": 14.616002648546061,
+   "conflicting_symptoms": 4,
+   "legacy_label_wrong": 2,
+   "max_minority_given_fire": 0.014830432104703806
+  },
+  {
+   "noise": "minimal",
+   "d": 3,
+   "rounds": 2,
+   "detectors": 16,
+   "optimal": 0.0027095109847583565,
+   "ml": 0.0027095109847583565,
+   "legacy": 0.03886971707838549,
+   "ml_over_optimal": 1.0,
+   "legacy_over_optimal": 14.345657684001612,
+   "conflicting_symptoms": 8,
+   "legacy_label_wrong": 4,
+   "max_minority_given_fire": 0.014830432104703806
+  },
+  {
+   "noise": "minimal, no ZZ",
+   "d": 3,
+   "rounds": 1,
+   "detectors": 8,
+   "optimal": 0.0007641430409911498,
+   "ml": 0.0007641430409911498,
+   "legacy": 0.0007641430409911498,
+   "ml_over_optimal": 1.0,
+   "legacy_over_optimal": 1.0,
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "noise": "minimal, no ZZ",
+   "d": 3,
+   "rounds": 2,
+   "detectors": 16,
+   "optimal": 0.0015271182528083793,
+   "ml": 0.0015271182528083793,
+   "legacy": 0.0015271182528083793,
+   "ml_over_optimal": 1.0,
+   "legacy_over_optimal": 1.0,
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "noise": "Phase II-IV island base",
+   "d": 3,
+   "rounds": 1,
+   "detectors": 8,
+   "optimal": 0.007006152241218033,
+   "ml": 0.007206759022759468,
+   "legacy": 0.040841902455531875,
+   "ml_over_optimal": 1.028632946392635,
+   "legacy_over_optimal": 5.8294340530104485,
+   "conflicting_symptoms": 4,
+   "legacy_label_wrong": 2,
+   "max_minority_given_fire": 0.007873885364105493
+  },
+  {
+   "noise": "Phase II-IV island base",
+   "d": 3,
+   "rounds": 2,
+   "detectors": 16,
+   "optimal": 0.012342165974778774,
+   "ml": 0.012826796560417741,
+   "legacy": 0.04598817407315858,
+   "ml_over_optimal": 1.0392662508857287,
+   "legacy_over_optimal": 3.7261023848759978,
+   "conflicting_symptoms": 8,
+   "legacy_label_wrong": 2,
+   "max_minority_given_fire": 0.008910778059563085
+  },
+  {
+   "noise": "island, no ZZ",
+   "d": 3,
+   "rounds": 1,
+   "detectors": 8,
+   "optimal": 0.006433699741533072,
+   "ml": 0.0066273701406455165,
+   "legacy": 0.0066273701406455165,
+   "ml_over_optimal": 1.030102492639219,
+   "legacy_over_optimal": 1.030102492639219,
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "noise": "island, no ZZ",
+   "d": 3,
+   "rounds": 2,
+   "detectors": 16,
+   "optimal": 0.01121800705428877,
+   "ml": 0.011704279440450827,
+   "legacy": 0.011704279440450827,
+   "ml_over_optimal": 1.043347484433623,
+   "legacy_over_optimal": 1.043347484433623,
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "noise": "standard (no ZZ)",
+   "d": 3,
+   "rounds": 1,
+   "detectors": 8,
+   "optimal": 0.010358832430914289,
+   "ml": 0.010763292076794384,
+   "legacy": 0.010763292076794384,
+   "ml_over_optimal": 1.0390449067090852,
+   "legacy_over_optimal": 1.0390449067090852,
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "noise": "standard (no ZZ)",
+   "d": 3,
+   "rounds": 2,
+   "detectors": 16,
+   "optimal": 0.020162978198737358,
+   "ml": 0.021291825513234497,
+   "legacy": 0.021291825513234497,
+   "ml_over_optimal": 1.0559861397146098,
+   "legacy_over_optimal": 1.0559861397146098,
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  }
+ ],
+ "C_census": [
+  {
+   "pipeline": "arch.qec_sim.surface_memory",
+   "used_by": "arch stage 3 / adversarial, phase2.leakage, phase3 island LRU, phase4 island_sampler",
+   "d": 3,
+   "case": "island ZZ 1e-4",
+   "conflicting_symptoms": 12,
+   "legacy_label_wrong": 2,
+   "max_minority_given_fire": 0.008910778059563085
+  },
+  {
+   "pipeline": "arch.qec_sim.repetition_memory",
+   "used_by": "arch stage 3",
+   "d": 3,
+   "case": "island ZZ 1e-4",
+   "conflicting_symptoms": 6,
+   "legacy_label_wrong": 3,
+   "max_minority_given_fire": 0.010567866811121096
+  },
+  {
+   "pipeline": "arch.qec_sim.surface_memory",
+   "used_by": "arch stage 3 / adversarial, phase2.leakage, phase3 island LRU, phase4 island_sampler",
+   "d": 5,
+   "case": "island ZZ 1e-4",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.repetition_memory",
+   "used_by": "arch stage 3",
+   "d": 5,
+   "case": "island ZZ 1e-4",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.surface_memory",
+   "used_by": "arch stage 3 / adversarial, phase2.leakage, phase3 island LRU, phase4 island_sampler",
+   "d": 7,
+   "case": "island ZZ 1e-4",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.repetition_memory",
+   "used_by": "arch stage 3",
+   "d": 7,
+   "case": "island ZZ 1e-4",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.surface_memory",
+   "used_by": "arch stage 3 / adversarial, phase2.leakage, phase3 island LRU, phase4 island_sampler",
+   "d": 9,
+   "case": "island ZZ 1e-4",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.repetition_memory",
+   "used_by": "arch stage 3",
+   "d": 9,
+   "case": "island ZZ 1e-4",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.surface_memory",
+   "used_by": "arch stage 3 / adversarial, phase2.leakage, phase3 island LRU, phase4 island_sampler",
+   "d": 3,
+   "case": "ZZ 1e-3",
+   "conflicting_symptoms": 12,
+   "legacy_label_wrong": 2,
+   "max_minority_given_fire": 0.0825602633432928
+  },
+  {
+   "pipeline": "arch.qec_sim.repetition_memory",
+   "used_by": "arch stage 3",
+   "d": 3,
+   "case": "ZZ 1e-3",
+   "conflicting_symptoms": 6,
+   "legacy_label_wrong": 3,
+   "max_minority_given_fire": 0.09657897547381689
+  },
+  {
+   "pipeline": "arch.qec_sim.surface_memory",
+   "used_by": "arch stage 3 / adversarial, phase2.leakage, phase3 island LRU, phase4 island_sampler",
+   "d": 5,
+   "case": "ZZ 1e-3",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.repetition_memory",
+   "used_by": "arch stage 3",
+   "d": 5,
+   "case": "ZZ 1e-3",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.surface_memory",
+   "used_by": "arch stage 3 / adversarial, phase2.leakage, phase3 island LRU, phase4 island_sampler",
+   "d": 7,
+   "case": "ZZ 1e-3",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.repetition_memory",
+   "used_by": "arch stage 3",
+   "d": 7,
+   "case": "ZZ 1e-3",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.surface_memory",
+   "used_by": "arch stage 3 / adversarial, phase2.leakage, phase3 island LRU, phase4 island_sampler",
+   "d": 9,
+   "case": "ZZ 1e-3",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.repetition_memory",
+   "used_by": "arch stage 3",
+   "d": 9,
+   "case": "ZZ 1e-3",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.surface_memory",
+   "used_by": "arch stage 3 / adversarial, phase2.leakage, phase3 island LRU, phase4 island_sampler",
+   "d": 3,
+   "case": "no ZZ",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.repetition_memory",
+   "used_by": "arch stage 3",
+   "d": 3,
+   "case": "no ZZ",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.surface_memory",
+   "used_by": "arch stage 3 / adversarial, phase2.leakage, phase3 island LRU, phase4 island_sampler",
+   "d": 5,
+   "case": "no ZZ",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.repetition_memory",
+   "used_by": "arch stage 3",
+   "d": 5,
+   "case": "no ZZ",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.surface_memory",
+   "used_by": "arch stage 3 / adversarial, phase2.leakage, phase3 island LRU, phase4 island_sampler",
+   "d": 7,
+   "case": "no ZZ",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.repetition_memory",
+   "used_by": "arch stage 3",
+   "d": 7,
+   "case": "no ZZ",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.surface_memory",
+   "used_by": "arch stage 3 / adversarial, phase2.leakage, phase3 island LRU, phase4 island_sampler",
+   "d": 9,
+   "case": "no ZZ",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "arch.qec_sim.repetition_memory",
+   "used_by": "arch stage 3",
+   "d": 9,
+   "case": "no ZZ",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.correlated.build_memory",
+   "used_by": "strict screens",
+   "d": 3,
+   "case": "x tailored=False",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "scripts/deep_simulation_qec.build",
+   "used_by": "deep simulation",
+   "d": 3,
+   "case": "x tailored=False",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.correlated.build_memory",
+   "used_by": "strict screens",
+   "d": 3,
+   "case": "x tailored=True",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "scripts/deep_simulation_qec.build",
+   "used_by": "deep simulation",
+   "d": 3,
+   "case": "x tailored=True",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.stim_adapter.build_memory_circuit",
+   "used_by": "StimMatchingEstimator",
+   "d": 3,
+   "case": "x",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.correlated.build_memory",
+   "used_by": "strict screens",
+   "d": 3,
+   "case": "z tailored=False",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "scripts/deep_simulation_qec.build",
+   "used_by": "deep simulation",
+   "d": 3,
+   "case": "z tailored=False",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.correlated.build_memory",
+   "used_by": "strict screens",
+   "d": 3,
+   "case": "z tailored=True",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "scripts/deep_simulation_qec.build",
+   "used_by": "deep simulation",
+   "d": 3,
+   "case": "z tailored=True",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.stim_adapter.build_memory_circuit",
+   "used_by": "StimMatchingEstimator",
+   "d": 3,
+   "case": "z",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.correlated.build_memory",
+   "used_by": "strict screens",
+   "d": 5,
+   "case": "x tailored=False",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "scripts/deep_simulation_qec.build",
+   "used_by": "deep simulation",
+   "d": 5,
+   "case": "x tailored=False",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.correlated.build_memory",
+   "used_by": "strict screens",
+   "d": 5,
+   "case": "x tailored=True",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "scripts/deep_simulation_qec.build",
+   "used_by": "deep simulation",
+   "d": 5,
+   "case": "x tailored=True",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.stim_adapter.build_memory_circuit",
+   "used_by": "StimMatchingEstimator",
+   "d": 5,
+   "case": "x",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.correlated.build_memory",
+   "used_by": "strict screens",
+   "d": 5,
+   "case": "z tailored=False",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "scripts/deep_simulation_qec.build",
+   "used_by": "deep simulation",
+   "d": 5,
+   "case": "z tailored=False",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.correlated.build_memory",
+   "used_by": "strict screens",
+   "d": 5,
+   "case": "z tailored=True",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "scripts/deep_simulation_qec.build",
+   "used_by": "deep simulation",
+   "d": 5,
+   "case": "z tailored=True",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.stim_adapter.build_memory_circuit",
+   "used_by": "StimMatchingEstimator",
+   "d": 5,
+   "case": "z",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "scripts/verify_best_results.build_circuit",
+   "used_by": "PR #9 verification (PR #12 phase-0 prerequisite)",
+   "d": 3,
+   "case": "x pauli=False",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "scripts/verify_best_results.build_circuit",
+   "used_by": "PR #9 verification (PR #12 phase-0 prerequisite)",
+   "d": 3,
+   "case": "x pauli=True",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "scripts/verify_best_results.build_circuit",
+   "used_by": "PR #9 verification (PR #12 phase-0 prerequisite)",
+   "d": 3,
+   "case": "z pauli=False",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "scripts/verify_best_results.build_circuit",
+   "used_by": "PR #9 verification (PR #12 phase-0 prerequisite)",
+   "d": 3,
+   "case": "z pauli=True",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "scripts/verify_best_results.build_circuit",
+   "used_by": "PR #9 verification (PR #12 phase-0 prerequisite)",
+   "d": 5,
+   "case": "x pauli=False",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "scripts/verify_best_results.build_circuit",
+   "used_by": "PR #9 verification (PR #12 phase-0 prerequisite)",
+   "d": 5,
+   "case": "x pauli=True",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "scripts/verify_best_results.build_circuit",
+   "used_by": "PR #9 verification (PR #12 phase-0 prerequisite)",
+   "d": 5,
+   "case": "z pauli=False",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "scripts/verify_best_results.build_circuit",
+   "used_by": "PR #9 verification (PR #12 phase-0 prerequisite)",
+   "d": 5,
+   "case": "z pauli=True",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.nv_rt_register.build_css",
+   "used_by": "room-temperature NV register",
+   "d": 3,
+   "case": "x rounds=1",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.nv_rt_register.build_css",
+   "used_by": "room-temperature NV register",
+   "d": 3,
+   "case": "x rounds=2",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.nv_rt_register.build_css",
+   "used_by": "room-temperature NV register",
+   "d": 3,
+   "case": "x rounds=3",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.nv_rt_register.build_css",
+   "used_by": "room-temperature NV register",
+   "d": 3,
+   "case": "z rounds=1",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.nv_rt_register.build_css",
+   "used_by": "room-temperature NV register",
+   "d": 3,
+   "case": "z rounds=2",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  },
+  {
+   "pipeline": "qec.nv_rt_register.build_css",
+   "used_by": "room-temperature NV register",
+   "d": 3,
+   "case": "z rounds=3",
+   "conflicting_symptoms": 0,
+   "legacy_label_wrong": 0,
+   "max_minority_given_fire": 0.0
+  }
+ ],
+ "D_historical_d3_reruns": [
+  {
+   "case": "Phase II plausible baseline",
+   "source": "docs/phase2/data/qec_metrics.json candidate_C_5K_island.baseline_d3_to_d9",
+   "historical_d3": {
+    "errors": 8154,
+    "shots": 150000,
+    "per_round": 0.01881945681090963
+   },
+   "legacy_rerun_d3": {
+    "errors": 8154,
+    "shots": 150000,
+    "per_round": 0.01881945681090963
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 3028,
+    "shots": 150000,
+    "per_round": 0.006821532255620932
+   },
+   "d5_committed": {
+    "errors": 1436,
+    "shots": 100000
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 6.477019111057916,
+    "lo": 6.127224097642837,
+    "hi": 6.846783453072732
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 2.3477401728588583,
+    "lo": 2.2059639936498607,
+    "hi": 2.4986282346955706
+   }
+  },
+  {
+   "case": "Phase III repair 25 nm every round",
+   "source": "docs/phase3/data/island_lru.json scenarios",
+   "historical_d3": {
+    "errors": 7672,
+    "shots": 120000,
+    "per_round": 0.02229003626585102
+   },
+   "legacy_rerun_d3": {
+    "errors": 7672,
+    "shots": 120000,
+    "per_round": 0.02229003626585102
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 3130,
+    "shots": 120000,
+    "per_round": 0.008850171247513916
+   },
+   "d5_committed": {
+    "errors": 1734,
+    "shots": 80000
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 5.051926485607661,
+    "lo": 4.7990893451378085,
+    "hi": 5.3180841990036525
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 2.005847545253957,
+    "lo": 1.8928379947664502,
+    "hi": 2.1256041911277035
+   }
+  },
+  {
+   "case": "Stage 3 baseline (surface)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 727,
+    "shots": 15360,
+    "per_round": 0.016302687794593207
+   },
+   "legacy_rerun_d3": {
+    "errors": 727,
+    "shots": 15360,
+    "per_round": 0.016302687794593207
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 496,
+    "shots": 31744,
+    "per_round": 0.005263548789949335
+   },
+   "d5_committed": {
+    "errors": 635,
+    "shots": 64512
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 8.215781867710206,
+    "lo": 7.396894806107768,
+    "hi": 9.125325351667897
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 2.652579087150015,
+    "lo": 2.360448928108222,
+    "hi": 2.9808633983980064
+   }
+  },
+  {
+   "case": "Stage 3 baseline (repetition)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 795,
+    "shots": 31744,
+    "per_round": 0.009400250095759368
+   },
+   "legacy_rerun_d3": {
+    "errors": 795,
+    "shots": 31744,
+    "per_round": 0.009400250095759368
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 478,
+    "shots": 195584,
+    "per_round": 0.0017248087007112026
+   },
+   "d5_committed": {
+    "errors": 193,
+    "shots": 600000
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 5.953082995259508
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 1.0923038474169495
+   },
+   "note": "per_round includes 9.09e-04 (d = 3) and 1.51e-03 (d = 5) unprotected bit flips; Lambda without an interval"
+  },
+  {
+   "case": "Stage 3 T2n = 1 s (surface)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 703,
+    "shots": 15360,
+    "per_round": 0.015746793253150593
+   },
+   "legacy_rerun_d3": {
+    "errors": 703,
+    "shots": 15360,
+    "per_round": 0.015746793253150593
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 461,
+    "shots": 31744,
+    "per_round": 0.004888447899068615
+   },
+   "d5_committed": {
+    "errors": 543,
+    "shots": 64512
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 9.290916142127212,
+    "lo": 8.318227586594093,
+    "hi": 10.377345637808437
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 2.8842799143449263,
+    "lo": 2.549445677261689,
+    "hi": 3.2630899722597464
+   }
+  },
+  {
+   "case": "Stage 3 T2n = 1 s (repetition)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 721,
+    "shots": 31744,
+    "per_round": 0.008597431442799477
+   },
+   "legacy_rerun_d3": {
+    "errors": 721,
+    "shots": 31744,
+    "per_round": 0.008597431442799477
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 425,
+    "shots": 195584,
+    "per_round": 0.001634201829473794
+   },
+   "d5_committed": {
+    "errors": 169,
+    "shots": 600000
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 5.47240442376201
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 1.0401959446181237
+   },
+   "note": "per_round includes 9.09e-04 (d = 3) and 1.51e-03 (d = 5) unprotected bit flips; Lambda without an interval"
+  },
+  {
+   "case": "Stage 3 3x frequency tracking (surface)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 681,
+    "shots": 15360,
+    "per_round": 0.015238342034983976
+   },
+   "legacy_rerun_d3": {
+    "errors": 681,
+    "shots": 15360,
+    "per_round": 0.015238342034983976
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 441,
+    "shots": 31744,
+    "per_round": 0.004674359466403599
+   },
+   "d5_committed": {
+    "errors": 543,
+    "shots": 64512
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 8.990919974373927,
+    "lo": 8.043239343559895,
+    "hi": 10.050259420704766
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 2.7579635499326267,
+    "lo": 2.434086011300783,
+    "hi": 3.1249359749173826
+   }
+  },
+  {
+   "case": "Stage 3 3x frequency tracking (repetition)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 755,
+    "shots": 31744,
+    "per_round": 0.008965968697838247
+   },
+   "legacy_rerun_d3": {
+    "errors": 755,
+    "shots": 31744,
+    "per_round": 0.008965968697838247
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 473,
+    "shots": 195584,
+    "per_round": 0.0017162594774801335
+   },
+   "d5_committed": {
+    "errors": 159,
+    "shots": 600000
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 5.719124051420589
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 1.0947507388132802
+   },
+   "note": "per_round includes 9.09e-04 (d = 3) and 1.51e-03 (d = 5) unprotected bit flips; Lambda without an interval"
+  },
+  {
+   "case": "Stage 3 swap at 17 mT (surface)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 670,
+    "shots": 15360,
+    "per_round": 0.01498451591103106
+   },
+   "legacy_rerun_d3": {
+    "errors": 670,
+    "shots": 15360,
+    "per_round": 0.01498451591103106
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 407,
+    "shots": 31744,
+    "per_round": 0.004310833275989412
+   },
+   "d5_committed": {
+    "errors": 515,
+    "shots": 64512
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 9.325122303734567,
+    "lo": 8.324530118822949,
+    "hi": 10.445983705793033
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 2.682705785644828,
+    "lo": 2.357328702937538,
+    "hi": 3.0529939771928913
+   }
+  },
+  {
+   "case": "Stage 3 swap at 17 mT (repetition)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 713,
+    "shots": 31744,
+    "per_round": 0.008510796938103273
+   },
+   "legacy_rerun_d3": {
+    "errors": 713,
+    "shots": 31744,
+    "per_round": 0.008510796938103273
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 419,
+    "shots": 195584,
+    "per_round": 0.0016239465198405714
+   },
+   "d5_committed": {
+    "errors": 131,
+    "shots": 600000
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 5.461309799459861
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 1.0420733930212391
+   },
+   "note": "per_round includes 9.09e-04 (d = 3) and 1.51e-03 (d = 5) unprotected bit flips; Lambda without an interval"
+  },
+  {
+   "case": "Stage 3 plausible best (surface)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 578,
+    "shots": 15360,
+    "per_round": 0.012871932458466462
+   },
+   "legacy_rerun_d3": {
+    "errors": 578,
+    "shots": 15360,
+    "per_round": 0.012871932458466462
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 674,
+    "shots": 64512,
+    "per_round": 0.0035070981769941834
+   },
+   "d5_committed": {
+    "errors": 651,
+    "shots": 130048
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 12.805313972633433,
+    "lo": 11.462721332836383,
+    "hi": 14.305160282313706
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 3.488947245036375,
+    "lo": 3.133991705884682,
+    "hi": 3.8841050076138335
+   }
+  },
+  {
+   "case": "Stage 3 plausible best (repetition)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 541,
+    "shots": 31744,
+    "per_round": 0.006655482239810354
+   },
+   "legacy_rerun_d3": {
+    "errors": 541,
+    "shots": 31744,
+    "per_round": 0.006655482239810354
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 437,
+    "shots": 261120,
+    "per_round": 0.001467300439754429
+   },
+   "d5_committed": {
+    "errors": 98,
+    "shots": 600000
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 4.301138650324676
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 0.9482502402780058
+   },
+   "note": "per_round includes 9.09e-04 (d = 3) and 1.51e-03 (d = 5) unprotected bit flips; Lambda without an interval"
+  },
+  {
+   "case": "Stage 3 crosstalk ZZ 1e-3 (surface)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 459,
+    "shots": 7168,
+    "per_round": 0.02232701760487521
+   },
+   "legacy_rerun_d3": {
+    "errors": 459,
+    "shots": 7168,
+    "per_round": 0.02232701760487521
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 499,
+    "shots": 15360,
+    "per_round": 0.011072378246897718
+   },
+   "d5_committed": {
+    "errors": 816,
+    "shots": 31744
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 4.2525730561615624,
+    "lo": 3.8040924106365663,
+    "hi": 4.753926993841115
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 2.108929111522049,
+    "lo": 1.889806969916093,
+    "hi": 2.353458352216074
+   }
+  },
+  {
+   "case": "Stage 3 crosstalk ZZ 1e-3 (repetition)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 849,
+    "shots": 31744,
+    "per_round": 0.009987750112606854
+   },
+   "legacy_rerun_d3": {
+    "errors": 849,
+    "shots": 31744,
+    "per_round": 0.009987750112606854
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 504,
+    "shots": 64512,
+    "per_round": 0.003526672542362799
+   },
+   "d5_committed": {
+    "errors": 420,
+    "shots": 326656
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 5.636039628467413
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 1.9900844515819383
+   },
+   "note": "per_round includes 9.09e-04 (d = 3) and 1.51e-03 (d = 5) unprotected bit flips; Lambda without an interval"
+  },
+  {
+   "case": "Stage 3 single-shot readout (6.8 %, 41 us) (surface)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 806,
+    "shots": 3072,
+    "per_round": 0.10980603099718211
+   },
+   "legacy_rerun_d3": {
+    "errors": 806,
+    "shots": 3072,
+    "per_round": 0.10980603099718211
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 542,
+    "shots": 3072,
+    "per_round": 0.06751764432820229
+   },
+   "d5_committed": {
+    "errors": 608,
+    "shots": 3072
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 2.2907511653505366,
+    "lo": 2.088052656574818,
+    "hi": 2.5131267092482035
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 1.4085394128353619,
+    "lo": 1.2688681893444644,
+    "hi": 1.5635850076244493
+   }
+  },
+  {
+   "case": "Stage 3 single-shot readout (6.8 %, 41 us) (repetition)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 687,
+    "shots": 7168,
+    "per_round": 0.03441947281368724
+   },
+   "legacy_rerun_d3": {
+    "errors": 687,
+    "shots": 7168,
+    "per_round": 0.03441947281368724
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 642,
+    "shots": 15360,
+    "per_round": 0.014520491361575023
+   },
+   "d5_committed": {
+    "errors": 432,
+    "shots": 31744
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 11.272616521312315
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 4.755561821242446
+   },
+   "note": "per_round includes 1.81e-04 (d = 3) and 3.01e-04 (d = 5) unprotected bit flips; Lambda without an interval"
+  },
+  {
+   "case": "Stage 3 no nuclear storage (surface)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 684,
+    "shots": 3072,
+    "per_round": 0.08917884678484816
+   },
+   "legacy_rerun_d3": {
+    "errors": 684,
+    "shots": 3072,
+    "per_round": 0.08917884678484816
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 471,
+    "shots": 3072,
+    "per_round": 0.057456328057186645
+   },
+   "d5_committed": {
+    "errors": 700,
+    "shots": 3072
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 1.5570006470348394,
+    "lo": 1.4190777049168757,
+    "hi": 1.7083285900886676
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 1.0031475309062319,
+    "lo": 0.9026513779053291,
+    "hi": 1.1148323631859691
+   }
+  },
+  {
+   "case": "Stage 3 no nuclear storage (repetition)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 466,
+    "shots": 3072,
+    "per_round": 0.05767367597461617
+   },
+   "legacy_rerun_d3": {
+    "errors": 466,
+    "shots": 3072,
+    "per_round": 0.05767367597461617
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 568,
+    "shots": 15360,
+    "per_round": 0.013552228994541029
+   },
+   "d5_committed": {
+    "errors": 496,
+    "shots": 31744
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 12.32470644075887
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 2.8960741820787073
+   },
+   "note": "per_round includes 9.09e-04 (d = 3) and 1.51e-03 (d = 5) unprotected bit flips; Lambda without an interval"
+  },
+  {
+   "case": "Stage 3 T2n = 17 ms (Stage-1 minimum) (surface)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 488,
+    "shots": 7168,
+    "per_round": 0.023809213789884376
+   },
+   "legacy_rerun_d3": {
+    "errors": 488,
+    "shots": 7168,
+    "per_round": 0.023809213789884376
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 439,
+    "shots": 15360,
+    "per_round": 0.00971442759378921
+   },
+   "d5_committed": {
+    "errors": 675,
+    "shots": 31744
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 5.502451568569839,
+    "lo": 4.911538544081937,
+    "hi": 6.1644580395156074
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 2.2450622613130458,
+    "lo": 1.9939394110373831,
+    "hi": 2.5278122942310155
+   }
+  },
+  {
+   "case": "Stage 3 T2n = 17 ms (Stage-1 minimum) (repetition)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 588,
+    "shots": 15360,
+    "per_round": 0.014009497600934864
+   },
+   "legacy_rerun_d3": {
+    "errors": 588,
+    "shots": 15360,
+    "per_round": 0.014009497600934864
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 597,
+    "shots": 130048,
+    "per_round": 0.0024437348456211286
+   },
+   "d5_committed": {
+    "errors": 408,
+    "shots": 457728
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 8.274441326498929
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 1.4433451629460015
+   },
+   "note": "per_round includes 9.09e-04 (d = 3) and 1.51e-03 (d = 5) unprotected bit flips; Lambda without an interval"
+  },
+  {
+   "case": "Stage 3 250 K purified what-if, ideal 1 us readout (surface)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 596,
+    "shots": 15360,
+    "per_round": 0.013283822227199149
+   },
+   "legacy_rerun_d3": {
+    "errors": 596,
+    "shots": 15360,
+    "per_round": 0.013283822227199149
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 462,
+    "shots": 31744,
+    "per_round": 0.004899157181648961
+   },
+   "d5_committed": {
+    "errors": 692,
+    "shots": 64512
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 6.138584675714761,
+    "lo": 5.509565643290024,
+    "hi": 6.839417888924227
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 2.2639486350254487,
+    "lo": 2.014000748671936,
+    "hi": 2.5449163439553857
+   }
+  },
+  {
+   "case": "Stage 3 250 K purified what-if, ideal 1 us readout (repetition)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 405,
+    "shots": 15360,
+    "per_round": 0.014948249509500184
+   },
+   "legacy_rerun_d3": {
+    "errors": 405,
+    "shots": 15360,
+    "per_round": 0.014948249509500184
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 424,
+    "shots": 261120,
+    "per_round": 0.006541845150156595
+   },
+   "d5_committed": {
+    "errors": 151,
+    "shots": 600000
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 1.487337179456963
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 0.6509076201794985
+   },
+   "note": "per_round includes 6.00e-03 (d = 3) and 1.00e-02 (d = 5) unprotected bit flips; Lambda without an interval"
+  },
+  {
+   "case": "Stage 3 300 K purified what-if, ideal 1 us readout (surface)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 400,
+    "shots": 7168,
+    "per_round": 0.01933958506674549
+   },
+   "legacy_rerun_d3": {
+    "errors": 400,
+    "shots": 7168,
+    "per_round": 0.01933958506674549
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 699,
+    "shots": 31744,
+    "per_round": 0.007450436339656308
+   },
+   "d5_committed": {
+    "errors": 606,
+    "shots": 31744
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 4.987351173143047,
+    "lo": 4.407321302313489,
+    "hi": 5.643716447719536
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 1.9213412434016353,
+    "lo": 1.7252160676715584,
+    "hi": 2.1397622261763725
+   }
+  },
+  {
+   "case": "Stage 3 300 K purified what-if, ideal 1 us readout (repetition)",
+   "source": "docs/arch_program/data/stage3.json",
+   "historical_d3": {
+    "errors": 548,
+    "shots": 15360,
+    "per_round": 0.021115564757199033
+   },
+   "legacy_rerun_d3": {
+    "errors": 548,
+    "shots": 15360,
+    "per_round": 0.021115564757199033
+   },
+   "legacy_reproduces_exactly": true,
+   "corrected_d3": {
+    "errors": 562,
+    "shots": 195584,
+    "per_round": 0.009888227356065791
+   },
+   "d5_committed": {
+    "errors": 255,
+    "shots": 600000
+   },
+   "Lambda_3_5_historical": {
+    "Lambda": 1.4109041258300727
+   },
+   "Lambda_3_5_corrected": {
+    "Lambda": 0.6607135984398673
+   },
+   "note": "per_round includes 8.93e-03 (d = 3) and 1.49e-02 (d = 5) unprotected bit flips; Lambda without an interval"
+  },
+  {
+   "case": "d = 5 identity check (Stage 3 baseline, surface)",
+   "legacy": [
+    635,
+    64512
+   ],
+   "ml": [
+    635,
+    64512
+   ],
+   "identical": true
+  }
+ ],
+ "E_frames_vs_corrected_stim": {
+  "base": {
+   "frames_committed": {
+    "errors": 1824,
+    "shots": 100000,
+    "per_round": 0.006155468615161808
+   },
+   "stim_committed": {
+    "errors": 5173,
+    "shots": 100000,
+    "per_round": 0.017874730539004346
+   },
+   "stim_legacy_rerun": {
+    "errors": 5173,
+    "shots": 100000,
+    "per_round": 0.017874730539004346
+   },
+   "stim_ml": {
+    "errors": 1901,
+    "shots": 100000,
+    "per_round": 0.0064187138410296
+   },
+   "legacy_reproduces_exactly": true
+  },
+  "no ZZ": {
+   "frames_committed": {
+    "errors": 1612,
+    "shots": 100000,
+    "per_round": 0.0054321358095689165
+   },
+   "stim_committed": {
+    "errors": 1698,
+    "shots": 100000,
+    "per_round": 0.005725308077501878
+   },
+   "stim_legacy_rerun": {
+    "errors": 1698,
+    "shots": 100000,
+    "per_round": 0.005725308077501878
+   },
+   "stim_ml": {
+    "errors": 1698,
+    "shots": 100000,
+    "per_round": 0.005725308077501878
+   },
+   "legacy_reproduces_exactly": true
+  }
+ },
+ "runtime_s": 37.75343990325928
+}
