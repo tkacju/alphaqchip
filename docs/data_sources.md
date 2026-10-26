@@ -194,6 +194,16 @@ Values verified 2026-10-09 for the placeholder-free search (`docs/nc60_combinati
 | V_Si⁻ T₁, T₂ | T₁ = 500 µs; T₂ ≥ 160 µs (echo revival, lower bound) | single defect, 270 G, high-purity SiC, natural isotopes, room temperature | Widmann 2015 |
 | V_B⁻ (hBN): spin, g, D, E | S = 1, g = 2.000, \|D\|/h = 3.48 GHz (300 K; 3.6 GHz at 5 K), E/h = 50 MHz, D < 0 | ensemble, single crystal | Gottscholl et al., Nat. Mater. 19, 540 (2020), full text |
 | V_B⁻ T₁, T₂ | 18 µs, 2 µs | ensemble, room temperature | Gottscholl et al., Sci. Adv. 7, eabf3630 (2021), abstract |
+| V_B⁻ T₂, other room-temperature ensembles (sensitivity only) | 46(3) ns (h¹¹BN), 62(3) ns (h¹⁰BN); T₁ ~16 µs | ambient, 15 mT along c; the authors note the weak echo contrast of the µs values | Haykal et al., Nat. Commun. 13, 4347 (2022), full text |
+| V_B⁻ T₂ at low temperature (context) | 15.1 µs (stretched exponent n = 1.4) | electron-irradiated hBN, W band (≈ 3.2 T), 50 K | Murzakhanov et al., Nano Lett. 22, 2718 (2022), full text |
+| hBN carbon-related S = 1 defect (`c_hbn`) | g = g_e (fit to 100 mT); D/h = 1.971(25) GHz, E/h = 62(10) MHz (> 25 defects); axis in the layer plane | single defects, MOVPE hBN, ≤ 15 nm from a surface, room temperature | Stern et al., Nat. Mater. 23, 1379 (2024), arXiv:2306.13025, full text |
+| `c_hbn` T₁, coherence | T₁ = 35–200 µs across defects (zero field); T₂* = 106(12) ns, T_SE = 228(11) ns, T_DD = 1.08(4) µs (10 pulses), all at zero field (clock transition) | single defects, room temperature | Stern 2024, Figs. 1f, 2, 3 |
+| `c_hbn` control, initialisation, readout | Rabi 12 MHz, π-pulse fidelity 0.96(2); full initialisation 30–100 µs at 100 µW, 532 nm; optimal readout window 20–40 µs; ODMR contrast up to ~30 % | single defects, room temperature | Stern 2024, Fig. 2, Supplementary 3.1 |
+| hBN carbon-related S = 1/2 defect with ¹³C (`c_hbn_13c`) | g = 2; ¹³C splitting 130 MHz (group II), 300 MHz (group III); electron T₁ = 144 µs; electron π fidelity 96.2 %; readout efficiency η = 1/σ_R = 0.12 per 5 µs pulse; re-initialisation 10 µs; ODMR contrast up to 200 % | ¹³C-implanted hBN, single defects, room temperature | Gao et al., Nature 643, 943 (2025), arXiv:2409.01601v2, full text |
+| `c_hbn_13c` coherence | Hahn echo 148(8) ns; CPMG-1024 38(10) µs; ¹³C splitting ≈ 290 MHz | single defect, 73.5 mT, room temperature | Gao et al., arXiv:2509.23170 (2025, preprint), full text |
+| other room-temperature single spins in hBN (context) | S = 1/2 (model), g = 2.011(12), T₁ = 16.17(1.55) µs, T₂ (Hahn) = 2.45(41) µs, T₂* ≈ 140 ns, contrast 0.8–2 % | single defect, 35.8 mT, room temperature | Guo et al., Nat. Commun. 14, 2893 (2023), full text |
+| GeS₂ spin defects (context) | effective S = 1/2; T₁ ≈ 14.5 µs, T₂ (DD) ≈ 1.3 µs at room temperature; tens of µs at 5 K | ensemble | Vaidya et al., Nano Lett. 25, 14356 (2025), arXiv:2507.05133, search summary |
+| nanoscale field gradients (context for the "gradient" option) | up to 28 MT/m (28 mT/nm) within 5 nm of a disk-drive write pole; ~6 MT/m (6 mT/nm) at dysprosium MRFM tips | single magnetic tips or poles, not on-chip arrays | Tao et al., Nat. Commun. 7, 12714 (2016), abstract; Mamin et al. (2012), IBM abstract (venue to confirm) |
 | hBN interlayer spacing | 0.3383 nm | r²SCAN (measured 0.333 nm) | Materials Project mp-604884 |
 | pentacene triplet (p-terphenyl), room temperature | D = 1392 MHz, E = −53 MHz; T₁ = 22.9(4) µs; T₂ = 2.7(1) µs (Hahn), 18.4(5) µs (CPMG); Rabi 12.9 MHz; N_x ≈ 0.76 (simulated) | ensemble, ~0.1 % doping | Singh et al., Phys. Rev. Research 7, 013192 (2025), arXiv:2402.13898, full text |
 | nuclear isotopes B, F, S, Cl, Br, I, Fe, Co, Ni, Cu, Zn | spin, γ, abundance | | Harris et al., Pure Appl. Chem. 73, 1795 (2001), Tables 1–2 (in `alphaqchip.materials.isotopes`) |
@@ -203,8 +213,12 @@ Not available in the cited sources, so absent from the library:
 - rf control error and room-temperature nuclear T₁ and T₂ of ¹⁵N@C₆₀;
 - initialisation and single-shot readout of a single V_Si⁻ or V_B⁻ at room temperature
   (V_B⁻: optical pumping fills mS = ±1, Gottscholl 2020);
+- the spin polarisation of a single carbon-related hBN defect after optical pumping, and
+  its single-shot readout error (`c_hbn`); the Rabi frequency of `c_hbn_13c`;
+- the coherence of the carbon-related defects in a field (measured at zero field or 73.5 mT);
 - the pentacene triplet's g factor (designs with pentacene are reported as a data gap);
-- any field gradient that would detune neighbouring identical spins.
+- any field gradient that would detune neighbouring identical spins (magnitudes near
+  6 mT/nm exist only at single MRFM tips and write poles).
 
 ## Computed from database structures: bath-limited T2 (CCE)
 

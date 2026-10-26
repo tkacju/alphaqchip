@@ -2,7 +2,8 @@
 
 A *combination* places the 15N@C60 molecule in a host and, optionally, next to a
 partner spin that has its own initialisation and readout: NV- in diamond, V_Si-
-in 4H-SiC, V_B- in hBN or a photoexcited pentacene triplet. :func:`build` turns
+in 4H-SiC, V_B- or a carbon-related defect in hBN, or a photoexcited pentacene
+triplet. :func:`build` turns
 a :class:`Combination` and the real-data :class:`Library`
 (``configs/strict/nc60_library.yaml``) into an ordinary Candidate for the strict
 evaluation (:mod:`alphaqchip.strict.evaluate`). Every value comes from the
@@ -45,15 +46,24 @@ distance. Couplers link neighbours in the plane (factor 1). A partner must
 address its own molecule: its coupling to any other molecule must stay below
 1/``selectivity`` of the intended one (a design rule; the residual crosstalk is
 part of the unknown crosstalk of the strict evaluation).
+
+Partner qubit: the two lowest levels of an S = 1 partner, from its exact spin
+Hamiltonian (D, E, Zeeman) in the field along the normal; the couplings scale with
+the change of its spin expectation value between them (1 for an axis along the
+field). A defect axis in the layer plane leaves open which of its x, y axes lies
+along the normal: the one with the smaller partner-molecule detuning is used. A
+strongly coupled nucleus (``line_shift``) moves the partner's line by |A|/2.
 """
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal
 
+import numpy as np
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -91,7 +101,7 @@ from alphaqchip.core.models import (
 from alphaqchip.core.provenance import Provenance
 from alphaqchip.device.coupling import dipolar_coupling_ee
 from alphaqchip.materials.isotopes import ISOTOPE_REFERENCE, isotope
-from alphaqchip.spin.hamiltonian import MU_B_OVER_H
+from alphaqchip.spin.hamiltonian import MU_B_OVER_H, spin_operators
 from alphaqchip.strict.inputs import TRANSFERRED_FROM
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -171,6 +181,17 @@ class PartnerData(_Lib):
     spin: float
     g_iso: Estimate | None = None
     zfs_D: Estimate | None = None
+    zfs_E: Estimate | None = None
+    zfs_axis: Literal["normal", "in_plane"] = Field(
+        default="normal",
+        description="direction of the defect's zero-field-splitting axis: along the surface "
+        "normal (the field) or in the layer plane",
+    )
+    line_shift: Estimate | None = Field(
+        default=None,
+        description="shift of the partner's qubit line by a strongly hyperfine-coupled nucleus "
+        "(|A|/2): the line sits this far from the bare electron line in either nuclear state",
+    )
     geometry: GeometryData
     shallow_coherence_min_depth_nm: float | None = None
     T1: Estimate | None = None
@@ -296,17 +317,33 @@ def partner_distance_nm(combo: Combination, lib: Library) -> float:
     return x + molecule_standoff_nm(lib, host) if geo.kind == "depth" else x
 
 
-def selectivity_ratio(distance_nm: float, pitch_nm: float, shells: int = 3) -> float:
+def selectivity_ratio(
+    distance_nm: float,
+    pitch_nm: float,
+    shells: int = 3,
+    delta: tuple[float, float, float] = (0.0, 0.0, 1.0),
+) -> float:
     """Largest coupling of a partner to another cell's molecule relative to its own molecule
-    directly above it (secular dipolar couplings, field along the normal)."""
-    own = 2.0 / distance_nm**3  # |1 - 3 cos^2 0| / r^3
+    directly above it (dipolar couplings secular for the molecules, field along the normal).
+
+    ``delta`` is the change of the partner's spin expectation value between its qubit states
+    (lab frame, z along the field): a molecule at r couples by |d_z - 3 (d . r^) r^_z| / r^3.
+    Its in-plane part has an unknown azimuth relative to the lattice: the worst is taken."""
+    dx, dy, dz = delta
+    own = 2.0 * abs(dz) / distance_nm**3  # |d_z - 3 d_z| / r^3, molecule straight above
+    perp = math.hypot(dx, dy)
+    azimuths = [0.0] if perp < 1e-12 else list(np.linspace(0.0, 2.0 * np.pi, 24, endpoint=False))
     worst = 0.0
-    for m in range(-shells, shells + 1):
-        for n in range(-shells, shells + 1):
-            if m == 0 and n == 0:
-                continue
-            d2 = (m * m + n * n) * pitch_nm**2 + distance_nm**2
-            worst = max(worst, abs(1.0 - 3.0 * distance_nm**2 / d2) / d2**1.5)
+    for phi in azimuths:
+        ux, uy = perp * math.cos(phi), perp * math.sin(phi)
+        for m in range(-shells, shells + 1):
+            for n in range(-shells, shells + 1):
+                if m == 0 and n == 0:
+                    continue
+                x, y, z = m * pitch_nm, n * pitch_nm, distance_nm
+                d = math.sqrt(x * x + y * y + z * z)
+                along = (ux * x + uy * y + dz * z) / d
+                worst = max(worst, abs(dz - 3.0 * along * z / d) / d**3)
     return worst / own
 
 
@@ -320,6 +357,76 @@ def qubit_frequency_hz(spin: float, g: float, zfs_d_hz: float, field_t: float) -
     if spin == 1.5:
         return zeeman + 2.0 * zfs_d_hz
     return zeeman
+
+
+@dataclass(frozen=True)
+class PartnerQubit:
+    """The partner's qubit in the field along the normal (lab frame: z along the field)."""
+
+    frequency_hz: float
+    delta_s: tuple[float, float, float]  # change of <S> between the two qubit states
+    orientation: str
+
+
+def partner_qubits(partner: PartnerData, field_t: float) -> list[PartnerQubit]:
+    """The partner qubit for each orientation its data allow.
+
+    S = 1 with an axis along the normal and no E: |D - g muB B / h| and (0, 0, 1), as
+    :func:`qubit_frequency_hz`. Otherwise (S = 1) the exact eigenstates of
+    D (Sz^2 - 2/3) + E (Sx^2 - Sy^2) + g muB B . S / h: the qubit is the two lowest
+    levels. An in-plane axis puts the normal along the defect's x or y axis (not in the
+    data): both are returned."""
+    if partner.g_iso is None:
+        raise CombinationError(f"data gap: g factor of {partner.label}")
+    g = partner.g_iso.value
+    d = 0.0 if partner.zfs_D is None else partner.zfs_D.magnitude("Hz")
+    e = 0.0 if partner.zfs_E is None else partner.zfs_E.magnitude("Hz")
+    if partner.spin != 1.0 or (partner.zfs_axis == "normal" and e == 0.0):
+        f = qubit_frequency_hz(partner.spin, g, d, field_t)
+        return [PartnerQubit(f, (0.0, 0.0, 1.0), "axis along the normal")]
+    sx, sy, sz = spin_operators(1.0)
+    h0 = d * (sz @ sz - (2.0 / 3.0) * np.eye(3)) + e * (sx @ sx - sy @ sy)
+    zeeman = g * MU_B_OVER_H * field_t
+    # lab (x, y, z) in terms of the defect operators; lab z is the field (the normal)
+    frames = (
+        {"axis along the normal": (sx, sy, sz)}
+        if partner.zfs_axis == "normal"
+        else {
+            "axis in plane, defect x along the normal": (sz, sy, sx),
+            "axis in plane, defect y along the normal": (sz, sx, sy),
+        }
+    )
+    out = []
+    for name, (lx, ly, lz) in frames.items():
+        w, v = np.linalg.eigh(h0 + zeeman * lz)
+        lo, hi = v[:, 0], v[:, 1]
+        delta = tuple(
+            float(np.real(np.vdot(hi, op @ hi)) - np.real(np.vdot(lo, op @ lo)))
+            for op in (lx, ly, lz)
+        )
+        out.append(PartnerQubit(float(w[1] - w[0]), (delta[0], delta[1], delta[2]), name))
+    return out
+
+
+def partner_detuning_hz(partner: PartnerData, qubit: PartnerQubit, f_molecule_hz: float) -> float:
+    """Partner-molecule detuning; a line shift |A|/2 counts in its less favourable sign."""
+    shift = 0.0 if partner.line_shift is None else abs(partner.line_shift.magnitude("Hz"))
+    return min(
+        abs(qubit.frequency_hz + shift - f_molecule_hz),
+        abs(qubit.frequency_hz - shift - f_molecule_hz),
+    )
+
+
+def partner_qubit(combo: Combination, lib: Library) -> PartnerQubit:
+    """The partner qubit of a combination: of the orientations the data allow, the one with
+    the smallest detuning from the molecule (the conservative choice)."""
+    assert combo.partner is not None
+    partner = lib.partners[combo.partner]
+    f_e = qubit_frequency_hz(0.5, lib.molecule.electron.g_iso.value, 0.0, combo.field_T)
+    return min(
+        partner_qubits(partner, combo.field_T),
+        key=lambda q: (partner_detuning_hz(partner, q, f_e), abs(q.delta_s[2])),
+    )
 
 
 def coupling_summary(combo: Combination, lib: Library | None = None) -> dict[str, float | None]:
@@ -340,6 +447,7 @@ def coupling_summary(combo: Combination, lib: Library | None = None) -> dict[str
         "gradient_needed_mT_per_nm": None,
         "J_pe_hz": None,
         "detuning_pe_hz": None,
+        "partner_delta_sz": None,
     }
     if g_coupler is not None:
         j_c = float(
@@ -359,13 +467,13 @@ def coupling_summary(combo: Combination, lib: Library | None = None) -> dict[str
         and combo.design in ("mol_proc", "partner_proc")
     ):
         r = partner_distance_nm(combo, lib)
-        out["J_pe_hz"] = float(
+        qubit = partner_qubit(combo, lib)
+        out["partner_delta_sz"] = abs(qubit.delta_s[2])
+        out["J_pe_hz"] = abs(qubit.delta_s[2]) * float(
             abs(dipolar_coupling_ee(r * 1e-9, partner.g_iso.value, g_e, angle_deg=0.0))
         )
-        d = 0.0 if partner.zfs_D is None else partner.zfs_D.magnitude("Hz")
-        f_p = qubit_frequency_hz(partner.spin, partner.g_iso.value, d, combo.field_T)
         f_e = qubit_frequency_hz(0.5, g_e, 0.0, combo.field_T)
-        out["detuning_pe_hz"] = abs(f_p - f_e)
+        out["detuning_pe_hz"] = partner_detuning_hz(partner, qubit, f_e)
     return out
 
 
@@ -485,7 +593,7 @@ def _partner(lib: Library, combo: Combination, role: ComponentRole) -> Component
         dof=DegreeOfFreedom.ELECTRON_SPIN,
         label=f"{p.label} electron spin",
         material="partner",
-        spin=SpinProperties(spin=p.spin, g_iso=p.g_iso, zfs_D=p.zfs_D),
+        spin=SpinProperties(spin=p.spin, g_iso=p.g_iso, zfs_D=p.zfs_D, zfs_E=p.zfs_E),
         coherence=coherence,
     )
 
@@ -494,6 +602,8 @@ _SUBSTRATES = {
     "nv": ("diamond", {"C": 1.0}),
     "v_si": ("4H-SiC", {"Si": 1.0, "C": 1.0}),
     "v_b_hbn": ("hBN", {"B": 1.0, "N": 1.0}),
+    "c_hbn": ("hBN", {"B": 1.0, "N": 1.0}),
+    "c_hbn_13c": ("hBN", {"B": 1.0, "N": 1.0}),
 }
 
 
@@ -593,20 +703,15 @@ def _pi_time(rabi: Estimate | None) -> float | None:
     return None if rabi is None else 1.0 / (2.0 * rabi.magnitude("Hz"))
 
 
-def _swap_ops(lib: Library, partner: PartnerData, r_pe_nm: float) -> list[Operation]:
-    """A p-e swap as three CNOTs: three CZs under the secular dipolar coupling and three
-    single-qubit pulses on each spin. The swap's duration covers all of them, so both spins
-    decohere over the whole swap; the pulses' own (measured) control errors compose into it
-    through zero-duration pulse operations."""
+def _swap_ops(
+    lib: Library, partner: PartnerData, r_pe_nm: float, j: float, delta_sz: float = 1.0
+) -> list[Operation]:
+    """A p-e swap as three CNOTs: three CZs under the secular dipolar coupling ``j`` (Hz) and
+    three single-qubit pulses on each spin. The swap's duration covers all of them, so both
+    spins decohere over the whole swap; the pulses' own (measured) control errors compose into
+    it through zero-duration pulse operations."""
     mol = lib.molecule
     assert partner.g_iso is not None
-    j = float(
-        abs(
-            dipolar_coupling_ee(
-                r_pe_nm * 1e-9, partner.g_iso.value, mol.electron.g_iso.value, angle_deg=0.0
-            )
-        )
-    )
     t_cz = 1.0 / (2.0 * j)
     t_e = _pi_time(mol.electron_rabi)
     t_p = _pi_time(partner.drive_rabi)
@@ -615,9 +720,14 @@ def _swap_ops(lib: Library, partner: PartnerData, r_pe_nm: float) -> list[Operat
     refs = [mol.electron_rabi.provenance.reference or ""]
     if partner.drive_rabi is not None:
         refs.append(partner.drive_rabi.provenance.reference or "")
+    scaled = (
+        ""
+        if abs(delta_sz - 1.0) < 1e-6
+        else f", x {delta_sz:.3f} (partner <Sz> change between its qubit states)"
+    )
     notes = (
         f"3 CZ (1/2J, J = {j / 1e6:.4g} MHz: secular dipolar coupling at {r_pe_nm:.3f} nm, "
-        "field along the line, measured g factors) + 3 pi pulses on each spin"
+        f"field along the line, measured g factors{scaled}) + 3 pi pulses on each spin"
         + ("" if t_p is not None else "; partner pulse time unknown (in operation pulse_p)")
     )
     inside = Provenance.design("pulse time counted in the swap duration")
@@ -675,6 +785,15 @@ def build(combo: Combination, lib: Library | None = None) -> Candidate:
             f"data gap: g factor of {partner.label} not in the cited sources "
             "(needed for its Zeeman term and dipolar couplings)"
         )
+    if (
+        partner is not None
+        and partner.zfs_axis == "in_plane"
+        and combo.design in ("partner_proc", "partner")
+    ):
+        raise CombinationError(
+            f"{partner.label}: partner-partner CZ with an in-plane defect axis is not modelled "
+            "(its coupling depends on the unknown in-plane orientation)"
+        )
     spacing = host.cage_spacing.magnitude("nm")
     if combo.design != "partner" and combo.pitch_nm < spacing - 1e-9:
         raise CombinationError(
@@ -683,7 +802,7 @@ def build(combo: Combination, lib: Library | None = None) -> Candidate:
     r_pe = None
     if combo.design in ("mol_proc", "partner_proc"):
         r_pe = partner_distance_nm(combo, lib)
-        ratio = selectivity_ratio(r_pe, combo.pitch_nm)
+        ratio = selectivity_ratio(r_pe, combo.pitch_nm, delta=partner_qubit(combo, lib).delta_s)
         if ratio > 1.0 / combo.selectivity:
             raise CombinationError(
                 f"partner {r_pe:.2f} nm from its molecule couples to another molecule "
@@ -784,7 +903,13 @@ def build(combo: Combination, lib: Library | None = None) -> Candidate:
                     "Hz",
                     _derived(
                         f"secular dipolar coupling at {r_pe:.3f} nm, field along the line, "
-                        "measured g factors",
+                        "measured g factors"
+                        + (
+                            ""
+                            if couplings_hz["partner_delta_sz"] in (None, 1.0)
+                            else f", x {couplings_hz['partner_delta_sz']:.3f} (partner <Sz> "
+                            "change between its qubit states, exact spin Hamiltonian)"
+                        ),
                         *refs,
                     ),
                 ),
@@ -924,7 +1049,10 @@ def build(combo: Combination, lib: Library | None = None) -> Candidate:
                 )
             )
         if r_pe is not None:
-            ops += _swap_ops(lib, partner, r_pe)
+            j_pe, dsz = couplings_hz["J_pe_hz"], couplings_hz["partner_delta_sz"]
+            assert j_pe is not None
+            assert dsz is not None
+            ops += _swap_ops(lib, partner, r_pe, j_pe, dsz)
 
     conditions = OperatingConditions(
         temperature=Estimate.exact(
