@@ -1,0 +1,58 @@
+check vs #19 link model: max |diff| = 0.0e+00
+
+wire spec at 295 K (T2e and T1 needed):
+  50 nm @ 2 nm: link 11.5 us; 10 %: T1 >= 164 us; 5 %: T1 >= 337 us
+  100 nm @ 2 nm: link 23.1 us; 10 %: T1 >= 328 us; 5 %: T1 >= 674 us
+  50 nm @ 3 nm: link 25.9 us; 10 %: T1 >= 369 us; 5 %: T1 >= 759 us
+  100 nm @ 3 nm: link 51.9 us; 10 %: T1 >= 739 us; 5 %: T1 >= 1517 us
+
+COF-5 cell 2.643e-21 cm3, density 0.584 g/cm3
+  COF-5 as made (1H, 10B/11B, 13C): T2 22.5 us (limited by 1H)
+  COF-5 deuterated: T2 148.1 us (limited by 11B)
+  deuterated, boron-free analogue (proxy: B removed): T2 212.4 us (limited by 2H)
+  deuterated, boron-free, 12C: T2 212.5 us (limited by 2H)
+matrix cross-check of the #19 2 ms assumption:
+  C60 host (proton-free, natural 13C): T2 2068.0 us (limited by 13C; inside fitted range: True)
+  toluene-d8 glass (99 % D): T2 42.5 us (limited by 2H; inside fitted range: False)
+N@C60 link error at 77 K by host bath (length/spacing nm):
+  C60 host: 50/2: 0.006, 100/2: 0.011, 50/3: 0.012, 100/3: 0.025
+  deuterated boron-free COF: 50/2: 0.053, 100/2: 0.103, 50/3: 0.115, 100/3: 0.217
+  deuterated COF-5: 50/2: 0.075, 100/2: 0.144, 50/3: 0.161, 100/3: 0.295
+  toluene-d8 glass (outside fitted range): 50/2: 0.237, 100/2: 0.418, 50/3: 0.457, 100/3: 0.705
+
+wire candidates: error at 295 K / max T at 10 % / max T at 5 %
+  N@C60-C9H8O, deuterated matrix (#19) (T1 295 K 174 us, bath 2000 us): 50/2: 0.095/302.5/218.0; 100/2: 0.180/221.0/159.0; 50/3: 0.200/209.5/151.0; 100/3: 0.361/152.5/110.0
+  COF radical (T1 lower bound), bath 2 ms like #19 (T1 295 K 307 us, bath 2000 us): 50/2: 0.055/391.5/282.5; 100/2: 0.107/286.0/206.0; 50/3: 0.119/271.0/195.0; 100/3: 0.224/197.5/142.5
+  COF radical, COF-5 as made (T1 295 K 307 us, bath 22 us): 50/2: 0.402/None/None; 100/2: 0.642/None/None; 50/3: 0.685/None/None; 100/3: 0.901/None/None
+  COF radical, deuterated COF-5 (T1 295 K 307 us, bath 148 us): 50/2: 0.075/391.5/None; 100/2: 0.144/None/None; 50/3: 0.161/None/None; 100/3: 0.295/None/None
+  COF radical, deuterated boron-free (T1 295 K 307 us, bath 212 us): 50/2: 0.055/391.5/None; 100/2: 0.107/None/None; 50/3: 0.119/None/None; 100/3: 0.224/None/None
+
+direct NV-NV dipolar gates (error per gate):
+   5.0 nm  J  416.32 kHz  t     2.4 us  77 K, T2 0.6 s (Bar-Gill 2013, ensemble, DD): 4.0e-06, 77 K, bound 2 T1: 1.2e-07, 295 K, bound 2 T1: 2.1e-04, 295 K, 1 ms: 2.4e-03
+   7.5 nm  J  123.35 kHz  t     8.1 us  77 K, T2 0.6 s (Bar-Gill 2013, ensemble, DD): 1.4e-05, 77 K, bound 2 T1: 4.0e-07, 295 K, bound 2 T1: 7.1e-04, 295 K, 1 ms: 8.1e-03
+  10.0 nm  J   52.04 kHz  t    19.2 us  77 K, T2 0.6 s (Bar-Gill 2013, ensemble, DD): 3.2e-05, 77 K, bound 2 T1: 9.5e-07, 295 K, bound 2 T1: 1.7e-03, 295 K, 1 ms: 1.9e-02
+  15.0 nm  J   15.42 kHz  t    64.9 us  77 K, T2 0.6 s (Bar-Gill 2013, ensemble, DD): 1.1e-04, 77 K, bound 2 T1: 3.2e-06, 295 K, bound 2 T1: 5.7e-03, 295 K, 1 ms: 6.3e-02
+  20.0 nm  J    6.50 kHz  t   153.7 us  77 K, T2 0.6 s (Bar-Gill 2013, ensemble, DD): 2.6e-04, 77 K, bound 2 T1: 7.6e-06, 295 K, bound 2 T1: 1.3e-02, 295 K, 1 ms: 1.4e-01
+  25.0 nm  J    3.33 kHz  t   300.2 us  77 K, T2 0.6 s (Bar-Gill 2013, ensemble, DD): 5.0e-04, 77 K, bound 2 T1: 1.5e-05, 295 K, bound 2 T1: 2.6e-02, 295 K, 1 ms: 2.6e-01
+
+dark-spin-chain links:
+  100 nm @ 16 nm: 6.2 hops, 1.48 ms; chain T2 >= 14.0 ms
+  100 nm @ 20 nm: 5.0 hops, 2.31 ms; chain T2 >= 21.9 ms
+  500 nm @ 16 nm: 31.2 hops, 7.38 ms; chain T2 >= 70.0 ms
+  500 nm @ 20 nm: 25.0 hops, 11.53 ms; chain T2 >= 109.4 ms
+  NV T1 (s): {'77 K': '10.1', '150 K': '0.11', '200 K': '0.0276', '295 K': '0.00571'}
+
+NV cells (threshold 0.82 %):
+  k=2, 1 T, 0.3 photons/shot: error at 295 K 4.63e-02, max T 160.0
+  k=2, 1 T, 3 photons/shot: error at 295 K 2.16e-02, max T 205.0
+  k=2, 1 T, 30 photons/shot: error at 295 K 1.01e-02, max T 272.0
+  k=2, 1 T, 300 photons/shot: error at 295 K 4.67e-03, max T 350.0
+  k=2, 3 T, 0.3 photons/shot: error at 295 K 2.24e-02, max T 202.0
+  k=2, 3 T, 3 photons/shot: error at 295 K 1.04e-02, max T 268.0
+  k=2, 3 T, 30 photons/shot: error at 295 K 4.84e-03, max T 350.0
+  k=2, 3 T, 300 photons/shot: error at 295 K 2.25e-03, max T 350.0
+
+thermal photon occupation:
+  5 GHz microwave: 0.02 K: 6.2e-06, 4 K: 16, 10 K: 41, 77 K: 3.2e+02, 295 K: 1.2e+03
+  637 nm (NV ZPL): 0.02 K: 1e-490432, 4 K: 1e-2452, 10 K: 1e-981, 77 K: 1e-127, 295 K: 1e-33
+  1550 nm (telecom): 0.02 K: 1e-201550, 4 K: 1e-1008, 10 K: 1e-403, 77 K: 1e-52, 295 K: 2.2e-14

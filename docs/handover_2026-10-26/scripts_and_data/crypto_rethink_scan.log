@@ -1,0 +1,54 @@
+runtime per run (depth-optimised), days:
+  RSA-2048, textbook Shor (4096 mults): layers 1.91e+08
+     d= 9: 60 us: 2.39 d  300 us: 11.95 d  1 ms: 39.85 d
+     d=15: 60 us: 3.98 d  300 us: 19.92 d  1 ms: 66.41 d
+     d=25: 60 us: 6.64 d  300 us: 33.20 d  1 ms: 110.68 d
+  RSA-2048, Ekerå-Håstad s=1 (3072 mults, one run): layers 1.43e+08
+     d= 9: 60 us: 1.79 d  300 us: 8.97 d  1 ms: 29.88 d
+     d=15: 60 us: 2.99 d  300 us: 14.94 d  1 ms: 49.81 d
+     d=25: 60 us: 4.98 d  300 us: 24.90 d  1 ms: 83.01 d
+  RSA-2048, Ekerå-Håstad large s (~1100 mults/run, s~20-30 runs in parallel): layers 5.14e+07
+     d= 9: 60 us: 0.64 d  300 us: 3.21 d  1 ms: 10.70 d
+     d=15: 60 us: 1.07 d  300 us: 5.35 d  1 ms: 17.83 d
+     d=25: 60 us: 1.78 d  300 us: 8.92 d  1 ms: 29.72 d
+  ECC-256, Shor DLP (512 point adds): layers 3.36e+07
+     d= 9: 60 us: 0.42 d  300 us: 2.10 d  1 ms: 6.99 d
+     d=15: 60 us: 0.70 d  300 us: 3.50 d  1 ms: 11.65 d
+     d=25: 60 us: 1.17 d  300 us: 5.83 d  1 ms: 19.42 d
+  ECC-256, tradeoff (~300 point adds/run): layers 1.97e+07
+     d= 9: 60 us: 0.25 d  300 us: 1.23 d  1 ms: 4.10 d
+     d=15: 60 us: 0.41 d  300 us: 2.05 d  1 ms: 6.83 d
+     d=25: 60 us: 0.68 d  300 us: 3.41 d  1 ms: 11.38 d
+
+distance and overhead:
+  p=0.0001: d 11, cells/logical 242, layer 1.3 ms @60us / 22 ms @1ms
+  p=0.0003: d 15, cells/logical 450, layer 1.8 ms @60us / 30 ms @1ms
+  p=0.001: d 23, cells/logical 1058, layer 2.8 ms @60us / 46 ms @1ms
+  p=0.002: d 31, cells/logical 1922, layer 3.7 ms @60us / 62 ms @1ms
+  p=0.005: d 73, cells/logical 10658, layer 8.8 ms @60us / 146 ms @1ms
+
+chip area (selected):
+  RSA-2048 per chip [A]; 450 cells/logical; pitch 20 nm: 13000 logical, 5.8e+06 cells, 0.002 mm2 (48 um side), laser 2.3 W, readout 6.1 GB/s
+  RSA-2048 per chip [A]; 450 cells/logical; pitch 50 nm: 13000 logical, 5.8e+06 cells, 0.015 mm2 (121 um side), laser 14.6 W, readout 6.1 GB/s
+  RSA-2048 per chip [A]; 1000 cells/logical; pitch 20 nm: 13000 logical, 1.3e+07 cells, 0.005 mm2 (72 um side), laser 5.2 W, readout 13.5 GB/s
+  RSA-2048 per chip [A]; 1000 cells/logical; pitch 50 nm: 13000 logical, 1.3e+07 cells, 0.032 mm2 (180 um side), laser 32.5 W, readout 13.5 GB/s
+  ECC-256 per chip [A]; 450 cells/logical; pitch 20 nm: 6500 logical, 2.9e+06 cells, 0.001 mm2 (34 um side), laser 1.2 W, readout 3.0 GB/s
+  ECC-256 per chip [A]; 450 cells/logical; pitch 50 nm: 6500 logical, 2.9e+06 cells, 0.007 mm2 (86 um side), laser 7.3 W, readout 3.0 GB/s
+  ECC-256 per chip [A]; 1000 cells/logical; pitch 20 nm: 6500 logical, 6.5e+06 cells, 0.003 mm2 (51 um side), laser 2.6 W, readout 6.8 GB/s
+  ECC-256 per chip [A]; 1000 cells/logical; pitch 50 nm: 6500 logical, 6.5e+06 cells, 0.016 mm2 (127 um side), laser 16.2 W, readout 6.8 GB/s
+
+pitch vs gate time:
+   5.0 nm: J   416.3 kHz, gate    2.4 us, four gates     9.6 us
+   7.5 nm: J   123.4 kHz, gate    8.1 us, four gates    32.4 us
+  10.0 nm: J    52.0 kHz, gate   19.2 us, four gates    76.9 us
+  15.0 nm: J    15.4 kHz, gate   64.9 us, four gates   259.4 us
+  20.0 nm: J     6.5 kHz, gate  153.7 us, four gates   614.9 us
+  25.0 nm: J     3.3 kHz, gate  300.2 us, four gates  1201.0 us
+
+Stark addressing at 1 T:
+  0.2 V across 20 nm: E 1.0e+05 V/cm, parallel shift 35 kHz (perp. would be 1.7 MHz at zero field)
+  1.0 V across 20 nm: E 5.0e+05 V/cm, parallel shift 175 kHz (perp. would be 8.5 MHz at zero field)
+  0.2 V across 50 nm: E 4.0e+04 V/cm, parallel shift 14 kHz (perp. would be 0.7 MHz at zero field)
+  1.0 V across 50 nm: E 2.0e+05 V/cm, parallel shift 70 kHz (perp. would be 3.4 MHz at zero field)
+
+LN2 boil-off: {'1 W': '0.02 L/h', '10 W': '0.22 L/h', '30 W': '0.67 L/h', '100 W': '2.24 L/h'}

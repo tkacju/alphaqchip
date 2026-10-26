@@ -1,0 +1,149 @@
+{
+ "rows": [
+  [
+   "E1 nuclear-memory readout at 77 K (flood)",
+   [
+    130,
+    260,
+    450
+   ]
+  ],
+  [
+   "E2 electrode readout at 77 K (Nesladek contract + cryostat + electronics + fab)",
+   [
+    510,
+    800,
+    1270
+   ]
+  ],
+  [
+   "E3 two NVs <= 20 nm resolved by electrodes (pairs, fab, metrology)",
+   [
+    290,
+    560,
+    950
+   ]
+  ],
+  [
+   "E4 two-NV gate <= 1e-3 (pairs, control electronics, time)",
+   [
+    290,
+    570,
+    900
+   ]
+  ],
+  [
+   "E5 3x3-5x5 always-on lattice (implantation campaigns, fab, measurement)",
+   [
+    400,
+    800,
+    1300
+   ]
+  ],
+  [
+   "E6 T2 of NVs 20-40 nm under electrodes (growth runs, surfaces, measurement)",
+   [
+    270,
+    550,
+    850
+   ]
+  ],
+  [
+   "E7 ordered 20 nm array yield (process dev, fab, yield metrology)",
+   [
+    330,
+    650,
+    1100
+   ]
+  ],
+  [
+   "77 K optical setups (cryostat, confocal, SPADs, 1 T Halbach): 0 / 1 / 2",
+   [
+    0,
+    600,
+    1400
+   ]
+  ],
+  [
+   "microwave chain (<= 0.5 T X/Ku band first; Ka band for 1 T)",
+   [
+    80,
+    150,
+    300
+   ]
+  ],
+  [
+   "cleanroom and e-beam access contracts (CEITEC etc.)",
+   [
+    100,
+    200,
+    350
+   ]
+  ],
+  [
+   "control electronics, FPGA, software infrastructure (shared with Quantivex-D)",
+   [
+    100,
+    250,
+    400
+   ]
+  ],
+  [
+   "lab fit-out and space",
+   [
+    0,
+    200,
+    500
+   ]
+  ],
+  [
+   "12C-enriched diamond pool (15-30 plates, quote-based)",
+   [
+    150,
+    400,
+    800
+   ]
+  ],
+  [
+   "team: (8, 14, 20) FTE for (12, 15, 18) months",
+   [
+    720,
+    1575,
+    2700
+   ]
+  ],
+  [
+   "project management, legal, IP agreement, export counsel",
+   [
+    100,
+    250,
+    400
+   ]
+  ]
+ ],
+ "subtotal": [
+  3470,
+  7815,
+  13670
+ ],
+ "contingency": [
+  694,
+  1954,
+  4101
+ ],
+ "total_EURk": [
+  4164,
+  9769,
+  17771
+ ],
+ "direct_only": [
+  2220,
+  4190,
+  6820
+ ],
+ "months": [
+  12,
+  15,
+  18
+ ]
+}

@@ -1,0 +1,485 @@
+{
+ "lean (sensors + memories, 1-2 systems/yr)": {
+  "rows": [
+   {
+    "year": 2027,
+    "revenue": 3.0,
+    "revenue_mix": {
+     "systems": 0.0,
+     "hosted": 0,
+     "sensors": 0,
+     "gov_contracts": 3
+    },
+    "gross_profit": 0.6000000000000001,
+    "programme": 25,
+    "opex": 0,
+    "cash": -24.4,
+    "cumulative": -24.4
+   },
+   {
+    "year": 2028,
+    "revenue": 5.0,
+    "revenue_mix": {
+     "systems": 0.0,
+     "hosted": 0,
+     "sensors": 0,
+     "gov_contracts": 5
+    },
+    "gross_profit": 1.0,
+    "programme": 30,
+    "opex": 0,
+    "cash": -29.0,
+    "cumulative": -53.4
+   },
+   {
+    "year": 2029,
+    "revenue": 6.0,
+    "revenue_mix": {
+     "systems": 0.0,
+     "hosted": 0,
+     "sensors": 1,
+     "gov_contracts": 5
+    },
+    "gross_profit": 1.4,
+    "programme": 25,
+    "opex": 0,
+    "cash": -23.6,
+    "cumulative": -77.0
+   },
+   {
+    "year": 2030,
+    "revenue": 7.0,
+    "revenue_mix": {
+     "systems": 0.0,
+     "hosted": 0,
+     "sensors": 2,
+     "gov_contracts": 5
+    },
+    "gross_profit": 1.8,
+    "programme": 10,
+    "opex": 15,
+    "cash": -23.2,
+    "cumulative": -100.2
+   },
+   {
+    "year": 2031,
+    "revenue": 23.0,
+    "revenue_mix": {
+     "systems": 12.0,
+     "hosted": 2,
+     "sensors": 4,
+     "gov_contracts": 5
+    },
+    "gross_profit": 10.0,
+    "programme": 0,
+    "opex": 25,
+    "cash": -15.0,
+    "cumulative": -115.2
+   },
+   {
+    "year": 2032,
+    "revenue": 27.0,
+    "revenue_mix": {
+     "systems": 12.0,
+     "hosted": 4,
+     "sensors": 6,
+     "gov_contracts": 5
+    },
+    "gross_profit": 12.2,
+    "programme": 0,
+    "opex": 28,
+    "cash": -15.8,
+    "cumulative": -131.0
+   },
+   {
+    "year": 2033,
+    "revenue": 44.0,
+    "revenue_mix": {
+     "systems": 24.0,
+     "hosted": 6,
+     "sensors": 9,
+     "gov_contracts": 5
+    },
+    "gross_profit": 20.8,
+    "programme": 0,
+    "opex": 30,
+    "cash": -9.2,
+    "cumulative": -140.2
+   },
+   {
+    "year": 2034,
+    "revenue": 49.0,
+    "revenue_mix": {
+     "systems": 24.0,
+     "hosted": 8,
+     "sensors": 12,
+     "gov_contracts": 5
+    },
+    "gross_profit": 23.4,
+    "programme": 0,
+    "opex": 32,
+    "cash": -8.600000000000001,
+    "cumulative": -148.79999999999998
+   },
+   {
+    "year": 2035,
+    "revenue": 54.0,
+    "revenue_mix": {
+     "systems": 24.0,
+     "hosted": 10,
+     "sensors": 15,
+     "gov_contracts": 5
+    },
+    "gross_profit": 26.0,
+    "programme": 0,
+    "opex": 34,
+    "cash": -8.0,
+    "cumulative": -156.79999999999998
+   },
+   {
+    "year": 2036,
+    "revenue": 59.0,
+    "revenue_mix": {
+     "systems": 24.0,
+     "hosted": 12,
+     "sensors": 18,
+     "gov_contracts": 5
+    },
+    "gross_profit": 28.599999999999998,
+    "programme": 0,
+    "opex": 36,
+    "cash": -7.400000000000002,
+    "cumulative": -164.2
+   }
+  ],
+  "payback_year_operating": null,
+  "peak_cash_need_EURm": 164.2,
+  "npv_10y_operating_EURm": -111.07767801217393,
+  "revenue_2034_EURm": 49.0,
+  "exit_value_2034_EURm": 196.0,
+  "exit_multiple_on_peak_funding": 1.1936662606577346,
+  "npv_incl_exit_EURm": -37.39401818724778
+ },
+ "base (2-4 systems/yr at EUR 25 M)": {
+  "rows": [
+   {
+    "year": 2027,
+    "revenue": 5.0,
+    "revenue_mix": {
+     "systems": 0.0,
+     "hosted": 0,
+     "sensors": 0,
+     "gov_contracts": 5
+    },
+    "gross_profit": 1.0,
+    "programme": 30,
+    "opex": 0,
+    "cash": -29.0,
+    "cumulative": -29.0
+   },
+   {
+    "year": 2028,
+    "revenue": 10.0,
+    "revenue_mix": {
+     "systems": 0.0,
+     "hosted": 0,
+     "sensors": 0,
+     "gov_contracts": 10
+    },
+    "gross_profit": 2.0,
+    "programme": 40,
+    "opex": 0,
+    "cash": -38.0,
+    "cumulative": -67.0
+   },
+   {
+    "year": 2029,
+    "revenue": 17.0,
+    "revenue_mix": {
+     "systems": 0.0,
+     "hosted": 0,
+     "sensors": 2,
+     "gov_contracts": 15
+    },
+    "gross_profit": 3.8,
+    "programme": 30,
+    "opex": 5,
+    "cash": -31.2,
+    "cumulative": -98.2
+   },
+   {
+    "year": 2030,
+    "revenue": 46.0,
+    "revenue_mix": {
+     "systems": 25.0,
+     "hosted": 2,
+     "sensors": 4,
+     "gov_contracts": 15
+    },
+    "gross_profit": 18.5,
+    "programme": 0,
+    "opex": 30,
+    "cash": -11.5,
+    "cumulative": -109.7
+   },
+   {
+    "year": 2031,
+    "revenue": 78.0,
+    "revenue_mix": {
+     "systems": 50.0,
+     "hosted": 5,
+     "sensors": 8,
+     "gov_contracts": 15
+    },
+    "gross_profit": 34.7,
+    "programme": 0,
+    "opex": 40,
+    "cash": -5.299999999999997,
+    "cumulative": -115.0
+   },
+   {
+    "year": 2032,
+    "revenue": 112.0,
+    "revenue_mix": {
+     "systems": 75.0,
+     "hosted": 10,
+     "sensors": 12,
+     "gov_contracts": 15
+    },
+    "gross_profit": 52.3,
+    "programme": 0,
+    "opex": 45,
+    "cash": 7.299999999999997,
+    "cumulative": -107.7
+   },
+   {
+    "year": 2033,
+    "revenue": 146.0,
+    "revenue_mix": {
+     "systems": 100.0,
+     "hosted": 15,
+     "sensors": 16,
+     "gov_contracts": 15
+    },
+    "gross_profit": 69.9,
+    "programme": 0,
+    "opex": 50,
+    "cash": 19.900000000000006,
+    "cumulative": -87.8
+   },
+   {
+    "year": 2034,
+    "revenue": 155.0,
+    "revenue_mix": {
+     "systems": 100.0,
+     "hosted": 20,
+     "sensors": 20,
+     "gov_contracts": 15
+    },
+    "gross_profit": 75.0,
+    "programme": 0,
+    "opex": 55,
+    "cash": 20.0,
+    "cumulative": -67.8
+   },
+   {
+    "year": 2035,
+    "revenue": 189.0,
+    "revenue_mix": {
+     "systems": 125.0,
+     "hosted": 25,
+     "sensors": 24,
+     "gov_contracts": 15
+    },
+    "gross_profit": 92.6,
+    "programme": 0,
+    "opex": 60,
+    "cash": 32.599999999999994,
+    "cumulative": -35.2
+   },
+   {
+    "year": 2036,
+    "revenue": 198.0,
+    "revenue_mix": {
+     "systems": 125.0,
+     "hosted": 30,
+     "sensors": 28,
+     "gov_contracts": 15
+    },
+    "gross_profit": 97.7,
+    "programme": 0,
+    "opex": 60,
+    "cash": 37.7,
+    "cumulative": 2.5
+   }
+  ],
+  "payback_year_operating": 2036,
+  "peak_cash_need_EURm": 115.0,
+  "npv_10y_operating_EURm": -55.10174866906236,
+  "revenue_2034_EURm": 155.0,
+  "exit_value_2034_EURm": 930.0,
+  "exit_multiple_on_peak_funding": 8.08695652173913,
+  "npv_incl_exit_EURm": 294.51969845941375
+ },
+ "bull (sovereign programme, 6-10 systems/yr at EUR 40 M)": {
+  "rows": [
+   {
+    "year": 2027,
+    "revenue": 10.0,
+    "revenue_mix": {
+     "systems": 0.0,
+     "hosted": 0,
+     "sensors": 0,
+     "gov_contracts": 10
+    },
+    "gross_profit": 2.0,
+    "programme": 40,
+    "opex": 0,
+    "cash": -38.0,
+    "cumulative": -38.0
+   },
+   {
+    "year": 2028,
+    "revenue": 30.0,
+    "revenue_mix": {
+     "systems": 0.0,
+     "hosted": 0,
+     "sensors": 0,
+     "gov_contracts": 30
+    },
+    "gross_profit": 6.0,
+    "programme": 60,
+    "opex": 0,
+    "cash": -54.0,
+    "cumulative": -92.0
+   },
+   {
+    "year": 2029,
+    "revenue": 52.0,
+    "revenue_mix": {
+     "systems": 0.0,
+     "hosted": 0,
+     "sensors": 2,
+     "gov_contracts": 50
+    },
+    "gross_profit": 10.8,
+    "programme": 50,
+    "opex": 10,
+    "cash": -49.2,
+    "cumulative": -141.2
+   },
+   {
+    "year": 2030,
+    "revenue": 140.0,
+    "revenue_mix": {
+     "systems": 80.0,
+     "hosted": 5,
+     "sensors": 5,
+     "gov_contracts": 50
+    },
+    "gross_profit": 55.5,
+    "programme": 0,
+    "opex": 40,
+    "cash": 15.5,
+    "cumulative": -125.69999999999999
+   },
+   {
+    "year": 2031,
+    "revenue": 220.0,
+    "revenue_mix": {
+     "systems": 160.0,
+     "hosted": 10,
+     "sensors": 10,
+     "gov_contracts": 40
+    },
+    "gross_profit": 99.0,
+    "programme": 0,
+    "opex": 60,
+    "cash": 39.0,
+    "cumulative": -86.69999999999999
+   },
+   {
+    "year": 2032,
+    "revenue": 305.0,
+    "revenue_mix": {
+     "systems": 240.0,
+     "hosted": 20,
+     "sensors": 15,
+     "gov_contracts": 30
+    },
+    "gross_profit": 146.0,
+    "programme": 0,
+    "opex": 70,
+    "cash": 76.0,
+    "cumulative": -10.699999999999989
+   },
+   {
+    "year": 2033,
+    "revenue": 400.0,
+    "revenue_mix": {
+     "systems": 320.0,
+     "hosted": 30,
+     "sensors": 20,
+     "gov_contracts": 30
+    },
+    "gross_profit": 195.0,
+    "programme": 0,
+    "opex": 80,
+    "cash": 115.0,
+    "cumulative": 104.30000000000001
+   },
+   {
+    "year": 2034,
+    "revenue": 495.0,
+    "revenue_mix": {
+     "systems": 400.0,
+     "hosted": 40,
+     "sensors": 25,
+     "gov_contracts": 30
+    },
+    "gross_profit": 244.0,
+    "programme": 0,
+    "opex": 90,
+    "cash": 154.0,
+    "cumulative": 258.3
+   },
+   {
+    "year": 2035,
+    "revenue": 510.0,
+    "revenue_mix": {
+     "systems": 400.0,
+     "hosted": 50,
+     "sensors": 30,
+     "gov_contracts": 30
+    },
+    "gross_profit": 253.0,
+    "programme": 0,
+    "opex": 100,
+    "cash": 153.0,
+    "cumulative": 411.3
+   },
+   {
+    "year": 2036,
+    "revenue": 525.0,
+    "revenue_mix": {
+     "systems": 400.0,
+     "hosted": 60,
+     "sensors": 35,
+     "gov_contracts": 30
+    },
+    "gross_profit": 262.0,
+    "programme": 0,
+    "opex": 100,
+    "cash": 162.0,
+    "cumulative": 573.3
+   }
+  ],
+  "payback_year_operating": 2033,
+  "peak_cash_need_EURm": 141.2,
+  "npv_10y_operating_EURm": 151.7949797203143,
+  "revenue_2034_EURm": 495.0,
+  "exit_value_2034_EURm": 3960.0,
+  "exit_multiple_on_peak_funding": 28.04532577903683,
+  "npv_incl_exit_EURm": 1640.505657815761
+ }
+}
