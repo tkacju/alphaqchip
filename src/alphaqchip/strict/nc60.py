@@ -122,10 +122,24 @@ class _Lib(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
 
+class MultipletRelaxation(_Lib):
+    """Measured coherence ratios of an S > 1/2 electron (they constrain its jump statistics,
+    :class:`alphaqchip.spin.device_sim.NC60Relaxation`)."""
+
+    inner_T2_over_T1: Estimate  # T2 of the central (+1/2 <-> -1/2) coherence over T1
+    outer_over_inner_T2: Estimate  # T2 of the outer coherences over the central one
+
+
 class ElectronData(_Lib):
     spin: float
     g_iso: Estimate
     max_operating_temperature: Estimate | None = None
+    static_zfs: Estimate | None = Field(
+        default=None,
+        description="static axial zero-field splitting D' of the electron in its host (what "
+        "separates the Delta mS = 1 lines of an S > 1/2 spin); absent: not measured",
+    )
+    relaxation: MultipletRelaxation | None = None
 
 
 class MoleculeData(_Lib):

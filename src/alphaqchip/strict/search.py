@@ -17,6 +17,12 @@ Objectives (all minimised; NSGA-II, :mod:`alphaqchip.optimization.evolutionary`)
 
 Invalid genomes (geometry, data gaps) and refused designs count as constraint
 violations with their reason. Every evaluation is logged.
+
+Device screens (:mod:`alphaqchip.strict.device_screens`, ``SearchSettings.device_screens``):
+``"report"`` adds them to every row; ``"enforce"`` (default) also makes a design that reaches
+threshold in the bound but fails them a constraint violation, graded by how far it misses
+(NSGA-II then prefers designs that miss by less); ``"off"`` skips them. Designs below
+threshold are ranked by the bound as before and keep their screen report.
 """
 
 from __future__ import annotations
@@ -29,7 +35,7 @@ from collections.abc import Callable, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import numpy as np
 
@@ -44,6 +50,7 @@ from alphaqchip.optimization.search_space import (
     IntVariable,
     SearchSpace,
 )
+from alphaqchip.strict.device_screens import ScreenSettings, nc60_hook
 from alphaqchip.strict.evaluate import StrictResult, StrictSettings, evaluate_strict, strict_physics
 from alphaqchip.strict.inputs import SlotKind
 from alphaqchip.strict.nc60 import (
@@ -158,6 +165,12 @@ class SearchSettings:
     coherence_policy: str = "dd"
     extra_hosts_path: str | None = None
     library_path: str | None = None
+    device_screens: Literal["off", "report", "enforce"] = "enforce"
+    screen_detail: Literal["fast", "full"] = "fast"
+    screen_qec: Literal["never", "candidates", "always"] = "candidates"
+
+    def screens(self) -> ScreenSettings:
+        return ScreenSettings(detail=self.screen_detail, qec=self.screen_qec)
 
     def strict(self) -> StrictSettings:
         circuit = CircuitQECSettings(target_errors=self.target_errors, seed=self.circuit_seed)
@@ -224,6 +237,8 @@ def result_row(
         "t_round_s": result.t_round_s,
         "channels": result.channels,
         "walltime_s": walltime,
+        "candidate_status": result.candidate_status,
+        "device": None if result.device is None else result.device.to_dict(),
     }
 
 
@@ -242,10 +257,18 @@ def evaluate_combination(combo_json: dict[str, Any], settings: SearchSettings) -
             "valid": False,
             "reason": str(exc),
         }
+    strict = settings.strict()
+    hook = (
+        None
+        if settings.device_screens == "off"
+        else nc60_hook(combo, lib, settings.screens(), strict.physics)
+    )
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)  # diagnostics with zero durations
-        result = evaluate_strict(candidate, settings.strict())
-    return result_row(combo, result, time.perf_counter() - start, lib)
+        result = evaluate_strict(candidate, strict, device=hook)
+    row = result_row(combo, result, time.perf_counter() - start, lib)
+    row["device_screens_mode"] = settings.device_screens
+    return row
 
 
 def objectives(row: dict[str, Any]) -> tuple[np.ndarray, float, str | None]:
@@ -274,6 +297,16 @@ def objectives(row: dict[str, Any]) -> tuple[np.ndarray, float, str | None]:
             float(row["unknowns"]),
         ]
     )
+    # enforced screens decide which designs that reach threshold in the bound count as
+    # candidates (those below threshold are ranked by the bound and keep their report)
+    device = row.get("device")
+    if (
+        row.get("device_screens_mode") == "enforce"
+        and device
+        and not device["passed"]
+        and bound >= 1.0
+    ):
+        return f, float(device["violation"]), "device screens: " + device["verdict"]
     return f, 0.0, None
 
 
@@ -374,10 +407,12 @@ def run_search(
         rows = evaluator.rows()
         valid = [r for r in rows if r.get("evaluable")]
         above = [r for r in valid if (r.get("bound") or 0) >= 1.0]
+        screened = [r for r in above if r.get("candidate_status") in ("candidate", "conditional")]
         best = max((r["bound"] for r in valid), default=float("nan"))
         progress(
             f"generation {gen}: {len(rows)} combinations evaluated, {len(valid)} evaluable, "
-            f"{len(above)} reach threshold in the bound, best bound {best:.3g}"
+            f"{len(above)} reach threshold in the bound, {len(screened)} of them pass the "
+            f"device screens, best bound {best:.3g}"
         )
 
     engine = NSGA2(

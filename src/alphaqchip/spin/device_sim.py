@@ -39,7 +39,7 @@ reproduces the measured ratios T2(inner) = (2/3) T1 and T2(outer) = (2/3) T2(inn
 from __future__ import annotations
 
 import math
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from itertools import product
 
@@ -442,20 +442,30 @@ def _tensor_rank2(spin: float) -> dict[int, ComplexArray]:
 class NC60Relaxation:
     """Rates of the phenomenological S = 3/2 Lindblad model (1/s).
 
-    ``f_rank1`` is the fraction of 1/T1 carried by magnetic-dipole-like jumps
-    (S+, S-: Delta m = 1). The rest is carried by rank-2 (zero-field-splitting-like) jumps
-    (Delta m = 1 on the outer transitions, Delta m = 2), with equal spectral density at
-    nu and 2 nu. Pure dephasing (Sz and T_2^0) fixes the two measured coherence ratios.
-    The measured ratios allow 0 <= f_rank1 <= 0.2: more rank-1 relaxation would make
-    T2(inner) shorter than (2/3) T1.
+    ``f_rank1`` is the fraction of 1/T1 carried by magnetic-dipole-like jumps (S+, S-:
+    Delta m = 1). The rest is carried by rank-2 (zero-field-splitting-like) jumps
+    (Delta m = 1 on the outer transitions, Delta m = 2), with equal spectral density at nu and
+    2 nu. Pure dephasing (Sz and T_2^0) fixes the two measured coherence ratios:
+    ``inner_ratio`` = T2(inner) / T1 and ``outer_ratio`` = T2(outer) / T2(inner), both 2/3 for
+    N@C60 (Morton et al. 2006). Those ratios bound f_rank1 (:attr:`max_rank1`, 0.2 for
+    N@C60): more rank-1 relaxation would make T2(inner) shorter than measured.
     """
 
     t1: float
     f_rank1: float = 0.0
+    inner_ratio: float = 2.0 / 3.0
+    outer_ratio: float = 2.0 / 3.0
 
     def __post_init__(self) -> None:
-        if not 0.0 <= self.f_rank1 <= 0.2 + 1e-12:
+        if not 0.0 <= self.f_rank1 <= self.max_rank1 + 1e-12:
             raise ValueError("f_rank1 outside the range allowed by the measured T2/T1 ratios")
+        if self.gamma0 < -1e-12 * abs(1.0 / self.t1):
+            raise ValueError("outer coherence ratio inconsistent with the relaxation model")
+
+    @property
+    def max_rank1(self) -> float:
+        """Largest rank-1 fraction the inner ratio allows (0.2 for N@C60)."""
+        return max(0.0, (1.0 / self.inner_ratio - 1.0) / 2.5)
 
     @property
     def gamma1(self) -> float:
@@ -467,11 +477,12 @@ class NC60Relaxation:
 
     @property
     def gamma_phi(self) -> float:
-        return (1.0 - 5.0 * self.f_rank1) / self.t1
+        return 2.0 * (1.0 / self.inner_ratio - 1.0 - 2.5 * self.f_rank1) / self.t1
 
     @property
     def gamma0(self) -> float:
-        return (0.75 + self.f_rank1) / (3.0 * self.t1)
+        r_i, r_o = self.inner_ratio, self.outer_ratio
+        return (1.0 / (r_i * r_o) - 1.0 / r_i + self.f_rank1) / (3.0 * self.t1)
 
     def operators(self) -> list[ComplexArray]:
         sx, sy, sz = spin_operators(1.5)
@@ -519,3 +530,251 @@ def s1_collapse_operators(t1: float, t2: float, k: int, dims: Sequence[int]) -> 
     if gamma_phi > 0:
         ops.append(embed(math.sqrt(gamma_phi) * spin_operators(1.0)[2], k, dims))
     return ops
+
+
+# ------------------------------------------------- gate errors over line offsets
+def lattice_offsets(
+    j_nn_hz: float, shells: int = 6, bins: int = 2001
+) -> tuple[FloatArray, FloatArray]:
+    """Distribution of one spin's line shift from always-on secular couplings to every other
+    spin of a square lattice (field along the normal, within ``shells``): J(r) = J_nn / r^3,
+    each spin in one of its two encoded levels (Delta m = 1) with probability 1/2, so a shift
+    of +-J(r)/2 about the mean. Returns (shifts in Hz, probabilities) on a uniform grid."""
+    js = [
+        abs(j_nn_hz) / (m * m + n * n) ** 1.5
+        for m in range(-shells, shells + 1)
+        for n in range(-shells, shells + 1)
+        if m or n
+    ]
+    half = sum(js) / 2.0
+    if half <= 0:
+        return np.zeros(1), np.ones(1)
+    grid = np.linspace(-half, half, bins)
+    step = grid[1] - grid[0]
+    prob = np.zeros(bins)
+    prob[bins // 2] = 1.0
+    for j in js:
+        k = j / 2.0 / step
+        lo = math.floor(k)
+        frac = k - lo
+        shifted = np.zeros_like(prob)
+        for sign in (1, -1):  # +-J/2, split between the two nearest grid points
+            for kk, w in ((lo, 1.0 - frac), (lo + 1, frac)):
+                if w > 0:
+                    shifted += 0.5 * w * np.roll(prob, sign * kk)
+        prob = shifted
+    return grid, prob / prob.sum()
+
+
+def combine_offsets(
+    a: tuple[FloatArray, FloatArray], b: tuple[FloatArray, FloatArray], bins: int = 2001
+) -> tuple[FloatArray, FloatArray]:
+    """Distribution of the sum of two independent shifts (re-binned on a uniform grid)."""
+    xa, pa = a
+    xb, pb = b
+    xs = (xa[:, None] + xb[None, :]).ravel()
+    ps = (pa[:, None] * pb[None, :]).ravel()
+    keep = ps > 0
+    xs, ps = xs[keep], ps[keep]
+    lo, hi = float(np.min(xs)), float(np.max(xs))
+    if hi - lo <= 0:
+        return np.array([lo]), np.array([1.0])
+    grid = np.linspace(lo, hi, bins)
+    pos = (xs - lo) / (grid[1] - grid[0])
+    i0 = np.clip(np.floor(pos).astype(int), 0, bins - 2)
+    frac = pos - i0
+    prob = np.zeros(bins)
+    np.add.at(prob, i0, ps * (1.0 - frac))
+    np.add.at(prob, i0 + 1, ps * frac)
+    return grid, prob / prob.sum()
+
+
+def corpse(theta: float) -> list[tuple[float, float]]:
+    """CORPSE (Cummins and Jones, New J. Phys. 2, 6 (2000)): (angle, phase) of three square
+    sub-pulses that cancel off-resonance errors to first order."""
+    k = math.asin(math.sin(theta / 2.0) / 2.0)
+    return [
+        (2 * math.pi + theta / 2 - k, 0.0),
+        (2 * math.pi - 2 * k, math.pi),
+        (theta / 2 - k, 0.0),
+    ]
+
+
+#: area of the Gaussian envelope (:func:`envelope`) of unit duration and unit peak
+GAUSSIAN_AREA = float(np.sum(envelope("gaussian", 1.0, 1e-4)[0]) * 1e-4)
+
+PulseFamily = str  # "square", "gaussian" (with optional DRAG) or "corpse"
+
+
+def pulse_train(
+    target: int,
+    m_lower: float,
+    theta: float,
+    family: PulseFamily,
+    rabi_hz: float,
+    *,
+    phase: float = 0.0,
+    carrier_hz: float = 0.0,
+    drag: float = 0.0,
+) -> list[Pulse]:
+    """One gate of a pulse family at peak (two-level) Rabi frequency ``rabi_hz`` on the
+    selected transition: square, Gaussian (duration set by its area) or CORPSE."""
+    if family == "corpse":
+        out, elapsed = [], 0.0
+        for a, p in corpse(theta):
+            duration = a / (TWO_PI * rabi_hz)
+            # keep the carrier's phase continuous across the sub-pulses
+            out.append(
+                Pulse(
+                    target,
+                    m_lower,
+                    a,
+                    phase + p + TWO_PI * carrier_hz * elapsed,
+                    duration,
+                    "square",
+                    carrier_hz=carrier_hz,
+                )
+            )
+            elapsed += duration
+        return out
+    if family == "square":
+        duration = theta / (TWO_PI * rabi_hz)
+    elif family == "gaussian":
+        duration = theta / (TWO_PI * rabi_hz * GAUSSIAN_AREA)
+    else:
+        raise ValueError(f"unknown pulse family {family!r}")
+    return [
+        Pulse(target, m_lower, theta, phase, duration, family, drag=drag, carrier_hz=carrier_hz)
+    ]
+
+
+@dataclass(frozen=True)
+class OffsetGateError:
+    isolated: float  # 1 - average gate fidelity at zero offset
+    mean: float  # averaged over the offset distribution, best echo timing
+    duration: float  # s
+    tau: tuple[float, float]  # free evolution before / after the ideal gate, x duration
+    carrier_hz: float = 0.0
+
+
+def _single_site(spin: float, encoding: Encoding, zfs_hz: float, offset_hz: float) -> Cluster:
+    """One spin in the frame of its selected (encoded) transition, shifted by ``offset_hz``."""
+    return Cluster((Site(spin, -zfs_hz * (2.0 * encoding[1] + 1.0) + offset_hz, zfs_hz),))
+
+
+def gate_error_over_offsets(
+    spin: float,
+    encoding: Encoding,
+    theta: float,
+    family: PulseFamily,
+    rabi_hz: float,
+    offsets: tuple[FloatArray, FloatArray] | None = None,
+    *,
+    zfs_hz: float = 0.0,
+    points: int = 41,
+    taus: Sequence[float] = tuple(np.linspace(0.0, 1.0, 21)),
+    optimise_carrier: bool = False,
+) -> OffsetGateError:
+    """Error of one gate (rotation ``theta`` about x on the encoded transition) on a spin whose
+    whole spectrum is shifted by a static offset drawn from ``offsets`` (the always-on
+    couplings to spins in random states).
+
+    The reference is the ideal gate with free evolution at the offset before and after it,
+    for offset-independent times (the echo timing around the pulse, optimised on a grid):
+    a pulse is not charged for the evolution an echo-refocused round removes anyway. Virtual
+    Z corrections are calibrated at zero offset and kept fixed. Multi-level spins
+    (S > 1/2) keep all their levels, with an axial splitting ``zfs_hz`` along the field; the
+    carrier can be optimised at zero offset (AC Stark shifts of the other lines)."""
+    target = rotation(theta, 0.0)
+
+    def segments(carrier: float) -> list[Pulse]:
+        return pulse_train(0, encoding[1], theta, family, rabi_hz, carrier_hz=carrier)
+
+    def unitary(off: float, carrier: float) -> ComplexArray:
+        segs = segments(carrier)
+        dur = sum(s.duration for s in segs)
+        cl = _single_site(spin, encoding, zfs_hz, off)
+        return run(cl, segs, dt=min(0.25e-9, dur / 200))
+
+    basis = _single_site(spin, encoding, zfs_hz, 0.0).encoded_basis([encoding])
+    carriers = [0.0]
+    # AC Stark shifts of the other lines: only meaningful for a selective pulse (lines
+    # further apart than the drive); with nearly degenerate lines the gate fails regardless
+    if optimise_carrier and spin > 0.5 and 2.0 * zfs_hz > rabi_hz:
+        from scipy.optimize import minimize_scalar
+
+        def err(c_mhz: float) -> float:
+            return score(unitary(0.0, c_mhz * 1e6), basis, target).infidelity
+
+        span = 0.25 * rabi_hz / 1e6
+        res = minimize_scalar(
+            err, bounds=(-span, span), method="bounded", options={"xatol": 1e-4, "maxiter": 40}
+        )
+        if float(res.fun) < err(0.0):  # a local search: a candidate only if it helps there
+            carriers.append(float(res.x) * 1e6)
+    results = [
+        _over_offsets(unitary, basis, target, c, offsets, encoding, points, taus, segments)
+        for c in carriers
+    ]
+    return min(results, key=lambda r: (r.mean, r.isolated))
+
+
+def _over_offsets(
+    unitary: Callable[[float, float], ComplexArray],
+    basis: ComplexArray,
+    target: ComplexArray,
+    carrier: float,
+    offsets: tuple[FloatArray, FloatArray] | None,
+    encoding: Encoding,
+    points: int,
+    taus: Sequence[float],
+    segments: Callable[[float], list[Pulse]],
+) -> OffsetGateError:
+    u0 = unitary(0.0, carrier)
+    sc0 = score(u0, basis, target)
+    duration = sum(s.duration for s in segments(carrier))
+    if offsets is None:
+        return OffsetGateError(sc0.infidelity, sc0.infidelity, duration, (0.5, 0.5), carrier)
+    grid, prob = offsets
+    keep = prob > 1e-12
+    grid, prob = grid[keep], prob[keep] / prob[keep].sum()
+    if grid.size == 1:
+        pts = grid.copy()
+    else:
+        pts = np.linspace(float(np.min(grid)), float(np.max(grid)), points)
+    m = np.array(encoding)
+    taus_arr = np.asarray(taus, dtype=float)
+    allowed = taus_arr[:, None] + taus_arr[None, :] <= 1.0 + 1e-9
+    errs = np.full((taus_arr.size, taus_arr.size, pts.size), np.nan)
+    d = target.shape[0]
+    z = np.asarray(sc0.z_params, dtype=float)
+    for k, off in enumerate(pts):
+        mk = apply_virtual_z(basis.conj().T @ unitary(float(off), carrier) @ basis, z)
+        kept = float(np.real(np.trace(mk.conj().T @ mk)))
+        w = target.conj() * mk  # tr(R^dag M) = sum_ij conj(T_ij) M_ij e^{i(phi_b,i + phi_a,j)}
+        ph = np.exp(1j * TWO_PI * off * duration * taus_arr[:, None] * m[None, :])  # (tau, 2)
+        tr = ph @ w @ ph.T  # [b, a]: free evolution tau_a before, tau_b after the gate
+        fid = (kept + np.abs(tr) ** 2) / (d * (d + 1))
+        errs[:, :, k] = np.where(allowed, (1.0 - fid).T, np.nan)  # index [a, b]
+    best = (math.inf, 0.5, 0.5)
+    for i, a in enumerate(taus_arr):
+        for j, b in enumerate(taus_arr):
+            if np.isnan(errs[i, j, 0]):
+                continue
+            e = errs[i, j] if pts.size == 1 else np.interp(grid, pts, errs[i, j])
+            mean = float(np.sum(prob * e))
+            if mean < best[0]:
+                best = (mean, float(a), float(b))
+    return OffsetGateError(sc0.infidelity, best[0], duration, (best[1], best[2]), carrier)
+
+
+def off_resonant_error(
+    theta: float, family: PulseFamily, rabi_hz: float, detuning_hz: float
+) -> float:
+    """Error a pulse aimed at one spin inflicts on a two-level spin ``detuning_hz`` away
+    (identity expected, virtual Z free): the selectivity of frequency-addressed pulses."""
+    segs = pulse_train(0, -0.5, theta, family, rabi_hz)
+    dur = sum(s.duration for s in segs)
+    cl = Cluster((Site(0.5, offset_hz=detuning_hz),))
+    u = run(cl, segs, dt=min(0.25e-9, dur / 200))
+    return score(u, cl.encoded_basis([(0.5, -0.5)]), np.eye(2, dtype=complex)).infidelity

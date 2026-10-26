@@ -99,9 +99,9 @@ These hold for every design alike and are stated with every result
   - the data electron by the partner spins of the neighbouring cells, through their cross
     couplings J_pe (r³/2)|1 − 3r²/d²|/d³ (same setting; added 2026-10-10).
 
-  The flip terms are counted as independent per-qubit errors. One flip dephasing several
-  neighbours at once is a correlated error, which the circuit model does not contain, so this
-  treatment is optimistic.
+  The flip terms are counted as independent per-qubit errors, with spin-½ statistics. Both are
+  optimistic. The device screens recompute them with each spin's own statistics, and can
+  sample the correlated flips exactly (section "Device-level screens").
 - **Couplings are point dipoles.** A partner's every transition out of its qubit states (not
   only the qubit line) must be detuned from the molecule by the secular factor.
 - **QEC model** (since 2026-10-10):
@@ -112,6 +112,47 @@ These hold for every design alike and are stated with every result
   - MWPM decoding.
 
   Dephasing-dominated idling limits the X-basis memory. Leakage counts as depolarising noise.
+
+## Device-level screens (added 2026-10-11)
+
+**Why.** The bound treats every spin as a two-level qubit whose gates fail only by
+decoherence, and counts every spin flip as a spin-½ flip. A deep simulation of the best strict
+candidate showed what this abstraction misses (`outputs/2026-10-11_deep-simulation-R4.md` in
+the project folder). `alphaqchip.strict.device_screens` checks it for every N@C₆₀ design, from
+the design's data and its bound evaluation.
+
+**The four screens:**
+
+| screen | what is simulated | fails when |
+|---|---|---|
+| **level structure** | the pipeline's own pulse on every level of an S > ½ spin (`spin.device_sim`), from the measured static splitting (N@C₆₀: degenerate lines, Morton 2006 / Tóth 2008) | the gate-set error (X and X/2, best pulse family and encoding) exceeds the budget; requirements: the splitting needed, a polarised ¹⁵N, the partner drive |
+| **spectral crowding** | the same pulses averaged over the line spread from always-on couplings to spins in random states (the lattice; the partner's state during swaps), with the best echo timing | the error exceeds the budget; requirement: the Rabi frequency needed and the splitting it then takes |
+| **frequency plan** | every pair within six shells under the design's frequency pattern (hyperfine pair on a checkerboard, or a linear gradient in its best direction) | unrefocusable ZZ (pairs a selective echo cannot separate) plus flip-flop exchange exceed the budget per molecule per round, or a gradient's field range exceeds the operating field |
+| **device QEC** | the idle error recomputed with each spin's own flip statistics (`spin.flip_statistics`: jumps by \|Δm\|, leakage removed by an ideal reduction step), then the same calibration as the bound; optionally Λ with correlated flips (`qec.correlated`) | the threshold scale drops below 1 (or Λ ≤ 1) |
+
+**Statuses.** Each screen reports **pass**, **fail** (on measured data) or **requirement**
+(passes only if an unmeasured quantity reaches a stated value).
+
+**Budget.** The design's requirement when its bound reaches threshold: every unknown error
+must reach it, so every device error must too. Otherwise 1×10⁻³.
+
+**Choices within the data.** Within the data's allowed ranges (the S = 3/2 relaxation bracket,
+the encoding), the screens take the most favourable choice, as the bound does.
+
+**How results change.**
+- `StrictResult.device` holds the report.
+- `StrictResult.candidate_status` is one of: `candidate` (bound ≥ 1 and every screen passes),
+  `conditional` (passes only through requirements), `fails device screens`,
+  `below threshold`, `not screened`.
+- The strict search (`SearchSettings.device_screens`) runs the fast screens on every design.
+  In `enforce` mode (the default) a design that reaches threshold in the bound but fails them
+  becomes a constraint violation, graded by how far it misses.
+
+The bound itself is unchanged and stays the two-level result.
+
+**Cost.** Fast screens add about 1 s to a design's strict evaluation (about 20 s). Full
+screens, with the requirement scans, add about 25 s. The device QEC adds a calibration (about
+30–60 s); by default it runs only for designs whose bound reaches threshold.
 
 ## What it does not do
 
