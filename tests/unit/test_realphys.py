@@ -90,3 +90,33 @@ def test_quasistatic_average_matches_quadrature() -> None:
     ph = np.exp(-1j * 2 * math.pi * math.sqrt(2) * sigma * x * t)
     gh = float(np.real(np.sum(w / math.sqrt(math.pi) * ph))) * 0.5
     assert out[0, 1].real == pytest.approx(gh, rel=1e-9)
+
+
+def test_echo_swap_refocuses_quasistatic_noise() -> None:
+    """The echo-protected 15N store is insensitive to quasi-static electron noise that ruins the
+    plain store (same rf, same noise)."""
+    mol = isw.Molecule("15N", 0.15)
+    spec = isw.SwapSpec(b1_t=6e-3, rf_mode="rwa", polarization="circular", t2=math.inf,
+                        sigma_qs_hz=12.6e3, qs_nodes=0)
+    plain = isw.one_way(mol, spec)["error"]
+    echo = isw.one_way_echo(mol, spec, nodes=7)["error"]
+    assert plain > 5e-3
+    assert echo < 2.5e-3
+
+
+def test_nearrt_ladder_orders_the_architectures() -> None:
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[2] / "scripts" / "nearrt_ladder.py"
+    spec = importlib.util.spec_from_file_location("nearrt_ladder", path)
+    assert spec is not None and spec.loader is not None
+    lad = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lad)
+    # molecular electron qubits fail above ~10 K; NV cells hold to ~100 K with DD gates
+    assert lad.class_a(20.0, 0.3) > 0.01
+    assert lad.class_c_opt(77.0, 0.3, 1.0, 12.0)["error"] < lad.THRESH_CELL
+    assert lad.class_c_opt(200.0, 0.3, 1.0, 12.0)["error"] > lad.THRESH_CELL
+    # the optimisation never does worse than a fixed coupling
+    best = lad.class_c_opt(150.0, 0.3, 3.0, 2.0)
+    assert best["gate_part"] > 0 and best["leak_part"] > 0

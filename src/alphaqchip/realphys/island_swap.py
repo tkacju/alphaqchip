@@ -371,8 +371,8 @@ def one_way(mol: Molecule, spec: SwapSpec, exact_dt: float = 2e-12) -> dict[str,
 
     t_rf_now = ref["t_rf"]
 
-    def outputs(u_rf: ComplexArray, u_mw: ComplexArray, eg: Eigen, t2: float
-                ) -> tuple[dict[str, FloatArray], float]:
+    def outputs(u_rf: ComplexArray, u_mw: ComplexArray, eg: Eigen, t2: float,
+                ideal: bool = False) -> tuple[dict[str, FloatArray], float]:
         res, leak = {}, 0.0
         for lab, r_in in inputs.items():
             r = u_rf @ r_in @ u_rf.conj().T
@@ -380,14 +380,14 @@ def one_way(mol: Molecule, spec: SwapSpec, exact_dt: float = 2e-12) -> dict[str,
             # of the microwave pulse (first order in t / T2; afterwards the qubit is nuclear)
             r = eg.to_eigen(dephase(eg.to_prod(r), eg.sz_prod, t2,
                                     t_rf_now + spec.mw_length / 2,
-                                    spec.sigma_qs_hz if (analytic_qs and t2 != math.inf) else 0.0))
+                                    spec.sigma_qs_hz if (analytic_qs and not ideal) else 0.0))
             r = u_mw @ r @ u_mw.conj().T
             i_up, i_dn = eg.index(0.5, iso["m1"]), eg.index(0.5, iso["m0"])
             res[lab] = _bloch(r, i_up, i_dn)
             leak += (1.0 - float(np.real(r[i_up, i_up] + r[i_dn, i_dn]))) / len(inputs)
         return res, leak
 
-    ideal_out, _ = outputs(ref["u_rf"], ref["u_mw"], eg0, math.inf)
+    ideal_out, _ = outputs(ref["u_rf"], ref["u_mw"], eg0, math.inf, ideal=True)
     rot = _kabsch(ideal_out, target)
     fid_acc = dict.fromkeys(inputs, 0.0)
     leak_acc = 0.0
@@ -407,3 +407,138 @@ def one_way(mol: Molecule, spec: SwapSpec, exact_dt: float = 2e-12) -> dict[str,
             "error": 1.5 * (1.0 - f_avg), "leakage": leak_acc,
             "noiseless_error": 1.5 * (1.0 - ideal_f),
             "assumed_error_t_over_2T2": t_total / 2.0 / spec.t2}
+
+
+# --------------------------------------------------------------------- echo-protected swap
+def mw_pulse_gaussian_multi(eg: Eigen, freqs: list[float], area: float = 0.5,
+                            length: float = 0.9e-6, phase: float = 0.0, t0: float = 0.0,
+                            steps: int = 1800) -> ComplexArray:
+    """A multi-tone Gaussian microwave pulse (one tone per frequency, each with the given
+    central-transition area), rotating-wave, all Delta m_S = +-1 lines."""
+    n = len(eg.w)
+    sigma = length / 6.0
+    norm = sigma * math.sqrt(TWO_PI) * math.erf(3.0 / math.sqrt(2.0))
+    omega0 = area / norm
+    de = eg.w[:, None] - eg.w[None, :]
+    dms = eg.ms[:, None] - eg.ms[None, :]
+    lines = (np.abs(np.abs(dms) - 1.0) < 0.2) & (de > 0)
+    dt = length / steps
+    u = np.eye(n, dtype=complex)
+    for k in range(steps):
+        tl = (k + 0.5) * dt
+        om = omega0 * math.exp(-((tl - length / 2) ** 2) / (2 * sigma**2))
+        t = t0 + tl
+        c = np.zeros((n, n), dtype=complex)
+        for f in freqs:
+            c += 0.5 * om * eg.sx * np.exp(1j * TWO_PI * (de - f) * t - 1j * phase)
+        hi = np.where(lines, c, 0.0)
+        hi = hi + hi.conj().T
+        u = _expm_herm(hi, dt) @ u
+    return u
+
+
+def echo_swap_unitaries(mol: Molecule, spec: SwapSpec, delta_e_hz: float,
+                        echo_length: float = 0.9e-6, phase3: float | None = None
+                        ) -> dict[str, Any]:
+    """Echo-protected store (15N): rf pi/2 on the m_S = +1/2 nuclear line, a two-tone
+    microwave pi on both central lines (m0 and m1), rf pi/2 on the m_S = -1/2 nuclear line,
+    then a selective microwave pi on the m1 central line. The electron-coherence phase of
+    the first half is undone in the second half (quasi-static noise refocused)."""
+    iso = ISOTOPES[mol.isotope]
+    eg0 = Eigen(mol)
+    up0, up1 = eg0.index(0.5, iso["m0"]), eg0.index(0.5, iso["m1"])
+    dn0, dn1 = eg0.index(-0.5, iso["m0"]), eg0.index(-0.5, iso["m1"])
+    f_up = calibrated_rf(eg0, spec.b1_t, up0, up1)
+    f_dn = calibrated_rf(eg0, spec.b1_t, dn0, dn1)
+    rabi_up = abs(eg0.rf[up1, up0]) * spec.b1_t
+    rabi_dn = abs(eg0.rf[dn1, dn0]) * spec.b1_t
+    t_up = 1.0 / (4.0 * rabi_up)  # pi/2
+    t_dn = 1.0 / (4.0 * rabi_dn)
+    s_up = int(np.sign(round(eg0.mi[up1] - eg0.mi[up0]))) * (1 if eg0.w[up1] > eg0.w[up0] else -1)
+    s_dn = int(np.sign(round(eg0.mi[dn1] - eg0.mi[dn0]))) * (1 if eg0.w[dn1] > eg0.w[dn0] else -1)
+    if spec.polarization != "circular":
+        s_up = s_dn = 0
+    f_c0 = eg0.w[up0] - eg0.w[dn0]
+    f_c1 = eg0.w[up1] - eg0.w[dn1]
+    eg = Eigen(mol, delta_e_hz)
+    t = 0.0
+    u1 = rf_pulse_rwa(eg, spec.b1_t * spec.rf_scale, f_up, t_up, t0=t, sense=s_up)
+    t += t_up
+    u2 = mw_pulse_gaussian_multi(eg, [f_c0, f_c1], length=echo_length, t0=t)
+    t += echo_length
+    t3 = t
+
+    def third(ph: float) -> ComplexArray:
+        return rf_pulse_rwa(eg, spec.b1_t * spec.rf_scale, f_dn, t_dn, phase=ph, t0=t3,
+                            sense=s_dn)
+
+    if phase3 is None:
+        # calibrate the second half's rf phase so that it completes the nuclear flip of the
+        # +1/2 component (on the noiseless molecule; an experimenter does the same)
+        psi = np.zeros(len(eg.w), dtype=complex)
+        psi[eg.index(0.5, iso["m0"])] = 1.0
+        best = (-1.0, 0.0)
+        for ph in np.linspace(0.0, 2 * math.pi, 73)[:-1]:
+            v = third(ph) @ (u2 @ (u1 @ psi))
+            pop = abs(v[eg.index(-0.5, iso["m1"])]) ** 2
+            best = max(best, (pop, ph))
+        lo = best[1] - 2 * math.pi / 72
+        for ph in np.linspace(lo, lo + 4 * math.pi / 72, 41):
+            v = third(ph) @ (u2 @ (u1 @ psi))
+            pop = abs(v[eg.index(-0.5, iso["m1"])]) ** 2
+            best = max(best, (pop, ph))
+        phase3 = best[1]
+    u3 = third(phase3)
+    t += t_dn
+    u4 = mw_pulse_gaussian(eg, f_c1, length=spec.mw_length, t0=t)
+    return {"eg": eg, "us": [u1, u2, u3, u4], "t_coh": t_up + echo_length + t_dn,
+            "t_total": t + spec.mw_length, "phase3": phase3}
+
+
+def one_way_echo(mol: Molecule, spec: SwapSpec, nodes: int = 9) -> dict[str, Any]:
+    """Average and process fidelity of the echo-protected store, the quasi-static detuning
+    averaged with Gauss-Hermite nodes (the residual phase is small after the echo)."""
+    iso = ISOTOPES[mol.isotope]
+    ref = echo_swap_unitaries(mol, replace(spec, rf_scale=1.0), 0.0)
+    eg0 = ref["eg"]
+    inputs = _pure_inputs(eg0, iso["m0"])
+    target = {k: _bloch(r, eg0.index(0.5, iso["m0"]), eg0.index(-0.5, iso["m0"]))
+              for k, r in inputs.items()}
+
+    def outputs(us: list[ComplexArray], eg: Eigen, t2: float, t_coh: float
+                ) -> tuple[dict[str, FloatArray], float]:
+        res, leak = {}, 0.0
+        for lab, r_in in inputs.items():
+            r = r_in
+            for k, u in enumerate(us):
+                r = u @ r @ u.conj().T
+                if k == 2:  # Markovian dephasing of the electron coherence, whole echo window
+                    r = eg.to_eigen(dephase(eg.to_prod(r), eg.sz_prod, t2,
+                                            t_coh + spec.mw_length / 2))
+            i_a, i_b = eg.index(0.5, iso["m1"]), eg.index(0.5, iso["m0"])
+            res[lab] = _bloch(r, i_a, i_b)
+            leak += (1.0 - float(np.real(r[i_a, i_a] + r[i_b, i_b]))) / len(inputs)
+        return res, leak
+
+    ideal, _ = outputs(ref["us"], eg0, math.inf, ref["t_coh"])
+    rot = _kabsch(ideal, target)
+    if spec.sigma_qs_hz > 0 and nodes > 1:
+        x, wq = np.polynomial.hermite.hermgauss(nodes)
+        pts = list(zip(math.sqrt(2) * spec.sigma_qs_hz * x, wq / math.sqrt(math.pi),
+                       strict=True))
+    else:
+        pts = [(0.0, 1.0)]
+    fid = dict.fromkeys(inputs, 0.0)
+    leak_acc = 0.0
+    for d, wgt in pts:
+        sw = echo_swap_unitaries(mol, spec, d, phase3=ref["phase3"])
+        out, leak = outputs(sw["us"], sw["eg"], spec.t2, sw["t_coh"])
+        for k in inputs:
+            fid[k] += wgt * 0.5 * (1.0 + (rot @ out[k]) @ target[k])
+        leak_acc += wgt * leak
+    f_avg = float(np.mean(list(fid.values())))
+    ideal_f = float(np.mean([0.5 * (1 + (rot @ ideal[k]) @ target[k]) for k in inputs]))
+    return {"isotope": mol.isotope, "B0_T": mol.b0_t, "B1_mT": spec.b1_t * 1e3,
+            "polarization": spec.polarization, "t_store_us": ref["t_total"] * 1e6,
+            "F_avg": f_avg, "error": 1.5 * (1.0 - f_avg), "leakage": leak_acc,
+            "noiseless_error": 1.5 * (1.0 - ideal_f)}
