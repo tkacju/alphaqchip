@@ -37,6 +37,26 @@ def add_gate_noise(circuit: Any, p1: float, p2: float) -> Any:
     return out
 
 
+def biased_idle(circuit: Any, probabilities: tuple[float, float, float]) -> Any:
+    """Copy of ``circuit`` with every DEPOLARIZE1 (the generator's data idle noise when its
+    Clifford noise is off) replaced by PAULI_CHANNEL_1(px, py, pz)."""
+    import stim
+
+    out = stim.Circuit()
+    for inst in circuit:
+        if isinstance(inst, stim.CircuitRepeatBlock):
+            out.append(
+                stim.CircuitRepeatBlock(
+                    inst.repeat_count, biased_idle(inst.body_copy(), probabilities)
+                )
+            )
+        elif inst.name == "DEPOLARIZE1":
+            out.append("PAULI_CHANNEL_1", inst.targets_copy(), list(probabilities))
+        else:
+            out.append(inst)
+    return out
+
+
 def build_memory_circuit(
     noise: CircuitNoiseModel,
     distance: int,
@@ -51,7 +71,8 @@ def build_memory_circuit(
     flips and reset flips. With ``separate_gate_noise`` the gate noise is inserted
     after every gate with its own 1q and 2q rate (``CircuitNoiseModel.stim_channels``);
     otherwise the generator's single Clifford rate, the 2q value, is used for both
-    (``CircuitNoiseModel.stim_parameters``, conservative).
+    (``CircuitNoiseModel.stim_parameters``, conservative). With ``noise.idle_pauli`` the
+    data idle noise is the biased Pauli channel instead of depolarising noise.
     """
     try:
         import stim
@@ -72,4 +93,7 @@ def build_memory_circuit(
         before_measure_flip_probability=ch["measure"],
         after_reset_flip_probability=ch["reset"],
     )
+    if noise.idle_pauli is not None and ch["idle"] > 0:
+        fx, fy, fz = noise.idle_pauli
+        circuit = biased_idle(circuit, (ch["idle"] * fx, ch["idle"] * fy, ch["idle"] * fz))
     return add_gate_noise(circuit, ch["depolarize1"], ch["depolarize2"])

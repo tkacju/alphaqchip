@@ -377,6 +377,9 @@ class PartnerQubit:
     frequency_hz: float
     delta_s: tuple[float, float, float]  # change of <S> between the two qubit states
     orientation: str
+    #: the partner's other transitions out of its qubit states: a flip-flop with the molecule
+    #: through any of them must be off resonance too (secular rule)
+    other_hz: tuple[float, ...] = ()
 
 
 def partner_qubits(partner: PartnerData, field_t: float) -> list[PartnerQubit]:
@@ -394,7 +397,13 @@ def partner_qubits(partner: PartnerData, field_t: float) -> list[PartnerQubit]:
     e = 0.0 if partner.zfs_E is None else partner.zfs_E.magnitude("Hz")
     if partner.spin != 1.0 or (partner.zfs_axis == "normal" and e == 0.0):
         f = qubit_frequency_hz(partner.spin, g, d, field_t)
-        return [PartnerQubit(f, (0.0, 0.0, 1.0), "axis along the normal")]
+        zeeman = g * MU_B_OVER_H * field_t
+        other: tuple[float, ...] = ()
+        if partner.spin == 1.0:  # qubit 0 <-> -1; 0 <-> +1 at D + g muB B / h
+            other = (abs(d) + zeeman,)
+        elif partner.spin == 1.5:  # qubit +3/2 <-> +1/2; +1/2 <-> -1/2 at g muB B / h
+            other = (zeeman,)
+        return [PartnerQubit(f, (0.0, 0.0, 1.0), "axis along the normal", other)]
     sx, sy, sz = spin_operators(1.0)
     h0 = d * (sz @ sz - (2.0 / 3.0) * np.eye(3)) + e * (sx @ sx - sy @ sy)
     zeeman = g * MU_B_OVER_H * field_t
@@ -415,16 +424,20 @@ def partner_qubits(partner: PartnerData, field_t: float) -> list[PartnerQubit]:
             float(np.real(np.vdot(hi, op @ hi)) - np.real(np.vdot(lo, op @ lo)))
             for op in (lx, ly, lz)
         )
-        out.append(PartnerQubit(float(w[1] - w[0]), (delta[0], delta[1], delta[2]), name))
+        other = (float(w[2] - w[1]), float(w[2] - w[0]))
+        out.append(PartnerQubit(float(w[1] - w[0]), (delta[0], delta[1], delta[2]), name, other))
     return out
 
 
 def partner_detuning_hz(partner: PartnerData, qubit: PartnerQubit, f_molecule_hz: float) -> float:
-    """Partner-molecule detuning; a line shift |A|/2 counts in its less favourable sign."""
+    """Smallest detuning between the molecule's line and any partner transition out of the
+    partner's qubit states (a flip-flop through any of them breaks the secular CZ); a line
+    shift |A|/2 counts in its less favourable sign."""
     shift = 0.0 if partner.line_shift is None else abs(partner.line_shift.magnitude("Hz"))
     return min(
-        abs(qubit.frequency_hz + shift - f_molecule_hz),
-        abs(qubit.frequency_hz - shift - f_molecule_hz),
+        abs(f + sign * shift - f_molecule_hz)
+        for f in (qubit.frequency_hz, *qubit.other_hz)
+        for sign in (1.0, -1.0)
     )
 
 

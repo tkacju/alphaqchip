@@ -35,6 +35,11 @@ class CircuitNoiseModel(BaseModel):
     p_leak: float = Field(default=0.0, ge=0, le=1)
     erasure_fraction_2q: float = Field(default=0.0, ge=0, le=1)
     t_round_s: float = Field(gt=0)
+    idle_pauli: tuple[float, float, float] | None = Field(
+        default=None,
+        description="fractions (x, y, z) of p_idle; None: depolarising (1/3 each). Dephasing-"
+        "dominated idling is mostly Z, which an X-basis memory feels in full",
+    )
     provenance: Provenance | None = None
     notes: str | None = None
 

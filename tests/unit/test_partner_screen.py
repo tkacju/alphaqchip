@@ -84,7 +84,9 @@ def test_measured_failures_and_hyperfine_lines():
 def test_unknowns_never_rank_above_verified_passes():
     cands = load_candidates()
     ranked = sorted(cands, key=lambda k: rank_key(screen(cands[k])))
-    assert ranked.index("v_si_4h_sic") < ranked.index("diradicaloid_lombardi2021")
+    assert ranked.index("divacancy_pl6_4h_sic") < ranked.index("diradicaloid_lombardi2021")
+    # V_Si's +1/2 <-> -1/2 line is resonant with N@C60: it fails C5
+    assert _status(screen(cands["v_si_4h_sic"]), "C5").status == "fail"
     assert ranked[-1] == "gan_single_spins"  # nothing measured that the spec needs
 
 

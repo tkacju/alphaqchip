@@ -73,7 +73,7 @@ from alphaqchip.spin.coherence import (
     t1_power_law,
 )
 from alphaqchip.spin.hamiltonian import MU_B_OVER_H
-from alphaqchip.spin.noise import idle_process_infidelity
+from alphaqchip.spin.noise import idle_process_infidelity, pauli_twirled_idle
 
 FloatArray = npt.NDArray[np.float64]
 
@@ -817,9 +817,17 @@ MODEL_ASSUMPTION = (
 #: correlated part - one flip, many dephased neighbours - is not in the circuit model).
 NEIGHBOUR_FLIPS = (
     "model assumption: dephasing by random flips (rate 1/2T1) of the identical spins of "
-    "neighbouring cells, square-lattice dipolar sum, counted as independent per-qubit error"
+    "neighbouring cells and of the partner spins below them, square-lattice dipolar sums, "
+    "counted as independent per-qubit errors"
 )
 NEIGHBOUR_SHELLS = 6
+
+
+def _compose_z(split: list[FloatArray], f: FloatArray) -> list[FloatArray]:
+    """Pauli probabilities (x, y, z) after an extra Z error with probability ``f``."""
+    px, py, pz = split
+    pi = 1.0 - px - py - pz
+    return [px * (1 - f) + py * f, py * (1 - f) + px * f, pz * (1 - f) + pi * f]
 
 
 class ToyCellNoiseStage(MonteCarloEvaluator):
@@ -868,9 +876,11 @@ class ToyCellNoiseStage(MonteCarloEvaluator):
 
         data = cell.data_component
         k1, k2 = _ckey(data, "T1"), _ckey(data, "T2_eff")
+        split: list[FloatArray] | None = None  # Pauli split (x, y, z) of the idle error
         if ctx.has(k2):
             t1 = ctx.get(k1) if ctx.has(k1) else np.full(ctx.n_samples, np.inf)
             p_idle = idle_process_infidelity(t_round, t1, ctx.get(k2))
+            split = list(pauli_twirled_idle(t_round, t1, ctx.get(k2)))
             idle_src = ["noise.t_round", k2, *([k1] if ctx.has(k1) else [])]
         elif cand.error_budget.idle_error_per_round is not None:
             key = "error_budget.idle_error_per_round"
@@ -881,19 +891,37 @@ class ToyCellNoiseStage(MonteCarloEvaluator):
             )
             p_idle, idle_src = np.zeros(ctx.n_samples), [DECLARATIONS_KEY]
         if self.settings.neighbour_flip_dephasing:
-            p_nb, nb_src = self._neighbour_flips(ctx, t_round)
-            if nb_src:
-                p_idle = compose_errors([p_idle, p_nb])
-                idle_src = [*idle_src, *nb_src]
+            for key, (p_flip, flip_src) in (
+                ("noise.p_idle_neighbour_flips", self._neighbour_flips(ctx, t_round)),
+                ("noise.p_idle_partner_flips", self._partner_flips(ctx, t_round)),
+            ):
+                if not flip_src:
+                    continue
+                p_idle = compose_errors([p_idle, p_flip])
+                idle_src = [*idle_src, *flip_src]
+                if split is not None:
+                    split = _compose_z(split, p_flip)
                 ctx.put(
-                    "noise.p_idle_neighbour_flips",
-                    p_nb,
+                    key,
+                    p_flip,
                     "",
-                    sources=nb_src,
+                    sources=flip_src,
                     producer=self.exact_producer(),
                     notes=NEIGHBOUR_FLIPS,
                 )
         ctx.put("noise.p_idle", p_idle, "", sources=idle_src, producer=model, notes=note)
+        if split is not None:
+            total = split[0] + split[1] + split[2]
+            safe = np.where(total > 0, total, 1.0)
+            for axis, part in zip("xyz", split, strict=True):
+                ctx.put(
+                    f"noise.p_idle_{axis}",
+                    np.where(total > 0, p_idle * part / safe, p_idle / 3.0),
+                    "",
+                    sources=idle_src,
+                    producer=self.exact_producer(),
+                    notes="Pauli split of the idle error (twirled T1/T2 damping; spin flips are Z)",
+                )
 
         leak_keys = [
             _okey(n, "leakage") for n in cell.two_qubit_gate if ctx.has(_okey(n, "leakage"))
@@ -1057,6 +1085,69 @@ class ToyCellNoiseStage(MonteCarloEvaluator):
             "cells (telegraph, square-lattice sum)"
         )
         return p, [jkey, t1key, "noise.t_round"]
+
+    def _partner_flips(
+        self, ctx: EvaluationContext, t_round: FloatArray
+    ) -> tuple[FloatArray, list[str]]:
+        """Per-round dephasing of the data spin by random flips (rate 1/2T1) of the partner
+        spins of the other cells. Each partner sits on the field line below its own spin, at
+        distance r (coupling J to it): its coupling to the data spin of the cell (m, n) of a
+        square lattice of pitch a is J (r^3 / 2) |1 - 3 r^2/d^2| / d^3 with
+        d^2 = (m^2 + n^2) a^2 + r^2. Same per-flip error as the neighbour flips."""
+        cand = ctx.candidate
+        data = cand.cell.data_component
+        if cand.component(data).dof is not DegreeOfFreedom.ELECTRON_SPIN:
+            return np.zeros(ctx.n_samples), []
+        pitch = next(
+            (
+                c.distance.magnitude("nm")
+                for c in cand.couplings
+                if c.intercell and c.source == data and c.target == data and c.distance
+            ),
+            None,
+        )
+        if pitch is None:
+            return np.zeros(ctx.n_samples), []
+        total, src = np.zeros(ctx.n_samples), []
+        for c in cand.couplings:
+            if (
+                c.intercell
+                or c.mechanism is not CouplingMechanism.MAGNETIC_DIPOLAR
+                or c.distance is None
+                or c.angle_to_field_deg != 0.0
+                or data not in (c.source, c.target)
+            ):
+                continue
+            other = c.target if c.source == data else c.source
+            jkey, t1key = f"coupling.{c.id}.strength", _ckey(other, "T1")
+            if (
+                other == data
+                or cand.component(other).dof is not DegreeOfFreedom.ELECTRON_SPIN
+                or not ctx.has(jkey)
+                or not ctx.has(t1key)
+            ):
+                continue
+            j = np.abs(ctx.get(jkey, "Hz"))
+            r = c.distance.magnitude("nm")
+            flip = 1.0 - np.exp(-t_round / (2.0 * ctx.get(t1key, "s")))
+            lattice = np.zeros(ctx.n_samples)
+            for m in range(-NEIGHBOUR_SHELLS, NEIGHBOUR_SHELLS + 1):
+                for n in range(-NEIGHBOUR_SHELLS, NEIGHBOUR_SHELLS + 1):
+                    if m == 0 and n == 0:
+                        continue
+                    d2 = (m * m + n * n) * pitch**2 + r**2
+                    j_x = j * (r**3 / 2.0) * abs(1.0 - 3.0 * r**2 / d2) / d2**1.5
+                    x = np.pi * j_x * t_round
+                    lattice = lattice + 0.5 * (1.0 - np.sinc(x / np.pi))
+            total = compose_errors([total, flip * lattice])
+            src += [jkey, t1key]
+        if not src:
+            return np.zeros(ctx.n_samples), []
+        ctx.flag(
+            f"data component {data}: idle error includes dephasing by flips of the partner "
+            "spins of neighbouring cells (telegraph, square-lattice sum)"
+        )
+        return np.clip(total, 0.0, 0.5), [*src, "noise.t_round"]
 
     def _metrics(self, ctx: EvaluationContext) -> None:
         cell, prod = ctx.candidate.cell, self.producer()

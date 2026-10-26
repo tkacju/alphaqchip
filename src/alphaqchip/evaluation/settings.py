@@ -54,6 +54,11 @@ class CircuitQECSettings(_Settings):
     fit_scales: tuple[float, ...] = (0.25, 0.5)
     max_bracket_steps: int = Field(default=8, ge=2)
     seed: int = 0
+    bases: tuple[Literal["z", "x"], ...] = Field(
+        default=("z",),
+        description="memory bases to calibrate; the threshold is the lowest of them (a qubit "
+        "must keep both X and Z information; biased idle noise hits one basis harder)",
+    )
 
     @model_validator(mode="after")
     def _distances(self) -> CircuitQECSettings:
@@ -67,7 +72,7 @@ class CircuitQECSettings(_Settings):
     def calibration(self) -> Any:
         from alphaqchip.qec.calibration import CalibrationSettings
 
-        return CalibrationSettings(**self.model_dump())
+        return CalibrationSettings(**self.model_dump(exclude={"bases"}))
 
 
 class ToyPhysicsSettings(_Settings):

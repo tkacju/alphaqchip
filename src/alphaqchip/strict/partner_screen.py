@@ -36,6 +36,7 @@ from alphaqchip.strict.nc60 import (
     NO_SOURCE,
     GeometryData,
     PartnerData,
+    partner_detuning_hz,
     partner_qubits,
     qubit_frequency_hz,
 )
@@ -118,22 +119,22 @@ def detuning_hz(cand: PartnerCandidate, spec: Spec) -> tuple[float | None, float
         return None, 1.0
     g, field = cand.g_iso.value, spec.field_T
     f_e = qubit_frequency_hz(0.5, spec.molecule_g, 0.0, field)
-    if cand.spin == 1.0 and cand.zfs_D is not None:
+    if cand.spin >= 1.0 and cand.zfs_D is not None:
         partner = PartnerData(
             label=cand.label,
             substrate=cand.host,
-            spin=1.0,
+            spin=cand.spin,
             g_iso=cand.g_iso,
             zfs_D=cand.zfs_D,
             zfs_E=cand.zfs_E,
             zfs_axis=cand.zfs_axis,
             geometry=GeometryData(kind="distance", min_nm=0.5, max_nm=5.0),
         )
-        qubits = partner_qubits(partner, field)
-        q = min(qubits, key=lambda q: abs(q.frequency_hz - f_e))
-        return abs(q.frequency_hz - f_e), abs(q.delta_s[2])
-    if cand.spin == 1.5 and cand.zfs_D is not None:
-        return abs(qubit_frequency_hz(1.5, g, cand.zfs_D.magnitude("Hz"), field) - f_e), 1.0
+        q = min(
+            partner_qubits(partner, field),
+            key=lambda q: partner_detuning_hz(partner, q, f_e),
+        )
+        return partner_detuning_hz(partner, q, f_e), abs(q.delta_s[2])
     if cand.spin != 0.5:
         return None, 1.0
     f_p = g * MU_B_OVER_H * field

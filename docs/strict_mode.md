@@ -95,13 +95,23 @@ These hold for every design alike and are stated with every result
   - an electron by a partner spin coupled to it inside the cell
     (`ToyPhysicsSettings.electron_telegraph_dephasing`);
   - the data electron by the identical spins of the neighbouring cells, summed over a square
-    lattice (`neighbour_flip_dephasing`). This one is counted as independent per-qubit error.
-    One flip dephasing several neighbours at once is a correlated error, which the circuit
-    model does not contain, so this treatment is optimistic.
-- **Couplings are point dipoles.**
-- **QEC model**: a rotated surface-code memory; a Stim circuit with one depolarising channel
-  per Clifford, flips at measurement and reset, depolarising idle noise; MWPM decoding.
-  Leakage counts as depolarising noise.
+    lattice (`neighbour_flip_dephasing`);
+  - the data electron by the partner spins of the neighbouring cells, through their cross
+    couplings J_pe (r³/2)|1 − 3r²/d²|/d³ (same setting; added 2026-10-10).
+
+  The flip terms are counted as independent per-qubit errors. One flip dephasing several
+  neighbours at once is a correlated error, which the circuit model does not contain, so this
+  treatment is optimistic.
+- **Couplings are point dipoles.** A partner's every transition out of its qubit states (not
+  only the qubit line) must be detuned from the molecule by the secular factor.
+- **QEC model** (since 2026-10-10):
+  - a rotated surface-code memory in **both the X and Z bases**; the lower threshold counts;
+  - a Stim circuit with one depolarising channel per Clifford and flips at measurement and
+    reset;
+  - idle noise with its **Pauli split** (twirled T₁/T₂ damping; spin flips are Z errors);
+  - MWPM decoding.
+
+  Dephasing-dominated idling limits the X-basis memory. Leakage counts as depolarising noise.
 
 ## What it does not do
 

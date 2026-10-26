@@ -51,14 +51,27 @@ class CircuitSurfaceCodeStage(MonteCarloEvaluator):
         prod = self.producer()
         rates = {name: ctx.get(f"noise.{name}") for name in _RATES if ctx.has(f"noise.{name}")}
         sources = [f"noise.{name}" for name in rates]
+        split = None  # Pauli split of the idle error (x, y, z), when the cell noise gives one
+        if all(ctx.has(f"noise.p_idle_{a}") for a in "xyz"):
+            split = np.array([float(np.median(ctx.get(f"noise.p_idle_{a}"))) for a in "xyz"])
+            sources += [f"noise.p_idle_{a}" for a in "xyz"]
         if ctx.has("noise.p_crosstalk"):  # per-round crosstalk acts on the data like idling
-            rates["p_idle"] = 1.0 - (1.0 - rates["p_idle"]) * (1.0 - ctx.get("noise.p_crosstalk"))
+            crosstalk = ctx.get("noise.p_crosstalk")
+            rates["p_idle"] = 1.0 - (1.0 - rates["p_idle"]) * (1.0 - crosstalk)
             sources.append("noise.p_crosstalk")
+            if split is not None:  # unknown crosstalk: depolarising
+                split = split + float(np.median(crosstalk)) / 3.0
+        idle_pauli = None
+        if split is not None and split.sum() > 0:
+            fx, fy, fz = (float(x) for x in split / split.sum())
+            idle_pauli = (fx, fy, fz)
         if ctx.has("noise.p_correlated") and float(np.median(ctx.get("noise.p_correlated"))) > 0:
             ctx.flag(
                 "circuit-level QEC: correlated multi-qubit errors are not in the circuit model"
             )
-        noise = median_noise_model(rates, float(np.median(ctx.get("noise.t_round", "s"))))
+        noise = median_noise_model(
+            rates, float(np.median(ctx.get("noise.t_round", "s"))), idle_pauli=idle_pauli
+        )
         channels = noise.stim_channels()
         saturated = [
             name
@@ -76,15 +89,30 @@ class CircuitSurfaceCodeStage(MonteCarloEvaluator):
             )
         p_eff = float(np.median(ctx.get("noise.p_eff")))
         q = self.settings.qec
-        cal = calibrate(
-            noise,
-            p_eff,
-            self.settings.circuit_qec.calibration(),
-            start_scale=q.threshold / p_eff if p_eff > 0 else 1.0,
+        per_basis = {
+            basis: calibrate(
+                noise,
+                p_eff,
+                self.settings.circuit_qec.calibration(),
+                start_scale=q.threshold / p_eff if p_eff > 0 else 1.0,
+                basis=basis,
+            )
+            for basis in self.settings.circuit_qec.bases
+        }
+        found = {b: c for b, c in per_basis.items() if c.threshold_scale is not None}
+        basis, cal = (
+            min(found.items(), key=lambda kv: kv[1].threshold_scale or 0.0)
+            if found
+            else next(iter(per_basis.items()))
         )
         for note in cal.notes:
             ctx.flag(f"circuit-level QEC: {note}")
-        method = "rotated surface code memory, Stim + PyMatching (MWPM)"
+        bases_txt = "/".join(per_basis)
+        method = (
+            f"rotated surface code memory ({bases_txt} basis; the {basis} basis limits), "
+            "Stim + PyMatching (MWPM)"
+            + ("" if idle_pauli is None else ", idle noise with its Pauli split")
+        )
         if cal.threshold_scale is not None:
             ctx.put(
                 "qec.circuit.threshold_scale",
@@ -140,4 +168,10 @@ class CircuitSurfaceCodeStage(MonteCarloEvaluator):
             "points": [vars(p) for p in cal.points],
             "design_point": [vars(p) for p in cal.design_point],
             "notes": list(cal.notes),
+            "idle_pauli": idle_pauli,
+            "limiting_basis": basis,
+            "bases": {
+                b: {"threshold_scale": c.threshold_scale, "crossing_scales": c.crossing}
+                for b, c in per_basis.items()
+            },
         }
