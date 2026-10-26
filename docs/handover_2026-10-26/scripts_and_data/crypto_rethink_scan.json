@@ -1,0 +1,656 @@
+{
+ "runtime_per_run": {
+  "RSA-2048, textbook Shor (4096 mults)": {
+   "layers": 191260262.4,
+   "d=9, t_r=60 us": {
+    "s": 206561.08339200003,
+    "hours": 57.378078720000005,
+    "days": 2.39075328
+   },
+   "d=9, t_r=300 us": {
+    "s": 1032805.41696,
+    "hours": 286.8903936,
+    "days": 11.9537664
+   },
+   "d=9, t_r=1 ms": {
+    "s": 3442684.7232000004,
+    "hours": 956.301312,
+    "days": 39.845888
+   },
+   "d=15, t_r=60 us": {
+    "s": 344268.47232,
+    "hours": 95.6301312,
+    "days": 3.9845888
+   },
+   "d=15, t_r=300 us": {
+    "s": 1721342.3616,
+    "hours": 478.15065599999997,
+    "days": 19.922944
+   },
+   "d=15, t_r=1 ms": {
+    "s": 5737807.872,
+    "hours": 1593.83552,
+    "days": 66.40981333333333
+   },
+   "d=25, t_r=60 us": {
+    "s": 573780.7872,
+    "hours": 159.383552,
+    "days": 6.640981333333333
+   },
+   "d=25, t_r=300 us": {
+    "s": 2868903.9359999998,
+    "hours": 796.9177599999999,
+    "days": 33.204906666666666
+   },
+   "d=25, t_r=1 ms": {
+    "s": 9563013.120000001,
+    "hours": 2656.3925333333336,
+    "days": 110.68302222222223
+   }
+  },
+  "RSA-2048, Eker\u00e5-H\u00e5stad s=1 (3072 mults, one run)": {
+   "layers": 143445196.8,
+   "d=9, t_r=60 us": {
+    "s": 154920.81254400001,
+    "hours": 43.03355904000001,
+    "days": 1.7930649600000002
+   },
+   "d=9, t_r=300 us": {
+    "s": 774604.0627199999,
+    "hours": 215.16779519999997,
+    "days": 8.9653248
+   },
+   "d=9, t_r=1 ms": {
+    "s": 2582013.5424,
+    "hours": 717.225984,
+    "days": 29.884416
+   },
+   "d=15, t_r=60 us": {
+    "s": 258201.35424000002,
+    "hours": 71.72259840000001,
+    "days": 2.9884416000000003
+   },
+   "d=15, t_r=300 us": {
+    "s": 1291006.7711999998,
+    "hours": 358.61299199999996,
+    "days": 14.942207999999999
+   },
+   "d=15, t_r=1 ms": {
+    "s": 4303355.904,
+    "hours": 1195.37664,
+    "days": 49.80736
+   },
+   "d=25, t_r=60 us": {
+    "s": 430335.59040000004,
+    "hours": 119.537664,
+    "days": 4.980736
+   },
+   "d=25, t_r=300 us": {
+    "s": 2151677.952,
+    "hours": 597.68832,
+    "days": 24.90368
+   },
+   "d=25, t_r=1 ms": {
+    "s": 7172259.840000001,
+    "hours": 1992.2944000000002,
+    "days": 83.01226666666668
+   }
+  },
+  "RSA-2048, Eker\u00e5-H\u00e5stad large s (~1100 mults/run, s~20-30 runs in parallel)": {
+   "layers": 51363840.0,
+   "d=9, t_r=60 us": {
+    "s": 55472.9472,
+    "hours": 15.409152,
+    "days": 0.6420480000000001
+   },
+   "d=9, t_r=300 us": {
+    "s": 277364.736,
+    "hours": 77.04575999999999,
+    "days": 3.2102399999999998
+   },
+   "d=9, t_r=1 ms": {
+    "s": 924549.12,
+    "hours": 256.8192,
+    "days": 10.7008
+   },
+   "d=15, t_r=60 us": {
+    "s": 92454.912,
+    "hours": 25.681919999999998,
+    "days": 1.07008
+   },
+   "d=15, t_r=300 us": {
+    "s": 462274.55999999994,
+    "hours": 128.40959999999998,
+    "days": 5.3504
+   },
+   "d=15, t_r=1 ms": {
+    "s": 1540915.2,
+    "hours": 428.032,
+    "days": 17.834666666666667
+   },
+   "d=25, t_r=60 us": {
+    "s": 154091.52,
+    "hours": 42.8032,
+    "days": 1.7834666666666665
+   },
+   "d=25, t_r=300 us": {
+    "s": 770457.6,
+    "hours": 214.016,
+    "days": 8.917333333333334
+   },
+   "d=25, t_r=1 ms": {
+    "s": 2568192.0,
+    "hours": 713.3866666666667,
+    "days": 29.724444444444444
+   }
+  },
+  "ECC-256, Shor DLP (512 point adds)": {
+   "layers": 33554432.0,
+   "d=9, t_r=60 us": {
+    "s": 36238.78656,
+    "hours": 10.0663296,
+    "days": 0.4194304
+   },
+   "d=9, t_r=300 us": {
+    "s": 181193.93279999998,
+    "hours": 50.331647999999994,
+    "days": 2.097152
+   },
+   "d=9, t_r=1 ms": {
+    "s": 603979.7760000001,
+    "hours": 167.77216,
+    "days": 6.9905066666666675
+   },
+   "d=15, t_r=60 us": {
+    "s": 60397.9776,
+    "hours": 16.777216,
+    "days": 0.6990506666666666
+   },
+   "d=15, t_r=300 us": {
+    "s": 301989.888,
+    "hours": 83.88607999999999,
+    "days": 3.495253333333333
+   },
+   "d=15, t_r=1 ms": {
+    "s": 1006632.96,
+    "hours": 279.6202666666667,
+    "days": 11.650844444444443
+   },
+   "d=25, t_r=60 us": {
+    "s": 100663.296,
+    "hours": 27.962026666666667,
+    "days": 1.1650844444444444
+   },
+   "d=25, t_r=300 us": {
+    "s": 503316.48,
+    "hours": 139.81013333333334,
+    "days": 5.825422222222222
+   },
+   "d=25, t_r=1 ms": {
+    "s": 1677721.6,
+    "hours": 466.0337777777778,
+    "days": 19.418074074074074
+   }
+  },
+  "ECC-256, tradeoff (~300 point adds/run)": {
+   "layers": 19660800.0,
+   "d=9, t_r=60 us": {
+    "s": 21233.664,
+    "hours": 5.89824,
+    "days": 0.24576
+   },
+   "d=9, t_r=300 us": {
+    "s": 106168.31999999999,
+    "hours": 29.4912,
+    "days": 1.2288
+   },
+   "d=9, t_r=1 ms": {
+    "s": 353894.4,
+    "hours": 98.304,
+    "days": 4.096
+   },
+   "d=15, t_r=60 us": {
+    "s": 35389.44,
+    "hours": 9.830400000000001,
+    "days": 0.4096
+   },
+   "d=15, t_r=300 us": {
+    "s": 176947.19999999998,
+    "hours": 49.151999999999994,
+    "days": 2.0479999999999996
+   },
+   "d=15, t_r=1 ms": {
+    "s": 589824.0,
+    "hours": 163.84,
+    "days": 6.826666666666667
+   },
+   "d=25, t_r=60 us": {
+    "s": 58982.4,
+    "hours": 16.384,
+    "days": 0.6826666666666666
+   },
+   "d=25, t_r=300 us": {
+    "s": 294912.0,
+    "hours": 81.92,
+    "days": 3.4133333333333336
+   },
+   "d=25, t_r=1 ms": {
+    "s": 983040.0,
+    "hours": 273.06666666666666,
+    "days": 11.377777777777778
+   }
+  }
+ },
+ "distance_and_overhead": {
+  "p=0.0001": {
+   "d": 11,
+   "cells_per_logical": 242,
+   "layer_time_ms_at_60us": 1.32,
+   "layer_time_ms_at_1ms": 22.0
+  },
+  "p=0.0003": {
+   "d": 15,
+   "cells_per_logical": 450,
+   "layer_time_ms_at_60us": 1.8,
+   "layer_time_ms_at_1ms": 30.0
+  },
+  "p=0.001": {
+   "d": 23,
+   "cells_per_logical": 1058,
+   "layer_time_ms_at_60us": 2.76,
+   "layer_time_ms_at_1ms": 46.0
+  },
+  "p=0.002": {
+   "d": 31,
+   "cells_per_logical": 1922,
+   "layer_time_ms_at_60us": 3.72,
+   "layer_time_ms_at_1ms": 62.0
+  },
+  "p=0.005": {
+   "d": 73,
+   "cells_per_logical": 10658,
+   "layer_time_ms_at_60us": 8.76,
+   "layer_time_ms_at_1ms": 146.0
+  }
+ },
+ "chip_area": {
+  "RSA-2048 per chip [A]; 162 cells/logical; pitch 10 nm": {
+   "logical_qubits": 13000,
+   "cells": 2106000,
+   "area_mm2": 0.00021059999999999994,
+   "side_um": 14.512063946937387,
+   "laser_W_at_1e5_W_cm2": 0.21059999999999995,
+   "readout_bits_per_s_at_60us": 17550000000.0,
+   "readout_GBps_at_60us": 2.19375
+  },
+  "RSA-2048 per chip [A]; 162 cells/logical; pitch 20 nm": {
+   "logical_qubits": 13000,
+   "cells": 2106000,
+   "area_mm2": 0.0008423999999999998,
+   "side_um": 29.024127893874773,
+   "laser_W_at_1e5_W_cm2": 0.8423999999999998,
+   "readout_bits_per_s_at_60us": 17550000000.0,
+   "readout_GBps_at_60us": 2.19375
+  },
+  "RSA-2048 per chip [A]; 162 cells/logical; pitch 50 nm": {
+   "logical_qubits": 13000,
+   "cells": 2106000,
+   "area_mm2": 0.005264999999999999,
+   "side_um": 72.56031973468693,
+   "laser_W_at_1e5_W_cm2": 5.264999999999999,
+   "readout_bits_per_s_at_60us": 17550000000.0,
+   "readout_GBps_at_60us": 2.19375
+  },
+  "RSA-2048 per chip [A]; 162 cells/logical; pitch 100 nm": {
+   "logical_qubits": 13000,
+   "cells": 2106000,
+   "area_mm2": 0.021059999999999995,
+   "side_um": 145.12063946937386,
+   "laser_W_at_1e5_W_cm2": 21.059999999999995,
+   "readout_bits_per_s_at_60us": 17550000000.0,
+   "readout_GBps_at_60us": 2.19375
+  },
+  "RSA-2048 per chip [A]; 450 cells/logical; pitch 10 nm": {
+   "logical_qubits": 13000,
+   "cells": 5850000,
+   "area_mm2": 0.0005849999999999999,
+   "side_um": 24.186773244895647,
+   "laser_W_at_1e5_W_cm2": 0.5849999999999999,
+   "readout_bits_per_s_at_60us": 48750000000.0,
+   "readout_GBps_at_60us": 6.09375
+  },
+  "RSA-2048 per chip [A]; 450 cells/logical; pitch 20 nm": {
+   "logical_qubits": 13000,
+   "cells": 5850000,
+   "area_mm2": 0.0023399999999999996,
+   "side_um": 48.373546489791295,
+   "laser_W_at_1e5_W_cm2": 2.3399999999999994,
+   "readout_bits_per_s_at_60us": 48750000000.0,
+   "readout_GBps_at_60us": 6.09375
+  },
+  "RSA-2048 per chip [A]; 450 cells/logical; pitch 50 nm": {
+   "logical_qubits": 13000,
+   "cells": 5850000,
+   "area_mm2": 0.014624999999999997,
+   "side_um": 120.93386622447822,
+   "laser_W_at_1e5_W_cm2": 14.624999999999998,
+   "readout_bits_per_s_at_60us": 48750000000.0,
+   "readout_GBps_at_60us": 6.09375
+  },
+  "RSA-2048 per chip [A]; 450 cells/logical; pitch 100 nm": {
+   "logical_qubits": 13000,
+   "cells": 5850000,
+   "area_mm2": 0.05849999999999999,
+   "side_um": 241.86773244895645,
+   "laser_W_at_1e5_W_cm2": 58.49999999999999,
+   "readout_bits_per_s_at_60us": 48750000000.0,
+   "readout_GBps_at_60us": 6.09375
+  },
+  "RSA-2048 per chip [A]; 1250 cells/logical; pitch 10 nm": {
+   "logical_qubits": 13000,
+   "cells": 16250000,
+   "area_mm2": 0.0016249999999999997,
+   "side_um": 40.311288741492746,
+   "laser_W_at_1e5_W_cm2": 1.6249999999999998,
+   "readout_bits_per_s_at_60us": 135416666666.66666,
+   "readout_GBps_at_60us": 16.927083333333332
+  },
+  "RSA-2048 per chip [A]; 1250 cells/logical; pitch 20 nm": {
+   "logical_qubits": 13000,
+   "cells": 16250000,
+   "area_mm2": 0.006499999999999999,
+   "side_um": 80.62257748298549,
+   "laser_W_at_1e5_W_cm2": 6.499999999999999,
+   "readout_bits_per_s_at_60us": 135416666666.66666,
+   "readout_GBps_at_60us": 16.927083333333332
+  },
+  "RSA-2048 per chip [A]; 1250 cells/logical; pitch 50 nm": {
+   "logical_qubits": 13000,
+   "cells": 16250000,
+   "area_mm2": 0.040624999999999994,
+   "side_um": 201.55644370746373,
+   "laser_W_at_1e5_W_cm2": 40.62499999999999,
+   "readout_bits_per_s_at_60us": 135416666666.66666,
+   "readout_GBps_at_60us": 16.927083333333332
+  },
+  "RSA-2048 per chip [A]; 1250 cells/logical; pitch 100 nm": {
+   "logical_qubits": 13000,
+   "cells": 16250000,
+   "area_mm2": 0.16249999999999998,
+   "side_um": 403.11288741492746,
+   "laser_W_at_1e5_W_cm2": 162.49999999999997,
+   "readout_bits_per_s_at_60us": 135416666666.66666,
+   "readout_GBps_at_60us": 16.927083333333332
+  },
+  "RSA-2048 per chip [A]; 1000 cells/logical; pitch 10 nm": {
+   "logical_qubits": 13000,
+   "cells": 13000000,
+   "area_mm2": 0.0012999999999999997,
+   "side_um": 36.05551275463989,
+   "laser_W_at_1e5_W_cm2": 1.2999999999999998,
+   "readout_bits_per_s_at_60us": 108333333333.33333,
+   "readout_GBps_at_60us": 13.541666666666666
+  },
+  "RSA-2048 per chip [A]; 1000 cells/logical; pitch 20 nm": {
+   "logical_qubits": 13000,
+   "cells": 13000000,
+   "area_mm2": 0.005199999999999999,
+   "side_um": 72.11102550927978,
+   "laser_W_at_1e5_W_cm2": 5.199999999999999,
+   "readout_bits_per_s_at_60us": 108333333333.33333,
+   "readout_GBps_at_60us": 13.541666666666666
+  },
+  "RSA-2048 per chip [A]; 1000 cells/logical; pitch 50 nm": {
+   "logical_qubits": 13000,
+   "cells": 13000000,
+   "area_mm2": 0.032499999999999994,
+   "side_um": 180.27756377319946,
+   "laser_W_at_1e5_W_cm2": 32.49999999999999,
+   "readout_bits_per_s_at_60us": 108333333333.33333,
+   "readout_GBps_at_60us": 13.541666666666666
+  },
+  "RSA-2048 per chip [A]; 1000 cells/logical; pitch 100 nm": {
+   "logical_qubits": 13000,
+   "cells": 13000000,
+   "area_mm2": 0.12999999999999998,
+   "side_um": 360.5551275463989,
+   "laser_W_at_1e5_W_cm2": 129.99999999999997,
+   "readout_bits_per_s_at_60us": 108333333333.33333,
+   "readout_GBps_at_60us": 13.541666666666666
+  },
+  "ECC-256 per chip [A]; 162 cells/logical; pitch 10 nm": {
+   "logical_qubits": 6500,
+   "cells": 1053000,
+   "area_mm2": 0.00010529999999999997,
+   "side_um": 10.26157882589224,
+   "laser_W_at_1e5_W_cm2": 0.10529999999999998,
+   "readout_bits_per_s_at_60us": 8775000000.0,
+   "readout_GBps_at_60us": 1.096875
+  },
+  "ECC-256 per chip [A]; 162 cells/logical; pitch 20 nm": {
+   "logical_qubits": 6500,
+   "cells": 1053000,
+   "area_mm2": 0.0004211999999999999,
+   "side_um": 20.52315765178448,
+   "laser_W_at_1e5_W_cm2": 0.4211999999999999,
+   "readout_bits_per_s_at_60us": 8775000000.0,
+   "readout_GBps_at_60us": 1.096875
+  },
+  "ECC-256 per chip [A]; 162 cells/logical; pitch 50 nm": {
+   "logical_qubits": 6500,
+   "cells": 1053000,
+   "area_mm2": 0.0026324999999999994,
+   "side_um": 51.307894129461204,
+   "laser_W_at_1e5_W_cm2": 2.6324999999999994,
+   "readout_bits_per_s_at_60us": 8775000000.0,
+   "readout_GBps_at_60us": 1.096875
+  },
+  "ECC-256 per chip [A]; 162 cells/logical; pitch 100 nm": {
+   "logical_qubits": 6500,
+   "cells": 1053000,
+   "area_mm2": 0.010529999999999998,
+   "side_um": 102.61578825892241,
+   "laser_W_at_1e5_W_cm2": 10.529999999999998,
+   "readout_bits_per_s_at_60us": 8775000000.0,
+   "readout_GBps_at_60us": 1.096875
+  },
+  "ECC-256 per chip [A]; 450 cells/logical; pitch 10 nm": {
+   "logical_qubits": 6500,
+   "cells": 2925000,
+   "area_mm2": 0.00029249999999999995,
+   "side_um": 17.102631376487068,
+   "laser_W_at_1e5_W_cm2": 0.2924999999999999,
+   "readout_bits_per_s_at_60us": 24375000000.0,
+   "readout_GBps_at_60us": 3.046875
+  },
+  "ECC-256 per chip [A]; 450 cells/logical; pitch 20 nm": {
+   "logical_qubits": 6500,
+   "cells": 2925000,
+   "area_mm2": 0.0011699999999999998,
+   "side_um": 34.205262752974136,
+   "laser_W_at_1e5_W_cm2": 1.1699999999999997,
+   "readout_bits_per_s_at_60us": 24375000000.0,
+   "readout_GBps_at_60us": 3.046875
+  },
+  "ECC-256 per chip [A]; 450 cells/logical; pitch 50 nm": {
+   "logical_qubits": 6500,
+   "cells": 2925000,
+   "area_mm2": 0.007312499999999999,
+   "side_um": 85.51315688243534,
+   "laser_W_at_1e5_W_cm2": 7.312499999999999,
+   "readout_bits_per_s_at_60us": 24375000000.0,
+   "readout_GBps_at_60us": 3.046875
+  },
+  "ECC-256 per chip [A]; 450 cells/logical; pitch 100 nm": {
+   "logical_qubits": 6500,
+   "cells": 2925000,
+   "area_mm2": 0.029249999999999995,
+   "side_um": 171.02631376487068,
+   "laser_W_at_1e5_W_cm2": 29.249999999999996,
+   "readout_bits_per_s_at_60us": 24375000000.0,
+   "readout_GBps_at_60us": 3.046875
+  },
+  "ECC-256 per chip [A]; 1250 cells/logical; pitch 10 nm": {
+   "logical_qubits": 6500,
+   "cells": 8125000,
+   "area_mm2": 0.0008124999999999999,
+   "side_um": 28.50438562747845,
+   "laser_W_at_1e5_W_cm2": 0.8124999999999999,
+   "readout_bits_per_s_at_60us": 67708333333.33333,
+   "readout_GBps_at_60us": 8.463541666666666
+  },
+  "ECC-256 per chip [A]; 1250 cells/logical; pitch 20 nm": {
+   "logical_qubits": 6500,
+   "cells": 8125000,
+   "area_mm2": 0.0032499999999999994,
+   "side_um": 57.0087712549569,
+   "laser_W_at_1e5_W_cm2": 3.2499999999999996,
+   "readout_bits_per_s_at_60us": 67708333333.33333,
+   "readout_GBps_at_60us": 8.463541666666666
+  },
+  "ECC-256 per chip [A]; 1250 cells/logical; pitch 50 nm": {
+   "logical_qubits": 6500,
+   "cells": 8125000,
+   "area_mm2": 0.020312499999999997,
+   "side_um": 142.52192813739222,
+   "laser_W_at_1e5_W_cm2": 20.312499999999996,
+   "readout_bits_per_s_at_60us": 67708333333.33333,
+   "readout_GBps_at_60us": 8.463541666666666
+  },
+  "ECC-256 per chip [A]; 1250 cells/logical; pitch 100 nm": {
+   "logical_qubits": 6500,
+   "cells": 8125000,
+   "area_mm2": 0.08124999999999999,
+   "side_um": 285.04385627478445,
+   "laser_W_at_1e5_W_cm2": 81.24999999999999,
+   "readout_bits_per_s_at_60us": 67708333333.33333,
+   "readout_GBps_at_60us": 8.463541666666666
+  },
+  "ECC-256 per chip [A]; 1000 cells/logical; pitch 10 nm": {
+   "logical_qubits": 6500,
+   "cells": 6500000,
+   "area_mm2": 0.0006499999999999999,
+   "side_um": 25.49509756796392,
+   "laser_W_at_1e5_W_cm2": 0.6499999999999999,
+   "readout_bits_per_s_at_60us": 54166666666.666664,
+   "readout_GBps_at_60us": 6.770833333333333
+  },
+  "ECC-256 per chip [A]; 1000 cells/logical; pitch 20 nm": {
+   "logical_qubits": 6500,
+   "cells": 6500000,
+   "area_mm2": 0.0025999999999999994,
+   "side_um": 50.99019513592784,
+   "laser_W_at_1e5_W_cm2": 2.5999999999999996,
+   "readout_bits_per_s_at_60us": 54166666666.666664,
+   "readout_GBps_at_60us": 6.770833333333333
+  },
+  "ECC-256 per chip [A]; 1000 cells/logical; pitch 50 nm": {
+   "logical_qubits": 6500,
+   "cells": 6500000,
+   "area_mm2": 0.016249999999999997,
+   "side_um": 127.4754878398196,
+   "laser_W_at_1e5_W_cm2": 16.249999999999996,
+   "readout_bits_per_s_at_60us": 54166666666.666664,
+   "readout_GBps_at_60us": 6.770833333333333
+  },
+  "ECC-256 per chip [A]; 1000 cells/logical; pitch 100 nm": {
+   "logical_qubits": 6500,
+   "cells": 6500000,
+   "area_mm2": 0.06499999999999999,
+   "side_um": 254.9509756796392,
+   "laser_W_at_1e5_W_cm2": 64.99999999999999,
+   "readout_bits_per_s_at_60us": 54166666666.666664,
+   "readout_GBps_at_60us": 6.770833333333333
+  }
+ },
+ "pitch_gate_time": [
+  {
+   "pitch_nm": 5.0,
+   "J_kHz": 416.32,
+   "t_gate_us": 2.401998462720984,
+   "four_gates_us": 9.607993850883936,
+   "next_nearest_J_over_J": 0.3535533905932737,
+   "second_neighbour_J_over_J": 0.125
+  },
+  {
+   "pitch_nm": 7.5,
+   "J_kHz": 123.35407407407408,
+   "t_gate_us": 8.10674481168332,
+   "four_gates_us": 32.42697924673328,
+   "next_nearest_J_over_J": 0.3535533905932737,
+   "second_neighbour_J_over_J": 0.125
+  },
+  {
+   "pitch_nm": 10.0,
+   "J_kHz": 52.04,
+   "t_gate_us": 19.215987701767872,
+   "four_gates_us": 76.86395080707149,
+   "next_nearest_J_over_J": 0.3535533905932737,
+   "second_neighbour_J_over_J": 0.125
+  },
+  {
+   "pitch_nm": 15.0,
+   "J_kHz": 15.41925925925926,
+   "t_gate_us": 64.85395849346656,
+   "four_gates_us": 259.41583397386626,
+   "next_nearest_J_over_J": 0.3535533905932737,
+   "second_neighbour_J_over_J": 0.125
+  },
+  {
+   "pitch_nm": 20.0,
+   "J_kHz": 6.505,
+   "t_gate_us": 153.72790161414298,
+   "four_gates_us": 614.9116064565719,
+   "next_nearest_J_over_J": 0.3535533905932737,
+   "second_neighbour_J_over_J": 0.125
+  },
+  {
+   "pitch_nm": 25.0,
+   "J_kHz": 3.3305599999999997,
+   "t_gate_us": 300.24980784012297,
+   "four_gates_us": 1200.9992313604919,
+   "next_nearest_J_over_J": 0.3535533905932737,
+   "second_neighbour_J_over_J": 0.125
+  }
+ ],
+ "stark_addressing_1T": {
+  "0.2 V across 20 nm": {
+   "E_V_per_cm": 100000.00000000001,
+   "shift_parallel_kHz": 35.0,
+   "shift_perp_MHz_if_zero_field": 1.7000000000000002,
+   "below_diamond_breakdown_1e7_V_cm": true
+  },
+  "1.0 V across 20 nm": {
+   "E_V_per_cm": 500000.0,
+   "shift_parallel_kHz": 175.0,
+   "shift_perp_MHz_if_zero_field": 8.5,
+   "below_diamond_breakdown_1e7_V_cm": true
+  },
+  "0.2 V across 50 nm": {
+   "E_V_per_cm": 40000.00000000001,
+   "shift_parallel_kHz": 14.000000000000002,
+   "shift_perp_MHz_if_zero_field": 0.6800000000000002,
+   "below_diamond_breakdown_1e7_V_cm": true
+  },
+  "1.0 V across 50 nm": {
+   "E_V_per_cm": 200000.00000000003,
+   "shift_parallel_kHz": 70.0,
+   "shift_perp_MHz_if_zero_field": 3.4000000000000004,
+   "below_diamond_breakdown_1e7_V_cm": true
+  }
+ },
+ "ln2_boiloff": {
+  "1 W": {
+   "litres_per_hour": 0.02236024844720497
+  },
+  "10 W": {
+   "litres_per_hour": 0.2236024844720497
+  },
+  "30 W": {
+   "litres_per_hour": 0.6708074534161491
+  },
+  "100 W": {
+   "litres_per_hour": 2.2360248447204967
+  }
+ }
+}
