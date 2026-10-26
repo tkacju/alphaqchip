@@ -724,3 +724,50 @@ records:
     provenance: unknown
     verified_from: secondary
     validity: "architecture C at 300 K has no demonstrated entangling link"
+  # ----------------- architecture program (2026-10-12): low-temperature resonant readout
+  - id: nv.readout.electron.resonant.lowT
+    platform: nv_diamond
+    system: "single low-strain NV- under a solid-immersion lens"
+    quantity: readout_fidelity
+    value: 0.932
+    uncertainty: 0.005
+    temperature_K: 8.6
+    host: "diamond, solid immersion lens fabricated around a pre-selected NV"
+    method: "resonant Ex excitation, photon counting on the phonon sideband; ms = 0 if >= 1 photon; 6.4 photons per shot on average for ms = 0; optimal integration window 40 us"
+    basis: single
+    reference: "Robledo et al., Nature 477, 574 (2011), High-fidelity projective readout of a solid-state spin quantum register"
+    arxiv: "1301.0392"
+    doi: "10.1038/nature10401"
+    provenance: measured
+    verified_from: full_text
+    validity: "cryogenic and low-strain only; the full readout optically pumps the spin; two successive non-destructive segments reach 83.4 +- 0.5 % each; 14N readout (repetitive) 92 +- 2 %"
+  - id: nv.readout.electron.resonant.lowT.duration
+    platform: nv_diamond
+    system: "as nv.readout.electron.resonant.lowT"
+    quantity: readout_duration
+    value: 40
+    unit: us
+    temperature_K: 8.6
+    method: "optimal truncation of a 100 us resonant probe"
+    basis: single
+    reference: "Robledo et al., Nature 477, 574 (2011)"
+    arxiv: "1301.0392"
+    doi: "10.1038/nature10401"
+    provenance: measured
+    verified_from: full_text
+    validity: "as nv.readout.electron.resonant.lowT"
+  - id: nv.init.electron.resonant.lowT
+    platform: nv_diamond
+    system: "as nv.readout.electron.resonant.lowT"
+    quantity: init_fidelity
+    value: 0.997
+    uncertainty: 0.001
+    temperature_K: 8.6
+    method: "resonant optical pumping into ms = 0 (lower limit from the fluorescence decay); conventional off-resonant initialisation leaves 11 +- 3 % error"
+    basis: single
+    reference: "Robledo et al., Nature 477, 574 (2011)"
+    arxiv: "1301.0392"
+    doi: "10.1038/nature10401"
+    provenance: measured
+    verified_from: full_text
+    validity: "cryogenic, low strain"

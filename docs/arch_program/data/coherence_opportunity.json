@@ -1,0 +1,3766 @@
+{
+ "electron_bath": {
+  "K_ID_cm3_per_s": 8.26e-13,
+  "molecules_per_cm3": 1.1617940539961216e+21,
+  "needed": [
+   {
+    "b_rms_kHz": 84.35343516831732,
+    "n_cm3": 6.416564945032653e+17,
+    "fraction_of_molecules": 0.0005522979673516278,
+    "mean_spacing_nm": 11.593977909608476,
+    "typical_coupling_kHz": 33.39180397394984,
+    "flip_flop_time_us": 4.766287655978632
+   },
+   {
+    "b_rms_kHz": 124.0,
+    "n_cm3": 9.432384722642478e+17,
+    "fraction_of_molecules": 0.0008118809603301659,
+    "mean_spacing_nm": 10.196696617735274,
+    "typical_coupling_kHz": 49.08613009663134,
+    "flip_flop_time_us": 3.242360780501166
+   }
+  ],
+  "nc60_itself": {
+   "n_cm3": 8.13255837797285e+16,
+   "half_width_kHz": 10.69122251182011
+  },
+  "fitted_tau_c_us": 7.634384101510435,
+  "reading": "an electron bath of 0.6-1e18 cm^-3 (about 0.05-0.08 % of molecules) reproduces both the fitted rms and its correlation time; N@C60 itself (7e-3 %) gives about 11 kHz. Paramagnetic implantation byproducts at about 10x the N@C60 count are the leading hypothesis (testable by EPR spin counting and HPLC purification)."
+ },
+ "mechanisms": [
+  {
+   "mechanism": "proton (1H) nuclear bath of the addend",
+   "evidence": "CCE on the model solid: Hahn 7.75-24.6 us across lattice constant and addend geometry (+-10 %); CPMG-16 163 us",
+   "share_hahn": [
+    0.3101808030137628,
+    0.9840567335931717
+   ],
+   "share_cpmg16": [
+    0.20892062182583745,
+    0.326438471602871
+   ],
+   "test": "deuterated derivative (Hahn: 2H CCE 219 us bath)",
+   "prediction": "deuteration alone: Hahn 7.6 -> 10-13 us at 295 K if the other bath stays"
+  },
+  {
+   "mechanism": "fast electron-spin bath (paramagnetic byproducts)",
+   "evidence": "OU fit b = 84-124 kHz, tau_c 8-20 us; the proton bath alone decouples far faster under CPMG than measured (CCE CPMG-2 51 us vs measured ~12 us)",
+   "share_hahn": [
+    0.015943266406828305,
+    0.6898191969862373
+   ],
+   "share_cpmg16": [
+    0.7,
+    0.85
+   ],
+   "test": "EPR spin counting of all g ~ 2 species; HPLC purification; concentration series (T2 ~ 1/n_e)",
+   "prediction": "purified: Hahn -> 12-25 us (proton limited); CPMG-16 -> 100-160 us"
+  },
+  {
+   "mechanism": "ZFS (S_z^2) modulation by lattice motion",
+   "evidence": "coherence-order analysis: S_z-linear exponent p = 1.10; S_z^2 at most 17 % of the double-quantum decay (95 %)",
+   "share_hahn": [
+    0.0,
+    0.0
+   ],
+   "share_cpmg16": [
+    0.0,
+    0.0
+   ],
+   "test": "central vs double-quantum T2 vs temperature",
+   "prediction": "minor for the central transition (Delta m^2 = 0)"
+  },
+  {
+   "mechanism": "hyperfine modulation A(t) m_I S_z",
+   "evidence": "S_z-linear and indistinguishable from magnetic noise in the order analysis",
+   "share_hahn": [
+    0.0,
+    1.0
+   ],
+   "share_cpmg16": [
+    0.0,
+    1.0
+   ],
+   "test": "T2 per nitrogen manifold (m_I = 0 vs +-1): hyperfine noise spares m_I = 0",
+   "prediction": "if dominant, m_I = 0 lines are much longer-lived (decides clock-point value)"
+  },
+  {
+   "mechanism": "spin-lattice relaxation (T1 = 174 us)",
+   "evidence": "measured; T2 <= 2 T1 = 348 us",
+   "share_hahn": [
+    0.021925287356321838,
+    0.021925287356321838
+   ],
+   "share_cpmg16": [
+    0.12232062269257005,
+    0.12232062269257005
+   ],
+   "test": "inversion recovery vs temperature (measured law T^2.2)",
+   "prediction": "a 2-5 % floor at 295 K; 250 K: T1 250 us"
+  },
+  {
+   "mechanism": "orientation / host disorder (static)",
+   "evidence": "refocused by the Hahn echo; sets T2* and the powder linewidth",
+   "share_hahn": [
+    0.0,
+    0.0
+   ],
+   "share_cpmg16": [
+    0.0,
+    0.0
+   ],
+   "test": "oriented film (M2)",
+   "prediction": "affects addressing, not T2"
+  }
+ ],
+ "clock_points": [
+  {
+   "theta_deg": 0.0,
+   "field_mT": 1.1027996661101835,
+   "freq_MHz": 20.95358702090999,
+   "curvature_MHz_per_mT2": 6.746617681060992,
+   "dfdA": 1.430520882136161,
+   "dfdD": -0.11013033904887459,
+   "drive": 0.3201610075644133,
+   "levels": [
+    0,
+    2
+   ],
+   "residual_Hz_at_b84k": 42.85864455067207,
+   "suppression_at_b84k": 1959.9313249556044,
+   "residual_Hz_at_b124k": 93.3949147691516,
+   "suppression_at_b124k": 1327.695413679603
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.15124540901502503,
+   "freq_MHz": 31.49366244088199,
+   "curvature_MHz_per_mT2": -311.01451324040306,
+   "dfdA": 1.3123883631760231,
+   "dfdD": 0.6656148682879677,
+   "drive": 0.3603292338684245,
+   "levels": [
+    0,
+    3
+   ],
+   "residual_Hz_at_b84k": 1975.7545340815084,
+   "suppression_at_b84k": 42.51540287571707,
+   "residual_Hz_at_b124k": 4305.442420073309,
+   "suppression_at_b124k": 28.80075678677608
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.5518998330550918,
+   "freq_MHz": 29.61030968420154,
+   "curvature_MHz_per_mT2": 27.69366139927476,
+   "dfdA": 1.3738036840204857,
+   "dfdD": 0.46439660606225724,
+   "drive": 0.4793693703738352,
+   "levels": [
+    0,
+    3
+   ],
+   "residual_Hz_at_b84k": 175.9270861827652,
+   "suppression_at_b84k": 477.47053522352434,
+   "residual_Hz_at_b124k": 383.36945537786244,
+   "suppression_at_b124k": 323.44778192561336
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.10116360601001669,
+   "freq_MHz": 32.434858411216375,
+   "curvature_MHz_per_mT2": 234.9400725698538,
+   "dfdA": 1.2790238379884418,
+   "dfdD": 0.7176885587605929,
+   "drive": 0.3889940824505849,
+   "levels": [
+    0,
+    4
+   ],
+   "residual_Hz_at_b84k": 1492.4831281379134,
+   "suppression_at_b84k": 56.28204327160605,
+   "residual_Hz_at_b124k": 3252.3271794569946,
+   "suppression_at_b124k": 38.126545442055715
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.9525542570951585,
+   "freq_MHz": 59.85037644708251,
+   "curvature_MHz_per_mT2": 20.644283673438462,
+   "dfdA": 3.912824161371696,
+   "dfdD": -0.08981686513854825,
+   "drive": 0.04105138790427189,
+   "levels": [
+    0,
+    5
+   ],
+   "residual_Hz_at_b84k": 131.1451245335719,
+   "suppression_at_b84k": 640.5118017063364,
+   "residual_Hz_at_b124k": 285.78336661397407,
+   "suppression_at_b124k": 433.89509147848605
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 1.0026360601001667,
+   "freq_MHz": 59.84775867269484,
+   "curvature_MHz_per_mT2": 27.315461532280416,
+   "dfdA": 3.921896610834383,
+   "dfdD": -0.1720325038941588,
+   "drive": 0.034442306129317084,
+   "levels": [
+    0,
+    5
+   ],
+   "residual_Hz_at_b84k": 173.52452916310125,
+   "suppression_at_b84k": 484.08141722168693,
+   "residual_Hz_at_b124k": 378.1339513055335,
+   "suppression_at_b124k": 327.9261213437235
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.8523906510851418,
+   "freq_MHz": 60.11683323617048,
+   "curvature_MHz_per_mT2": 41.312551961493405,
+   "dfdA": 3.8848328224287623,
+   "dfdD": 0.0968430158660496,
+   "drive": 0.05256820944538205,
+   "levels": [
+    0,
+    8
+   ],
+   "residual_Hz_at_b84k": 262.4426140181648,
+   "suppression_at_b84k": 320.0699715412299,
+   "residual_Hz_at_b124k": 571.8987575316471,
+   "suppression_at_b124k": 216.82159362470415
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.10116360601001669,
+   "freq_MHz": 30.05170503728484,
+   "curvature_MHz_per_mT2": -206.14445355276894,
+   "dfdA": 1.4835796520220161,
+   "dfdD": 0.3285560732595745,
+   "drive": 0.9252561325386321,
+   "levels": [
+    1,
+    3
+   ],
+   "residual_Hz_at_b84k": 1309.5557327506995,
+   "suppression_at_b84k": 64.1438908625595,
+   "residual_Hz_at_b124k": 2853.7030820259006,
+   "suppression_at_b124k": 43.45231316495966
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.15124540901502503,
+   "freq_MHz": 31.360196823401136,
+   "curvature_MHz_per_mT2": 340.52253891587003,
+   "dfdA": 1.4426753688314313,
+   "dfdD": 0.376872639696622,
+   "drive": 0.9722395781383725,
+   "levels": [
+    1,
+    4
+   ],
+   "residual_Hz_at_b84k": 2163.207572567314,
+   "suppression_at_b84k": 38.831225012913606,
+   "residual_Hz_at_b124k": 4713.928519812219,
+   "suppression_at_b124k": 26.305023395844703
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.9024724540901502,
+   "freq_MHz": 48.0220571510529,
+   "curvature_MHz_per_mT2": -2688.8850618205047,
+   "dfdA": 2.433480818839434,
+   "dfdD": 0.684141567756117,
+   "drive": 0.09113194955097799,
+   "levels": [
+    1,
+    5
+   ],
+   "residual_Hz_at_b84k": 17081.443554402453,
+   "suppression_at_b84k": 4.917617163471551,
+   "residual_Hz_at_b124k": 37222.82824440081,
+   "suppression_at_b124k": 3.331289046222664
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.9024724540901502,
+   "freq_MHz": 48.340605619839145,
+   "curvature_MHz_per_mT2": 2712.5871383712133,
+   "dfdA": 2.235584512009795,
+   "dfdD": 0.6859498405399105,
+   "drive": 0.12511076930656045,
+   "levels": [
+    1,
+    8
+   ],
+   "residual_Hz_at_b84k": 17232.013650711793,
+   "suppression_at_b84k": 4.874647949024243,
+   "residual_Hz_at_b124k": 37550.94131141504,
+   "suppression_at_b124k": 3.3021808686938425
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.8523906510851418,
+   "freq_MHz": 44.199206203930856,
+   "curvature_MHz_per_mT2": -648.937598915817,
+   "dfdA": 2.4069618505483907,
+   "dfdD": 0.5040431589311245,
+   "drive": 0.3781542357761488,
+   "levels": [
+    2,
+    6
+   ],
+   "residual_Hz_at_b84k": 4122.448788757467,
+   "suppression_at_b84k": 20.376238567009135,
+   "residual_Hz_at_b124k": 8983.386136045183,
+   "suppression_at_b124k": 13.803258384102964
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.8523906510851418,
+   "freq_MHz": 38.93510406396087,
+   "curvature_MHz_per_mT2": 29.66207036029943,
+   "dfdA": 2.3965761529475555,
+   "dfdD": 0.1318004834628319,
+   "drive": 0.24818026999227946,
+   "levels": [
+    2,
+    8
+   ],
+   "residual_Hz_at_b84k": 188.4316246017329,
+   "suppression_at_b84k": 445.78504365995633,
+   "residual_Hz_at_b124k": 410.61857424549953,
+   "suppression_at_b124k": 301.98341667287366
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.8023088480801335,
+   "freq_MHz": 45.42561422992164,
+   "curvature_MHz_per_mT2": 131.56211036886526,
+   "dfdA": 2.4278127871302475,
+   "dfdD": 0.9668805436825827,
+   "drive": 0.4549174968754811,
+   "levels": [
+    2,
+    10
+   ],
+   "residual_Hz_at_b84k": 835.763043230389,
+   "suppression_at_b84k": 100.50695670309067,
+   "residual_Hz_at_b124k": 1821.243275610893,
+   "suppression_at_b124k": 68.0853577666098
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.15124540901502503,
+   "freq_MHz": 1.2697053543113135,
+   "curvature_MHz_per_mT2": 656.8988895430659,
+   "dfdA": 0.28357369171204017,
+   "dfdD": -0.43270948875925824,
+   "drive": 0.2652599224798068,
+   "levels": [
+    3,
+    4
+   ],
+   "residual_Hz_at_b84k": 4173.023779262071,
+   "suppression_at_b84k": 20.129288603012462,
+   "residual_Hz_at_b124k": 9093.596035988323,
+   "suppression_at_b124k": 13.635969698814893
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.10116360601001669,
+   "freq_MHz": 4.5966323898139,
+   "curvature_MHz_per_mT2": 219.05616631473342,
+   "dfdA": -0.2076693842607945,
+   "dfdD": 0.42996544362792366,
+   "drive": 0.4230034784263765,
+   "levels": [
+    3,
+    5
+   ],
+   "residual_Hz_at_b84k": 1391.5788343944826,
+   "suppression_at_b84k": 60.36309113349723,
+   "residual_Hz_at_b124k": 3032.4427661067975,
+   "suppression_at_b124k": 40.89112625172393
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.9024724540901502,
+   "freq_MHz": 28.545759758134118,
+   "curvature_MHz_per_mT2": -2700.948208701408,
+   "dfdA": 1.5659436754261282,
+   "dfdD": -0.15398703105759753,
+   "drive": 0.43524634133674023,
+   "levels": [
+    3,
+    5
+   ],
+   "residual_Hz_at_b84k": 17158.076046233513,
+   "suppression_at_b84k": 4.895653788551626,
+   "residual_Hz_at_b124k": 37389.82104405987,
+   "suppression_at_b124k": 3.3164106309543278
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.20132721202003337,
+   "freq_MHz": 28.57532379834508,
+   "curvature_MHz_per_mT2": 63.114350185356905,
+   "dfdA": 2.3410038250100715,
+   "dfdD": -0.5163508963080512,
+   "drive": 0.494220483667657,
+   "levels": [
+    3,
+    6
+   ],
+   "residual_Hz_at_b84k": 400.9409793939087,
+   "suppression_at_b84k": 209.50714523364624,
+   "residual_Hz_at_b124k": 873.7058530556604,
+   "suppression_at_b124k": 141.9241951582765
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.8023088480801335,
+   "freq_MHz": 34.389173393538975,
+   "curvature_MHz_per_mT2": -108.79077979821882,
+   "dfdA": 2.2564683307461157,
+   "dfdD": -0.6658444174909595,
+   "drive": 0.35592970545272107,
+   "levels": [
+    3,
+    6
+   ],
+   "residual_Hz_at_b84k": 691.1056150181964,
+   "suppression_at_b84k": 121.54437494736362,
+   "residual_Hz_at_b124k": 1506.0147302323962,
+   "suppression_at_b124k": 82.33651206111729
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.9024724540901502,
+   "freq_MHz": 28.864308226920365,
+   "curvature_MHz_per_mT2": 2700.52399149031,
+   "dfdA": 1.368047368596489,
+   "dfdD": -0.15217875827380412,
+   "drive": 0.5032422426710332,
+   "levels": [
+    3,
+    8
+   ],
+   "residual_Hz_at_b84k": 17155.381158880733,
+   "suppression_at_b84k": 4.896422832116218,
+   "residual_Hz_at_b124k": 37383.94851175597,
+   "suppression_at_b124k": 3.3169315959496966
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.8523906510851418,
+   "freq_MHz": 35.66379931830415,
+   "curvature_MHz_per_mT2": 670.6108834105788,
+   "dfdA": 2.2343130468463395,
+   "dfdD": -0.21673150773127692,
+   "drive": 0.2676634423891959,
+   "levels": [
+    3,
+    10
+   ],
+   "residual_Hz_at_b84k": 4260.130756273449,
+   "suppression_at_b84k": 19.717704644699456,
+   "residual_Hz_at_b124k": 9283.414187706994,
+   "suppression_at_b124k": 13.357154759312536
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.20132721202003337,
+   "freq_MHz": 3.904062589742182,
+   "curvature_MHz_per_mT2": -31.238849606178363,
+   "dfdA": -0.19551480232455298,
+   "dfdD": 0.44919447981088534,
+   "drive": 0.25184551349680145,
+   "levels": [
+    4,
+    5
+   ],
+   "residual_Hz_at_b84k": 198.4482913862919,
+   "suppression_at_b84k": 423.28406766923877,
+   "residual_Hz_at_b124k": 432.44627669439114,
+   "suppression_at_b124k": 286.74082003400054
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.9024724540901502,
+   "freq_MHz": 0.3185484687862464,
+   "curvature_MHz_per_mT2": 5401.472200191718,
+   "dfdA": -0.19789630682963932,
+   "dfdD": 0.0018082727837934187,
+   "drive": 0.5482176223264096,
+   "levels": [
+    5,
+    8
+   ],
+   "residual_Hz_at_b84k": 34313.457205114246,
+   "suppression_at_b84k": 2.4480191400673035,
+   "residual_Hz_at_b124k": 74773.76955581584,
+   "suppression_at_b124k": 1.6583355464972058
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.9024724540901502,
+   "freq_MHz": 7.725616272349674,
+   "curvature_MHz_per_mT2": 2754.819370534667,
+   "dfdA": 0.5669546673161779,
+   "dfdD": -0.532652505263041,
+   "drive": 0.5780850184803366,
+   "levels": [
+    5,
+    10
+   ],
+   "residual_Hz_at_b84k": 17500.29863623216,
+   "suppression_at_b84k": 4.7999180897455425,
+   "residual_Hz_at_b124k": 38135.57140457847,
+   "suppression_at_b124k": 3.2515574156340774
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.8523906510851418,
+   "freq_MHz": 5.2641021399699826,
+   "curvature_MHz_per_mT2": 678.5996692761165,
+   "dfdA": -0.010385697600835408,
+   "dfdD": -0.37224267546829254,
+   "drive": 0.9601902539770256,
+   "levels": [
+    6,
+    8
+   ],
+   "residual_Hz_at_b84k": 4310.8804133592,
+   "suppression_at_b84k": 19.48557880188192,
+   "residual_Hz_at_b124k": 9394.004710290683,
+   "suppression_at_b124k": 13.19990822062969
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.8523906510851418,
+   "freq_MHz": 1.0936207604477852,
+   "curvature_MHz_per_mT2": 1334.5266645131205,
+   "dfdA": -0.08766273685913917,
+   "dfdD": -0.7500405924853971,
+   "drive": 0.4624569596273198,
+   "levels": [
+    6,
+    10
+   ],
+   "residual_Hz_at_b84k": 8477.730125173926,
+   "suppression_at_b84k": 9.908312574207672,
+   "residual_Hz_at_b124k": 18474.14659930191,
+   "suppression_at_b124k": 6.712082711560037
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.8023088480801335,
+   "freq_MHz": 6.380339332114205,
+   "curvature_MHz_per_mT2": 110.52785653358528,
+   "dfdA": 0.046890056057772744,
+   "dfdD": 0.7629815294784578,
+   "drive": 0.6349235003928214,
+   "levels": [
+    8,
+    10
+   ],
+   "residual_Hz_at_b84k": 702.1405895606706,
+   "suppression_at_b84k": 119.6341605212694,
+   "residual_Hz_at_b124k": 1530.061466140146,
+   "suppression_at_b124k": 81.04249583698896
+  },
+  {
+   "theta_deg": 0.0,
+   "field_mT": 0.9024724540901502,
+   "freq_MHz": 7.407067803563428,
+   "curvature_MHz_per_mT2": -2646.652829657051,
+   "dfdA": 0.7648509741458173,
+   "dfdD": -0.5344607780468345,
+   "drive": 0.7344136379075137,
+   "levels": [
+    8,
+    10
+   ],
+   "residual_Hz_at_b84k": 16813.15856888208,
+   "suppression_at_b84k": 4.996086824248944,
+   "residual_Hz_at_b124k": 36638.19815123737,
+   "suppression_at_b124k": 3.384445913200898
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.4517362270450751,
+   "freq_MHz": 27.26343251808788,
+   "curvature_MHz_per_mT2": 15.041363763132392,
+   "dfdA": 1.3065585633505075,
+   "dfdD": 0.39135114613540234,
+   "drive": 0.23470928489092438,
+   "levels": [
+    0,
+    2
+   ],
+   "residual_Hz_at_b84k": 95.5519481845117,
+   "suppression_at_b84k": 879.1029549475561,
+   "residual_Hz_at_b124k": 208.2209120301944,
+   "suppression_at_b124k": 595.5213565773768
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.9525542570951585,
+   "freq_MHz": 58.212726567579665,
+   "curvature_MHz_per_mT2": -12.509792181246517,
+   "dfdA": 3.3045311714767673,
+   "dfdD": 0.322294439375237,
+   "drive": 0.02953676693320015,
+   "levels": [
+    0,
+    3
+   ],
+   "residual_Hz_at_b84k": 79.46985613308152,
+   "suppression_at_b84k": 1057.0045560335761,
+   "residual_Hz_at_b124k": 173.17580894306425,
+   "suppression_at_b124k": 716.035344409842
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 1.052717863105175,
+   "freq_MHz": 58.19845839950471,
+   "curvature_MHz_per_mT2": 3.7951598181128747,
+   "dfdA": 3.253448124940773,
+   "dfdD": 0.3863819986025623,
+   "drive": 0.03248577514209365,
+   "levels": [
+    0,
+    3
+   ],
+   "residual_Hz_at_b84k": 24.109177864650146,
+   "suppression_at_b84k": 3484.150329454585,
+   "residual_Hz_at_b124k": 52.53723339666392,
+   "suppression_at_b124k": 2360.230868340203
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.10116360601001669,
+   "freq_MHz": 33.031457174571706,
+   "curvature_MHz_per_mT2": 79.47405578121077,
+   "dfdA": 1.2150104156288224,
+   "dfdD": 0.8001705581910789,
+   "drive": 0.3982797692074594,
+   "levels": [
+    0,
+    4
+   ],
+   "residual_Hz_at_b84k": 504.8678417466715,
+   "suppression_at_b84k": 166.38017527396573,
+   "residual_Hz_at_b124k": 1100.1768614933135,
+   "suppression_at_b124k": 112.70915099204132
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.5018180300500834,
+   "freq_MHz": 60.296067561213825,
+   "curvature_MHz_per_mT2": 20.334244761293355,
+   "dfdA": 3.3299816055387126,
+   "dfdD": 0.4295458124807139,
+   "drive": 0.036295207374538785,
+   "levels": [
+    0,
+    6
+   ],
+   "residual_Hz_at_b84k": 129.17556761473156,
+   "suppression_at_b84k": 650.2777696362172,
+   "residual_Hz_at_b124k": 281.4914296547778,
+   "suppression_at_b124k": 440.51074717292136
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.20132721202003337,
+   "freq_MHz": 72.98010241136947,
+   "curvature_MHz_per_mT2": 235.084803947202,
+   "dfdA": 3.40610173306158,
+   "dfdD": 1.12080542224478,
+   "drive": 0.028128769943441777,
+   "levels": [
+    0,
+    8
+   ],
+   "residual_Hz_at_b84k": 1493.4025504248036,
+   "suppression_at_b84k": 56.24739289222849,
+   "residual_Hz_at_b124k": 3254.330727796454,
+   "suppression_at_b124k": 38.10307260441285
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.9024724540901502,
+   "freq_MHz": 10.934903720737905,
+   "curvature_MHz_per_mT2": 67.92335742231118,
+   "dfdA": -0.10805986946439128,
+   "dfdD": 0.734479351617739,
+   "drive": 0.3612033546942724,
+   "levels": [
+    1,
+    2
+   ],
+   "residual_Hz_at_b84k": 431.490736554273,
+   "suppression_at_b84k": 194.67393592454206,
+   "residual_Hz_at_b124k": 940.2779996114656,
+   "suppression_at_b124k": 131.8758920779156
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 2.204599332220367,
+   "freq_MHz": 29.163943387745835,
+   "curvature_MHz_per_mT2": -9.450338620320993,
+   "dfdA": 1.9935610193315227,
+   "dfdD": -0.13865827612415965,
+   "drive": 0.16373691560204712,
+   "levels": [
+    1,
+    2
+   ],
+   "residual_Hz_at_b84k": 60.03433467837029,
+   "suppression_at_b84k": 1399.1993156919964,
+   "residual_Hz_at_b124k": 130.82311933313798,
+   "suppression_at_b124k": 947.8446977268362
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.15124540901502503,
+   "freq_MHz": 29.743644429291137,
+   "curvature_MHz_per_mT2": 780.2138928310379,
+   "dfdA": 1.4131768646553398,
+   "dfdD": 0.4078228993269783,
+   "drive": 0.7788871321445385,
+   "levels": [
+    1,
+    3
+   ],
+   "residual_Hz_at_b84k": 4956.396150949954,
+   "suppression_at_b84k": 16.947797843782194,
+   "residual_Hz_at_b124k": 10800.672791525862,
+   "suppression_at_b124k": 11.480766281271812
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.8023088480801335,
+   "freq_MHz": 40.24739694198489,
+   "curvature_MHz_per_mT2": -450.8121298261152,
+   "dfdA": 1.8288210713686905,
+   "dfdD": 0.2745428703711522,
+   "drive": 0.22910682825093096,
+   "levels": [
+    1,
+    3
+   ],
+   "residual_Hz_at_b84k": 2863.8345530660627,
+   "suppression_at_b84k": 29.331303342949187,
+   "residual_Hz_at_b124k": 6240.691622441011,
+   "suppression_at_b124k": 19.869592587159133
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 1.303126878130217,
+   "freq_MHz": 37.190463754178346,
+   "curvature_MHz_per_mT2": 33.172789932220326,
+   "dfdA": 1.6533364499208592,
+   "dfdD": 0.6497295327021358,
+   "drive": 0.23622377891796323,
+   "levels": [
+    1,
+    3
+   ],
+   "residual_Hz_at_b84k": 210.73386394048,
+   "suppression_at_b84k": 398.6070317759897,
+   "residual_Hz_at_b124k": 459.2182386548782,
+   "suppression_at_b124k": 270.02411829986397
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.8023088480801335,
+   "freq_MHz": 21.982488503420683,
+   "curvature_MHz_per_mT2": 40.100102508292224,
+   "dfdA": 0.5837136260232161,
+   "dfdD": 0.7089153629449748,
+   "drive": 0.20102549298017133,
+   "levels": [
+    1,
+    4
+   ],
+   "residual_Hz_at_b84k": 254.740393052498,
+   "suppression_at_b84k": 329.74746954515734,
+   "residual_Hz_at_b124k": 555.1145526608856,
+   "suppression_at_b124k": 223.3773180789776
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.7021452420701169,
+   "freq_MHz": 42.40363277304812,
+   "curvature_MHz_per_mT2": -181.6890987190328,
+   "dfdA": 2.285268868274548,
+   "dfdD": 0.3812767278531173,
+   "drive": 0.21068588639704355,
+   "levels": [
+    1,
+    5
+   ],
+   "residual_Hz_at_b84k": 1154.2003517689175,
+   "suppression_at_b84k": 72.77765933034271,
+   "residual_Hz_at_b124k": 2515.162217800294,
+   "suppression_at_b124k": 49.300995030232166
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.7522270450751253,
+   "freq_MHz": 42.19707322015089,
+   "curvature_MHz_per_mT2": 44.33193783012817,
+   "dfdA": 2.340368055717729,
+   "dfdD": 0.510735732493296,
+   "drive": 0.2207173659554338,
+   "levels": [
+    1,
+    5
+   ],
+   "residual_Hz_at_b84k": 281.6236009693609,
+   "suppression_at_b84k": 298.27045642079815,
+   "residual_Hz_at_b124k": 613.6967812506933,
+   "suppression_at_b124k": 202.0541801560246
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.8523906510851418,
+   "freq_MHz": 56.83689845140535,
+   "curvature_MHz_per_mT2": 67.22825084082174,
+   "dfdA": 2.3951091808132667,
+   "dfdD": 1.1255871380023237,
+   "drive": 0.04428941855433039,
+   "levels": [
+    1,
+    7
+   ],
+   "residual_Hz_at_b84k": 427.07499413203396,
+   "suppression_at_b84k": 196.68676732225316,
+   "residual_Hz_at_b124k": 930.6554860791034,
+   "suppression_at_b124k": 133.23942302475214
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.8023088480801335,
+   "freq_MHz": 66.09359124875668,
+   "curvature_MHz_per_mT2": 98.64470506991762,
+   "dfdA": 2.803812549605116,
+   "dfdD": 1.2223626661914893,
+   "drive": 0.05093658928849887,
+   "levels": [
+    1,
+    8
+   ],
+   "residual_Hz_at_b84k": 626.6515387800374,
+   "suppression_at_b84k": 134.0457890896284,
+   "residual_Hz_at_b124k": 1365.5603826930067,
+   "suppression_at_b124k": 90.80521196394183
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.8523906510851418,
+   "freq_MHz": 29.13397708696515,
+   "curvature_MHz_per_mT2": -200.35062581234158,
+   "dfdA": 2.3014518960504895,
+   "dfdD": -0.2287234083275426,
+   "drive": 0.24338386214739238,
+   "levels": [
+    2,
+    3
+   ],
+   "residual_Hz_at_b84k": 1272.7497930259885,
+   "suppression_at_b84k": 65.99883218231628,
+   "residual_Hz_at_b124k": 2773.4978482947276,
+   "suppression_at_b124k": 44.70888631705297
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 1.8540267111853088,
+   "freq_MHz": 15.86755201207079,
+   "curvature_MHz_per_mT2": 74.07409839734437,
+   "dfdA": 0.33264202653338715,
+   "dfdD": 0.602801343149296,
+   "drive": 0.08219530601388074,
+   "levels": [
+    2,
+    3
+   ],
+   "residual_Hz_at_b84k": 470.5640075819481,
+   "suppression_at_b84k": 178.50919034722713,
+   "residual_Hz_at_b124k": 1025.4240618735873,
+   "suppression_at_b124k": 120.92558055779905
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.001,
+   "freq_MHz": 4.855095868811279,
+   "curvature_MHz_per_mT2": 22.058815918168445,
+   "dfdA": -0.3001580512710007,
+   "dfdD": 0.5483050509276911,
+   "drive": 0.2513689080698338,
+   "levels": [
+    2,
+    4
+   ],
+   "residual_Hz_at_b84k": 140.1310990690094,
+   "suppression_at_b84k": 599.4386724864913,
+   "residual_Hz_at_b124k": 305.3650480846214,
+   "suppression_at_b124k": 406.07135878117157
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 1.052717863105175,
+   "freq_MHz": 11.748629714265585,
+   "curvature_MHz_per_mT2": -28.00541236944267,
+   "dfdA": 0.8754759260010603,
+   "dfdD": -0.1434035440617572,
+   "drive": 0.09287482243355286,
+   "levels": [
+    2,
+    4
+   ],
+   "residual_Hz_at_b84k": 177.90751914197395,
+   "suppression_at_b84k": 472.15542325092076,
+   "residual_Hz_at_b124k": 387.6850927334171,
+   "suppression_at_b124k": 319.8472222022367
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 1.9541903171953257,
+   "freq_MHz": 3.2131628534670846,
+   "curvature_MHz_per_mT2": 191.71982872022946,
+   "dfdA": -0.7068409953339669,
+   "dfdD": 0.3648214362629355,
+   "drive": 0.34610920973347764,
+   "levels": [
+    2,
+    4
+   ],
+   "residual_Hz_at_b84k": 1217.9216877076453,
+   "suppression_at_b84k": 68.96995172005155,
+   "residual_Hz_at_b124k": 2654.0198228731224,
+   "suppression_at_b124k": 46.72158019745428
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 1.2530450751252085,
+   "freq_MHz": 40.01273068527544,
+   "curvature_MHz_per_mT2": -82.58460128685641,
+   "dfdA": 2.5341025974335194,
+   "dfdD": 0.20210587936938965,
+   "drive": 0.22311789380170893,
+   "levels": [
+    2,
+    5
+   ],
+   "residual_Hz_at_b84k": 524.6279305033522,
+   "suppression_at_b84k": 160.11347302726816,
+   "residual_Hz_at_b124k": 1143.2368281490283,
+   "suppression_at_b124k": 108.46396559911715
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 1.904108514190317,
+   "freq_MHz": 35.62846562310016,
+   "curvature_MHz_per_mT2": 97.76339221889461,
+   "dfdA": 1.4590829637867753,
+   "dfdD": 0.5856730969588144,
+   "drive": 0.3719475341415728,
+   "levels": [
+    2,
+    5
+   ],
+   "residual_Hz_at_b84k": 621.0529001724329,
+   "suppression_at_b84k": 135.2541787932682,
+   "residual_Hz_at_b124k": 1353.3601747521725,
+   "suppression_at_b124k": 91.62379853737524
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.30149081803005007,
+   "freq_MHz": 33.03705730542417,
+   "curvature_MHz_per_mT2": 3.2870376299259005,
+   "dfdA": 2.0079860597976413,
+   "dfdD": 0.06545292954550902,
+   "drive": 0.11031730744107188,
+   "levels": [
+    2,
+    6
+   ],
+   "residual_Hz_at_b84k": 20.881274746181088,
+   "suppression_at_b84k": 4022.742913018876,
+   "residual_Hz_at_b124k": 45.50318601151933,
+   "suppression_at_b124k": 2725.0839088192383
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.4016544240400668,
+   "freq_MHz": 33.048202862361585,
+   "curvature_MHz_per_mT2": -3.9489797528626824,
+   "dfdA": 2.06070598701798,
+   "dfdD": 0.019160918298062823,
+   "drive": 0.1792155304643357,
+   "levels": [
+    2,
+    6
+   ],
+   "residual_Hz_at_b84k": 25.086336230501527,
+   "suppression_at_b84k": 3348.436345115537,
+   "residual_Hz_at_b124k": 54.66659663834912,
+   "suppression_at_b124k": 2268.2955886266545
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.5018180300500834,
+   "freq_MHz": 33.03056303995077,
+   "curvature_MHz_per_mT2": 3.01224679691251,
+   "dfdA": 2.067905753748683,
+   "dfdD": 0.019636255329590763,
+   "drive": 0.23643304362163436,
+   "levels": [
+    2,
+    6
+   ],
+   "residual_Hz_at_b84k": 19.135635198387437,
+   "suppression_at_b84k": 4389.715790938505,
+   "residual_Hz_at_b124k": 41.69919597653135,
+   "suppression_at_b124k": 2973.6784390228586
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.20132721202003337,
+   "freq_MHz": 45.249704637774784,
+   "curvature_MHz_per_mT2": 226.41918465007544,
+   "dfdA": 1.9171580440209732,
+   "dfdD": 0.841878726867074,
+   "drive": 0.11841954894984048,
+   "levels": [
+    2,
+    8
+   ],
+   "residual_Hz_at_b84k": 1438.353233148449,
+   "suppression_at_b84k": 58.40011901397142,
+   "residual_Hz_at_b124k": 3134.3706509198623,
+   "suppression_at_b124k": 39.561370944948386
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.5018180300500834,
+   "freq_MHz": 54.16730697162156,
+   "curvature_MHz_per_mT2": -107.8994744619268,
+   "dfdA": 2.345550008207023,
+   "dfdD": 1.0035350767695872,
+   "drive": 0.2801837079694455,
+   "levels": [
+    2,
+    8
+   ],
+   "residual_Hz_at_b84k": 685.4434980285987,
+   "suppression_at_b84k": 122.54839420257404,
+   "residual_Hz_at_b124k": 1493.6761941167422,
+   "suppression_at_b124k": 83.01665413722759
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.6019816360601001,
+   "freq_MHz": 54.0724535872567,
+   "curvature_MHz_per_mT2": 32.086761402341985,
+   "dfdA": 2.5020443836172914,
+   "dfdD": 0.8458659036351165,
+   "drive": 0.2046863205568827,
+   "levels": [
+    2,
+    8
+   ],
+   "residual_Hz_at_b84k": 203.83474605143655,
+   "suppression_at_b84k": 412.0985338721548,
+   "residual_Hz_at_b124k": 444.1841064748991,
+   "suppression_at_b124k": 279.16352294565326
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.4016544240400668,
+   "freq_MHz": 55.1755200141062,
+   "curvature_MHz_per_mT2": 129.17866913736103,
+   "dfdA": 2.3595189563843313,
+   "dfdD": 1.1343420628412368,
+   "drive": 0.31732201877036353,
+   "levels": [
+    2,
+    10
+   ],
+   "residual_Hz_at_b84k": 820.6219658227847,
+   "suppression_at_b84k": 102.3613838020758,
+   "residual_Hz_at_b124k": 1788.2487735956825,
+   "suppression_at_b124k": 69.34158257559976
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.8023088480801335,
+   "freq_MHz": 18.264908438564202,
+   "curvature_MHz_per_mT2": 490.91223233440746,
+   "dfdA": -1.2451074453454745,
+   "dfdD": 0.4343724925738226,
+   "drive": 0.27412282763638557,
+   "levels": [
+    3,
+    4
+   ],
+   "residual_Hz_at_b84k": 3118.5749461185605,
+   "suppression_at_b84k": 26.9353796048891,
+   "residual_Hz_at_b124k": 6795.806175101897,
+   "suppression_at_b124k": 18.246547474279716
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 1.5034540901502502,
+   "freq_MHz": 9.341048712064099,
+   "curvature_MHz_per_mT2": -67.42198839452783,
+   "dfdA": 0.03652382564462653,
+   "dfdD": -0.6981657827250342,
+   "drive": 0.2999688847665063,
+   "levels": [
+    3,
+    4
+   ],
+   "residual_Hz_at_b84k": 428.3057336437325,
+   "suppression_at_b84k": 196.12158652508666,
+   "residual_Hz_at_b124k": 933.3374377134396,
+   "suppression_at_b124k": 132.85655861376839
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.5018180300500834,
+   "freq_MHz": 5.7094355659124485,
+   "curvature_MHz_per_mT2": -25.89165437045083,
+   "dfdA": 0.16203743783566943,
+   "dfdD": 0.17974101567801626,
+   "drive": 0.1215509130800222,
+   "levels": [
+    3,
+    5
+   ],
+   "residual_Hz_at_b84k": 164.4796346778458,
+   "suppression_at_b84k": 510.7015234106316,
+   "residual_Hz_at_b124k": 358.4238751143079,
+   "suppression_at_b124k": 345.9590965039763
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.8023088480801335,
+   "freq_MHz": 1.918193271294971,
+   "curvature_MHz_per_mT2": 919.6608382175319,
+   "dfdA": -0.03109301458460978,
+   "dfdD": 0.14359654479113854,
+   "drive": 0.3192529075158157,
+   "levels": [
+    3,
+    5
+   ],
+   "residual_Hz_at_b84k": 5842.248491860554,
+   "suppression_at_b84k": 14.378025877712863,
+   "residual_Hz_at_b124k": 12731.067575233543,
+   "suppression_at_b124k": 9.739953013934521
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 1.7037813021702835,
+   "freq_MHz": 20.065814354484417,
+   "curvature_MHz_per_mT2": -21.08237648290325,
+   "dfdA": 1.4137431248359908,
+   "dfdD": -0.065620464316694,
+   "drive": 0.09716074510077043,
+   "levels": [
+    3,
+    5
+   ],
+   "residual_Hz_at_b84k": 133.92815817927033,
+   "suppression_at_b84k": 627.2019352910186,
+   "residual_Hz_at_b124k": 291.8479818827183,
+   "suppression_at_b124k": 424.878730358432
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.20132721202003337,
+   "freq_MHz": 34.40836220301165,
+   "curvature_MHz_per_mT2": -187.5247365184301,
+   "dfdA": 1.475837131665189,
+   "dfdD": 0.6533517281959496,
+   "drive": 0.03378442065022417,
+   "levels": [
+    3,
+    7
+   ],
+   "residual_Hz_at_b84k": 1191.2718945766467,
+   "suppression_at_b84k": 70.51286980110604,
+   "residual_Hz_at_b124k": 2595.946237388112,
+   "suppression_at_b124k": 47.76678276849119
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.8523906510851418,
+   "freq_MHz": 16.67569314762745,
+   "curvature_MHz_per_mT2": 200.0593841799501,
+   "dfdA": 0.07128943990058134,
+   "dfdD": 0.5687706764840414,
+   "drive": 0.3239873319083432,
+   "levels": [
+    3,
+    7
+   ],
+   "residual_Hz_at_b84k": 1270.8996479323864,
+   "suppression_at_b84k": 66.09491169240525,
+   "residual_Hz_at_b124k": 2769.4661262200075,
+   "suppression_at_b124k": 44.77397243679065
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.30149081803005007,
+   "freq_MHz": 36.51293968447282,
+   "curvature_MHz_per_mT2": 194.28470640029246,
+   "dfdA": 1.4604500201648296,
+   "dfdD": 0.7200512342053409,
+   "drive": 0.049776698007659506,
+   "levels": [
+    3,
+    8
+   ],
+   "residual_Hz_at_b84k": 1234.2153604785747,
+   "suppression_at_b84k": 68.05943491695686,
+   "residual_Hz_at_b124k": 2689.525989614309,
+   "suppression_at_b124k": 46.10477849213207
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.4016544240400668,
+   "freq_MHz": 37.17381057003847,
+   "curvature_MHz_per_mT2": -64.21033738631738,
+   "dfdA": 1.2488947541659425,
+   "dfdD": 0.833259472859712,
+   "drive": 0.06602361864102654,
+   "levels": [
+    3,
+    8
+   ],
+   "residual_Hz_at_b84k": 407.90336085653576,
+   "suppression_at_b84k": 205.93112992158885,
+   "residual_Hz_at_b124k": 888.8778453132219,
+   "suppression_at_b124k": 139.50173317268923
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.8023088480801335,
+   "freq_MHz": 25.846194306771793,
+   "curvature_MHz_per_mT2": 549.4568348960328,
+   "dfdA": 0.9749914782364253,
+   "dfdD": 0.947819795820337,
+   "drive": 0.09457746678136646,
+   "levels": [
+    3,
+    8
+   ],
+   "residual_Hz_at_b84k": 3490.4860918461,
+   "suppression_at_b84k": 24.065416045125346,
+   "residual_Hz_at_b124k": 7606.252005134017,
+   "suppression_at_b124k": 16.302378611213946
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.5018180300500834,
+   "freq_MHz": 38.77636237134868,
+   "curvature_MHz_per_mT2": 162.23746011711773,
+   "dfdA": 1.1651120375928115,
+   "dfdD": 0.9083979495757529,
+   "drive": 0.0745071796038705,
+   "levels": [
+    3,
+    10
+   ],
+   "residual_Hz_at_b84k": 1030.631638647989,
+   "suppression_at_b84k": 81.50341678836244,
+   "residual_Hz_at_b124k": 2245.8888996388146,
+   "suppression_at_b124k": 55.21199201792295
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.7021452420701169,
+   "freq_MHz": 20.309132332406456,
+   "curvature_MHz_per_mT2": -219.62847912080912,
+   "dfdA": 1.6108210075444143,
+   "dfdD": -0.41385585170130773,
+   "drive": 0.15749732935280764,
+   "levels": [
+    4,
+    5
+   ],
+   "residual_Hz_at_b84k": 1395.2145156034908,
+   "suppression_at_b84k": 60.2057956397238,
+   "residual_Hz_at_b124k": 3040.365418355906,
+   "suppression_at_b124k": 40.7845712398129
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.7522270450751253,
+   "freq_MHz": 20.207753556933174,
+   "curvature_MHz_per_mT2": 5.08248333203347,
+   "dfdA": 1.7112634024752142,
+   "dfdD": -0.2452714697310009,
+   "drive": 0.06180412517055295,
+   "levels": [
+    4,
+    5
+   ],
+   "residual_Hz_at_b84k": 32.28704468815871,
+   "suppression_at_b84k": 2601.6627043851754,
+   "residual_Hz_at_b124k": 70.35793638394675,
+   "suppression_at_b124k": 1762.4166707125382
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 2.0042721202003335,
+   "freq_MHz": 32.64568590578682,
+   "curvature_MHz_per_mT2": -60.54931824449681,
+   "dfdA": 2.016333657255613,
+   "dfdD": 0.19653825473293335,
+   "drive": 0.12433358656059927,
+   "levels": [
+    4,
+    5
+   ],
+   "residual_Hz_at_b84k": 384.64632666398626,
+   "suppression_at_b84k": 218.38243128051369,
+   "residual_Hz_at_b124k": 838.1975508482783,
+   "suppression_at_b124k": 147.93648570615446
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.6520634390651086,
+   "freq_MHz": 24.063111364718736,
+   "curvature_MHz_per_mT2": 203.27542329175103,
+   "dfdA": 1.5142538279765962,
+   "dfdD": 0.01623659782881859,
+   "drive": 0.1952970426123706,
+   "levels": [
+    4,
+    6
+   ],
+   "residual_Hz_at_b84k": 1291.3298966391812,
+   "suppression_at_b84k": 65.04921803376398,
+   "residual_Hz_at_b124k": 2813.986464104882,
+   "suppression_at_b124k": 44.06559931319496
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.30149081803005007,
+   "freq_MHz": 37.717909996488345,
+   "curvature_MHz_per_mT2": -165.95269822988033,
+   "dfdA": 2.133110227133913,
+   "dfdD": 0.2987042763132525,
+   "drive": 0.14496782396009805,
+   "levels": [
+    4,
+    7
+   ],
+   "residual_Hz_at_b84k": 1054.2331049268607,
+   "suppression_at_b84k": 79.67877275664536,
+   "residual_Hz_at_b124k": 2297.3197592623883,
+   "suppression_at_b124k": 53.97594283514685
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.9024724540901502,
+   "freq_MHz": 34.64558747778102,
+   "curvature_MHz_per_mT2": 58.25720904134046,
+   "dfdA": 1.710019577614938,
+   "dfdD": 0.4963132790907539,
+   "drive": 0.21646016530039172,
+   "levels": [
+    4,
+    7
+   ],
+   "residual_Hz_at_b84k": 370.08544619714576,
+   "suppression_at_b84k": 226.97461049374235,
+   "residual_Hz_at_b124k": 806.467378220991,
+   "suppression_at_b124k": 153.7569942054384
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.20132721202003337,
+   "freq_MHz": 40.04791659423795,
+   "curvature_MHz_per_mT2": 215.29936665419834,
+   "dfdA": 2.220592821782364,
+   "dfdD": 0.3111100749810358,
+   "drive": 0.17832263476080287,
+   "levels": [
+    4,
+    8
+   ],
+   "residual_Hz_at_b84k": 1367.713343727812,
+   "suppression_at_b84k": 61.416378209085316,
+   "residual_Hz_at_b124k": 2980.43656082183,
+   "suppression_at_b124k": 41.60464330292877
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.5018180300500834,
+   "freq_MHz": 46.453544552424994,
+   "curvature_MHz_per_mT2": -113.784660143916,
+   "dfdA": 2.3830572105860153,
+   "dfdD": 0.8092818817262174,
+   "drive": 0.17944088221628873,
+   "levels": [
+    4,
+    8
+   ],
+   "residual_Hz_at_b84k": 722.8297993106676,
+   "suppression_at_b84k": 116.20992947455579,
+   "residual_Hz_at_b124k": 1575.1461159581668,
+   "suppression_at_b124k": 78.72285545050553
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.8023088480801335,
+   "freq_MHz": 44.111102745336,
+   "curvature_MHz_per_mT2": 58.5446025616254,
+   "dfdA": 2.2200989235819,
+   "dfdD": 0.5134473032465144,
+   "drive": 0.18440943612396665,
+   "levels": [
+    4,
+    8
+   ],
+   "residual_Hz_at_b84k": 371.91114572753946,
+   "suppression_at_b84k": 225.86039962765204,
+   "residual_Hz_at_b124k": 810.445830032121,
+   "suppression_at_b124k": 153.0022061993772
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.4517362270450751,
+   "freq_MHz": 48.128518627397135,
+   "curvature_MHz_per_mT2": 994.9048418110877,
+   "dfdA": 2.2255768202275497,
+   "dfdD": 0.5079523869691339,
+   "drive": 0.17126658590847757,
+   "levels": [
+    4,
+    10
+   ],
+   "residual_Hz_at_b84k": 6320.244453249988,
+   "suppression_at_b84k": 13.290625168272665,
+   "residual_Hz_at_b124k": 13772.68689245632,
+   "suppression_at_b124k": 9.003326726894388
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.7021452420701169,
+   "freq_MHz": 3.999577428673913,
+   "curvature_MHz_per_mT2": 446.79468401820577,
+   "dfdA": -0.5089378808318612,
+   "dfdD": 0.35166166611266053,
+   "drive": 0.5092589556836349,
+   "levels": [
+    5,
+    6
+   ],
+   "residual_Hz_at_b84k": 2838.3132785515563,
+   "suppression_at_b84k": 29.595041757640914,
+   "residual_Hz_at_b124k": 6185.077235120284,
+   "suppression_at_b124k": 20.048254093885784
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.8523906510851418,
+   "freq_MHz": 6.330555641845803,
+   "curvature_MHz_per_mT2": -146.45676343522206,
+   "dfdA": 0.1377002704654484,
+   "dfdD": 0.18968080902165263,
+   "drive": 0.13285384636399775,
+   "levels": [
+    5,
+    6
+   ],
+   "residual_Hz_at_b84k": 930.3829952796317,
+   "suppression_at_b84k": 90.28539905198218,
+   "residual_Hz_at_b124k": 2027.4332391467708,
+   "suppression_at_b124k": 61.161076777149226
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 1.1528814691151918,
+   "freq_MHz": 4.076998738527439,
+   "curvature_MHz_per_mT2": 276.44327282877504,
+   "dfdA": -0.08931758925375399,
+   "dfdD": 0.17940872947193642,
+   "drive": 0.3925998325823248,
+   "levels": [
+    5,
+    6
+   ],
+   "residual_Hz_at_b84k": 1756.136856821222,
+   "suppression_at_b84k": 47.83226300030406,
+   "residual_Hz_at_b124k": 3826.8651233677874,
+   "suppression_at_b124k": 32.40250074214146
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.20132721202003337,
+   "freq_MHz": 29.245153192427313,
+   "curvature_MHz_per_mT2": -171.0817510972023,
+   "dfdA": 1.626092317418535,
+   "dfdD": 0.25319165917922987,
+   "drive": 0.3012145684926488,
+   "levels": [
+    5,
+    7
+   ],
+   "residual_Hz_at_b84k": 1086.8159878044908,
+   "suppression_at_b84k": 77.28999291746793,
+   "residual_Hz_at_b124k": 2368.3223679821212,
+   "suppression_at_b124k": 52.357737137639575
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 1.1027996661101835,
+   "freq_MHz": 9.42792661709248,
+   "curvature_MHz_per_mT2": 199.41150069006218,
+   "dfdA": -0.01984098526712158,
+   "dfdD": 0.3973738254384968,
+   "drive": 0.07284964806238624,
+   "levels": [
+    5,
+    7
+   ],
+   "residual_Hz_at_b84k": 1266.7838954893061,
+   "suppression_at_b84k": 66.30965257697271,
+   "residual_Hz_at_b124k": 2760.4973323474446,
+   "suppression_at_b124k": 44.91944206827184
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.30149081803005007,
+   "freq_MHz": 31.086330934323268,
+   "curvature_MHz_per_mT2": 199.95249186834457,
+   "dfdA": 1.5250034803086105,
+   "dfdD": 0.39373587547617384,
+   "drive": 0.2464762332537873,
+   "levels": [
+    5,
+    8
+   ],
+   "residual_Hz_at_b84k": 1270.2206025492217,
+   "suppression_at_b84k": 66.13024527504857,
+   "residual_Hz_at_b124k": 2767.986392403179,
+   "suppression_at_b124k": 44.79790808954903
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.4016544240400668,
+   "freq_MHz": 31.54668870304089,
+   "curvature_MHz_per_mT2": -53.08026726911222,
+   "dfdA": 1.2140346629803485,
+   "dfdD": 0.5819037134822087,
+   "drive": 0.20207380755047474,
+   "levels": [
+    5,
+    8
+   ],
+   "residual_Hz_at_b84k": 337.1983436867566,
+   "suppression_at_b84k": 249.11154391088158,
+   "residual_Hz_at_b124k": 734.8018328412088,
+   "suppression_at_b124k": 168.7529813589843
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.7522270450751253,
+   "freq_MHz": 23.9931050799409,
+   "curvature_MHz_per_mT2": 52.5035713710255,
+   "dfdA": 0.570001375887238,
+   "dfdD": 0.835076877557102,
+   "drive": 0.06298143527653377,
+   "levels": [
+    5,
+    8
+   ],
+   "residual_Hz_at_b84k": 333.5348183947703,
+   "suppression_at_b84k": 251.84776931018334,
+   "residual_Hz_at_b124k": 726.8185044838418,
+   "suppression_at_b124k": 170.6065534036726
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 1.1528814691151918,
+   "freq_MHz": 19.193594139041508,
+   "curvature_MHz_per_mT2": 186.5521965015744,
+   "dfdA": 0.6043373265552869,
+   "dfdD": 0.302152481316573,
+   "drive": 0.1579258487024454,
+   "levels": [
+    5,
+    8
+   ],
+   "residual_Hz_at_b84k": 1185.0937251791524,
+   "suppression_at_b84k": 70.88046980191511,
+   "residual_Hz_at_b124k": 2582.4831516942527,
+   "suppression_at_b124k": 48.01580212387798
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.5018180300500834,
+   "freq_MHz": 33.066926805436225,
+   "curvature_MHz_per_mT2": 188.12911448756856,
+   "dfdA": 1.003074599757142,
+   "dfdD": 0.7286569338977367,
+   "drive": 0.14368451314544836,
+   "levels": [
+    5,
+    10
+   ],
+   "residual_Hz_at_b84k": 1195.1112733258346,
+   "suppression_at_b84k": 70.28634226354443,
+   "residual_Hz_at_b124k": 2604.3127747531225,
+   "suppression_at_b124k": 47.613328630142995
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.6019816360601001,
+   "freq_MHz": 11.542326372075994,
+   "curvature_MHz_per_mT2": -77.01908084722757,
+   "dfdA": 0.3419673452003956,
+   "dfdD": 0.2785652143721335,
+   "drive": 0.6708216748433333,
+   "levels": [
+    6,
+    7
+   ],
+   "residual_Hz_at_b84k": 489.27233848112286,
+   "suppression_at_b84k": 171.68352549986002,
+   "residual_Hz_at_b124k": 1066.192102676551,
+   "suppression_at_b124k": 116.30174308055035
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 1.0026360601001667,
+   "freq_MHz": 4.618916328643101,
+   "curvature_MHz_per_mT2": 244.594843048688,
+   "dfdA": 0.09267909673384556,
+   "dfdD": 0.47858714336521735,
+   "drive": 0.3323868561916258,
+   "levels": [
+    6,
+    7
+   ],
+   "residual_Hz_at_b84k": 1553.8161390972068,
+   "suppression_at_b84k": 54.06045019509541,
+   "residual_Hz_at_b124k": 3385.980294041759,
+   "suppression_at_b124k": 36.62159529345173
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 1.4032904841402336,
+   "freq_MHz": 6.576170625387933,
+   "curvature_MHz_per_mT2": -7.6533435715153635,
+   "dfdA": 0.23315030442711615,
+   "dfdD": 0.1649251489062471,
+   "drive": 0.053518852392413524,
+   "levels": [
+    6,
+    7
+   ],
+   "residual_Hz_at_b84k": 48.61872233794104,
+   "suppression_at_b84k": 1727.7294828138286,
+   "residual_Hz_at_b124k": 105.94692101306426,
+   "suppression_at_b124k": 1170.3973915835613
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.20132721202003337,
+   "freq_MHz": 12.189055233221296,
+   "curvature_MHz_per_mT2": 213.61976246034882,
+   "dfdA": -0.011735534775504153,
+   "dfdD": 0.6921936660556777,
+   "drive": 0.6590964289729616,
+   "levels": [
+    6,
+    8
+   ],
+   "residual_Hz_at_b84k": 1357.0434699431905,
+   "suppression_at_b84k": 61.89926989112328,
+   "residual_Hz_at_b124k": 2957.1854299669067,
+   "suppression_at_b124k": 41.931763474631914
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.5018180300500834,
+   "freq_MHz": 21.136743931670793,
+   "curvature_MHz_per_mT2": -110.91172125883931,
+   "dfdA": 0.27764425445833973,
+   "dfdD": 0.9838988214399964,
+   "drive": 0.06399589587066361,
+   "levels": [
+    6,
+    8
+   ],
+   "residual_Hz_at_b84k": 704.5791332269862,
+   "suppression_at_b84k": 119.22010749208306,
+   "residual_Hz_at_b124k": 1535.3753900932736,
+   "suppression_at_b124k": 80.76200830108853
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 1.052717863105175,
+   "freq_MHz": 14.761896552665265,
+   "curvature_MHz_per_mT2": 94.79468484494966,
+   "dfdA": 0.5705843070942291,
+   "dfdD": 0.18154766034286338,
+   "drive": 0.18109155439629643,
+   "levels": [
+    6,
+    8
+   ],
+   "residual_Hz_at_b84k": 602.1938540355758,
+   "suppression_at_b84k": 139.4899656266461,
+   "residual_Hz_at_b124k": 1312.2637045990664,
+   "suppression_at_b124k": 94.49320252127639
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 1.1528814691151918,
+   "freq_MHz": 15.116595400514072,
+   "curvature_MHz_per_mT2": -89.89107632720066,
+   "dfdA": 0.6936549158090408,
+   "dfdD": 0.12274375184463662,
+   "drive": 0.17538238369007586,
+   "levels": [
+    6,
+    8
+   ],
+   "residual_Hz_at_b84k": 571.0431316420695,
+   "suppression_at_b84k": 147.0992213117998,
+   "residual_Hz_at_b124k": 1244.3819716735347,
+   "suppression_at_b124k": 99.64785959831597
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.2514090150250417,
+   "freq_MHz": 2.694429935795054,
+   "curvature_MHz_per_mT2": 981.584437654591,
+   "dfdA": 0.1528469303264577,
+   "dfdD": -0.04398762566227099,
+   "drive": 1.0173676677446934,
+   "levels": [
+    7,
+    8
+   ],
+   "residual_Hz_at_b84k": 6235.6250937423065,
+   "suppression_at_b84k": 13.470983058987507,
+   "residual_Hz_at_b124k": 13588.289603370422,
+   "suppression_at_b124k": 9.125504652862507
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.5018180300500834,
+   "freq_MHz": 10.056651588274773,
+   "curvature_MHz_per_mT2": -128.48194496037817,
+   "dfdA": 0.16425529408756012,
+   "dfdD": 0.5522964957703307,
+   "drive": 0.38424090026641106,
+   "levels": [
+    7,
+    8
+   ],
+   "residual_Hz_at_b84k": 816.1959474439766,
+   "suppression_at_b84k": 102.91646296830667,
+   "residual_Hz_at_b124k": 1778.6038673325654,
+   "suppression_at_b124k": 69.71760394627228
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.7522270450751253,
+   "freq_MHz": 9.038889409338429,
+   "curvature_MHz_per_mT2": 54.74263302734328,
+   "dfdA": 0.2511083197588482,
+   "dfdD": 0.21892141902376233,
+   "drive": 0.3325534398682536,
+   "levels": [
+    7,
+    8
+   ],
+   "residual_Hz_at_b84k": 347.75870837812437,
+   "suppression_at_b84k": 241.5467908532294,
+   "residual_Hz_at_b124k": 757.814328234416,
+   "suppression_at_b124k": 163.62847122315543
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 1.0026360601001667,
+   "freq_MHz": 10.182150463935637,
+   "curvature_MHz_per_mT2": -98.80567866883551,
+   "dfdA": 0.6803705729896738,
+   "dfdD": -0.10337271278931018,
+   "drive": 0.252099726309647,
+   "levels": [
+    7,
+    8
+   ],
+   "residual_Hz_at_b84k": 627.674141598844,
+   "suppression_at_b84k": 133.8274025213638,
+   "residual_Hz_at_b124k": 1367.7887756836487,
+   "suppression_at_b124k": 90.65727267576258
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.4016544240400668,
+   "freq_MHz": 11.396415986222951,
+   "curvature_MHz_per_mT2": 109.242236029607,
+   "dfdA": 0.29048472944978765,
+   "dfdD": 0.5196640116965667,
+   "drive": 0.2583580675042715,
+   "levels": [
+    7,
+    10
+   ],
+   "residual_Hz_at_b84k": 693.9735412985856,
+   "suppression_at_b84k": 121.04207869772168,
+   "residual_Hz_at_b124k": 1512.26433829465,
+   "suppression_at_b124k": 81.99624685974695
+  },
+  {
+   "theta_deg": 30.0,
+   "field_mT": 0.4517362270450751,
+   "freq_MHz": 1.597960948992841,
+   "curvature_MHz_per_mT2": 1950.3954253177549,
+   "dfdA": 0.2650161750127207,
+   "dfdD": 0.04332544471169475,
+   "drive": 1.2507768791583647,
+   "levels": [
+    8,
+    10
+   ],
+   "residual_Hz_at_b84k": 12390.105415578364,
+   "suppression_at_b84k": 6.779603335285983,
+   "residual_Hz_at_b124k": 26999.753524650354,
+   "suppression_at_b124k": 4.5926345174517955
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.001,
+   "freq_MHz": 33.407927790639064,
+   "curvature_MHz_per_mT2": 64.55159737474608,
+   "dfdA": 1.244515305009843,
+   "dfdD": 0.789300910304319,
+   "drive": 0.40840508941333203,
+   "levels": [
+    0,
+    4
+   ],
+   "residual_Hz_at_b84k": 410.07125315973985,
+   "suppression_at_b84k": 204.84244958102073,
+   "residual_Hz_at_b124k": 893.6019825090929,
+   "suppression_at_b124k": 138.764240038756
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.05108180300500834,
+   "freq_MHz": 75.59597182864276,
+   "curvature_MHz_per_mT2": 81.62303418573975,
+   "dfdA": 3.320836490530704,
+   "dfdD": 1.3269785147294282,
+   "drive": 0.028137836974527004,
+   "levels": [
+    0,
+    8
+   ],
+   "residual_Hz_at_b84k": 518.5194677822369,
+   "suppression_at_b84k": 161.9997034234355,
+   "residual_Hz_at_b124k": 1129.9256429449651,
+   "suppression_at_b124k": 109.741734577166
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.5518998330550918,
+   "freq_MHz": 18.03979051297217,
+   "curvature_MHz_per_mT2": 78.15318657041043,
+   "dfdA": 0.2780199693460623,
+   "dfdD": 0.794540350202291,
+   "drive": 0.531051303054274,
+   "levels": [
+    1,
+    2
+   ],
+   "residual_Hz_at_b84k": 496.4768721260667,
+   "suppression_at_b84k": 169.19217130958418,
+   "residual_Hz_at_b124k": 1081.8917780343538,
+   "suppression_at_b124k": 114.61405153229899
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 1.8540267111853088,
+   "freq_MHz": 28.101361278930447,
+   "curvature_MHz_per_mT2": -3.2364150384123476,
+   "dfdA": 1.9411896591800764,
+   "dfdD": -0.14797078327412816,
+   "drive": 0.14261650159348727,
+   "levels": [
+    1,
+    2
+   ],
+   "residual_Hz_at_b84k": 20.55968906303148,
+   "suppression_at_b84k": 4085.6649019581228,
+   "residual_Hz_at_b124k": 44.80240632556293,
+   "suppression_at_b124k": 2767.7084819716315
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.5018180300500834,
+   "freq_MHz": 24.218656068593543,
+   "curvature_MHz_per_mT2": 58.41575427536314,
+   "dfdA": 0.6513530353623023,
+   "dfdD": 0.7960494392705441,
+   "drive": 0.3507409674800823,
+   "levels": [
+    1,
+    3
+   ],
+   "residual_Hz_at_b84k": 371.092622555939,
+   "suppression_at_b84k": 226.35858245157576,
+   "residual_Hz_at_b124k": 808.6621548214453,
+   "suppression_at_b124k": 153.33968488655134
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.20132721202003337,
+   "freq_MHz": 28.15642110591501,
+   "curvature_MHz_per_mT2": 162.93481961086056,
+   "dfdA": 1.3801345148059538,
+   "dfdD": 0.3704627678024573,
+   "drive": 0.3544528177323328,
+   "levels": [
+    1,
+    4
+   ],
+   "residual_Hz_at_b84k": 1035.0616929476805,
+   "suppression_at_b84k": 81.15458293194314,
+   "residual_Hz_at_b124k": 2255.5426007317938,
+   "suppression_at_b124k": 54.975685211961476
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.4517362270450751,
+   "freq_MHz": 78.44289922453093,
+   "curvature_MHz_per_mT2": 142.71260055192718,
+   "dfdA": 3.1207752428172637,
+   "dfdD": 1.6280685554020309,
+   "drive": 0.02652234589094184,
+   "levels": [
+    1,
+    10
+   ],
+   "residual_Hz_at_b84k": 906.5977811559052,
+   "suppression_at_b84k": 92.65409837304107,
+   "residual_Hz_at_b124k": 1975.6019675528908,
+   "suppression_at_b124k": 62.76567954302783
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.7021452420701169,
+   "freq_MHz": 6.561567951422908,
+   "curvature_MHz_per_mT2": -25.652765236552597,
+   "dfdA": 0.5118886293322369,
+   "dfdD": -0.06509826882335296,
+   "drive": 0.036327038938854236,
+   "levels": [
+    2,
+    3
+   ],
+   "residual_Hz_at_b84k": 162.96206469525978,
+   "suppression_at_b84k": 515.4573867057993,
+   "residual_Hz_at_b124k": 355.11688020894474,
+   "suppression_at_b124k": 349.1808103490899
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 1.1027996661101835,
+   "freq_MHz": 5.461162042654559,
+   "curvature_MHz_per_mT2": 50.1963070704373,
+   "dfdA": -0.23338033929253132,
+   "dfdD": 0.5570218060568252,
+   "drive": 0.18197297908335333,
+   "levels": [
+    2,
+    3
+   ],
+   "residual_Hz_at_b84k": 318.8776634738746,
+   "suppression_at_b84k": 263.42390710248685,
+   "residual_Hz_at_b124k": 694.8785365042935,
+   "suppression_at_b124k": 178.44845319845885
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.10116360601001669,
+   "freq_MHz": 4.270327123349741,
+   "curvature_MHz_per_mT2": 87.2048227391714,
+   "dfdA": -0.33581037145484416,
+   "dfdD": 0.5756825118292295,
+   "drive": 0.24068120283961372,
+   "levels": [
+    2,
+    4
+   ],
+   "residual_Hz_at_b84k": 553.9784048196941,
+   "suppression_at_b84k": 151.6304593630141,
+   "residual_Hz_at_b124k": 1207.1955715005126,
+   "suppression_at_b124k": 102.71740795559019
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.7522270450751253,
+   "freq_MHz": 20.22221246437476,
+   "curvature_MHz_per_mT2": -317.75401927486797,
+   "dfdA": 1.407185275867737,
+   "dfdD": -0.3934967116363923,
+   "drive": 0.4186976151049774,
+   "levels": [
+    2,
+    4
+   ],
+   "residual_Hz_at_b84k": 2018.5680011005577,
+   "suppression_at_b84k": 41.613658769088666,
+   "residual_Hz_at_b124k": 4398.7388867520085,
+   "suppression_at_b124k": 28.18989787583426
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 1.1027996661101835,
+   "freq_MHz": 18.128679603562613,
+   "curvature_MHz_per_mT2": 62.507289627712545,
+   "dfdA": 0.4024860818199973,
+   "dfdD": 0.7387528709472753,
+   "drive": 0.3565469180637425,
+   "levels": [
+    2,
+    4
+   ],
+   "residual_Hz_at_b84k": 397.08455920074306,
+   "suppression_at_b84k": 211.54184430912218,
+   "residual_Hz_at_b124k": 865.302180027016,
+   "suppression_at_b124k": 143.30253969327632
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.6019816360601001,
+   "freq_MHz": 22.81299036280591,
+   "curvature_MHz_per_mT2": -127.35684184067753,
+   "dfdA": 1.8535179562048707,
+   "dfdD": -0.43450993898378676,
+   "drive": 0.03870728773479465,
+   "levels": [
+    2,
+    5
+   ],
+   "residual_Hz_at_b84k": 809.0486038460926,
+   "suppression_at_b84k": 103.82565349062703,
+   "residual_Hz_at_b124k": 1763.0288169979478,
+   "suppression_at_b124k": 70.333507203328
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.7021452420701169,
+   "freq_MHz": 22.608337450204218,
+   "curvature_MHz_per_mT2": 134.90182202056334,
+   "dfdA": 1.7395123938138788,
+   "dfdD": -0.25500817517450924,
+   "drive": 0.12289091486047751,
+   "levels": [
+    2,
+    5
+   ],
+   "residual_Hz_at_b84k": 856.9789356002314,
+   "suppression_at_b84k": 98.01874528125487,
+   "residual_Hz_at_b124k": 1867.4756397093474,
+   "suppression_at_b124k": 66.3997951905275
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.4517362270450751,
+   "freq_MHz": 29.785552491979388,
+   "curvature_MHz_per_mT2": 88.58902314407057,
+   "dfdA": 1.536702203707775,
+   "dfdD": 0.3523393379082037,
+   "drive": 0.33495950575493516,
+   "levels": [
+    2,
+    6
+   ],
+   "residual_Hz_at_b84k": 562.7716929449433,
+   "suppression_at_b84k": 149.26123871020255,
+   "residual_Hz_at_b124k": 1226.3573626305906,
+   "suppression_at_b124k": 101.11245202949206
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.10116360601001669,
+   "freq_MHz": 46.46271499149685,
+   "curvature_MHz_per_mT2": 85.30663299381257,
+   "dfdA": 1.8159888305898626,
+   "dfdD": 1.03320099002559,
+   "drive": 0.14202063284372438,
+   "levels": [
+    2,
+    8
+   ],
+   "residual_Hz_at_b84k": 541.9199418339465,
+   "suppression_at_b84k": 155.004445335099,
+   "residual_Hz_at_b124k": 1180.918512703906,
+   "suppression_at_b124k": 105.00301135603483
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.2514090150250417,
+   "freq_MHz": 58.98147660137046,
+   "curvature_MHz_per_mT2": 65.263692950976,
+   "dfdA": 2.3058467175388184,
+   "dfdD": 1.2929491149981946,
+   "drive": 0.3534376066984772,
+   "levels": [
+    2,
+    10
+   ],
+   "residual_Hz_at_b84k": 414.59492007411336,
+   "suppression_at_b84k": 202.60740287166107,
+   "residual_Hz_at_b124k": 903.4596784381472,
+   "suppression_at_b124k": 137.25017613886718
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.15124540901502503,
+   "freq_MHz": 0.7385087486417032,
+   "curvature_MHz_per_mT2": 687.7532645901031,
+   "dfdA": -0.28310877338159335,
+   "dfdD": 0.4659003999367492,
+   "drive": 0.12110915621935872,
+   "levels": [
+    3,
+    4
+   ],
+   "residual_Hz_at_b84k": 4369.029652943968,
+   "suppression_at_b84k": 19.226237098985713,
+   "residual_Hz_at_b124k": 9520.719946664747,
+   "suppression_at_b124k": 13.024225131570967
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.8023088480801335,
+   "freq_MHz": 13.76072462883371,
+   "curvature_MHz_per_mT2": -107.35228958271324,
+   "dfdA": 1.0858244839731652,
+   "dfdD": -0.09073547335563983,
+   "drive": 0.2394839741674575,
+   "levels": [
+    3,
+    4
+   ],
+   "residual_Hz_at_b84k": 681.9674447897219,
+   "suppression_at_b84k": 123.17303507926334,
+   "residual_Hz_at_b124k": 1486.1013932946094,
+   "suppression_at_b124k": 83.43979795692033
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.6019816360601001,
+   "freq_MHz": 16.362263181504808,
+   "curvature_MHz_per_mT2": -99.45226743832578,
+   "dfdA": 1.4643415141558322,
+   "dfdD": -0.3843224108227003,
+   "drive": 0.16277539091781779,
+   "levels": [
+    3,
+    5
+   ],
+   "residual_Hz_at_b84k": 631.7816691855685,
+   "suppression_at_b84k": 132.95732386203073,
+   "residual_Hz_at_b124k": 1376.7396464565334,
+   "suppression_at_b124k": 90.06786455169826
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.7021452420701169,
+   "freq_MHz": 16.04676949878131,
+   "curvature_MHz_per_mT2": 160.55458725711594,
+   "dfdA": 1.227623764481642,
+   "dfdD": -0.18990990635115632,
+   "drive": 0.09440618583307697,
+   "levels": [
+    3,
+    5
+   ],
+   "residual_Hz_at_b84k": 1019.9410002954911,
+   "suppression_at_b84k": 82.35770498064498,
+   "residual_Hz_at_b124k": 2222.5925199182925,
+   "suppression_at_b124k": 55.79070337398531
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.5018180300500834,
+   "freq_MHz": 23.77043201895087,
+   "curvature_MHz_per_mT2": 158.00284365303852,
+   "dfdA": 1.11170954868399,
+   "dfdD": 0.3624860869933831,
+   "drive": 0.3143009488759485,
+   "levels": [
+    3,
+    6
+   ],
+   "residual_Hz_at_b84k": 1003.7307632134923,
+   "suppression_at_b84k": 83.68778070632204,
+   "residual_Hz_at_b124k": 2187.2681710842767,
+   "suppression_at_b124k": 56.6917224139601
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.4517362270450751,
+   "freq_MHz": 37.98629776628146,
+   "curvature_MHz_per_mT2": -20.10451539397766,
+   "dfdA": 1.8166818337798427,
+   "dfdD": 0.5520675477342636,
+   "drive": 0.20921760465763622,
+   "levels": [
+    3,
+    7
+   ],
+   "residual_Hz_at_b84k": 127.71618607540506,
+   "suppression_at_b84k": 657.7083342467294,
+   "residual_Hz_at_b124k": 278.3112354160187,
+   "suppression_at_b124k": 445.54435545746196
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.6019816360601001,
+   "freq_MHz": 37.914278928672346,
+   "curvature_MHz_per_mT2": 22.7847499423934,
+   "dfdA": 1.6139025601728645,
+   "dfdD": 0.7079713409586752,
+   "drive": 0.22954149856541112,
+   "levels": [
+    3,
+    7
+   ],
+   "residual_Hz_at_b84k": 144.7426762744045,
+   "suppression_at_b84k": 580.3402435419395,
+   "residual_Hz_at_b124k": 315.4143126977385,
+   "suppression_at_b124k": 393.1337133671203
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.20132721202003337,
+   "freq_MHz": 42.61804551504698,
+   "curvature_MHz_per_mT2": 167.8149185626509,
+   "dfdA": 2.1524064536121417,
+   "dfdD": 0.45652681112478305,
+   "drive": 0.07394363990745191,
+   "levels": [
+    3,
+    8
+   ],
+   "residual_Hz_at_b84k": 1066.0630681899777,
+   "suppression_at_b84k": 78.7945877748302,
+   "residual_Hz_at_b124k": 2323.098885556845,
+   "suppression_at_b124k": 53.37697881520756
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.2514090150250417,
+   "freq_MHz": 54.58538738547714,
+   "curvature_MHz_per_mT2": 39.91596285620699,
+   "dfdA": 2.4965268973536543,
+   "dfdD": 0.9377957523212022,
+   "drive": 0.1275365528302129,
+   "levels": [
+    3,
+    10
+   ],
+   "residual_Hz_at_b84k": 253.5706252859682,
+   "suppression_at_b84k": 331.26865505524427,
+   "residual_Hz_at_b124k": 552.5654668930055,
+   "suppression_at_b124k": 224.40779858581067
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.35157262103505843,
+   "freq_MHz": 54.142538007818686,
+   "curvature_MHz_per_mT2": 31.705376748715974,
+   "dfdA": 2.463803257462521,
+   "dfdD": 0.9001158909293239,
+   "drive": 0.2168726720126027,
+   "levels": [
+    3,
+    10
+   ],
+   "residual_Hz_at_b84k": 201.41195731794667,
+   "suppression_at_b84k": 417.0556759318839,
+   "residual_Hz_at_b124k": 438.90451469965245,
+   "suppression_at_b124k": 282.5215869215988
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.4016544240400668,
+   "freq_MHz": 54.09419817172732,
+   "curvature_MHz_per_mT2": 57.97383274668651,
+   "dfdA": 2.440535320324443,
+   "dfdD": 0.8647657786618298,
+   "drive": 0.22909465910762253,
+   "levels": [
+    3,
+    10
+   ],
+   "residual_Hz_at_b84k": 368.2852665425681,
+   "suppression_at_b84k": 228.08406317359672,
+   "residual_Hz_at_b124k": 802.5445377492242,
+   "suppression_at_b124k": 154.5085589240494
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.4016544240400668,
+   "freq_MHz": 8.17394269776132,
+   "curvature_MHz_per_mT2": -86.31234694594815,
+   "dfdA": 0.3203006432866092,
+   "dfdD": 0.13727222953705043,
+   "drive": 0.22480548232819536,
+   "levels": [
+    4,
+    5
+   ],
+   "residual_Hz_at_b84k": 548.3088523713302,
+   "suppression_at_b84k": 153.19832907441887,
+   "residual_Hz_at_b124k": 1194.8408324917195,
+   "suppression_at_b124k": 103.77951324396118
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.7522270450751253,
+   "freq_MHz": 2.5976860275878955,
+   "curvature_MHz_per_mT2": 607.6916382672148,
+   "dfdA": -0.12537702462861106,
+   "dfdD": 0.057419105733973685,
+   "drive": 0.402334948362122,
+   "levels": [
+    4,
+    5
+   ],
+   "residual_Hz_at_b84k": 3860.429203513762,
+   "suppression_at_b84k": 21.759238564339743,
+   "residual_Hz_at_b124k": 8412.409216727267,
+   "suppression_at_b124k": 14.740129350036602
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 1.6036176961602668,
+   "freq_MHz": 17.869427078537697,
+   "curvature_MHz_per_mT2": -15.484272464897478,
+   "dfdA": 1.472581276569642,
+   "dfdD": -0.32753953944709446,
+   "drive": 0.056779435523083045,
+   "levels": [
+    4,
+    5
+   ],
+   "residual_Hz_at_b84k": 98.36557532550663,
+   "suppression_at_b84k": 853.9572886350865,
+   "residual_Hz_at_b124k": 214.352194756943,
+   "suppression_at_b124k": 578.4871955269941
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.7021452420701169,
+   "freq_MHz": 13.498728373378459,
+   "curvature_MHz_per_mT2": 209.28616063306958,
+   "dfdA": -0.05705549198351842,
+   "dfdD": 0.7039513925138242,
+   "drive": 0.032572000788193126,
+   "levels": [
+    4,
+    6
+   ],
+   "residual_Hz_at_b84k": 1329.513778900983,
+   "suppression_at_b84k": 63.18099242975653,
+   "residual_Hz_at_b124k": 2897.1944252241374,
+   "suppression_at_b124k": 42.80002712983507
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.20132721202003337,
+   "freq_MHz": 34.71923738160826,
+   "curvature_MHz_per_mT2": -205.2469596329737,
+   "dfdA": 1.6578477769234508,
+   "dfdD": 0.47423063908448154,
+   "drive": 0.021280601592597682,
+   "levels": [
+    4,
+    7
+   ],
+   "residual_Hz_at_b84k": 1303.8543020911745,
+   "suppression_at_b84k": 64.42437614791575,
+   "residual_Hz_at_b124k": 2841.2788759855293,
+   "suppression_at_b124k": 43.64231932600745
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.7522270450751253,
+   "freq_MHz": 24.641424635881915,
+   "curvature_MHz_per_mT2": 350.74707242734956,
+   "dfdA": 0.39236965117183875,
+   "dfdD": 1.146060338910683,
+   "drive": 0.22680736512076533,
+   "levels": [
+    4,
+    7
+   ],
+   "residual_Hz_at_b84k": 2228.160067014283,
+   "suppression_at_b84k": 37.69926642324191,
+   "residual_Hz_at_b124k": 4855.468989570807,
+   "suppression_at_b124k": 25.538212738325164
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.05108180300500834,
+   "freq_MHz": 42.183767208561406,
+   "curvature_MHz_per_mT2": 9.484786521381046,
+   "dfdA": 2.10566362254609,
+   "dfdD": 0.5097291713166536,
+   "drive": 0.19141837205801354,
+   "levels": [
+    4,
+    8
+   ],
+   "residual_Hz_at_b84k": 60.25316882858368,
+   "suppression_at_b84k": 1394.1175482234719,
+   "residual_Hz_at_b124k": 131.29998921602927,
+   "suppression_at_b124k": 944.4022100868682
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.10116360601001669,
+   "freq_MHz": 42.192387868147115,
+   "curvature_MHz_per_mT2": -1.8981897453588203,
+   "dfdA": 2.1517992020447068,
+   "dfdD": 0.45751847819636066,
+   "drive": 0.1701521369539997,
+   "levels": [
+    4,
+    8
+   ],
+   "residual_Hz_at_b84k": 12.058462985747619,
+   "suppression_at_b84k": 6966.06193503127,
+   "residual_Hz_at_b124k": 26.277058796606486,
+   "suppression_at_b124k": 4718.945181795377
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.7021452420701169,
+   "freq_MHz": 37.635180577032095,
+   "curvature_MHz_per_mT2": 160.13172467373823,
+   "dfdA": 1.2726403270260547,
+   "dfdD": 1.3077736621573417,
+   "drive": 0.3288561937250685,
+   "levels": [
+    4,
+    8
+   ],
+   "residual_Hz_at_b84k": 1017.2547183670459,
+   "suppression_at_b84k": 82.5751883803906,
+   "residual_Hz_at_b124k": 2216.7387400243333,
+   "suppression_at_b124k": 55.93803083832912
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.6520634390651086,
+   "freq_MHz": 45.05137446564899,
+   "curvature_MHz_per_mT2": 138.72733163173174,
+   "dfdA": 1.6956976328249898,
+   "dfdD": 1.0558734591785301,
+   "drive": 0.17971544178555093,
+   "levels": [
+    4,
+    10
+   ],
+   "residual_Hz_at_b84k": 881.2809139249409,
+   "suppression_at_b84k": 95.31580529287885,
+   "residual_Hz_at_b124k": 1920.4330119770254,
+   "suppression_at_b124k": 64.56877132743406
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.5518998330550918,
+   "freq_MHz": 7.644245703726775,
+   "curvature_MHz_per_mT2": 326.81035607371325,
+   "dfdA": -0.5185048001897977,
+   "dfdD": 0.861252696307769,
+   "drive": 0.8755775060613634,
+   "levels": [
+    5,
+    6
+   ],
+   "residual_Hz_at_b84k": 2076.099395073343,
+   "suppression_at_b84k": 40.46049057156654,
+   "residual_Hz_at_b124k": 4524.1077520759245,
+   "suppression_at_b124k": 27.408719419448303
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.8023088480801335,
+   "freq_MHz": 11.723403970093472,
+   "curvature_MHz_per_mT2": -139.56502886630122,
+   "dfdA": 0.1274177892146228,
+   "dfdD": 0.49733776648728656,
+   "drive": 0.1940059378500946,
+   "levels": [
+    5,
+    6
+   ],
+   "residual_Hz_at_b84k": 886.6024794433605,
+   "suppression_at_b84k": 94.7437007538464,
+   "residual_Hz_at_b124k": 1932.0294393312229,
+   "suppression_at_b124k": 64.18121663970241
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 1.1528814691151918,
+   "freq_MHz": 10.304615075957969,
+   "curvature_MHz_per_mT2": 89.53052085680368,
+   "dfdA": -0.07334389131889102,
+   "dfdD": 0.5271233759065226,
+   "drive": 0.1742359070715524,
+   "levels": [
+    5,
+    6
+   ],
+   "residual_Hz_at_b84k": 568.7526626282518,
+   "suppression_at_b84k": 147.6916162674813,
+   "residual_Hz_at_b124k": 1239.3907228701812,
+   "suppression_at_b124k": 100.04915940700346
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.05108180300500834,
+   "freq_MHz": 28.721545603153327,
+   "curvature_MHz_per_mT2": -52.07151161129914,
+   "dfdA": 1.9626553103573727,
+   "dfdD": -0.12194667626817844,
+   "drive": 0.4270441414082961,
+   "levels": [
+    5,
+    7
+   ],
+   "residual_Hz_at_b84k": 330.79011037333555,
+   "suppression_at_b84k": 253.9374587263087,
+   "residual_Hz_at_b124k": 720.837406051645,
+   "suppression_at_b124k": 172.02214945975754
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.6019816360601001,
+   "freq_MHz": 21.55201574716753,
+   "curvature_MHz_per_mT2": 122.23701738071917,
+   "dfdA": 0.14956104601703224,
+   "dfdD": 1.0922937517813756,
+   "drive": 0.47414627687175653,
+   "levels": [
+    5,
+    7
+   ],
+   "residual_Hz_at_b84k": 776.5243454599729,
+   "suppression_at_b84k": 108.17432897128646,
+   "residual_Hz_at_b124k": 1692.153959154272,
+   "suppression_at_b124k": 73.27938414183922
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.7021452420701169,
+   "freq_MHz": 22.052258851561803,
+   "curvature_MHz_per_mT2": -116.12581601486607,
+   "dfdA": 0.16260105838547134,
+   "dfdD": 0.9721184542513918,
+   "drive": 0.39175703051335237,
+   "levels": [
+    5,
+    7
+   ],
+   "residual_Hz_at_b84k": 737.7022542286982,
+   "suppression_at_b84k": 113.86707783321862,
+   "residual_Hz_at_b124k": 1607.555252412197,
+   "suppression_at_b124k": 77.1357624031481
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 1.052717863105175,
+   "freq_MHz": 19.036191726818416,
+   "curvature_MHz_per_mT2": 90.8883631077061,
+   "dfdA": -0.04238102788677489,
+   "dfdD": 1.1261503555009225,
+   "drive": 0.10279056785931827,
+   "levels": [
+    5,
+    7
+   ],
+   "residual_Hz_at_b84k": 577.3785076276915,
+   "suppression_at_b84k": 145.4851520974268,
+   "residual_Hz_at_b124k": 1258.1876322680532,
+   "suppression_at_b124k": 98.55445787245043
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.4517362270450751,
+   "freq_MHz": 31.368377608650228,
+   "curvature_MHz_per_mT2": 109.04356730328934,
+   "dfdA": 1.1228691586862274,
+   "dfdD": 0.7834815724884276,
+   "drive": 0.11033818217105593,
+   "levels": [
+    5,
+    8
+   ],
+   "residual_Hz_at_b84k": 692.7114759604999,
+   "suppression_at_b84k": 121.26260775964087,
+   "residual_Hz_at_b124k": 1509.5141233515653,
+   "suppression_at_b124k": 82.14563751459545
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.7522270450751253,
+   "freq_MHz": 35.00996715586878,
+   "curvature_MHz_per_mT2": -303.70460976933543,
+   "dfdA": 0.9835586651798656,
+   "dfdD": 1.0899505176947037,
+   "drive": 0.03484607854802081,
+   "levels": [
+    5,
+    8
+   ],
+   "residual_Hz_at_b84k": 1929.3175534525806,
+   "suppression_at_b84k": 43.53871131772947,
+   "residual_Hz_at_b124k": 4204.249816027052,
+   "suppression_at_b124k": 29.493965731365126
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 1.1528814691151918,
+   "freq_MHz": 31.66759035812445,
+   "curvature_MHz_per_mT2": 72.03391186696112,
+   "dfdA": 0.7272797845350939,
+   "dfdD": 1.180112938971354,
+   "drive": 0.33856798511840985,
+   "levels": [
+    5,
+    8
+   ],
+   "residual_Hz_at_b84k": 457.60349411336614,
+   "suppression_at_b84k": 183.5650319120814,
+   "residual_Hz_at_b124k": 997.1813103014622,
+   "suppression_at_b124k": 124.35050548882933
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.30149081803005007,
+   "freq_MHz": 43.545646691364496,
+   "curvature_MHz_per_mT2": 2063.323894569838,
+   "dfdA": 1.7590363200253114,
+   "dfdD": 1.0135880227936234,
+   "drive": 0.1588571291412724,
+   "levels": [
+    5,
+    9
+   ],
+   "residual_Hz_at_b84k": 13107.49616634125,
+   "suppression_at_b84k": 6.408546600662273,
+   "residual_Hz_at_b124k": 28563.04720148286,
+   "suppression_at_b124k": 4.341273503674444
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.5018180300500834,
+   "freq_MHz": 38.66890522622554,
+   "curvature_MHz_per_mT2": 251.04041240741287,
+   "dfdA": 1.23947832732248,
+   "dfdD": 1.255232698989655,
+   "drive": 0.10030928834063088,
+   "levels": [
+    5,
+    10
+   ],
+   "residual_Hz_at_b84k": 1594.7623404578937,
+   "suppression_at_b84k": 52.672425143850354,
+   "residual_Hz_at_b124k": 3475.207730566974,
+   "suppression_at_b124k": 35.681320258737344
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.5018180300500834,
+   "freq_MHz": 14.18581627379498,
+   "curvature_MHz_per_mT2": -159.71092607033427,
+   "dfdA": 0.6522046294406019,
+   "dfdD": 0.24937889278683217,
+   "drive": 0.44196797444281954,
+   "levels": [
+    6,
+    7
+   ],
+   "residual_Hz_at_b84k": 1014.5815481025832,
+   "suppression_at_b84k": 82.7927534825489,
+   "residual_Hz_at_b124k": 2210.913532259824,
+   "suppression_at_b124k": 56.08541364946861
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 1.0026360601001667,
+   "freq_MHz": 8.344335561421866,
+   "curvature_MHz_per_mT2": 75.40060944039521,
+   "dfdA": -0.2649253549645016,
+   "dfdD": 0.599848240902868,
+   "drive": 0.15113464947196228,
+   "levels": [
+    6,
+    7
+   ],
+   "residual_Hz_at_b84k": 478.990817573902,
+   "suppression_at_b84k": 175.3687062843118,
+   "residual_Hz_at_b124k": 1043.7872464592285,
+   "suppression_at_b124k": 118.7981558700177
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 1.5034540901502502,
+   "freq_MHz": 10.423065891381208,
+   "curvature_MHz_per_mT2": -12.891107650227383,
+   "dfdA": 0.2670895546819147,
+   "dfdD": 0.3672441713156469,
+   "drive": 0.05338009518666564,
+   "levels": [
+    6,
+    7
+   ],
+   "residual_Hz_at_b84k": 81.89220536336332,
+   "suppression_at_b84k": 1025.7386478637889,
+   "residual_Hz_at_b124k": 178.45444298002755,
+   "suppression_at_b124k": 694.8552130690182
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.6019816360601001,
+   "freq_MHz": 24.687989924321844,
+   "curvature_MHz_per_mT2": -172.6904757752532,
+   "dfdA": 1.2434784936619891,
+   "dfdD": 0.2788348648908191,
+   "drive": 0.07667566802064997,
+   "levels": [
+    6,
+    8
+   ],
+   "residual_Hz_at_b84k": 1097.035591525334,
+   "suppression_at_b84k": 76.56998610519572,
+   "residual_Hz_at_b124k": 2390.592298085818,
+   "suppression_at_b124k": 51.86999058739066
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.30149081803005007,
+   "freq_MHz": 6.053997390918065,
+   "curvature_MHz_per_mT2": 220.60489306403008,
+   "dfdA": 0.2557308148273931,
+   "dfdD": 0.0012224911167739716,
+   "drive": 0.7305965984384001,
+   "levels": [
+    7,
+    8
+   ],
+   "residual_Hz_at_b84k": 1401.4172945521636,
+   "suppression_at_b84k": 59.939320234265416,
+   "residual_Hz_at_b124k": 3053.8821316658255,
+   "suppression_at_b124k": 40.604055642566905
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.9024724540901502,
+   "freq_MHz": 13.544449777292053,
+   "curvature_MHz_per_mT2": -53.332685202393364,
+   "dfdA": 0.8228846228092002,
+   "dfdD": 0.0389046484973119,
+   "drive": 0.4991776928258001,
+   "levels": [
+    7,
+    8
+   ],
+   "residual_Hz_at_b84k": 338.80185688286974,
+   "suppression_at_b84k": 247.93252543784138,
+   "residual_Hz_at_b124k": 738.2961098966844,
+   "suppression_at_b124k": 167.9542914256345
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.001,
+   "freq_MHz": 13.510439840340293,
+   "curvature_MHz_per_mT2": 66.60820770759756,
+   "dfdA": 0.024941150471047724,
+   "dfdD": 0.7572593237476696,
+   "drive": 0.4231284178577711,
+   "levels": [
+    7,
+    9
+   ],
+   "residual_Hz_at_b84k": 423.1361006732363,
+   "suppression_at_b84k": 198.5176870192609,
+   "residual_Hz_at_b124k": 922.0720923967801,
+   "suppression_at_b124k": 134.47972346466062
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.30149081803005007,
+   "freq_MHz": 16.723029527539563,
+   "curvature_MHz_per_mT2": -1861.7772932418104,
+   "dfdA": 0.3989712912496355,
+   "dfdD": 0.5653753083426802,
+   "drive": 0.17950108362407186,
+   "levels": [
+    7,
+    10
+   ],
+   "residual_Hz_at_b84k": 11827.14880488301,
+   "suppression_at_b84k": 7.102303470242919,
+   "residual_Hz_at_b124k": 25772.99320066343,
+   "suppression_at_b124k": 4.811237834680687
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.4016544240400668,
+   "freq_MHz": 16.13016314695971,
+   "curvature_MHz_per_mT2": 105.46853965874085,
+   "dfdA": 0.5824745147017207,
+   "dfdD": 0.3879530887229475,
+   "drive": 0.07040300669174158,
+   "levels": [
+    7,
+    10
+   ],
+   "residual_Hz_at_b84k": 670.0007123868281,
+   "suppression_at_b84k": 125.37300102376936,
+   "residual_Hz_at_b124k": 1460.0242281263984,
+   "suppression_at_b124k": 84.93009746771475
+  },
+  {
+   "theta_deg": 54.7,
+   "field_mT": 0.6019816360601001,
+   "freq_MHz": 6.6482877749318074,
+   "curvature_MHz_per_mT2": 150.44366862215844,
+   "dfdA": 0.33315358045168963,
+   "dfdD": -0.05822280854548062,
+   "drive": 0.7275560092439443,
+   "levels": [
+    8,
+    10
+   ],
+   "residual_Hz_at_b84k": 955.7102570783564,
+   "suppression_at_b84k": 87.89274717715313,
+   "residual_Hz_at_b124k": 2082.624845923584,
+   "suppression_at_b124k": 59.54024808774889
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.4016544240400668,
+   "freq_MHz": 23.161259166616972,
+   "curvature_MHz_per_mT2": 63.81862175187483,
+   "dfdA": 1.1029134156073248,
+   "dfdD": 0.32719552499065174,
+   "drive": 1.1630884759598152,
+   "levels": [
+    1,
+    2
+   ],
+   "residual_Hz_at_b84k": 405.41494341016966,
+   "suppression_at_b84k": 207.19512530403904,
+   "residual_Hz_at_b124k": 883.4552394947234,
+   "suppression_at_b124k": 140.35798810918774
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 1.453372287145242,
+   "freq_MHz": 27.904671197148367,
+   "curvature_MHz_per_mT2": -3.5649418739793663,
+   "dfdA": 1.912221797734178,
+   "dfdD": -0.14416286593068017,
+   "drive": 0.18454451131518307,
+   "levels": [
+    1,
+    2
+   ],
+   "residual_Hz_at_b84k": 22.646692586359876,
+   "suppression_at_b84k": 3709.1508916667717,
+   "residual_Hz_at_b124k": 49.350275681387394,
+   "suppression_at_b124k": 2512.6506040323293
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.4016544240400668,
+   "freq_MHz": 22.409337137404375,
+   "curvature_MHz_per_mT2": 112.93799381059509,
+   "dfdA": 0.18365111959255853,
+   "dfdD": 1.1214926151251898,
+   "drive": 0.8931236429407019,
+   "levels": [
+    1,
+    3
+   ],
+   "residual_Hz_at_b84k": 717.4512565877435,
+   "suppression_at_b84k": 117.08112464602938,
+   "residual_Hz_at_b124k": 1563.425527394153,
+   "suppression_at_b124k": 79.31301992150377
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.2514090150250417,
+   "freq_MHz": 27.45594941868677,
+   "curvature_MHz_per_mT2": 161.35941062882281,
+   "dfdA": 1.16763084993155,
+   "dfdD": 0.5152076298520495,
+   "drive": 0.206272562664732,
+   "levels": [
+    1,
+    4
+   ],
+   "residual_Hz_at_b84k": 1025.0537309176648,
+   "suppression_at_b84k": 81.94692382105687,
+   "residual_Hz_at_b124k": 2233.7338671471107,
+   "suppression_at_b124k": 55.51243226587724
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.001,
+   "freq_MHz": 33.40909410912105,
+   "curvature_MHz_per_mT2": 86.72600593435831,
+   "dfdA": 1.2457947488066163,
+   "dfdD": 0.7878620213873014,
+   "drive": 0.4192428223632187,
+   "levels": [
+    1,
+    5
+   ],
+   "residual_Hz_at_b84k": 550.9366674317909,
+   "suppression_at_b84k": 152.46761554566467,
+   "residual_Hz_at_b124k": 1200.567204993086,
+   "suppression_at_b124k": 103.2845137567406
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.4016544240400668,
+   "freq_MHz": 49.398730944722985,
+   "curvature_MHz_per_mT2": 242.51234114772424,
+   "dfdA": 1.6617951006833023,
+   "dfdD": 1.3687824325472113,
+   "drive": 0.023814359538464273,
+   "levels": [
+    1,
+    6
+   ],
+   "residual_Hz_at_b84k": 1540.5868124969973,
+   "suppression_at_b84k": 54.52467807630524,
+   "residual_Hz_at_b124k": 3357.1517614730483,
+   "suppression_at_b124k": 36.93607224523904
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.15124540901502503,
+   "freq_MHz": 73.93869958254608,
+   "curvature_MHz_per_mT2": 159.30642606244095,
+   "dfdA": 3.2039254371668573,
+   "dfdD": 1.3202966054183212,
+   "drive": 0.03225132032156147,
+   "levels": [
+    1,
+    9
+   ],
+   "residual_Hz_at_b84k": 1012.0119164918119,
+   "suppression_at_b84k": 83.00297519340488,
+   "residual_Hz_at_b124k": 2205.313949543381,
+   "suppression_at_b124k": 56.22782190520977
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.15124540901502503,
+   "freq_MHz": 0.5226974145028591,
+   "curvature_MHz_per_mT2": -109.02295945681279,
+   "dfdA": -0.14080638506896648,
+   "dfdD": 0.13007054166279192,
+   "drive": 0.5062984201243645,
+   "levels": [
+    2,
+    3
+   ],
+   "residual_Hz_at_b84k": 692.580562307341,
+   "suppression_at_b84k": 121.28552918111494,
+   "residual_Hz_at_b124k": 1509.2288443930945,
+   "suppression_at_b124k": 82.16116492914239
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.4016544240400668,
+   "freq_MHz": 0.7519220292125978,
+   "curvature_MHz_per_mT2": 49.119372058720266,
+   "dfdA": -0.9192622960147663,
+   "dfdD": 0.7942970901345381,
+   "drive": 0.22368805598403665,
+   "levels": [
+    2,
+    3
+   ],
+   "residual_Hz_at_b84k": 312.0363131775739,
+   "suppression_at_b84k": 269.19943754173636,
+   "residual_Hz_at_b124k": 679.9702878994298,
+   "suppression_at_b124k": 182.36090930246658
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.15124540901502503,
+   "freq_MHz": 3.0167460896760487,
+   "curvature_MHz_per_mT2": 182.12948518507545,
+   "dfdA": -0.2946942144598619,
+   "dfdD": 0.4688326282198783,
+   "drive": 0.32829163301931147,
+   "levels": [
+    2,
+    4
+   ],
+   "residual_Hz_at_b84k": 1156.997956124954,
+   "suppression_at_b84k": 72.60168400066571,
+   "residual_Hz_at_b124k": 2521.258584662314,
+   "suppression_at_b124k": 49.18178593593485
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.5518998330550918,
+   "freq_MHz": 16.738238978586534,
+   "curvature_MHz_per_mT2": -66.4092532713512,
+   "dfdA": 0.8752713731493661,
+   "dfdD": 0.13718642964165784,
+   "drive": 0.2414738176289926,
+   "levels": [
+    2,
+    5
+   ],
+   "residual_Hz_at_b84k": 421.87222033082423,
+   "suppression_at_b84k": 199.11242303209437,
+   "residual_Hz_at_b124k": 919.3179223082133,
+   "suppression_at_b124k": 134.88260915077362
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.7021452420701169,
+   "freq_MHz": 16.489980215742598,
+   "curvature_MHz_per_mT2": 39.59201520003299,
+   "dfdA": 0.44548573760275284,
+   "dfdD": 0.5533255946503054,
+   "drive": 0.32914827870249613,
+   "levels": [
+    2,
+    5
+   ],
+   "residual_Hz_at_b84k": 251.51271151267701,
+   "suppression_at_b84k": 333.97914361782125,
+   "residual_Hz_at_b124k": 548.0809881262644,
+   "suppression_at_b124k": 226.24393599916925
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.4016544240400668,
+   "freq_MHz": 26.237471778106013,
+   "curvature_MHz_per_mT2": 178.6937193958494,
+   "dfdA": 0.5588816850759775,
+   "dfdD": 1.0415869075565596,
+   "drive": 0.08458438221535604,
+   "levels": [
+    2,
+    6
+   ],
+   "residual_Hz_at_b84k": 1135.1718690868277,
+   "suppression_at_b84k": 73.99760537368898,
+   "residual_Hz_at_b124k": 2473.6965219783247,
+   "suppression_at_b124k": 50.12741009185383
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.15124540901502503,
+   "freq_MHz": 2.4940486751731896,
+   "curvature_MHz_per_mT2": 291.1524446418883,
+   "dfdA": -0.1538878293908954,
+   "dfdD": 0.3387620865570864,
+   "drive": 0.2890765443869117,
+   "levels": [
+    3,
+    4
+   ],
+   "residual_Hz_at_b84k": 1849.5785184322951,
+   "suppression_at_b84k": 45.41575237973595,
+   "residual_Hz_at_b124k": 4030.487429055409,
+   "suppression_at_b124k": 30.765509676595325
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.5018180300500834,
+   "freq_MHz": 17.263469089401447,
+   "curvature_MHz_per_mT2": -164.65693228580253,
+   "dfdA": 2.01464476325507,
+   "dfdD": -0.8926581068648605,
+   "drive": 0.06517447806847454,
+   "levels": [
+    3,
+    5
+   ],
+   "residual_Hz_at_b84k": 1046.0016066200878,
+   "suppression_at_b84k": 80.3058039952984,
+   "residual_Hz_at_b124k": 2279.3821858546585,
+   "suppression_at_b124k": 54.40070593229892
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.4016544240400668,
+   "freq_MHz": 26.98939380731861,
+   "curvature_MHz_per_mT2": 129.57434733712915,
+   "dfdA": 1.4781439810907437,
+   "dfdD": 0.24728981742202147,
+   "drive": 0.7243526767563462,
+   "levels": [
+    3,
+    6
+   ],
+   "residual_Hz_at_b84k": 823.1355559092538,
+   "suppression_at_b84k": 102.04880520221452,
+   "residual_Hz_at_b124k": 1793.7262340788952,
+   "suppression_at_b124k": 69.12983578214534
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.05108180300500834,
+   "freq_MHz": 46.90254743606576,
+   "curvature_MHz_per_mT2": 78.17654642003922,
+   "dfdA": 1.747037788814735,
+   "dfdD": 1.1268034558846887,
+   "drive": 0.16802283378822966,
+   "levels": [
+    3,
+    8
+   ],
+   "residual_Hz_at_b84k": 496.62526818751945,
+   "suppression_at_b84k": 169.14161517911862,
+   "residual_Hz_at_b124k": 1082.2151535786988,
+   "suppression_at_b124k": 114.57980383101585
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.05108180300500834,
+   "freq_MHz": 60.46423304844643,
+   "curvature_MHz_per_mT2": 76.10107950568596,
+   "dfdA": 2.1247297580162385,
+   "dfdD": 1.5612285418427039,
+   "drive": 0.5692000813150905,
+   "levels": [
+    3,
+    10
+   ],
+   "residual_Hz_at_b84k": 483.44063212778684,
+   "suppression_at_b84k": 173.7545303759169,
+   "residual_Hz_at_b124k": 1053.484007879372,
+   "suppression_at_b124k": 117.70468186755663
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.05108180300500834,
+   "freq_MHz": 60.46536083853094,
+   "curvature_MHz_per_mT2": 76.72740061118307,
+   "dfdA": 2.1247541002983708,
+   "dfdD": 1.561057785648512,
+   "drive": 0.5947819702114561,
+   "levels": [
+    3,
+    11
+   ],
+   "residual_Hz_at_b84k": 487.41940710868414,
+   "suppression_at_b84k": 172.33618271024196,
+   "residual_Hz_at_b124k": 1062.1543089148422,
+   "suppression_at_b124k": 116.74386570693811
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.4016544240400668,
+   "freq_MHz": 9.352209491173044,
+   "curvature_MHz_per_mT2": -181.66024402884307,
+   "dfdA": 0.6649773537911585,
+   "dfdD": -0.00801131689382939,
+   "drive": 0.31130280571411073,
+   "levels": [
+    4,
+    5
+   ],
+   "residual_Hz_at_b84k": 1154.017049117289,
+   "suppression_at_b84k": 72.78921924442264,
+   "residual_Hz_at_b124k": 2514.762775967607,
+   "suppression_at_b124k": 49.30882593977018
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 1.753863105175292,
+   "freq_MHz": 15.505382969309673,
+   "curvature_MHz_per_mT2": 7.99365442510122,
+   "dfdA": -1.3814931372387678,
+   "dfdD": 0.3781797375311664,
+   "drive": 0.022997225513138462,
+   "levels": [
+    4,
+    5
+   ],
+   "residual_Hz_at_b84k": 50.78058515573723,
+   "suppression_at_b84k": 1654.1755031452137,
+   "residual_Hz_at_b124k": 110.65791912622102,
+   "suppression_at_b124k": 1120.5705021306287
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.6019816360601001,
+   "freq_MHz": 17.86270178188654,
+   "curvature_MHz_per_mT2": 63.41824099651497,
+   "dfdA": -0.18862589502076887,
+   "dfdD": 1.2122584233951574,
+   "drive": 0.2165659968375343,
+   "levels": [
+    4,
+    6
+   ],
+   "residual_Hz_at_b84k": 402.8714798125408,
+   "suppression_at_b84k": 208.50321804632546,
+   "residual_Hz_at_b124k": 877.9126804985299,
+   "suppression_at_b124k": 141.24411545073662
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 1.1027996661101835,
+   "freq_MHz": 20.124628705040536,
+   "curvature_MHz_per_mT2": 91.78366427627665,
+   "dfdA": -0.28135964258394125,
+   "dfdD": 1.358882425686284,
+   "drive": 0.5404032269669383,
+   "levels": [
+    4,
+    7
+   ],
+   "residual_Hz_at_b84k": 583.0660085894374,
+   "suppression_at_b84k": 144.06602127812963,
+   "residual_Hz_at_b124k": 1270.5814835701797,
+   "suppression_at_b124k": 97.5931111884104
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.2514090150250417,
+   "freq_MHz": 45.1198134503779,
+   "curvature_MHz_per_mT2": -64.50026230975406,
+   "dfdA": 1.866228103334827,
+   "dfdD": 0.9163132040425173,
+   "drive": 0.159598119563592,
+   "levels": [
+    4,
+    8
+   ],
+   "residual_Hz_at_b84k": 409.74514140900953,
+   "suppression_at_b84k": 205.0054814833077,
+   "residual_Hz_at_b124k": 892.8913398958234,
+   "suppression_at_b124k": 138.87468100482135
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 1.1027996661101835,
+   "freq_MHz": 37.173264861586254,
+   "curvature_MHz_per_mT2": 51.984630097804164,
+   "dfdA": 0.9058328492047383,
+   "dfdD": 1.3674810269023752,
+   "drive": 0.7006005134466613,
+   "levels": [
+    4,
+    8
+   ],
+   "residual_Hz_at_b84k": 330.23818582670566,
+   "suppression_at_b84k": 254.36186245305825,
+   "residual_Hz_at_b124k": 719.6346861212337,
+   "suppression_at_b124k": 172.3096487585234
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.4517362270450751,
+   "freq_MHz": 10.08619513571355,
+   "curvature_MHz_per_mT2": 351.20186900099856,
+   "dfdA": -0.5159302210307447,
+   "dfdD": 1.1770650928258106,
+   "drive": 1.1458166653005526,
+   "levels": [
+    5,
+    6
+   ],
+   "residual_Hz_at_b84k": 2231.049213193057,
+   "suppression_at_b84k": 37.65044693020464,
+   "residual_Hz_at_b124k": 4861.76483872682,
+   "suppression_at_b124k": 25.505141468848304
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.001,
+   "freq_MHz": 28.687603272733895,
+   "curvature_MHz_per_mT2": -92.81717114830715,
+   "dfdA": 2.021610947088908,
+   "dfdD": -0.1871139133754764,
+   "drive": 0.4710564889372533,
+   "levels": [
+    5,
+    7
+   ],
+   "residual_Hz_at_b84k": 589.6314767637163,
+   "suppression_at_b84k": 142.46186526717844,
+   "residual_Hz_at_b124k": 1284.8885468705923,
+   "suppression_at_b124k": 96.50642485841122
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.5018180300500834,
+   "freq_MHz": 22.58431547701591,
+   "curvature_MHz_per_mT2": 140.4717330956202,
+   "dfdA": 0.414997312131502,
+   "dfdD": 0.9501892327586798,
+   "drive": 0.7389831704136742,
+   "levels": [
+    5,
+    7
+   ],
+   "residual_Hz_at_b84k": 892.3624196258406,
+   "suppression_at_b84k": 94.13215768904794,
+   "residual_Hz_at_b124k": 1944.5811457152672,
+   "suppression_at_b124k": 63.76694553129054
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.4517362270450751,
+   "freq_MHz": 34.92988302022411,
+   "curvature_MHz_per_mT2": 169.24384433749057,
+   "dfdA": 0.8526072014828574,
+   "dfdD": 1.1951220818515325,
+   "drive": 0.10019867634652106,
+   "levels": [
+    5,
+    8
+   ],
+   "residual_Hz_at_b84k": 1075.1404792377484,
+   "suppression_at_b84k": 78.12932507159827,
+   "residual_Hz_at_b124k": 2342.879819835547,
+   "suppression_at_b124k": 52.92631698398593
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.2514090150250417,
+   "freq_MHz": 39.03683556827731,
+   "curvature_MHz_per_mT2": 91.32652184088415,
+   "dfdA": 1.746512351030779,
+   "dfdD": 0.6806274992491372,
+   "drive": 0.1887415138207044,
+   "levels": [
+    5,
+    9
+   ],
+   "residual_Hz_at_b84k": 580.161960061163,
+   "suppression_at_b84k": 144.78715562658468,
+   "residual_Hz_at_b124k": 1264.2531601332826,
+   "suppression_at_b124k": 98.08162155349284
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.35157262103505843,
+   "freq_MHz": 50.06134761602916,
+   "curvature_MHz_per_mT2": 132.4811883859779,
+   "dfdA": 1.7520850111640474,
+   "dfdD": 1.3756542496344155,
+   "drive": 0.20382771519420054,
+   "levels": [
+    5,
+    10
+   ],
+   "residual_Hz_at_b84k": 841.6015892858952,
+   "suppression_at_b84k": 99.80969744992352,
+   "residual_Hz_at_b124k": 1833.966275065182,
+   "suppression_at_b124k": 67.613020853174
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.35157262103505843,
+   "freq_MHz": 50.25389849154911,
+   "curvature_MHz_per_mT2": 150.59636238461945,
+   "dfdA": 1.7526253733539903,
+   "dfdD": 1.3374597059966136,
+   "drive": 0.20020102086272581,
+   "levels": [
+    5,
+    11
+   ],
+   "residual_Hz_at_b84k": 956.6802613085935,
+   "suppression_at_b84k": 87.80363032169258,
+   "residual_Hz_at_b124k": 2084.738619314191,
+   "suppression_at_b124k": 59.47987860501756
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.4517362270450751,
+   "freq_MHz": 12.647369055877686,
+   "curvature_MHz_per_mT2": -198.21051335174607,
+   "dfdA": 1.2010720017302483,
+   "dfdD": -0.26554418352438447,
+   "drive": 0.7683820963418868,
+   "levels": [
+    6,
+    7
+   ],
+   "residual_Hz_at_b84k": 1259.1544888923916,
+   "suppression_at_b84k": 66.71143274395992,
+   "residual_Hz_at_b124k": 2743.8718000580234,
+   "suppression_at_b124k": 45.19161572977929
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 1.6036176961602668,
+   "freq_MHz": 5.084433220196627,
+   "curvature_MHz_per_mT2": 12.13420567664729,
+   "dfdA": -0.38444262605561597,
+   "dfdD": 0.058704432011086605,
+   "drive": 0.1146337381816473,
+   "levels": [
+    6,
+    7
+   ],
+   "residual_Hz_at_b84k": 77.08390079077196,
+   "suppression_at_b84k": 1089.7217076234938,
+   "residual_Hz_at_b124k": 167.9764822220677,
+   "suppression_at_b124k": 738.1985761320442
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.6520634390651086,
+   "freq_MHz": 32.81063618162763,
+   "curvature_MHz_per_mT2": -62.2638414690169,
+   "dfdA": 2.2017811363401814,
+   "dfdD": -0.09445916462127796,
+   "drive": 0.1970109385854654,
+   "levels": [
+    6,
+    9
+   ],
+   "residual_Hz_at_b84k": 395.5380275024459,
+   "suppression_at_b84k": 212.36896116007597,
+   "residual_Hz_at_b124k": 861.9320735370759,
+   "suppression_at_b124k": 143.86284465682567
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 1.353208681135225,
+   "freq_MHz": 30.039257601111434,
+   "curvature_MHz_per_mT2": 18.805853454219967,
+   "dfdA": 1.7983934995538904,
+   "dfdD": 0.0774762589692844,
+   "drive": 0.051475858324642125,
+   "levels": [
+    6,
+    9
+   ],
+   "residual_Hz_at_b84k": 119.46629063167684,
+   "suppression_at_b84k": 703.1272131732794,
+   "residual_Hz_at_b124k": 260.3335721021348,
+   "suppression_at_b124k": 476.31198311738285
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.6520634390651086,
+   "freq_MHz": 41.67981738738641,
+   "curvature_MHz_per_mT2": -24.540934045246168,
+   "dfdA": 2.4423804132438125,
+   "dfdD": 0.20352004922233458,
+   "drive": 0.14564429432734544,
+   "levels": [
+    6,
+    10
+   ],
+   "residual_Hz_at_b84k": 155.89903250917348,
+   "suppression_at_b84k": 538.810271289254,
+   "residual_Hz_at_b124k": 339.72555610275674,
+   "suppression_at_b124k": 365.0005063572366
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.9024724540901502,
+   "freq_MHz": 41.40532190136297,
+   "curvature_MHz_per_mT2": 16.24760042592354,
+   "dfdA": 2.427910590394209,
+   "dfdD": 0.15412938648399255,
+   "drive": 0.21466854859700776,
+   "levels": [
+    6,
+    10
+   ],
+   "residual_Hz_at_b84k": 103.21470170316442,
+   "suppression_at_b84k": 813.8375504061033,
+   "residual_Hz_at_b124k": 224.91911187469614,
+   "suppression_at_b124k": 551.3093083396185
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.2514090150250417,
+   "freq_MHz": 10.821683435123616,
+   "curvature_MHz_per_mT2": 74.87423229606254,
+   "dfdA": 0.047176983710736975,
+   "dfdD": 0.548601540394076,
+   "drive": 0.7251638861063173,
+   "levels": [
+    7,
+    8
+   ],
+   "residual_Hz_at_b84k": 475.6469478016632,
+   "suppression_at_b84k": 176.60157473569365,
+   "residual_Hz_at_b124k": 1036.5004916947807,
+   "suppression_at_b124k": 119.63332482095377
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 1.052717863105175,
+   "freq_MHz": 17.069593783953422,
+   "curvature_MHz_per_mT2": -39.772243746440665,
+   "dfdA": 1.064815267082712,
+   "dfdD": -0.006455805007078874,
+   "drive": 0.7609616235336312,
+   "levels": [
+    7,
+    8
+   ],
+   "residual_Hz_at_b84k": 252.65763354228227,
+   "suppression_at_b84k": 332.4657118896928,
+   "residual_Hz_at_b124k": 550.5759315966741,
+   "suppression_at_b124k": 225.21870805430802
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.15124540901502503,
+   "freq_MHz": 11.95642773665902,
+   "curvature_MHz_per_mT2": 173.54945412680445,
+   "dfdA": 0.02799226981759584,
+   "dfdD": 0.6126528495454808,
+   "drive": 0.7091021367868209,
+   "levels": [
+    7,
+    9
+   ],
+   "residual_Hz_at_b84k": 1102.492347723214,
+   "suppression_at_b84k": 76.19100502009888,
+   "residual_Hz_at_b124k": 2402.483324630405,
+   "suppression_at_b124k": 51.61326146522828
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.6520634390651086,
+   "freq_MHz": 8.869181205758773,
+   "curvature_MHz_per_mT2": 37.722907423770735,
+   "dfdA": 0.24059927690363114,
+   "dfdD": 0.29797921384361253,
+   "drive": 0.41405860507760006,
+   "levels": [
+    9,
+    10
+   ],
+   "residual_Hz_at_b84k": 239.63899499327246,
+   "suppression_at_b84k": 350.52725873081795,
+   "residual_Hz_at_b124k": 522.2065174343194,
+   "suppression_at_b124k": 237.45394946281215
+  },
+  {
+   "theta_deg": 90.0,
+   "field_mT": 0.5018180300500834,
+   "freq_MHz": 10.124605712128043,
+   "curvature_MHz_per_mT2": 70.90899281254814,
+   "dfdA": 0.25948042373706315,
+   "dfdD": 0.3683536531383089,
+   "drive": 0.2722380327651522,
+   "levels": [
+    9,
+    11
+   ],
+   "residual_Hz_at_b84k": 450.45731981084026,
+   "suppression_at_b84k": 186.4771562270849,
+   "residual_Hz_at_b124k": 981.6088080231689,
+   "suppression_at_b124k": 126.32323486350913
+  }
+ ],
+ "levers": [
+  {
+   "T_K": 295.0,
+   "species": "C9H8O_measured",
+   "T2_hahn_us": 7.63,
+   "T2_cpmg16_us": 38.2,
+   "T1_us": 174.0
+  },
+  {
+   "T_K": 295.0,
+   "species": "C9H8O_T1tracking",
+   "T2_hahn_us": 7.63,
+   "T2_cpmg16_us": 38.2,
+   "T1_us": 174.0
+  },
+  {
+   "T_K": 295.0,
+   "species": "C9H8O_deuterated",
+   "T2_hahn_us": 13.201743724781206,
+   "T2_cpmg16_us": 48.75643635475238,
+   "T1_us": 174.0
+  },
+  {
+   "T_K": 295.0,
+   "species": "C9H8O_deuterated_purified",
+   "T2_hahn_us": 219.0,
+   "T2_cpmg16_us": 348.0,
+   "T1_us": 174.0
+  },
+  {
+   "T_K": 250.0,
+   "species": "C9H8O_measured",
+   "T2_hahn_us": 9.146032868401006,
+   "T2_cpmg16_us": 49.84829401628076,
+   "T1_us": 250.43190916263106
+  },
+  {
+   "T_K": 250.0,
+   "species": "C9H8O_T1tracking",
+   "T2_hahn_us": 10.981583143165945,
+   "T2_cpmg16_us": 54.97987890811785,
+   "T1_us": 250.43190916263106
+  },
+  {
+   "T_K": 250.0,
+   "species": "C9H8O_deuterated",
+   "T2_hahn_us": 18.51063680635379,
+   "T2_cpmg16_us": 69.47836721744723,
+   "T1_us": 250.43190916263106
+  },
+  {
+   "T_K": 250.0,
+   "species": "C9H8O_deuterated_purified",
+   "T2_hahn_us": 219.0,
+   "T2_cpmg16_us": 500.8638183252621,
+   "T1_us": 250.43190916263106
+  },
+  {
+   "T_K": 77.0,
+   "species": "C9H8O_measured",
+   "T2_hahn_us": 15.726394380582352,
+   "T2_cpmg16_us": 139.29882692016332,
+   "T1_us": 3341.012404244842
+  },
+  {
+   "T_K": 77.0,
+   "species": "C9H8O_T1tracking",
+   "T2_hahn_us": 146.5053140482077,
+   "T2_cpmg16_us": 733.4866312767412,
+   "T1_us": 3341.012404244842
+  },
+  {
+   "T_K": 77.0,
+   "species": "C9H8O_deuterated",
+   "T2_hahn_us": 120.87021495935352,
+   "T2_cpmg16_us": 661.8512624950808,
+   "T1_us": 3341.012404244842
+  },
+  {
+   "T_K": 77.0,
+   "species": "C9H8O_deuterated_purified",
+   "T2_hahn_us": 219.0,
+   "T2_cpmg16_us": 2141.0,
+   "T1_us": 3341.012404244842
+  },
+  {
+   "T_K": 5.0,
+   "species": "C9H8O_measured",
+   "T2_hahn_us": 16.689846741835236,
+   "T2_cpmg16_us": 162.72792812559032,
+   "T1_us": 340000.0
+  },
+  {
+   "T_K": 5.0,
+   "species": "C9H8O_deuterated",
+   "T2_hahn_us": 217.26669938604363,
+   "T2_cpmg16_us": 2094.9920382641826,
+   "T1_us": 340000.0
+  },
+  {
+   "T_K": 5.0,
+   "species": "C9H8O_deuterated_purified",
+   "T2_hahn_us": 219.0,
+   "T2_cpmg16_us": 2141.0,
+   "T1_us": 340000.0
+  }
+ ],
+ "dense_dd": [
+  {
+   "n_pulses": 1,
+   "T2_fast_bath_us": 7.772265808928746,
+   "T2_capped_us": 7.772265808928746,
+   "measured": true
+  },
+  {
+   "n_pulses": 2,
+   "T2_fast_bath_us": 11.317503602070301,
+   "T2_capped_us": 11.317503602070301,
+   "measured": true
+  },
+  {
+   "n_pulses": 4,
+   "T2_fast_bath_us": 17.676491425741844,
+   "T2_capped_us": 17.676491425741844,
+   "measured": true
+  },
+  {
+   "n_pulses": 8,
+   "T2_fast_bath_us": 27.816819789118178,
+   "T2_capped_us": 27.816819789118178,
+   "measured": true
+  },
+  {
+   "n_pulses": 16,
+   "T2_fast_bath_us": 43.95485622911536,
+   "T2_capped_us": 43.95485622911536,
+   "measured": true
+  },
+  {
+   "n_pulses": 32,
+   "T2_fast_bath_us": 69.6049480051466,
+   "T2_capped_us": 69.6049480051466,
+   "measured": false
+  },
+  {
+   "n_pulses": 64,
+   "T2_fast_bath_us": 110.34390151902394,
+   "T2_capped_us": 110.34390151902394,
+   "measured": false
+  },
+  {
+   "n_pulses": 128,
+   "T2_fast_bath_us": 175.0269044272716,
+   "T2_capped_us": 175.0269044272716,
+   "measured": false
+  },
+  {
+   "n_pulses": 256,
+   "T2_fast_bath_us": 277.71357033199075,
+   "T2_capped_us": 277.71357033199075,
+   "measured": false
+  }
+ ]
+}

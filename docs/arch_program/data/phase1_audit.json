@@ -1,0 +1,211 @@
+{
+ "reproduce": {
+  "R4": {
+   "bound": 1.4296128056761481,
+   "requirement": 0.0023823004324442505,
+   "t_round_s": 7.729417713604043e-07,
+   "walltime_s": 23.269775867462158,
+   "screens": {
+    "level structure": "fail",
+    "spectral crowding": "fail",
+    "frequency plan": "fail",
+    "device QEC": "fail"
+   },
+   "candidate_status": "fails device screens"
+  },
+  "R4-C1": {
+   "bound": 1.4296128056761481,
+   "requirement": 0.0023823004324442505,
+   "t_round_s": 7.729417713604043e-07,
+   "walltime_s": 1.3427917957305908,
+   "screens": {
+    "level structure": "requirement",
+    "spectral crowding": "fail",
+    "frequency plan": "fail",
+    "device QEC": "fail"
+   },
+   "candidate_status": "fails device screens"
+  },
+  "R4-C2": {
+   "bound": 0.6124995642204394,
+   "requirement": null,
+   "t_round_s": 7.729417713604043e-07,
+   "walltime_s": 10.131991863250732,
+   "screens": {
+    "level structure": "requirement",
+    "spectral crowding": "fail",
+    "frequency plan": "fail",
+    "device QEC": "fail"
+   },
+   "candidate_status": "below threshold"
+  }
+ },
+ "temperature_law": {
+  "T1_factor_295_to_250K": {
+   "orbach_32meV": 1.3551752145193026,
+   "raman_T^2.2_measured": 1.4392638457622473
+  },
+  "T1_factor_295_to_300K": {
+   "orbach_32meV": 0.971003832674494,
+   "raman_T^2.2_measured": 0.9636995912263557
+  },
+  "R4-C2_orbach": 0.6124995642204394,
+  "R4-C2_raman": 0.6569318649868793
+ },
+ "operating_temperature": {
+  "250K": 0.6124995642204394,
+  "295K": 0.4005214920150515,
+  "300K": 0.3927967743555751
+ },
+ "isotope_14N": {
+  "bound": 0.6124995642204394,
+  "requirement": null,
+  "t_round_s": 7.729417713604043e-07,
+  "walltime_s": 0.3153989315032959,
+  "screens": {
+   "level structure": "requirement",
+   "spectral crowding": "fail",
+   "frequency plan": "fail",
+   "device QEC": "fail"
+  },
+  "candidate_status": "below threshold"
+ },
+ "idle_coherence": {
+  "hahn_7.63us": 0.6124995642204394,
+  "cpmg_38.2us_whatif": 1.323951249284755
+ },
+ "t2_requirement_by_operating_temperature": {
+  "250K_T1_174us": {
+   "scan": [
+    [
+     7.63,
+     0.6124995642204394
+    ],
+    [
+     10.0,
+     0.7003304953866909
+    ],
+    [
+     15.0,
+     0.8091010439565809
+    ],
+    [
+     20.0,
+     1.00015849856748
+    ],
+    [
+     25.0,
+     1.120703078377105
+    ],
+    [
+     30.0,
+     1.2957089107421151
+    ],
+    [
+     40.0,
+     1.6218714944341681
+    ]
+   ],
+   "first_T2_reaching_bound_1_us": 20.0
+  },
+  "250K_T1_273us": {
+   "scan": [
+    [
+     7.63,
+     0.6253450537154813
+    ],
+    [
+     10.0,
+     0.6701895615357052
+    ],
+    [
+     15.0,
+     1.0264506085485157
+    ],
+    [
+     20.0,
+     1.1342689450705505
+    ],
+    [
+     25.0,
+     1.1867498975195296
+    ],
+    [
+     30.0,
+     1.5952860309765517
+    ],
+    [
+     40.0,
+     1.7177948681373556
+    ]
+   ],
+   "first_T2_reaching_bound_1_us": 15.0
+  },
+  "295K_T1_174us": {
+   "scan": [
+    [
+     7.63,
+     0.4005214920150515
+    ],
+    [
+     10.0,
+     0.48908287666490025
+    ],
+    [
+     15.0,
+     0.7578717717907155
+    ],
+    [
+     20.0,
+     0.8882873395661411
+    ],
+    [
+     25.0,
+     1.004317842802022
+    ],
+    [
+     30.0,
+     1.0277032772487398
+    ],
+    [
+     40.0,
+     1.0668526772923184
+    ]
+   ],
+   "first_T2_reaching_bound_1_us": 25.0
+  },
+  "295K_T1_273us": {
+   "scan": [
+    [
+     7.63,
+     0.42603532584512505
+    ],
+    [
+     10.0,
+     0.6224108180731794
+    ],
+    [
+     15.0,
+     0.694166993706759
+    ],
+    [
+     20.0,
+     0.8553945883416083
+    ],
+    [
+     25.0,
+     0.978033314041053
+    ],
+    [
+     30.0,
+     1.2695608084400154
+    ],
+    [
+     40.0,
+     1.4392014048536417
+    ]
+   ],
+   "first_T2_reaching_bound_1_us": 30.0
+  }
+ }
+}
